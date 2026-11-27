@@ -33,7 +33,7 @@ function Forest({ rows, dark }: { rows: { label: string; d: number; lo: number; 
             <motion.g key={r.label} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 * i }}>
               <text x={lab - 8} y={y + 4} textAnchor="end" fontSize={12.5} fontWeight={r.best ? 650 : 450} fill={dark ? 'var(--night-ink)' : 'var(--ink)'}>{r.label}</text>
               <line x1={x(r.lo)} x2={x(r.hi)} y1={y} y2={y} stroke={r.best ? 'var(--orange)' : 'var(--blue)'} strokeWidth={2.4} />
-              <circle cx={x(r.d)} cy={y} r={6} fill={r.best ? 'var(--orange)' : 'var(--blue)'} stroke="#fff" strokeWidth={2} />
+              <circle cx={x(r.d)} cy={y} r={6} fill={r.best ? 'var(--orange)' : 'var(--blue)'} stroke="var(--gap)" strokeWidth={2} />
               <text x={w - 112} y={y + 4} fontSize={11} className="num" fill={sig ? (r.d > 0 ? 'var(--red)' : 'var(--green)') : 'var(--ink-muted)'}>
                 {r.d > 0 ? '+' : ''}{r.d.toFixed(3)}{r.p !== null ? ` p=${r.p.toFixed(2)}` : ''}
               </text>
@@ -283,7 +283,7 @@ function S15({ n }: SlideProps) {
           <AnimatePresence mode="wait">
             {view === 'raw' ? (
               <motion.div key={'raw' + sel} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="stack">
-                <div className="mono small" style={{ background: 'var(--ink)', color: '#d7dbe4', borderRadius: 10, padding: 16, lineHeight: 1.7 }}>
+                <div className="mono small" style={{ background: '#04101c', border: '1px solid var(--rule)', color: '#d7dbe4', borderRadius: 10, padding: 16, lineHeight: 1.7 }}>
                   {o.rawModel.map((r) => <div key={r.k}><span style={{ color: '#8fb5d8' }}>{r.k}</span>: <span style={{ color: '#f0a57f' }}>{r.v}</span></div>)}
                 </div>
                 <div className="callout neutral small">This is what a model gives you: numbers. It doesn’t say whether this matters, how sure we are, what to do, or what could go wrong. A manager can’t act on it.</div>

@@ -11,7 +11,7 @@ const WX = R.weather
 const NC = R.nowcast
 const SEM = R.semantics
 const FAMILY_COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s5)', 'var(--s6)', 'var(--s7)', 'var(--s8)']
-const OTHER = '#c9c4b6'
+const OTHER = 'var(--muted-mark)'
 
 type Interval = { estimate: number; ciLow: number; ciHigh: number }
 const tipAt = (e: React.MouseEvent, html: React.ReactNode): TipState => {
@@ -65,7 +65,7 @@ function Forest({ rows, format, zeroLabel, better }: { rows: ForestRow[]; format
   const x = d3.scaleLinear([-ext, ext], [lab, w - 70])
   const rh = 32
   const H = rows.length * rh + 34
-  const col = (t?: ForestRow['tone']) => (t === 'hl' ? 'var(--orange)' : t === 'base' ? 'var(--baseline)' : t === 'muted' ? '#b9b4a6' : 'var(--blue)')
+  const col = (t?: ForestRow['tone']) => (t === 'hl' ? 'var(--orange)' : t === 'base' ? 'var(--baseline)' : t === 'muted' ? 'var(--muted-mark)' : 'var(--blue)')
   return (
     <div className="chartbox" ref={ref} onMouseLeave={() => setTip(null)}>
       <svg width={w} height={H}>
@@ -80,7 +80,7 @@ function Forest({ rows, format, zeroLabel, better }: { rows: ForestRow[]; format
               <rect x={0} y={y - rh / 2} width={w} height={rh} fill="transparent" />
               <text x={lab - 10} y={y + 4} textAnchor="end" fontSize={12.5} fontWeight={r.tone === 'hl' ? 650 : 450}>{r.label}</text>
               <line x1={x(r.lo)} x2={x(r.hi)} y1={y} y2={y} stroke={col(r.tone)} strokeWidth={2.4} strokeLinecap="round" />
-              <circle cx={x(r.v)} cy={y} r={6} fill={col(r.tone)} stroke="#fff" strokeWidth={2} />
+              <circle cx={x(r.v)} cy={y} r={6} fill={col(r.tone)} stroke="var(--gap)" strokeWidth={2} />
               <text x={w - 64} y={y + 4} fontSize={11.5} className="num" fill={r.hi < 0 || r.lo > 0 ? 'var(--ink)' : 'var(--ink-muted)'}>{format(r.v)}</text>
             </motion.g>
           )
@@ -313,7 +313,7 @@ function EventStudy() {
             <path d={d3.area<Ev>().x((d) => x(d.offset)).y0((d) => y(Math.min(1.8, d.ciLow))).y1((d) => y(Math.min(1.8, d.ciHigh)))(s.d) ?? ''} fill={s.c} opacity={0.1} />
             <motion.path d={d3.line<Ev>().x((d) => x(d.offset)).y((d) => y(d.index))(s.d) ?? ''} fill="none" stroke={s.c} strokeWidth={2}
               initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: j * 0.3 }} />
-            {s.d.map((d) => <circle key={d.offset} cx={x(d.offset)} cy={y(d.index)} r={d.offset === 0 ? 5 : 3} fill={s.c} stroke="#fff" strokeWidth={1.5} />)}
+            {s.d.map((d) => <circle key={d.offset} cx={x(d.offset)} cy={y(d.index)} r={d.offset === 0 ? 5 : 3} fill={s.c} stroke="var(--gap)" strokeWidth={1.5} />)}
           </g>
         ))}
         {tip && <line x1={tip.x} x2={tip.x} y1={m.t} y2={h - m.b} stroke="var(--rule-strong)" />}
@@ -348,7 +348,7 @@ function ChristmasClock() {
               <text x={lab - 8} y={y + 4} textAnchor="end" fontSize={12} fontWeight={gb ? 650 : 450}>{countryName(r.iso3)}</text>
               <motion.line y1={y} y2={y} stroke={gb ? 'var(--baseline)' : 'var(--blue)'} strokeWidth={8} strokeLinecap="round" opacity={0.35}
                 initial={{ x1: x(r.p50DaysBefore), x2: x(r.p50DaysBefore) }} animate={{ x1: x(r.p25DaysBefore), x2: x(r.p75DaysBefore) }} transition={{ duration: 0.6, delay: 0.04 * i }} />
-              <circle cx={x(r.p50DaysBefore)} cy={y} r={5.5} fill={gb ? 'var(--ink-soft)' : 'var(--orange)'} stroke="#fff" strokeWidth={1.5} />
+              <circle cx={x(r.p50DaysBefore)} cy={y} r={5.5} fill={gb ? 'var(--ink-soft)' : 'var(--orange)'} stroke="var(--gap)" strokeWidth={1.5} />
             </g>
           )
         })}
@@ -600,7 +600,7 @@ function SemanticMap({ sel, setSel }: { sel: number | null; setSel: (t: number |
   const [ref, w] = useWidth<HTMLDivElement>(700)
   const [tip, setTip] = useState<TipState>(null)
   const pts = SEM.map as { code: string; name: string; x: number; y: number; theme: number; revenue: number }[]
-  const h = Math.min(470, Math.max(300, w * 0.72))
+  const h = Math.min(470, Math.max(280, window.innerHeight * 0.4), Math.max(280, w * 0.72))
   const x = useMemo(() => d3.scaleLinear(d3.extent(pts, (p) => p.x) as [number, number], [12, w - 12]), [w, pts])
   const y = useMemo(() => d3.scaleLinear(d3.extent(pts, (p) => p.y) as [number, number], [h - 12, 12]), [h, pts])
   const r = d3.scaleSqrt([0, d3.max(pts, (p) => p.revenue)!], [1.8, 11])
@@ -611,7 +611,7 @@ function SemanticMap({ sel, setSel }: { sel: number | null; setSel: (t: number |
         {pts.map((p, i) => {
           const dim = sel !== null && sel !== p.theme
           return (
-            <motion.circle key={p.code} cx={x(p.x)} cy={y(p.y)} r={r(p.revenue)} fill={themeColor(p.theme)} stroke="#fff" strokeWidth={0.6}
+            <motion.circle key={p.code} cx={x(p.x)} cy={y(p.y)} r={r(p.revenue)} fill={themeColor(p.theme)} stroke="var(--gap)" strokeWidth={0.6}
               initial={{ opacity: 0 }} animate={{ opacity: dim ? 0.08 : 0.85 }} transition={{ duration: 0.5, delay: (i % 80) * 0.006 }}
               style={{ cursor: 'pointer' }} onClick={() => setSel(sel === p.theme ? null : p.theme)}
               onMouseMove={(e) => setTip(tipAt(e, <><b>{titleCase(p.name)}</b><br />Family: {themes.get(p.theme)?.label}<br />{fmt.usdK(p.revenue)} revenue</>))} />
@@ -700,7 +700,7 @@ function LiftHeatmap() {
   const rows = Object.keys(lift).sort((a, b) => (a === 'GBR' ? -1 : b === 'GBR' ? 1 : countryName(a).localeCompare(countryName(b))))
   const lab = 104, top = 92
   const cw = Math.max(26, (w - lab - 6) / cols.length), ch = 24
-  const color = d3.scaleDiverging([Math.log(0.25), 0, Math.log(4)], (t) => d3.interpolateRgbBasis(['#285a83', '#f2f0ea', '#c2501c'])(t)).clamp(true)
+  const color = d3.scaleDiverging([Math.log(0.25), 0, Math.log(4)], (t) => d3.interpolateRgbBasis(['#4a9be0', '#1f3448', '#ec7a40'])(t)).clamp(true)
   return (
     <div className="chartbox no-swipe" ref={ref} onMouseLeave={() => setTip(null)}>
       <svg width={w} height={top + rows.length * ch + 6}>
@@ -713,7 +713,7 @@ function LiftHeatmap() {
             {cols.map((c, j) => {
               const v = lift[r][String(c)] ?? 0
               return (
-                <rect key={c} x={lab + j * cw} y={top + i * ch} width={cw - 2} height={ch - 2} rx={3} fill={v > 0 ? color(Math.log(v)) : '#e8e5dc'}
+                <rect key={c} x={lab + j * cw} y={top + i * ch} width={cw - 2} height={ch - 2} rx={3} fill={v > 0 ? color(Math.log(v)) : '#13283c'}
                   onMouseMove={(e) => setTip(tipAt(e, <><b>{countryName(r)} · {themes.get(c)?.label}</b><br />{v.toFixed(2)}× its share of all revenue</>))} />
               )
             })}

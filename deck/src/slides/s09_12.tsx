@@ -124,7 +124,7 @@ function useNetworkLayout(w: number, h: number) {
 }
 function S10({ n }: SlideProps) {
   const [ref, w] = useWidth<HTMLDivElement>(700)
-  const h = Math.min(540, Math.max(300, w * 0.66))
+  const h = Math.min(540, Math.max(300, window.innerHeight * 0.5), Math.max(300, w * 0.66))
   const { pos, edges } = useNetworkLayout(w, h)
   const [selEdge, setSelEdge] = useState<Edge>(() => (R.network.edges as Edge[]).find((e) => e.aName.includes('EGG COSY')) ?? R.network.edges[0])
   const [hover, setHover] = useState<string | null>(null)
@@ -150,7 +150,7 @@ function S10({ n }: SlideProps) {
               return (
                 <g key={i} style={{ cursor: 'pointer' }} onClick={() => setSelEdge(e)}>
                   <line x1={s.x} y1={s.y} x2={t.x} y2={t.y} stroke="transparent" strokeWidth={9} />
-                  <motion.line x1={s.x} y1={s.y} x2={t.x} y2={t.y} stroke={on ? 'var(--orange)' : touched ? 'var(--blue)' : '#b9b4a6'} strokeWidth={on ? 3.4 : lw(e.lift)}
+                  <motion.line x1={s.x} y1={s.y} x2={t.x} y2={t.y} stroke={on ? 'var(--orange)' : touched ? 'var(--blue)' : 'var(--muted-mark)'} strokeWidth={on ? 3.4 : lw(e.lift)}
                     initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: on || touched ? 1 : 0.6 }} transition={{ duration: 0.6, delay: 0.2 + (i % 40) * 0.01 }} />
                 </g>
               )
@@ -158,13 +158,13 @@ function S10({ n }: SlideProps) {
             {[...pos.values()].map((p, i) => {
               const on = selEdge.a === p.id || selEdge.b === p.id
               return (
-                <motion.circle key={p.id} cx={p.x} cy={p.y} r={on ? 7 : 5} fill={on ? 'var(--orange)' : hover === p.id ? 'var(--blue)' : '#3e6e98'} stroke="#fff" strokeWidth={1.5}
+                <motion.circle key={p.id} cx={p.x} cy={p.y} r={on ? 7 : 5} fill={on ? 'var(--orange)' : hover === p.id ? 'var(--blue)' : '#3e6e98'} stroke="var(--gap)" strokeWidth={1.5}
                   initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.1 + (i % 50) * 0.008 }} style={{ cursor: 'pointer' }}
                   onMouseMove={(ev) => { setHover(p.id); const b = (ev.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: ev.clientX - b.left, y: ev.clientY - b.top, html: <><b>{titleCase(p.name)}</b><br />{nodeEdges.length || edges.filter((e) => e.a === p.id || e.b === p.id).length} strong pairs</> }) }} />
               )
             })}
             {[selEdge.a, selEdge.b].map((id, k) => { const p = pos.get(id)!; const other = pos.get(k ? selEdge.a : selEdge.b)!; const below = k === 1 ? p.y >= other.y : p.y > other.y; return (
-              <text key={id} x={p.x + 10} y={below ? p.y + 18 : p.y - 10} fontSize={11.5} fontWeight={600} fill="var(--ink)" style={{ paintOrder: 'stroke', stroke: '#fff', strokeWidth: 3 }}>{titleCase(p.name).slice(0, 34)}</text>) })}
+              <text key={id} x={p.x + 10} y={below ? p.y + 18 : p.y - 10} fontSize={11.5} fontWeight={600} fill="var(--ink)" style={{ paintOrder: 'stroke', stroke: 'var(--gap)', strokeWidth: 3 }}>{titleCase(p.name).slice(0, 34)}</text>) })}
           </svg>
           <Tip tip={tip} />
           <div className="xsmall muted" style={{ padding: '0 8px 4px' }}>{R.network.note} Clusters are mostly the same design in different colours or sizes (herb markers, children’s tableware, storage boxes). Line width = lift.</div>
@@ -323,7 +323,7 @@ function useTweenedProjection(w: number, h: number, target: d3.GeoPermissibleObj
 function WorldMap({ metric, sel, setSel, scope }: { metric: MapMetric; sel: string; setSel: (c: string) => void; scope: 'europe' | 'world' | 'focus' }) {
   const [ref, w] = useWidth<HTMLDivElement>(700)
   const [tip, setTip] = useState<TipState>(null)
-  const h = Math.min(470, Math.max(300, w * 0.66))
+  const h = Math.min(470, Math.max(300, window.innerHeight * 0.46), Math.max(300, w * 0.66))
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const countries = useMemo(() => (feature(world as any, (world as any).objects.countries) as any).features as GeoJSON.Feature[], [])
   const byName = useMemo(() => new Map(markets.map((m) => [NAME_FIX[m.countryName] ?? m.countryName, m])), [])

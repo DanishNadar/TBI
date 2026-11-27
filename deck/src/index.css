@@ -300,3 +300,106 @@ svg text { font-family: var(--font-sans); }
 .act-overlay p { color: var(--night-soft); font-size: 1.15em; max-width: 34ch; font-style: italic; }
 @media (max-width: 900px) { .act-overlay { grid-template-columns: 1fr; } }
 .legend-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------------- immersive journey: one night-Earth world behind every slide ---------------- */
+:root {
+  --paper: #071726;
+  --surface: rgba(14, 38, 60, 0.78);
+  --sunken: rgba(99, 183, 216, 0.08);
+  --ink: #eef0f4;
+  --ink-soft: #c3cad8;
+  --ink-muted: #8f9bb0;
+  --rule: rgba(99, 183, 216, 0.14);
+  --rule-strong: rgba(99, 183, 216, 0.3);
+  --orange: #e2703a;
+  --orange-soft: rgba(226, 112, 58, 0.16);
+  --blue: #6fa8d6;
+  --blue-soft: rgba(99, 183, 216, 0.12);
+  --green: #7ccaa1;
+  --green-soft: rgba(124, 202, 161, 0.12);
+  --amber: #e7b764;
+  --amber-soft: rgba(231, 183, 100, 0.12);
+  --red: #f0877e;
+  --red-soft: rgba(240, 135, 126, 0.12);
+  --baseline: #8994aa;
+  --gap: #0c2236;
+  --muted-mark: #4b5d75;
+  /* dataviz palette stepped for the dark surface (validated on #0c2236) */
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #9aa3b2;
+  --s5: #d28e05; --s6: #e24d8b; --s7: #0aac23; --s8: #9887ef;
+  color-scheme: dark;
+}
+body, .deck { background: var(--night); color: var(--night-ink); }
+
+.journey { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.journey .sky {
+  position: absolute; inset: -10%;
+  background:
+    radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1px 1px at 33% 71%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1.4px 1.4px at 58% 14%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1px 1px at 81% 38%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(1px 1px at 91% 83%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 44% 47%, rgba(255,255,255,.3), transparent 60%),
+    radial-gradient(1px 1px at 6% 88%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1px 1px at 69% 62%, rgba(255,255,255,.3), transparent 60%);
+  background-size: 520px 520px;
+  opacity: .7;
+}
+.journey .aurora {
+  position: absolute; inset: -20%;
+  background:
+    radial-gradient(40% 30% at 20% 10%, rgba(99,183,216,.16), transparent 70%),
+    radial-gradient(35% 28% at 85% 90%, rgba(194,80,28,.12), transparent 70%),
+    radial-gradient(45% 35% at 70% 20%, rgba(40,90,131,.32), transparent 70%);
+  animation: drift 38s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translate3d(-2%, -1%, 0) rotate(0deg); } to { transform: translate3d(2%, 2%, 0) rotate(4deg); } }
+.journey .earth {
+  position: absolute; width: min(118vh, 92vw); aspect-ratio: 1;
+  transition: left 1.4s cubic-bezier(.2,.7,.2,1), top 1.4s cubic-bezier(.2,.7,.2,1), opacity 1s ease, width 1.4s cubic-bezier(.2,.7,.2,1);
+}
+.journey .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,23,38,.78) 0%, rgba(7,23,38,.45) 45%, rgba(7,23,38,.05) 100%); }
+.journey .grid {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease;
+  background-image: linear-gradient(rgba(99,183,216,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(99,183,216,.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 40% 45%, #000 30%, transparent 80%);
+}
+.journey .grid.on { opacity: 1; }
+.journey .coords { position: absolute; right: var(--pad-x); top: 7px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; color: rgba(137,148,170,.8); }
+.stage { z-index: 1; }
+
+.slide.dark, .slide.dark.bg-grid { background: transparent; }
+.dark .card {
+  background: linear-gradient(180deg, rgba(16,44,70,.66) 0%, rgba(9,27,44,.78) 100%);
+  border-color: rgba(99,183,216,.16);
+  box-shadow: 0 18px 50px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter: blur(8px);
+}
+:where(svg g:not([fill]) > text:not([fill]), svg > text:not([fill])) { fill: var(--ink); }
+.dark .card.flat { background: transparent; box-shadow: none; backdrop-filter: none; }
+.dark .card.sunk { background: rgba(99,183,216,.06); border-color: transparent; box-shadow: none; }
+.dark .title { text-shadow: 0 2px 30px rgba(7,23,38,.9); }
+.dark .callout.neutral { background: rgba(255,255,255,.05); border-color: var(--night-muted); }
+
+.tip { background: #04101c; color: var(--night-ink); border: 1px solid var(--rule-strong); box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+.notes { background: #0a1d30; border-left-color: var(--night-rule); color: var(--night-ink); box-shadow: -12px 0 40px rgba(0,0,0,.4); }
+.overview { background: rgba(7,23,38,.96); }
+.ov-card { background: rgba(14,38,60,.9); border-color: var(--night-rule); }
+.ov-card.dark { background: #04101c; }
+.help { background: #0a1d30; border-color: var(--night-rule); color: var(--night-soft); }
+.kbd { border-color: var(--night-rule); }
+
+/* journey route: the progress bar becomes the six-act path with a traveller */
+.route { position: absolute; left: var(--pad-x); right: calc(var(--pad-x) + 230px); top: 5px; height: 14px; z-index: 30; pointer-events: none; }
+.route .line { position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: rgba(99,183,216,.22); }
+.route .done { position: absolute; left: 0; top: 5px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(226,112,58,.2), var(--orange-n)); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.route .stop { position: absolute; top: 2px; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; border: 1px solid rgba(99,183,216,.5); background: var(--night); }
+.route .stop.past { border-color: var(--orange-n); background: var(--orange-n); }
+.route .stop span { position: absolute; top: -3px; left: 13px; padding: 0 5px; background: var(--night); line-height: 13px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; color: rgba(137,148,170,.75); white-space: nowrap; }
+.route .stop.cur span { color: var(--orange-n); }
+.route .me { position: absolute; top: 1px; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(226,112,58,.35), 0 0 16px 4px rgba(226,112,58,.6); transition: left .6s cubic-bezier(.2,.7,.2,1); }
+.slide { padding-top: max(var(--pad-y), 30px); }
+@media (prefers-reduced-motion: reduce) { .journey .aurora { animation: none; } }
+.theme-dark .chrome { background: linear-gradient(180deg, rgba(7,23,38,0) 0%, rgba(7,23,38,.92) 55%); }

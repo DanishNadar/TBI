@@ -141,7 +141,7 @@ const SRC: Src[] = [
   { id: 'sem', name: 'Product names', what: `${fmt.int(R.sources.semanticProducts)} products embedded`, key: 'stock code', grain: 'item', angle: 130 },
   { id: 'ne', name: 'Natural Earth', what: 'country shapes', key: 'ISO-3', grain: 'shape', angle: 170 },
 ]
-const GRAIN_COLOR: Record<Src['grain'], string> = { year: 'var(--baseline)', month: 'var(--s5)', day: 'var(--orange)', item: 'var(--s3)', shape: '#b9b4a6' }
+const GRAIN_COLOR: Record<Src['grain'], string> = { year: 'var(--baseline)', month: 'var(--s5)', day: 'var(--orange)', item: 'var(--s3)', shape: 'var(--muted-mark)' }
 function Constellation({ hover, setHover }: { hover: string | null; setHover: (s: string | null) => void }) {
   const W = 560, H = 380, cx = W / 2, cy = H / 2 + 6, rx = 212, ry = 150
   return (

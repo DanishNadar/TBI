@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import type { SlideDef } from './types'
 import { ACTS, ACT_VIEW } from './acts'
 import { Globe } from '../components/Globe'
+import { Journey, Route } from '../components/Journey'
 
 const CHANNEL = 'terrata-deck-sync'
 
@@ -138,21 +139,21 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
   const C = slide.Component
   const actStart = slide.act !== undefined && (idx === 0 || slides[idx - 1].act !== slide.act)
   const actEnd = slide.act !== undefined && idx < slides.length - 1 && slides[idx + 1].act !== slide.act
-  const progress = ((idx + (slide.steps > 1 ? step / slide.steps : 0)) / (slides.length - 1)) * 100
 
   return (
     <div className={`deck theme-${slide.theme}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <div className="progress" aria-hidden><div style={{ width: `${Math.min(100, progress)}%` }} /></div>
+      <Journey slides={slides} idx={idx} />
+      <Route slides={slides} idx={idx} step={step} />
       <div className="stage">
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.section
             key={`${slide.id}-${visit}`}
             className={`slide ${slide.theme}${slide.bg ? ` bg-${slide.bg}` : ''}`}
             custom={dir}
-            initial={{ opacity: 0, x: dir * 36 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: dir * -36 }}
-            transition={{ duration: 0.42, ease: [0.2, 0.7, 0.2, 1] }}
+            initial={{ opacity: 0, x: dir * 48, scale: 0.985 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: dir * -48, scale: 1.01 }}
+            transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
             aria-roledescription="slide"
             aria-label={`${idx + 1} of ${slides.length}: ${slide.title}`}
           >

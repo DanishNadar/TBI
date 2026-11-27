@@ -136,7 +136,7 @@ function MonthlyChart() {
         <motion.path d={line(full) ?? ''} fill="none" stroke="var(--blue)" strokeWidth={2} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2 }} />
         <path d={line(data.slice(-2)) ?? ''} fill="none" stroke="var(--blue)" strokeWidth={2} strokeDasharray="3 3" />
         {['2010-11', '2011-11'].map((mm) => { const d = data.find((z) => z.month === mm)!; return (
-          <g key={mm}><circle cx={x(mm)} cy={y(d.revenue)} r={4.5} fill="var(--orange)" stroke="#fff" strokeWidth={2} />
+          <g key={mm}><circle cx={x(mm)} cy={y(d.revenue)} r={4.5} fill="var(--orange)" stroke="var(--gap)" strokeWidth={2} />
             <text x={x(mm)! - 6} y={y(d.revenue) - 9} textAnchor="end" fontSize={11} fill="var(--ink)">{mm === '2011-11' ? 'Peak: ' : ''}{fmt.usdK(d.revenue)}</text></g>) })}
         {tip && <line x1={tip.x} x2={tip.x} y1={m.t} y2={h - m.b} stroke="var(--rule-strong)" />}
       </svg>
@@ -291,7 +291,7 @@ function PcaScatter({ sel, setSel }: { sel: number | null; setSel: (c: number | 
         {pts.map((p, i) => {
           const dim = sel !== null && sel !== p.cluster
           return (
-            <motion.path key={i} d={d3.symbol(SEG_SHAPE[p.cluster], 46)() ?? ''} fill={SEG_COLOR[p.cluster]} stroke="#fff" strokeWidth={0.8}
+            <motion.path key={i} d={d3.symbol(SEG_SHAPE[p.cluster], 46)() ?? ''} fill={SEG_COLOR[p.cluster]} stroke="var(--gap)" strokeWidth={0.8}
               initial={{ opacity: 0, x: x(0), y: y(0) }} animate={{ opacity: dim ? 0.1 : 0.85, x: x(p.pc1), y: y(p.pc2) }}
               transition={{ duration: 0.9, delay: (i % 60) * 0.008 }}
               style={{ cursor: 'pointer' }} onClick={() => setSel(sel === p.cluster ? null : p.cluster)}
@@ -399,7 +399,7 @@ function Timeline({ leak }: { leak: boolean }) {
         <text x={x(cutoff) + 4} y={92} fontSize={11} fill="var(--orange)" fontWeight={600}>TARGET: any order in next 60 days?</text>
         <line x1={20} x2={w - 20} y1={53} y2={53} stroke="var(--rule-strong)" />
         {orders.map((o, i) => (
-          <motion.circle key={o} cx={x(o)} cy={53} r={6} fill={new Date(o) < new Date(cutoff) ? 'var(--blue)' : new Date(o) < new Date(label) ? 'var(--orange)' : 'var(--rule-strong)'} stroke="#fff" strokeWidth={2}
+          <motion.circle key={o} cx={x(o)} cy={53} r={6} fill={new Date(o) < new Date(cutoff) ? 'var(--blue)' : new Date(o) < new Date(label) ? 'var(--orange)' : 'var(--rule-strong)'} stroke="var(--gap)" strokeWidth={2}
             initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2 + i * 0.05 }} />
         ))}
         <line x1={x(cutoff)} x2={x(cutoff)} y1={14} y2={104} stroke="var(--ink)" strokeWidth={2} />

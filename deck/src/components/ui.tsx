@@ -122,7 +122,7 @@ export function HBars({ rows, domain, format, height = 30, reveal = rows.length,
   const top = refLabel ? 16 : 0
   const H = rows.length * (height + lh) + 26 + top
   const color = (t?: BarRow['tone']) =>
-    t === 'hl' ? (dark ? 'var(--orange-n)' : 'var(--orange)') : t === 'base' ? 'var(--baseline)' : t === 'muted' ? (dark ? '#3a4865' : '#d6d1c4') : (dark ? 'var(--blue-n)' : 'var(--blue)')
+    t === 'hl' ? (dark ? 'var(--orange-n)' : 'var(--orange)') : t === 'base' ? 'var(--baseline)' : t === 'muted' ? (dark ? '#3a4865' : 'var(--muted-mark)') : (dark ? 'var(--blue-n)' : 'var(--blue)')
   const ticks = 4
   return (
     <div className="chartbox" ref={ref} onMouseLeave={() => setTip(null)}>

@@ -70,7 +70,7 @@ function Lineage() {
   const all = [...COLUMNS, ...FEATURES, ...TABLES]
   const cur = all.find((n) => n.id === sel)
   const boxW = (c: number) => (c === 1 ? 250 : c === 0 ? 215 : 245)
-  const fill = (n: LNode) => (n.col === 0 ? 'var(--ink)' : n.col === 1 ? 'var(--surface)' : 'var(--orange-soft)')
+  const fill = (n: LNode) => (n.col === 0 ? '#04101c' : n.col === 1 ? 'var(--surface)' : 'var(--orange-soft)')
   return (
     <div className="stack">
       <svg viewBox={`0 0 ${W} 500`} style={{ width: '100%', height: 'auto', maxHeight: '56vh' }} className="no-swipe" role="img" aria-label="Eight original columns feed engineered features, which feed five analytical tables">
@@ -79,7 +79,7 @@ function Lineage() {
           const sc = all.find((n) => n.id === a)!.col
           const x1 = s.x + boxW(sc), y1 = s.y + 20, x2 = t.x, y2 = t.y + 20
           const on = !lit || (lit.has(a) && lit.has(b))
-          return <motion.path key={i} d={`M${x1} ${y1} C ${x1 + 70} ${y1}, ${x2 - 70} ${y2}, ${x2} ${y2}`} fill="none" stroke={on && lit ? 'var(--orange)' : '#c9c4b6'}
+          return <motion.path key={i} d={`M${x1} ${y1} C ${x1 + 70} ${y1}, ${x2 - 70} ${y2}, ${x2} ${y2}`} fill="none" stroke={on && lit ? 'var(--orange)' : 'var(--muted-mark)'}
             strokeWidth={on && lit ? 2 : 1.1} opacity={on ? 0.9 : 0.12} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.4 + (i % 20) * 0.03, duration: 0.6 }} />
         })}
         {all.map((n, i) => {
