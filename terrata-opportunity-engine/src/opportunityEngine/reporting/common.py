@@ -52,7 +52,7 @@ def readTable(name: str, **kwargs) -> pd.DataFrame:
 
 
 def checklist(items: dict[str, str]) -> str:
-    # The CSP 571 ten-point model explanation (purpose ... limitations).
+    # The CSP 571 / DS 451 ten-point model explanation (purpose ... limitations).
     order = ["Purpose", "Inputs", "Statistical concept", "Methodology", "Training", "Evaluation", "Results", "Interpretation", "Business implications", "Limitations"]
     rows = [f"| {key} | {items[key]} |" for key in order]
     return "| Aspect | Description |\n|---|---|\n" + "\n".join(rows) + "\n"

@@ -1,9 +1,9 @@
 # Terrata Opportunity Engine: interactive presentation
 
-Final presentation, 26 slides, built with React, TypeScript, Vite, Framer Motion, and D3.
+CSP 571 / DS 451 final presentation, 31 slides in six acts, built with React, TypeScript, Vite, Framer Motion, and D3.
 Every number comes from the project outputs: `scripts/extract.py` reads `../terrata-opportunity-engine` and writes `src/data/research.json`, and `scripts/validate-data.mjs` checks the deck's claims against it. All money is in US dollars, converted from sterling at each invoice's daily FRED rate inside the pipeline.
 
-Slides 14-21 are the enrichment section: a USD revenue bridge, exchange-rate elasticity, holiday calendars, weather, a daily demand nowcast ablation, product semantics, market taste profiles, and a dated market playbook.
+The acts: I the original dataset (lineage, cleaning, EDA, features) · II customer behaviour · III products and geography · IV external context (annual ablation, currency, FX, holidays, weather, daily nowcast) · V recommendations (semantics, taste profiles, engine, opportunities, backtest, playbook, what didn't work) · VI Terrata and proposed global, event-aware intelligence. Act order, act questions, and findings live in `src/deck/acts.ts` and `src/App.tsx`; the full speaker script is `src/slides/notes.ts`.
 
 ## Run
 
@@ -52,9 +52,9 @@ The build is a static site with relative paths, so it works from any folder.
 ```
 src/deck/        Deck engine: navigation, builds, overview, notes, presenter sync
 src/components/  Reusable pieces: SlideHead, Sources, Stat, Tag (evidence type), HBars (bars + CI), Expander
-src/slides/      26 slides in five files (sEnrich.tsx = enrichment section); each SlideDef has its notes and evidence files
+src/slides/      slide components (sStory.tsx = lineage, features, lessons, Terrata, proposed event intelligence; sEnrich.tsx = enrichment) and notes.ts (speaker script)
 src/data/        research.json (generated) + typed access and formatters
-scripts/         extract.py (archive → JSON), validate-data.mjs
+scripts/         extract.py (engine outputs → JSON), validate-data.mjs
 public/figures/  Selected pipeline figures (outputs/figures/*.png)
 ```
 

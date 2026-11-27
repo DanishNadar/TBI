@@ -184,3 +184,23 @@ export function Figure({ src, alt, caption }: { src: string; alt: string; captio
     </figure>
   )
 }
+
+// Research logic for one slide: question → method → experiment → result → interpretation → next decision
+export type Logic = { q: string; m: string; e: string; r: ReactNode; i: string; n: string }
+export function ResearchStrip({ logic }: { logic: Logic }) {
+  const cells: [string, ReactNode][] = [['Question', logic.q], ['Method', logic.m], ['Experiment', logic.e], ['Result', logic.r], ['Meaning', logic.i], ['Next', logic.n]]
+  return (
+    <div className="strip">
+      {cells.map(([k, v], i) => (
+        <motion.div key={k} className={k === 'Result' ? 'hl' : ''} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.06 }}>
+          <b>{k}</b>{v}
+        </motion.div>
+      ))}
+    </div>
+  )
+}
+
+// Collapsible technical detail: equations, definitions, assumptions
+export function TechPanel({ children, label = 'Technical detail' }: { children: ReactNode; label?: string }) {
+  return <Expander label={label}>{children}</Expander>
+}

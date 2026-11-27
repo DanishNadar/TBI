@@ -57,7 +57,7 @@ Base: `uvicorn app:app --app-dir dashboard/backend --port 8571`. All responses a
 ## 3. Privacy
 
 - Raw customer IDs never leave the pipeline. `explainability/evidence.py` derives `CUST-` + the first 10 hex characters of a salted SHA-256 hash.
-- Customer insight documents report spend in bands (`£1k-5k`), not exact lifetime value.
+- Customer insight documents report spend in bands (`$1k-5k`), not exact lifetime value.
 - The source data contain no names, addresses, or contact details; only a customer number and country.
 - Country is the finest geography. No customer is ever placed on a map; market geometry is a country label point.
 - Tests (`tests/test_models_and_api.py`) assert that exports contain no raw customer IDs.

@@ -1,12 +1,32 @@
 import { Deck, Presenter } from './deck/Deck'
+import type { SlideDef } from './deck/types'
 import { slides1to4 } from './slides/s01_04'
 import { slides5to8 } from './slides/s05_08'
 import { slides9to12 } from './slides/s09_12'
 import { slides13to18 } from './slides/s13_18'
 import { enrichSlides } from './slides/sEnrich'
+import { storySlides } from './slides/sStory'
+import { NOTES } from './slides/notes'
 
-// The enrichment section follows the annual-context ablation it answers
-export const SLIDES = [...slides1to4, ...slides5to8, ...slides9to12, slides13to18[0], ...enrichSlides, ...slides13to18.slice(1)]
+// Story slides take precedence when an id exists in both places (the expanded Terrata slide replaces the original)
+const POOL = new Map<string, SlideDef>([...slides1to4, ...slides5to8, ...slides9to12, ...slides13to18, ...enrichSlides].map((s) => [s.id, s]))
+for (const s of Object.values(storySlides)) POOL.set(s.id, s)
+
+// Six acts, in the order the reasoning happened: each act's motivation comes before its methods
+const ORDER: [number, string[]][] = [
+  [0, ['opening', 'problem', 'lineage', 'cleaning', 'eda', 'features']],
+  [1, ['segmentation', 'repeat', 'value']],
+  [2, ['network', 'recommendation', 'markets']],
+  [3, ['data', 'ablation', 'currency', 'fx', 'calendars', 'weather', 'nowcast']],
+  [4, ['semantics', 'taste', 'architecture', 'explorer', 'backtest', 'playbook', 'lessons']],
+  [5, ['global', 'terrata', 'events', 'anywhere', 'conclusions']],
+]
+
+export const SLIDES: SlideDef[] = ORDER.flatMap(([act, ids]) => ids.map((id) => {
+  const s = POOL.get(id)
+  if (!s) throw new Error(`Unknown slide id: ${id}`)
+  return { ...s, act, notes: NOTES[id] ?? s.notes }
+}))
 
 export default function App() {
   if (window.location.hash.startsWith('#/presenter')) return <Presenter slides={SLIDES} />

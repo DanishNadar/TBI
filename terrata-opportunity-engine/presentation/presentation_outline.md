@@ -1,6 +1,6 @@
 # Final presentation: outline, chart selection, and speaker notes
 
-*Audience: CSP 571 instructor and classmates. Target length 12-15 minutes plus a 3-minute dashboard demo. All figures are in `outputs/figures/`; numbers are generated from pipeline outputs.*
+*Audience: CSP 571 / DS 451 instructor and classmates. Target length 12-15 minutes plus a 3-minute dashboard demo. All figures are in `outputs/figures/`; numbers are generated from pipeline outputs.*
 
 ## Slide 1: Title
 

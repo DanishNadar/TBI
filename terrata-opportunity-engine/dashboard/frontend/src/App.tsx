@@ -41,7 +41,7 @@ export function App() {
       <nav className="sidebar" aria-label="Pages">
         <div className="brand">
           <div className="brand-mark"><span className="brand-dot" aria-hidden="true" />Opportunity Engine</div>
-          <div className="brand-sub">Terrata business intelligence · CSP 571</div>
+          <div className="brand-sub">Terrata business intelligence · CSP 571 / DS 451</div>
         </div>
         {PAGES.map((entry, index) => (
           <button key={entry.id} type="button" className={`nav-item ${entry.id === page ? 'active' : ''}`} onClick={() => { window.location.hash = `#/${entry.id}`; }}>

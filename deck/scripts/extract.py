@@ -274,5 +274,15 @@ data["sources"] = {"holidayRows": calendar["holidayRows"], "holidayMarkets": cal
                    "fxDays": int(len(fxDaily)), "confidenceMarkets": int(pd.read_csv(P("data", "external", "oecdConsumerConfidence.csv"))["REF_AREA"].nunique()),
                    "semanticProducts": semantics["products"]}
 
+# Analytical grains: what one row means at each stage
+panel = frame("marketPanel")
+snapshots = frame("repeatPurchase_train")
+data["grains"] = {"rawRows": raw["rows"], "salesLines": clean["salesLines"], "orders": clean["orders"], "customers": clean["customers"],
+                  "customerSnapshots": int(sum(perf["repeatPurchase"]["splitSizes"].values())), "snapshotSplits": perf["repeatPurchase"]["splitSizes"],
+                  "rulePairs": len(rules), "products": clean["products"], "countryQuarters": int(len(panel)), "panelCountries": int(panel["iso3"].nunique()),
+                  "panelPeriods": int(panel["period"].nunique()), "nowcastDays": nowcast["uk"]["evaluation"]["testDays"],
+                  "customerFeatureColumns": [c for c in snapshots.columns if c not in ("customerId", "country", "iso3", "cutoff", "futureOrders", "futureRevenue", "purchased", "split")],
+                  "panelColumns": [c for c in panel.columns if c not in ("iso3", "period", "periodStart", "targetPeriodStart")]}
+
 json.dump(data, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
 print("wrote", out, os.path.getsize(out), "bytes")

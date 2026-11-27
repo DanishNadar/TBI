@@ -1,4 +1,4 @@
-# Final CSP 571 research report and presentation materials, rendered from pipeline outputs.
+# Final CSP 571 / DS 451 research report and presentation materials, rendered from pipeline outputs.
 
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def finalReport(data: dict) -> None:
     text = f"""
 # Terrata Opportunity Engine: from transactions to explainable business opportunities
 
-*CSP 571 Data Preparation & Analysis, Illinois Institute of Technology, Fall 2026. Final project report. All numbers in this report are generated from the pipeline outputs (`python -m opportunityEngine.reporting.finalReport`).*
+*CSP 571 / DS 451 Data Preparation & Analysis, Illinois Institute of Technology, Fall 2026. Final project report. All numbers in this report are generated from the pipeline outputs (`python -m opportunityEngine.reporting.finalReport`).*
 
 ## Abstract
 Using 1.07 million transaction lines from a UK online giftware wholesaler (Online Retail II, December 2009 to December 2011), restated in US dollars at invoice-day exchange rates and enriched with World Bank indicators, UN Comtrade trade flows, daily exchange rates, public-holiday calendars, daily weather, and monthly consumer confidence, we test whether customer behaviour, product relationships, and geographic-economic context identify actionable opportunities better than descriptive analytics and RFM segmentation. A gradient-boosting repeat-purchase model reaches test ROC-AUC {h['bestRepeat']['rocAuc']:.3f} (RFM rule {h['rfmRepeat']['rocAuc']:.3f}); a learned cross-sell reranker finds a future new purchase in the top 10 for {pct(h['reranker']['hitRateAt10'], 0)} of customers (popularity {pct(h['popularity']['hitRateAt10'], 0)}); and a combined opportunity ranking captures {pct(h['engine'][f'revenueCaptureAt{k}'])} of next-quarter revenue among its top {k} customers versus {pct(h['rfm'][f'revenueCaptureAt{k}'])} for RFM ({h['test']['difference'] * 100:+.1f} points, 95% CI {h['test']['ciLow'] * 100:+.1f} to {h['test']['ciHigh'] * 100:+.1f}). {'External economic and trade context did **not** improve predictions at customer or market level.' if not (h['externalHelps'] or h['marketHelps']) else 'External context improved some predictions (see section 13).'} Day-level context does help: holiday calendars and weather cut daily UK order-forecast error by {-ukW['diffVsCalendar'] / ukC['mae']:.0%} against a calendar-only model. The engine outputs {len(data['opportunities'])} ranked, evidence-backed opportunities through a versioned API designed for later integration into Terrata.
@@ -221,7 +221,7 @@ def presentation(data: dict) -> None:
          "Close on the research question and what Terrata gains: an API that turns data into evidence-backed actions."),
     ]
     lines = ["# Final presentation: outline, chart selection, and speaker notes", "",
-             "*Audience: CSP 571 instructor and classmates. Target length 12-15 minutes plus a 3-minute dashboard demo. All figures are in `outputs/figures/`; numbers are generated from pipeline outputs.*", ""]
+             "*Audience: CSP 571 / DS 451 instructor and classmates. Target length 12-15 minutes plus a 3-minute dashboard demo. All figures are in `outputs/figures/`; numbers are generated from pipeline outputs.*", ""]
     for number, (title, message, figures, notes) in enumerate(slides, start=1):
         lines += [f"## Slide {number}: {title}", "", f"**Message:** {message}", ""]
         if figures:

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import * as d3 from 'd3'
 import { R, fmt, titleCase } from '../data'
-import { SlideHead, Sources, Stat, CountUp, Tag, Seg, HBars, Expander, useWidth, Tip, type TipState } from '../components/ui'
+import { SlideHead, Sources, Stat, CountUp, Tag, Seg, HBars, Expander, useWidth, Tip, type TipState, ResearchStrip, TechPanel } from '../components/ui'
 import type { SlideDef, SlideProps } from '../deck/types'
 
 const K = R.kpis
@@ -62,7 +62,7 @@ function S5({ step, n }: SlideProps) {
           <div className="hr" />
           <div className="small"><b>Fixed in place, not removed:</b>{' '}
             {INPLACE.map((r, i) => <span key={r.step}>{i > 0 && ' · '}{LABEL[r.step]} ({fmt.int(r.rowsAffected)})</span>)}.
-            {' '}{K.quantityOutlierLines} genuine bulk lines above 5,000 units are flagged, not deleted.</div>
+            {' '}{K.quantityOutlierLines} genuine bulk lines above 5,000 units are flagged, not deleted. Stock codes upper-cased; country labels mapped to ISO-3 (“EIRE” → IRL); revenue = quantity × US$ price.</div>
         </div>
         <div className="stack">
           <AnimatePresence mode="wait">
@@ -176,6 +176,13 @@ function S6({ n }: SlideProps) {
   const [exUk, setExUk] = useState(true)
   const c = K.concentration
   const countries = (R.countryRevenue as { country: string; revenue: number; share: number }[]).filter((d) => !exUk || d.country !== 'United Kingdom').slice(0, 10)
+  const NEXT: Record<EdaTab, [string, string]> = {
+    customers: ['Customer prioritization', 'value prediction (slide 9) and the opportunity ranking (slide 22)'],
+    rhythm: ['A 60-day repeat-purchase model', 'the prediction window comes from the interval distribution (slide 8)'],
+    season: ['Seasonal features and the Christmas clock', 'month terms in every model; market timing (slides 17, 25)'],
+    products: ['Association rules and recommendations', 'co-purchase network and the reranker (slides 10–11)'],
+    countries: ['Country-quarter demand models', 'geographic forecasting and external joins (slides 12–13)'],
+  }
   const lesson: Record<EdaTab, string> = {
     customers: 'Losing a handful of large accounts would cut revenue sharply, so whom to keep is a ranking problem, not a broadcast campaign.',
     rhythm: 'Most customers come back, and when they do, it’s usually within two months. That is exactly the window a repeat-purchase model should predict.',
@@ -186,11 +193,11 @@ function S6({ n }: SlideProps) {
   return (
     <>
       <SlideHead n={n} section="Exploratory analysis" title="What the data revealed: concentrated, rhythmic, seasonal"
-        lede="Five facts from EDA that turn into the two business problems of this project: retention and cross-selling." />
+        lede="Five questions asked of the cleaned data. Each answer set up a specific model later in the project." />
       <div className="body" style={{ gridTemplateRows: 'auto 1fr' }}>
         <Seg value={tab} onChange={setTab} label="EDA view" options={[
-          { v: 'customers', l: 'Revenue concentration' }, { v: 'rhythm', l: 'Repeat rhythm' }, { v: 'season', l: 'Seasonality' },
-          { v: 'products', l: 'Products' }, { v: 'countries', l: 'Countries' }]} />
+          { v: 'customers', l: 'Are customers equally valuable?' }, { v: 'rhythm', l: 'Do they buy regularly?' }, { v: 'season', l: 'Does demand change seasonally?' },
+          { v: 'products', l: 'Do products form groups?' }, { v: 'countries', l: 'Do countries differ?' }]} />
         <div className="cols-73" style={{ display: 'grid', gap: 18, minHeight: 0 }}>
           <div className="card no-swipe">
             <AnimatePresence mode="wait">
@@ -245,6 +252,11 @@ function S6({ n }: SlideProps) {
           <div className="stack">
             <motion.div key={tab} className="callout" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }}>
               <b>So what?</b> {lesson[tab]}
+            </motion.div>
+            <motion.div key={tab + 'n'} className="card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} style={{ borderLeft: '4px solid var(--blue)', padding: '10px 14px' }}>
+              <div className="kicker" style={{ color: 'var(--blue)' }}>Led to</div>
+              <div style={{ fontWeight: 600, marginTop: 4 }}>{NEXT[tab][0]}</div>
+              <div className="xsmall muted">{NEXT[tab][1]}</div>
             </motion.div>
             <Expander label="Statistical tests behind these patterns">
               <p>Six pre-specified tests with Holm and Benjamini–Hochberg corrections; effect sizes reported alongside p-values because a million lines make tiny effects “significant”.</p>
@@ -308,6 +320,8 @@ function S7({ step, n }: SlideProps) {
     <>
       <SlideHead n={n} section="Customer segmentation" title="Segmentation describes customers well, and adds little beyond RFM"
         lede="We started with the traditional view, then let the data find its own groups. Click a segment to inspect it." />
+      <ResearchStrip logic={{ q: 'Are there natural customer groups beyond RFM?', m: 'RFM → 16 features → PCA → K-Means, GMM', e: 'k = 2–10; stability over 20 bootstrap refits',
+        r: `silhouette ${comp.silhouette.toFixed(2)} · ARI vs RFM ${comp.ariWithRfm.toFixed(2)}`, i: 'a continuum of engagement, not distinct groups', n: 'predict behaviour instead of describing it' }} />
       <div className="body cols-37">
         <div className="stack">
           {METHOD.map(([t, d], i) => (
@@ -316,6 +330,11 @@ function S7({ step, n }: SlideProps) {
               {step >= i && <div className="small muted" style={{ marginTop: 3 }}>{d}</div>}
             </motion.div>
           ))}
+          <TechPanel>
+            <p><b>PCA</b> finds orthogonal directions of maximum variance: <span className="eq">max ‖Xw‖² s.t. ‖w‖ = 1</span> PC1 explains {fmt.pct(R.pcaVariance[0], 1)}, PC2 {fmt.pct(R.pcaVariance[1], 1)}.</p>
+            <p><b>K-Means</b> minimizes within-cluster squared distance <span className="eq">Σₖ Σ_(i∈k) ‖xᵢ − μₖ‖²</span> <b>GMM</b> fits soft clusters <span className="eq">p(x) = Σₖ πₖ N(x | μₖ, Σₖ)</span></p>
+            <p><b>Silhouette</b> s = (b − a) / max(a, b), where a is mean distance within the own cluster and b to the nearest other cluster; near 0 = overlapping. <b>ARI</b> compares two partitions, corrected for chance (1 = identical).</p>
+          </TechPanel>
           {step >= 3 && (
             <motion.div className="callout" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               <b>Verdict.</b> Silhouette {comp.silhouette.toFixed(2)}, ARI with RFM {comp.ariWithRfm.toFixed(2)}: a continuum, not clusters. Segments say who <i>was</i> valuable, not who <i>will</i> buy.
@@ -410,11 +429,14 @@ function S8({ step, n }: SlideProps) {
     hi: metric === 'roc' ? m.rocAucCiHigh : metric === 'pr' ? m.prAucCiHigh : undefined,
   })).sort((a, b) => b.value - a.value)
   const fi = rp.featureImportance as { feature: string; importance: number }[]
+  const rpGB = models.find((m) => m.model === 'gradientBoosting')!, rpRFM = models.find((m) => m.model === 'rfmRule')!
   const FNAME: Record<string, string> = { meanIntervalDays: 'Usual gap between orders', recencyDays: 'Days since last order', frequency: 'Number of orders', ordersLast90: 'Orders in last 90 days', revenueLast90: 'Spend in last 90 days', recencyToIntervalRatio: 'Recency ÷ usual gap', revenuePrev90: 'Spend in prior 90 days', cutoffMonthSin: 'Season (month)', intervalCv: 'Gap variability', monetary: 'Lifetime spend' }
   return (
     <>
       <SlideHead n={n} section="Predictive modelling · repeat purchase" title="Who will order in the next 60 days?"
         lede="Every customer is snapshotted at monthly cutoffs. Features look only backward; the label looks only forward. Models train on 2010, tune on spring 2011, and are scored once on Aug–Oct 2011." />
+      <ResearchStrip logic={{ q: 'Who orders in the next 60 days?', m: 'logistic, ridge/lasso, tree, forest, GBM, SVM vs RFM rule', e: 'monthly snapshots; train 2010 → tune spring 2011 → test Aug–Oct 2011',
+        r: `ROC-AUC ${rpGB.rocAuc.toFixed(3)} vs ${rpRFM.rocAuc.toFixed(3)} (RFM)`, i: 'ordering rhythm beats lifetime spend', n: 'how much will they spend?' }} />
       <div className="body" style={{ gridTemplateRows: 'auto 1fr' }}>
         <div className="card" style={{ paddingBottom: 6 }}>
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -436,6 +458,7 @@ function S8({ step, n }: SlideProps) {
               <p><b>ROC-AUC</b>: pick one customer who did order and one who didn’t. ROC-AUC is the chance the model ranks the buyer higher. 0.5 is a coin flip.</p>
               <p><b>PR-AUC</b> averages precision (how many flagged customers actually order) across all recall levels. Its chance level is the positive rate (32.5% here), so it is the stricter measure when buyers are the minority.</p>
               <p><b>Precision@100</b>: of the 100 highest-scored snapshots, how many ordered. That is what a call list experiences.</p>
+              <p><b>Logistic regression</b> <span className="eq">P(order) = σ(β₀ + βᵀx)</span> Ridge adds λΣβⱼ², lasso λΣ|βⱼ| (can zero coefficients). <b>Gradient boosting</b> adds shallow trees, each fit to the gradient of the log-loss of the trees before it. λ, depth, and learning rate were chosen on the validation cutoffs, then the model was refit and scored once on test. Intervals: bootstrap over customers.</p>
             </Expander>
           </div>
           <div className="card" style={{ opacity: step >= 2 ? 1 : 0.25, transition: 'opacity .4s' }}>
@@ -450,57 +473,26 @@ function S8({ step, n }: SlideProps) {
   )
 }
 
-const RFM_ROWS = R.rfmSegments as { segment: string; customers: number; revenue: number }[]
-const CHAMP = RFM_ROWS.find((r) => r.segment === 'Champions')!
-const RFM_CUSTOMERS = RFM_ROWS.reduce((a, b) => a + b.customers, 0), RFM_REVENUE = RFM_ROWS.reduce((a, b) => a + b.revenue, 0)
-const repeatModel = (m: string) => (R.repeat.models as { model: string; rocAuc: number; prAuc: number; precisionAt100: number }[]).find((x) => x.model === m)!
-const GB = repeatModel('gradientBoosting'), RFMR = repeatModel('rfmRule'), LOGIT = repeatModel('logistic')
 
 export const slides5to8: SlideDef[] = [
   {
     id: 'cleaning', title: 'Cleaning the dataset', section: 'Data', theme: 'light', steps: REMOVALS.length + 2, Component: S5,
     sources: ['outputs/tables/cleaning_log.csv', 'outputs/metrics/dataValidation.json', 'reports/02_data_cleaning.md'],
-    notes: [
-      'Cleaning is where most of the actual work went, and it matters more than any model choice. The raw workbook has 1,067,371 lines. I applied ten ordered rules, each one logged, and never edited the raw file.',
-      'I\'ll step through the removals. First, the two sheets overlap for nine days of December 2010. I checked they were identical and dropped one copy; otherwise peak-season revenue gets counted twice. Then exact duplicates within a sheet.',
-      'Cancellations are interesting: I didn\'t throw them away. They go into a separate returns table because return rate becomes a customer feature later.',
-      'Postage, Amazon fees, and bank charges come out. If you leave POSTAGE in, it shows up as a top product and the recommender happily recommends postage to everyone.',
-      'The most important one is reversed orders. There\'s an order for 80,995 units that was cancelled minutes later. If you only remove the cancellation, that customer looks like the biggest account in the company. I match purchases to their exact reversal one-to-one and remove both.',
-      'We end at 998,920 sales lines, keeping 93.6% of the raw rows. (Final build) Then 21 automated checks run, like revenue equals quantity times price, one date per invoice, and every source row appears once. All 21 pass, and they also run inside the test suite.',
-    ],
+    notes: [],
   },
   {
     id: 'eda', title: 'What EDA revealed', section: 'EDA', theme: 'light', steps: 1, Component: S6,
     sources: ['outputs/metrics/edaRevenue.json', 'outputs/metrics/edaCustomers.json', 'outputs/metrics/edaProducts.json', 'outputs/tables/eda_monthly_revenue.csv'],
-    notes: [
-      'This slide is interactive, so I\'ll click through the tabs.',
-      `Concentration: the top 10% of customers bring ${fmt.pct(K.concentration.customerTop10Share, 0)} of identified revenue and the top 20% bring about ${fmt.pct(K.concentration.customerTop20Share, 0)}. Products are similar. That makes customer retention a ranking problem: you want to know which few accounts matter.`,
-      `Repeat rhythm: ${fmt.pct(K.repeatCustomerShare)} of customers ordered more than once, and the median gap between orders is about ${K.medianIntervalDays} days. Around ${fmt.pct(K.shareWithin60Days, 0)} of repeat orders come within 60 days. That's why I picked 60 days as the prediction window; it wasn't arbitrary.`,
-      'Seasonality: every year ramps up from September into November. The median order value barely changes, so the peak is more orders, not bigger ones. Practically, you want to reach customers in late summer, before the wave.',
-      `Products: about a fifth of products make 80% of revenue, and a typical invoice has ${K.medianBasketItems} different items. That much basket variety is what makes cross-selling feasible. Countries: the UK is ${fmt.pct(K.ukRevenueShare, 0)} of revenue, but export customers place larger orders, which is where the geography part comes in.`,
-    ],
+    notes: [],
   },
   {
     id: 'segmentation', title: 'Customer segmentation', section: 'Diagnostic', theme: 'light', steps: 4, Component: S7,
     sources: ['outputs/metrics/segmentation.json', 'data_samples/customer_segments_sample.csv', 'outputs/tables/seg_rfm_summary.csv', 'outputs/tables/seg_kmeans_selection.csv'],
-    notes: [
-      `Segmentation is the traditional answer to "who are my customers?" RFM is the textbook version: score recency, frequency, and money from 1 to 5 and apply rules. Champions are ${fmt.pct(CHAMP.customers / RFM_CUSTOMERS, 0)} of customers and about ${fmt.pct(CHAMP.revenue / RFM_REVENUE, 0)} of revenue.`,
-      '(Advance) Then I gave the data more to work with: sixteen behavioural features, like order rhythm, basket size, product range, and return rate, log-transformed and standardized.',
-      '(Advance) PCA compresses those. The first component is basically "how engaged is this customer": spend, range, and orders move together. The second is tenure and recent trend.',
-      `(Advance) K-Means and Gaussian mixtures cluster in that space. I chose k equals 4 because it was the most detailed solution that stayed stable when I refit on subsamples. You can click a segment to see its share of customers and revenue.`,
-      `The honest result: silhouette is ${R.segComparison[0].silhouette.toFixed(2)}, so the clusters overlap heavily and customers form a continuum. The adjusted Rand index with RFM is ${R.segComparison[0].ariWithRfm.toFixed(2)}. Clustering re-describes engagement tiers that RFM already captured. It tells us who was valuable, not who will buy, and that's the reason to move to prediction.`,
-    ],
+    notes: [],
   },
   {
     id: 'repeat', title: 'Predicting the next purchase', section: 'Predictive', theme: 'light', steps: 3, Component: S8,
     sources: ['outputs/api/performance.json', 'outputs/tables/pred_model_comparison.csv', 'outputs/tables/pred_feature_importance.csv', 'reports/05_repeat_purchase.md'],
-    notes: [
-      'The first predictive question: will a customer order in the next 60 days? The setup matters more than the algorithm. At a cutoff date, features can only use orders before the cutoff, and the label is whether they order in the 60 days after.',
-      'If I toggle "show leakage": imagine a feature like "orders in the last 90 days" accidentally computed through September. The model would literally see the answer and the test score would look amazing. Tests in the repo change future rows and check that no feature moves.',
-      'Splits are chronological: train on 2010 cutoffs, tune on spring 2011, score once on August to October 2011, which includes the autumn peak.',
-      `(Advance) Results. Gradient boosting reaches ROC-AUC ${GB.rocAuc.toFixed(3)} against ${RFMR.rocAuc.toFixed(3)} for the RFM rule. ROC-AUC is the chance a real buyer gets ranked above a non-buyer. PR-AUC is stricter here because only a third of snapshots are positive: ${GB.prAuc.toFixed(3)} versus ${RFMR.prAuc.toFixed(3)}. The biggest practical difference is at the top of the list: ${Math.round(GB.precisionAt100 * 100)} of the top 100 really ordered, versus ${Math.round(RFMR.precisionAt100 * 100)} for RFM.`,
-      `Notice plain logistic regression is close behind (ROC-AUC ${LOGIT.rocAuc.toFixed(3)}). The signal is mostly a few monotone features, which is why I use the ridge logistic model for the plain-language explanations.`,
-      '(Advance) Feature importance: the usual gap between orders, days since the last order, and frequency. It\'s rhythm, not lifetime value. One caveat: the probabilities are less well calibrated than the RFM rule\'s, so I use them for ranking first.',
-    ],
+    notes: [],
   },
 ]

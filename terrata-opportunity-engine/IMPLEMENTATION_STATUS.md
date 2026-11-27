@@ -14,7 +14,7 @@ Last updated: 2026-11-10.
 | 6. Geographic models | Done. Country-quarter panel, 5 model families x 4 feature sets + seasonal-naive baseline, gravity OLS, market PCA/K-Means, forecasts, country-category screen. | `reports/08`, `reports/09` |
 | 7. Opportunity Engine | Done. 8 opportunity types, decomposed scores, confidence, evidence, backtest vs RFM/spend/recency, sensitivity analysis, retention backtest. | `reports/10` |
 | 8. Dashboard | Done. FastAPI backend + React/TypeScript frontend (7 pages, Plotly, MapLibre). Type-checked, built, endpoints smoke-tested, pages screenshot-verified in headless Edge. | `dashboard/` |
-| 9. Documentation | Done. 13 component reports, final CSP 571 report, presentation outline with speaker notes, README; all generated from pipeline outputs. | `reports/`, `presentation/` |
+| 9. Documentation | Done. 13 component reports, final CSP 571 / DS 451 report, presentation outline with speaker notes, README; all generated from pipeline outputs. | `reports/`, `presentation/` |
 | 10. Integration readiness | Done. Versioned pydantic contracts, export adapter, REST API, pseudonymization, schema/API tests, Terrata integration guide. | `export/schemas.py`, `tests/test_models_and_api.py` |
 
 Full pipeline: `python -m opportunityEngine.pipeline` completed all 22 steps in 691 s (log: `outputs/metrics/pipeline_full_run.log`); later fixes were applied with `--stage customerModels` and `--from opportunities` (log: `outputs/metrics/pipeline_rerun.log`). Runs are recorded in `outputs/metrics/pipelineRunHistory.json`. Test suite: `python -m pytest` — 43 passed.

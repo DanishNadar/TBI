@@ -11,5 +11,7 @@ export type SlideDef = {
   steps: number
   Component: ComponentType<SlideProps>
   notes: string[]
+  /** index into ACTS (0-5); assigned in App.tsx */
+  act?: number
   sources: string[]
 }

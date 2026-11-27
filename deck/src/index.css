@@ -264,3 +264,24 @@ svg text { font-family: var(--font-sans); }
 .pill.no { color: var(--red); border-color: #f1c0bb; background: var(--red-soft); }
 .pill.mid { color: var(--amber); border-color: #ecd3a5; background: var(--amber-soft); }
 .dark .pill { background: transparent; }
+
+/* six-act story: act band on the first slide of an act, finding bridge on the last, act chip in the chrome */
+.actband { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: -8px 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 0.86em; }
+.actband.dark { background: rgba(226,112,58,0.14); color: var(--night-ink); }
+.actband .actn, .actbridge .actn { font-family: var(--font-mono); font-size: 0.82em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-n); }
+.actband .actq { opacity: 0.85; font-style: italic; }
+.actbridge { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 8px 12px; border: 1px dashed var(--orange); border-radius: 10px; font-size: 0.86em; color: var(--ink-soft); }
+.actbridge.dark { color: var(--night-soft); border-color: var(--orange-n); }
+.actbridge .actnext { margin-left: auto; font-weight: 650; color: var(--orange); }
+.actchip { font-size: 12px; opacity: 0.85; }
+.ov-act { grid-column: 1 / -1; margin-top: 10px; font-size: 15px; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+.strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: -6px 0 12px; }
+.strip > div { border-top: 3px solid var(--rule-strong); padding: 4px 6px 0; font-size: 0.74em; line-height: 1.3; color: var(--ink-soft); }
+.strip > div b { display: block; font-family: var(--font-mono); font-size: 0.86em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); font-weight: 500; }
+.strip > div.hl { border-color: var(--orange); }
+.dark .strip > div { color: var(--night-soft); border-color: var(--night-rule); }
+.dark .strip > div b { color: var(--night-muted); }
+.dark .strip > div.hl { border-color: var(--orange-n); }
+@media (max-width: 900px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.eq { font-family: var(--font-mono); font-size: 0.92em; background: var(--sunken); padding: 6px 10px; border-radius: 6px; margin: 4px 0; overflow-x: auto; white-space: nowrap; }
+.dark .eq { background: rgba(255,255,255,0.06); }

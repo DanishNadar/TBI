@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import type { SlideDef } from './types'
+import { ACTS } from './acts'
 
 const CHANNEL = 'terrata-deck-sync'
 
@@ -124,6 +125,8 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
   }
 
   const C = slide.Component
+  const actStart = slide.act !== undefined && (idx === 0 || slides[idx - 1].act !== slide.act)
+  const actEnd = slide.act !== undefined && idx < slides.length - 1 && slides[idx + 1].act !== slide.act
   const progress = ((idx + (slide.steps > 1 ? step / slide.steps : 0)) / (slides.length - 1)) * 100
 
   return (
@@ -142,13 +145,24 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
             aria-roledescription="slide"
             aria-label={`${idx + 1} of ${slides.length}: ${slide.title}`}
           >
+            {actStart && slide.act !== undefined && (
+              <motion.div className={`actband ${slide.theme}`} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+                <span className="actn">Act {ACTS[slide.act].n}</span><b>{ACTS[slide.act].title}</b><span className="actq">{ACTS[slide.act].question}</span>
+              </motion.div>
+            )}
             <C step={step} setStep={setStep} n={idx + 1} />
+            {actEnd && slide.act !== undefined && ACTS[slide.act].finding && (
+              <motion.div className={`actbridge ${slide.theme}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
+                <span className="actn">Act {ACTS[slide.act].n} finding</span>{ACTS[slide.act].finding}<span className="actnext">→ Act {ACTS[slide.act + 1]?.n}</span>
+              </motion.div>
+            )}
           </motion.section>
         </AnimatePresence>
       </div>
 
       <nav className="chrome" aria-label="Presentation controls">
-        <span className="brand"><i /><span className="bt">Terrata Opportunity Engine</span><span className="hide-sm muted" style={{ fontWeight: 400 }}>· CSP 571</span></span>
+        <span className="brand"><i /><span className="bt">Terrata Opportunity Engine</span><span className="hide-sm muted" style={{ fontWeight: 400 }}>· CSP 571 / DS 451</span></span>
+        {slide.act !== undefined && <span className="hide-sm actchip">Act {ACTS[slide.act].n} · {ACTS[slide.act].title}</span>}
         <span className="spacer" />
         {slide.steps > 1 && <span className="counter hide-sm">build {step + 1}/{slide.steps}</span>}
         <button className="ctrl" onClick={prev} aria-label="Previous">←</button>
@@ -165,7 +179,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
         {notes && (
           <motion.aside className="notes" initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 40, opacity: 0 }}>
             <h4>Speaker notes · {idx + 1}. {slide.title}</h4>
-            {slide.notes.map((p, i) => <p key={i}>{p}</p>)}
+            {slide.notes.map((p, i) => <NoteLine key={i} text={p} />)}
             <div className="src"><b>Evidence:</b> {slide.sources.map((s) => <div key={s}><code>{s}</code></div>)}</div>
           </motion.aside>
         )}
@@ -191,19 +205,29 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
             <button className="chip" onClick={() => setOverview(false)}>Close · Esc</button>
           </div>
           <div className="ov-grid">
-            {slides.map((s, i) => (
+            {slides.map((s, i) => (<Fragment key={s.id}>
+              {s.act !== undefined && (i === 0 || slides[i - 1].act !== s.act) && (
+                <div key={`act-${s.act}`} className="ov-act"><b>Act {ACTS[s.act].n}</b> · {ACTS[s.act].title}<div className="muted small">{ACTS[s.act].question}</div></div>
+              )}
               <button key={s.id} className={`ov-card ${s.theme === 'dark' ? 'dark' : ''} ${i === idx ? 'current' : ''}`}
                 onClick={() => { go(i, 0); setOverview(false) }}>
                 <span className="n">{String(i + 1).padStart(2, '0')} · {s.section}</span>
                 <span className="t">{s.title}</span>
                 <span className="s">{s.steps > 1 ? `${s.steps} builds` : 'single view'}</span>
               </button>
-            ))}
+            </Fragment>))}
           </div>
         </div>
       )}
     </div>
   )
+}
+
+// Speaker-note paragraphs start with a label ("Technical:", "Transition:") that is set in bold
+const NOTE_LABEL = /^(Say|Technical|Why it matters|Limitation|Limitations|Transition|Evidence|Delivery):\s*/
+function NoteLine({ text }: { text: string }) {
+  const m = text.match(NOTE_LABEL)
+  return <p style={{ marginBottom: '0.8em' }}>{m ? <><b>{m[1]}.</b> {text.slice(m[0].length)}</> : text}</p>
 }
 
 /** Separate presenter window: notes, next slide, timer, remote controls. Synced over BroadcastChannel. */
@@ -235,7 +259,7 @@ export function Presenter({ slides }: { slides: SlideDef[] }) {
         <div className="kicker">Presenter view · slide {state.slide + 1}/{slides.length}{s.steps > 1 && ` · build ${state.step + 1}/${s.steps}`}</div>
         <h2 className="title" style={{ fontSize: 36 }}>{s.title}</h2>
         <div className="card" style={{ fontSize: 18, lineHeight: 1.6 }}>
-          {s.notes.map((p, i) => <p key={i} style={{ marginBottom: '0.8em' }}>{p}</p>)}
+          {s.notes.map((p, i) => <NoteLine key={i} text={p} />)}
         </div>
       </div>
       <div className="stack">

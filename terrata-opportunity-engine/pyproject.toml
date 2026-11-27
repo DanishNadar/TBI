@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "terrata-opportunity-engine"
 version = "1.0.0"
-description = "Explainable business opportunity engine built on Online Retail II with World Bank and UN Comtrade context (CSP 571 final project)."
+description = "Explainable business opportunity engine built on Online Retail II with World Bank and UN Comtrade context (CSP 571 / DS 451 final project)."
 requires-python = ">=3.11"
 dependencies = [
   "pandas>=2.2",

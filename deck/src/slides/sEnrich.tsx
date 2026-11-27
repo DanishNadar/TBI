@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import * as d3 from 'd3'
 import { R, fmt, categoryLabel, countryName, titleCase } from '../data'
-import { SlideHead, Sources, Stat, Tag, Seg, useWidth, Tip, type TipState } from '../components/ui'
+import { SlideHead, Sources, Stat, Tag, Seg, useWidth, Tip, Expander, type TipState } from '../components/ui'
 import type { SlideDef, SlideProps } from '../deck/types'
 
 const FX = R.fx
@@ -19,6 +19,41 @@ const tipAt = (e: React.MouseEvent, html: React.ReactNode): TipState => {
   return { x: e.clientX - b.left, y: e.clientY - b.top, html }
 }
 const pctPts = (v: number, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}%`
+
+/* ------------------------------------------------------------------ shared: dataset card (why, join, precision, model, baseline, limits) */
+type Card = { why: string; join: string; geo: string; time: string; features: string; target: string; model: string; baseline: string; result: string; limits: string }
+const CARD_LABELS: [keyof Card, string][] = [['why', 'Why this source'], ['join', 'Join'], ['geo', 'Geographic precision'], ['time', 'Temporal precision'], ['features', 'Features'],
+  ['target', 'Target'], ['model', 'Model'], ['baseline', 'Baseline'], ['result', 'Observed result'], ['limits', 'Limitations']]
+function DatasetCard({ card }: { card: Card }) {
+  return (
+    <Expander label="Dataset & experiment card">
+      <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '3px 12px' }}>
+        {CARD_LABELS.map(([k, l]) => <div key={k} style={{ display: 'contents' }}><b className="xsmall" style={{ whiteSpace: 'nowrap' }}>{l}</b><span className="xsmall">{card[k]}</span></div>)}
+      </div>
+    </Expander>
+  )
+}
+const ukRowsAll = () => NC.uk.rows as { key: string; mae: number; diffCiLow: number; diffCiHigh: number }[]
+const CARDS: Record<string, Card> = {
+  currency: { why: 'Invoices are in pounds; a US$ presentation must not mix exchange-rate moves into business performance.', join: 'invoice day → FRED DEXUSUK (US$ per £); weekends carry Friday’s rate', geo: 'not geographic: one rate for every line (all invoicing was in £)', time: 'daily',
+    features: 'price_USD = price_GBP × rate; constant-rate revenue at one fixed rate', target: 'Jan–Nov revenue change, 2010 → 2011', model: 'additive bridge: lost products, new products, volume & mix, realised price, translation', baseline: 'reported US$ revenue',
+    result: `reported ${fmt.pct(FX.bridge.growthUsd)} vs constant-rate ${fmt.pct(FX.bridge.growthConstantCurrency)}; FRED and ECB agree within ${fmt.pct(FX.crossCheck.meanAbsRelativeGap, 2)}`, limits: 'Converting to dollars does not mean sales happened in the US; “price” mixes list prices with quantity discounts.' },
+  fx: { why: 'A weaker pound makes UK goods cheaper for foreign buyers; that could move export demand.', join: 'buyer country → its currency → ECB cross rate per £, monthly mean', geo: 'country (currency area)', time: 'monthly, lags 0–2',
+    features: 'log(buyer currency per £), lagged; country and month fixed effects', target: 'log(1 + monthly export revenue in £ list-price terms)', model: 'two-way fixed-effects OLS; cluster bootstrap over countries; lead placebo', baseline: 'zero effect',
+    result: `long-run ${FX.elasticity.longRun.estimate.toFixed(1)} (CI ${FX.elasticity.longRun.ciLow.toFixed(1)} to ${FX.elasticity.longRun.ciHigh.toFixed(1)}): not detectable`, limits: 'Mostly euro markets, two years, lumpy importers; association only.' },
+  calendars: { why: 'Holidays close businesses and shift ordering; that is a direct, mechanical effect on daily orders.', join: 'country × day → Nager.Date national holidays', geo: 'country (regional holidays excluded)', time: 'daily',
+    features: 'holiday flag, days to / since holiday, export-weighted holiday share', target: 'orders per country-day vs the same weekday in surrounding weeks', model: 'event study pooled over holidays; event bootstrap', baseline: 'index 1 = a normal day',
+    result: 'UK orders stop on bank holidays; export markets order about half as much on their own holidays', limits: `${CAL.holidayMarkets} of 40 markets covered; tiny daily counts in small markets.` },
+  weather: { why: 'Weather could change what people want this week (warm-weather vs cold-weather ranges).', join: 'country × day → ERA5 at the market’s label point (UK: central England)', geo: 'one point per country', time: 'daily, analysed weekly',
+    features: 'temperature anomaly (vs smoothed day-of-year normal), rain, sun', target: 'weekly category share of UK revenue; weekly product units', model: 'OLS with month fixed effects; 4-week block bootstrap', baseline: 'no weather effect',
+    result: `total ${WX.totalDemand.pctPerDegree.toFixed(1)}%/°C (n.s.); ${WX.productsSignificant} of ${WX.productsTested} products respond vs ~${(WX.productsTested * 0.01).toFixed(0)} by chance`, limits: 'Wholesale buyers stock ahead, which dilutes same-week weather; one point per country.' },
+  nowcast: { why: 'If context is useful at all, it should show up where it is aligned in time with the target.', join: 'day → UK holidays and weather; export-weighted holidays, weather, FX index (lag 7), OECD confidence (lag 1 month)', geo: 'UK; export total weighted by 2010 revenue', time: 'daily',
+    features: 'four blocks: calendar · holidays · weather · FX & confidence', target: 'invoices per day', model: 'Poisson HistGradientBoosting, rolling origin by month (Jan–Nov 2011)', baseline: 'calendar-only model (and seasonal naive)',
+    result: `UK MAE ${ukRowsAll().find((r) => r.key === 'calendar')!.mae.toFixed(2)} → ${ukRowsAll().find((r) => r.key === 'weather')!.mae.toFixed(2)} orders/day`, limits: 'Observed weather = a nowcast, not a forecast; not comparable with the country-quarter revenue MAE (different target and unit).' },
+  semantics: { why: 'Description is an original column that the models had only used through keyword categories.', join: 'stock code → its canonical name', geo: 'n/a', time: 'n/a (cold start uses first-sale date)',
+    features: 'TF-IDF of names (colours/sizes removed) → 48-d; basket SVD → 48-d', target: 'a new product’s top-10 basket partners (by lift)', model: `K-Means families (k = ${SEM.themes.length}); nearest names for cold start`, baseline: 'random products; bestsellers',
+    result: `precision@10 ${fmt.pct(SEM.coldStart.names.precisionAtK, 1)} vs ${fmt.pct(SEM.coldStart.random.precisionAtK, 1)} random`, limits: 'Low absolute precision; names in English only; families are descriptive labels, not a taxonomy.' },
+}
 
 /* ------------------------------------------------------------------ shared: horizontal interval (forest) plot */
 type ForestRow = { label: string; v: number; lo: number; hi: number; tone?: 'hl' | 'base' | 'muted' }
@@ -152,7 +187,7 @@ function E1({ step, n }: SlideProps) {
   return (
     <>
       <SlideHead n={n} section="Beyond the dataset · currency" title={<>In dollars, 2011 grew {fmt.pct(b.growthUsd)}. The business grew {fmt.pct(b.growthConstantCurrency)}.</>}
-        lede="Every price is restated from sterling at its invoice-day exchange rate (FRED). Holding the rate fixed separates what the company did from what the pound did." />
+        lede="Every price is restated from sterling at its invoice-day exchange rate (FRED). The sales were still British; dollars are the reporting unit. Holding the rate fixed separates what the company did from what the pound did." />
       <div className="body cols-73">
         <div className="card stack">
           <div className="row" style={{ justifyContent: 'space-between' }}><h3>USD revenue bridge, Jan–Nov 2010 → Jan–Nov 2011</h3><Tag kind="historical" /></div>
@@ -175,6 +210,7 @@ function E1({ step, n }: SlideProps) {
           )}</AnimatePresence>
         </div>
       </div>
+      <div style={{ marginTop: 10 }}><DatasetCard card={CARDS.currency} /></div>
       <Sources files={['outputs/metrics/enrichmentFx.json (bridge)', 'data/external/fredDexusuk.csv', 'reports/14_enrichment.md §1']} />
     </>
   )
@@ -243,6 +279,7 @@ function E2({ step, n }: SlideProps) {
           </div>
         </div>
       </div>
+      <div style={{ marginTop: 10 }}><DatasetCard card={CARDS.fx} /></div>
       <Sources files={['outputs/metrics/enrichmentFx.json (elasticity, tailwinds)', 'data/external/ecbEurofxref.csv', 'reports/14_enrichment.md §1']} tags={['test']} />
     </>
   )
@@ -343,6 +380,7 @@ function E3({ n }: SlideProps) {
           <p className="xsmall muted">Latest season with ≥ 12 seasonal-range orders. The UK calendar is the wrong clock for exports: a catalogue that lands on the UK’s date is weeks late for the earliest markets.</p>
         </div>
       </div>
+      <div style={{ marginTop: 10 }}><DatasetCard card={CARDS.calendars} /></div>
       <Sources files={['outputs/metrics/enrichmentCalendar.json', 'data/external/publicHolidays.json', 'reports/14_enrichment.md §2']} />
     </>
   )
@@ -426,6 +464,7 @@ function E4({ n }: SlideProps) {
           </div>
         </div>
       </div>
+      <div style={{ marginTop: 10 }}><DatasetCard card={CARDS.weather} /></div>
       <Sources files={['outputs/metrics/enrichmentWeather.json', 'data/external/weatherDaily.json', 'reports/14_enrichment.md §2']} />
     </>
   )
@@ -488,7 +527,7 @@ function E5({ step, n }: SlideProps) {
   return (
     <>
       <SlideHead n={n} section="Beyond the dataset · the payoff" title="Context that moves daily finally beats the calendar"
-        lede={`Rolling-origin test: for each month of 2011, a Poisson gradient-boosting model trained on all earlier days predicts every day of that month (${NC.uk.testDays} test days). Feature blocks are added one at a time.`} />
+        lede={`Rolling-origin test: for each month of 2011, a Poisson gradient-boosting model trained on all earlier days predicts every day of that month (${NC.uk.testDays} test days). Feature blocks are added one at a time; the baseline already knows weekdays and season.`} />
       <div className="body cols-37">
         <div className="card stack">
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -514,6 +553,7 @@ function E5({ step, n }: SlideProps) {
           )}</AnimatePresence>
         </div>
       </div>
+      <div style={{ marginTop: 10 }}><DatasetCard card={CARDS.nowcast} /></div>
       <Sources files={['outputs/metrics/enrichmentNowcast.json', 'outputs/tables/enrich_nowcast_uk.csv', 'reports/14_enrichment.md §3']} />
     </>
   )
@@ -615,6 +655,7 @@ function E6({ n }: SlideProps) {
           </div>
         </div>
       </div>
+      <div style={{ marginTop: 10 }}><DatasetCard card={CARDS.semantics} /></div>
       <Sources files={['outputs/metrics/enrichmentSemantics.json', 'outputs/tables/enrich_product_map.csv', 'reports/14_enrichment.md §4']} />
     </>
   )
@@ -770,81 +811,45 @@ function E8({ n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ definitions */
-const B = FX.bridge
-const ukRows = NC.uk.rows as NRow[]
-const ukC = ukRows.find((r) => r.key === 'calendar')!, ukW = ukRows.find((r) => r.key === 'weather')!, ukH = ukRows.find((r) => r.key === 'holidays')!, ukM = ukRows.find((r) => r.key === 'markets')!
 export const enrichSlides: SlideDef[] = [
   {
     id: 'currency', title: 'Dollars, not pounds', section: 'Enrichment', theme: 'light', steps: 2, Component: E1,
     sources: ['outputs/metrics/enrichmentFx.json', 'data/external/fredDexusuk.csv'],
-    notes: [
-      'This is where the project goes beyond the required dataset. First, currency. The retailer invoices in pounds; I restated every one of the million lines in US dollars using the Federal Reserve\'s daily rate for that exact invoice date. Every dollar figure in this deck is converted that way.',
-      `That conversion is itself information. Comparing January to November of each year, reported dollar revenue grew ${fmt.pct(B.growthUsd)}. If I hold the exchange rate fixed, growth was only ${fmt.pct(B.growthConstantCurrency)}.`,
-      `(Advance) So about ${fmt.pct((B.growthUsd - B.growthConstantCurrency) / B.growthUsd, 0)} of the headline growth was the pound strengthening, not the business. The bridge also shows where real growth came from: ${fmt.int(B.productsLaunched)} new products added ${fmt.usdK(B.steps[2].value)}, while continuing products sold less. That's a range-renewal business, which a revenue dashboard hides.`,
-    ],
+    notes: [],
   },
   {
     id: 'fx', title: 'Exchange rates and export demand', section: 'Enrichment', theme: 'light', steps: 2, Component: E2,
     sources: ['outputs/metrics/enrichmentFx.json', 'data/external/ecbEurofxref.csv'],
-    notes: [
-      'Second question: when the pound gets cheaper in a buyer\'s own currency, do they buy more? The ECB\'s daily reference rates let me compute each buyer\'s price of a one-pound item, every day, in francs, krona, yen, and so on.',
-      'The left chart shows how much that moved recently. For euro buyers almost nothing; for Swiss buyers the pound got noticeably cheaper, which lines up with Switzerland being the top-scored market.',
-      `(Advance) The panel model uses country and month fixed effects and a country-level bootstrap. The long-run estimate is ${FX.elasticity.longRun.estimate.toFixed(1)}, which is the right sign, but the interval runs from ${FX.elasticity.longRun.ciLow.toFixed(0)} to plus ${FX.elasticity.longRun.ciHigh.toFixed(0)}. The placebo using next month's rate is just as large. So I report this honestly as not detectable: most markets share the euro, and two years is too short.`,
-    ],
+    notes: [],
   },
   {
     id: 'calendars', title: 'Calendars', section: 'Enrichment', theme: 'light', steps: 1, Component: E3,
     sources: ['outputs/metrics/enrichmentCalendar.json', 'data/external/publicHolidays.json'],
-    notes: [
-      `Third source: public holiday calendars for ${CAL.holidayMarkets} markets. This joins on country and day, which is a much finer key than the country-year join the original external data used.`,
-      `Left: orders around a holiday, relative to the same weekday in nearby weeks. The UK does no trading at all on bank holidays, and an export market orders ${(CAL.exportEventStudy as Ev[]).find((r) => r.offset === 0)!.index.toFixed(2)} times its usual amount on its own national holiday. The UK also shows a small pull-forward in the days before.`,
-      'Right: the Christmas clock. For each market, the band runs from 25% to 75% of the season\'s seasonal-range revenue, and the dot is the halfway point. Markets differ by weeks. A catalogue mailed on the UK\'s schedule is already late for the earliest markets.',
-    ],
+    notes: [],
   },
   {
     id: 'weather', title: 'Weather', section: 'Enrichment', theme: 'light', steps: 1, Component: E4,
     sources: ['outputs/metrics/enrichmentWeather.json', 'data/external/weatherDaily.json'],
-    notes: [
-      'Fourth source: daily weather from the ERA5 reanalysis for every market. The key design choice is that I use the anomaly, today\'s temperature minus the normal for that date, otherwise I\'d just be rediscovering that it\'s cold at Christmas.',
-      `On total demand, weather does essentially nothing: ${pctPts(WX.totalDemand.pctPerDegree)} per degree with an interval spanning zero. That makes sense for a wholesaler whose customers stock up ahead of time.`,
-      `But it changes the mix: stationery and party goods, garden and seasonal lines gain share in warm weeks, kitchen goods in cold ones. At product level, ${WX.productsSignificant} of ${WX.productsTested} products respond at the 1% level, against about ${(WX.productsTested * 0.01).toFixed(0)} expected by chance. A narrow signal, but a real one.`,
-    ],
+    notes: [],
   },
   {
     id: 'nowcast', title: 'High-frequency context pays off', section: 'Enrichment', theme: 'light', steps: 2, Component: E5,
     sources: ['outputs/metrics/enrichmentNowcast.json', 'outputs/tables/enrich_nowcast_uk.csv'],
-    notes: [
-      'This is the payoff slide for the new data. Same ablation logic as the World Bank experiment: same model, same split, add one block at a time. The task is predicting each day\'s orders, rolling forward month by month through 2011.',
-      `Calendar-only has an error of ${ukC.mae.toFixed(2)} orders a day for the UK. Adding holiday calendars brings it to ${ukH.mae.toFixed(2)}; adding weather to ${ukW.mae.toFixed(2)}; the intervals are clearly below zero. Exchange rates and consumer confidence move it to ${ukM.mae.toFixed(2)}, no further gain.`,
-      'The line chart shows why: the calendar-only model predicts a normal day on bank holidays like Easter, the royal wedding, and the May holidays. The enriched model knows the business is closed.',
-      '(Advance) This closes the loop on the earlier negative result. External data was never useless. Annual national data is the wrong resolution for decisions made day by day.',
-    ],
+    notes: [],
   },
   {
     id: 'semantics', title: 'Product semantics', section: 'Enrichment', theme: 'light', steps: 1, Component: E6,
     sources: ['outputs/metrics/enrichmentSemantics.json'],
-    notes: [
-      'Next, the product catalogue itself as data. Each product is embedded by its name, with colours and sizes stripped out, and by its basket behaviour. Clustering both gives product families like heart and wicker decorations, lunch bags, metal signs, and candles. You can click a family on the map.',
-      `Does meaning predict behaviour? Pairs that are strongly bought together have name similarity ${SEM.coherence.meanSimilarityStrong.toFixed(3)}, against ${SEM.coherence.meanSimilarityRandom.toFixed(3)} for random pairs.`,
-      `The practical use is cold start. For ${SEM.coldStart.newProducts} products launched after March 2011, I looked up the existing products with the most similar names before any sale happened. Those include ${(SEM.coldStart.names.precisionAtK / SEM.coldStart.random.precisionAtK).toFixed(0)} times more of their eventual basket partners than random picks, and bestsellers do almost nothing. So a brand-new product can get sensible recommendations on day one.`,
-    ],
+    notes: [],
   },
   {
     id: 'taste', title: 'Market taste profiles', section: 'Enrichment', theme: 'light', steps: 1, Component: E7,
     sources: ['outputs/metrics/enrichmentSemantics.json'],
-    notes: [
-      'With families in hand, each market gets a taste profile. Each cell is how much more or less of its revenue a market spends on a family than the business overall. Orange means it over-buys.',
-      'You can see distinct profiles: some markets concentrate on a couple of families that the UK treats as minor. That tells you which catalogue pages to localize per market.',
-      'Right: momentum. Some families grew sharply in 2011 while others shrank, consistent with the range renewal we saw in the dollar bridge. And the discount ladder: prices stay at list up to 47 units per line, then step down. That pricing structure is invisible in the raw data until you normalize each product to its own list price.',
-    ],
+    notes: [],
   },
   {
     id: 'playbook', title: 'Market timing playbook', section: 'Enrichment', theme: 'light', steps: 1, Component: E8,
     sources: ['outputs/metrics/enrichmentPlaybook.json'],
-    notes: [
-      'Finally, everything joined into one row per market. The engine score from the market model, the outreach window from that market\'s Christmas clock, three weeks before a quarter of its seasonal buying starts, the pound\'s move in its currency, consumer-confidence momentum from the OECD, and the family it over-buys.',
-      `For example ${(R.playbook as Play[])[0].countryName}: ${(R.playbook as Play[])[0].action}`,
-      'Each sentence is generated from the evidence in its row, nothing is typed by hand. That\'s the step from "Switzerland scores 82" to "call Swiss accounts in early September, price in francs, and lead with this family."',
-    ],
+    notes: [],
   },
 ]

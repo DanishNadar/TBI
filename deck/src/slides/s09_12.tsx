@@ -4,7 +4,7 @@ import * as d3 from 'd3'
 import { feature } from 'topojson-client'
 import world from 'world-atlas/countries-110m.json'
 import { R, fmt, markets, titleCase, categoryLabel, type Market } from '../data'
-import { SlideHead, Sources, Stat, Tag, Seg, HBars, Expander, Figure, useWidth, Tip, type TipState } from '../components/ui'
+import { SlideHead, Sources, Stat, Tag, Seg, HBars, Expander, Figure, useWidth, Tip, type TipState, ResearchStrip, TechPanel } from '../components/ui'
 import type { SlideDef, SlideProps } from '../deck/types'
 
 /* ------------------------------------------------------------------ 9 value */
@@ -46,6 +46,8 @@ function S9({ step, n }: SlideProps) {
     <>
       <SlideHead n={n} section="Predictive modelling · customer value" title="How much will a customer spend in the next 90 days?"
         lede="Past spend is a feature; future spend is the target (zero if no order). Most customers spend nothing in a given quarter, which changes which error metric is fair." />
+      <ResearchStrip logic={{ q: 'How much will a customer spend in the next 90 days?', m: 'linear, ridge, lasso (log spend), forest, Poisson GBM vs last-quarter spend', e: 'chronological cutoffs; test Jul–Sep 2011',
+        r: `value-weighted MAE ${fmt.usdK(base.valueWeightedMae)} → ${fmt.usdK(gb.valueWeightedMae)}`, i: 'the business metric decides the winner', n: 'what should we offer them?' }} />
       <div className="body cols-2">
         <div className="stack">
           <div className="row" style={{ justifyContent: 'space-between' }}><span className="small" style={{ fontWeight: 600 }}>Two real customers, both once valuable (scored as of 2011-12-10)</span><Tag kind="prediction" /></div>
@@ -83,6 +85,11 @@ function S9({ step, n }: SlideProps) {
           <div className="callout small">
             <b>{base.mae < gb.mae ? 'Plain MAE favours the baseline' : 'GBM wins plain MAE too'}</b> ({fmt.usd(base.mae)} vs {fmt.usd(gb.mae)}): “zero” is right for most customers. Where the money is, Poisson GBM wins: {fmt.usdK(gb.valueWeightedMae)} vs {fmt.usdK(base.valueWeightedMae)} value-weighted, top-decile capture {fmt.pct(gb.top10RevenueCapture)} vs {fmt.pct(base.top10RevenueCapture)}.
           </div>
+          <TechPanel label="Why value differs from purchase probability">
+            <p>Probability answers “will they order?”; value answers “how much, including zero?”. The target is zero-inflated and heavy-tailed, so error metrics disagree.</p>
+            <p className="eq">MAE = (1/n) Σ |ŷᵢ − yᵢ| · value-weighted MAE = Σ wᵢ |ŷᵢ − yᵢ|, wᵢ = yᵢ / Σ y</p>
+            <p>Poisson GBM minimizes the Poisson deviance <span className="eq">2 Σ [y log(y/μ) − (y − μ)]</span>, which suits non-negative, skewed spend without a log back-transform.</p>
+          </TechPanel>
           <Expander label="Regularization and why the linear models look bad">
             <p>Linear, ridge and lasso on log spend: plain MAE {fmt.usd(Math.min(...linear.map((m) => m.mae)))}–{fmt.usd(Math.max(...linear.map((m) => m.mae)))}, value-weighted above {fmt.usdK(Math.min(...linear.map((m) => m.valueWeightedMae)))}. They rank well but over-predict totals after back-transforming a target full of zeros.</p>
             <p>The chosen model over-predicts the test-period total by {fmt.pct(gb.totalBias, 0)}, so predicted spend ranks customers; it is not a revenue forecast.</p>
@@ -131,6 +138,8 @@ function S10({ n }: SlideProps) {
     <>
       <SlideHead n={n} section="Product intelligence" title="Which products are bought together?"
         lede="Each dot is a product; each line is a pair that shares at least 30 invoices and appears in the top-500 rules by lift. Click a line to read its rule." />
+      <ResearchStrip logic={{ q: 'Which products travel together?', m: 'association rules: support, confidence, lift', e: '≥ 30 shared baskets; top 500 rules by lift',
+        r: 'tight families of design and colour variants', i: 'association, not causation', n: 'test personal recommendations on future purchases' }} />
       <div className="body cols-73">
         <div className="card no-swipe" ref={ref} style={{ padding: 8, position: 'relative' }} onMouseLeave={() => { setHover(null); setTip(null) }}>
           <svg width={w - 18} height={h} style={{ display: 'block' }}>
@@ -233,6 +242,8 @@ function S11({ step, n }: SlideProps) {
     <>
       <SlideHead n={n} section="Recommendations" title="From a bestseller list to personal recommendations"
         lede="Task: recommend 10 products each customer has never bought, using history before 1 Sep 2011, and check against what they actually added from Sep to Dec 2011." />
+      <ResearchStrip logic={{ q: 'Which new product will each customer buy next?', m: 'popularity, rules, item CF, SVD, rank fusion, GBM reranker', e: 'history before 1 Sep 2011; judged on Sep–Dec new purchases',
+        r: `hit rate@10 ${fmt.pct(pop.hitRateAt10)} → ${fmt.pct(rr.hitRateAt10)}`, i: 'learning how to weigh several signals beats any one', n: 'where are these customers?' }} />
       <div className="body cols-2">
         <div className="card stack">
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -265,6 +276,10 @@ function S11({ step, n }: SlideProps) {
               reranker: 'A gradient-boosted classifier trained on Jun–Sep 2011 outcomes learns how to weigh the four signals plus customer and item context.',
             }[cur.method]}
           </motion.div>
+          <TechPanel>
+            <p><b>Item-item CF:</b> <span className="eq">sim(i, j) = vᵢ · vⱼ / (‖vᵢ‖ ‖vⱼ‖)</span> over customer purchase vectors. <b>SVD:</b> <span className="eq">A ≈ U_k Σ_k V_kᵀ, k = 64</span> scores unseen products by reconstructed affinity.</p>
+            <p><b>Rank fusion</b> averages each generator’s rank. The <b>reranker</b> is a GBM classifier on (customer, candidate) pairs labelled by Jun–Sep 2011 purchases, then scored on Sep–Dec. <b>Hit@10</b> = share of customers with ≥ 1 hit; <b>NDCG@10</b> discounts hits by rank.</p>
+          </TechPanel>
           <p className="xsmall muted">Cold start: {fmt.int(R.recs.coldStart.newCustomers)} brand-new customers get the popularity list (hit rate {fmt.pct(R.recs.coldStart.hitRateAt10)}).</p>
         </div>
       </div>
@@ -358,6 +373,8 @@ function S12({ n }: SlideProps) {
     <>
       <SlideHead n={n} section="Geographic intelligence" title="Where could the business grow?"
         lede="Country is the only location in the data, so every geographic result is country-level. Click a market, or jump to the four the brief asked about." />
+      <ResearchStrip logic={{ q: 'Which export markets merit a closer look?', m: 'country-quarter panel; OLS, ridge, lasso, GAM, forest vs seasonal naive', e: `${R.grains.countryQuarters} rows (${R.grains.panelCountries} countries × ${R.grains.panelPeriods} quarters); last 2 quarters held out`,
+        r: 'forecasts with wide 80% intervals', i: 'small markets swing on single accounts', n: 'can outside context sharpen this?' }} />
       <div className="body cols-73">
         <div className="card stack" style={{ padding: 12 }}>
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -394,6 +411,9 @@ function S12({ n }: SlideProps) {
               <div className="xsmall muted">Context (2010): GDP per capita ${fmt.int(m.context.gdpPerCapitaUsd2010 ?? 0)} · {fmt.int(m.context.distanceFromUkKm ?? 0)} km from UK{tail && <> · <b style={{ color: tail.poundChangePct < 0 ? 'var(--blue)' : 'var(--orange)' }}>£ {tail.poundChangePct > 0 ? '+' : ''}{tail.poundChangePct.toFixed(1)}% in {tail.currency}</b> (Sep–Nov 2011)</>}</div>
             </motion.div>
           </AnimatePresence>
+          <TechPanel label="Why country-quarters, and what is predicted">
+            <p>Country is the only location, and most export countries have a handful of customers, so months are too sparse. One row = one country in one quarter; the target is <span className="eq">log(1 + revenue in the next quarter)</span> with features known at the end of the current quarter (revenue, orders, customers, repeat rate to date, same quarter last year).</p>
+          </TechPanel>
           <Expander label="How the market score is built">
             <p>Weighted percentiles: forecast revenue 35%, growth 20%, repeat rate 20% (shrunk toward 0.7 with 10 pseudo-customers so tiny markets can’t score 100%), customer base 15%, economic context 10%. A ranking index, not a probability.</p>
             <p>Forecast model: random forest on the country-quarter panel (+ Comtrade), 80% interval from test residuals. Intervals are wide because a few importers drive each market.</p>
@@ -405,55 +425,26 @@ function S12({ n }: SlideProps) {
   )
 }
 
-const CA = R.customers.active as Cust, CB = R.customers.quiet as Cust
-type VM = { model: string; mae: number; valueWeightedMae: number; top10RevenueCapture: number }
-const VB = (R.value.models as VM[]).find((m) => m.model === 'historicalBaseline')!, VG = (R.value.models as VM[]).find((m) => m.model === 'gradientBoosting')!
-const REC = (m: string) => (R.recs.models as { method: string; hitRateAt10: number; precisionAt10: number }[]).find((x) => x.method === m)!
-const MK = (c: string) => markets.find((m) => m.countryCode === c)!
 
 export const slides9to12: SlideDef[] = [
   {
     id: 'value', title: 'Estimating future customer value', section: 'Predictive', theme: 'light', steps: 3, Component: S9,
     sources: ['outputs/api/performance.json', 'outputs/tables/value_model_comparison.csv', 'data_samples/customer_opportunity_frame_sample.csv', 'outputs/metrics/survival.json'],
-    notes: [
-      `Knowing who will order is half the story; the other half is how much. The target here is US dollars spent in the next 90 days, and it's zero if they don't order.`,
-      `These are two real customers from the scored base. The left one has ordered ${CA.frequency} times and last ordered ${Math.round(CA.recency)} days ago; the model expects about ${fmt.usd(CA.predictedSpend)} next quarter. The right one has ${CB.frequency} orders but went silent ${Math.round(CB.recency)} days ago; the model expects about ${fmt.usd(CB.predictedSpend)}. Lifetime value alone wouldn't separate them like that.`,
-      `(Advance) This is where I want to be careful. On plain MAE, the naive baseline (just repeat last quarter's spend) scores ${fmt.usd(VB.mae)} against ${fmt.usd(VG.mae)} for gradient boosting. Most customers spend nothing in a quarter, and the baseline gets all those zeros right.`,
-      `But a business cares about getting the big accounts right. Value-weighted MAE, which weights errors by actual spend, drops from ${fmt.usd(VB.valueWeightedMae)} to ${fmt.usd(VG.valueWeightedMae)} with Poisson gradient boosting, and its predicted top 10% holds ${fmt.pct(VG.top10RevenueCapture, 0)} of the revenue an oracle top 10% would, versus ${fmt.pct(VB.top10RevenueCapture, 0)}. So I picked the model by value-weighted error, and I documented that choice.`,
-      `(Advance) Survival analysis looks at time to a second order. Customers who never reorder within the data are censored, not counted as lost. ${fmt.pct(R.survival.within90, 0)} of new customers come back within 90 days, and the median is ${R.survival.medianDays} days. A bigger first order means a faster return. The Cox model's holdout concordance is only ${R.survival.holdoutConcordance.toFixed(2)}, though, so first-order information is a weak early signal.`,
-    ],
+    notes: [],
   },
   {
     id: 'network', title: 'Understanding product relationships', section: 'Products', theme: 'light', steps: 1, Component: S10,
     sources: ['outputs/tables/rec_association_rules_top500.csv', 'outputs/metrics/edaProducts.json', 'reports/07_product_intelligence.md'],
-    notes: [
-      'Now products. This network is built from the actual association rules: each dot is a product and each line is a pair that shared at least 30 invoices.',
-      'The clusters are very telling: they\'re mostly the same design in a different colour or size. The big one is herb markers: rosemary, thyme, basil, mint. People buy the set.',
-      'Three numbers describe a rule. Support is how common the pair is. Confidence is the probability of B given A. Lift compares that confidence to how common B is anyway; the two bars on the right show exactly that ratio for the selected rule. Lift of 1 means the items are independent.',
-      'Those lifts are extreme because they\'re matching sets: the same design in another colour or size.',
-      'And the caveat: this is association, not causation. It tells us what travels together, not that recommending one causes a sale. That\'s why the next slide tests recommendations on future purchases.',
-    ],
+    notes: [],
   },
   {
     id: 'recommendation', title: 'The product recommendation jump', section: 'Products', theme: 'light', steps: 7, Component: S11,
     sources: ['outputs/api/performance.json', 'outputs/tables/rec_model_comparison.csv', 'outputs/tables/rec_reranker_importance.csv'],
-    notes: [
-      'This is my favourite result. The test: for each customer, recommend ten products they have never bought, using only history before September 2011, then check what new products they actually bought from September to December.',
-      `The baseline is the bestseller list, same for everyone: ${fmt.pct(REC('popularity').hitRateAt10)} hit rate. (Advance through the bars.) Association rules, item-item collaborative filtering, SVD, and a simple rank fusion of all four each improve on it.`,
-      `(Advance) Then the learned reranker. It's a gradient-boosted classifier that takes candidates from all four generators and learns how to weigh them using customer and item context. It reaches ${fmt.pct(REC('reranker').hitRateAt10)}, and the confidence intervals don't overlap with popularity.`,
-      `I want to be precise about the metric. Hit rate at 10 means at least one of the ten suggestions was among the new products the customer actually bought later. It is not a conversion rate. Precision at 10 is about ${fmt.pct(REC('reranker').precisionAt10, 0)}, so any single suggestion lands much less often.`,
-      `(Advance) The architecture is candidate generation then reranking, which is how large recommenders usually work. One limitation shows up on the diagram: the candidate pool only contains about ${fmt.pct(R.recs.candidateRecall, 0)} of future new purchases, so that's the ceiling for any reranker.`,
-    ],
+    notes: [],
   },
   {
     id: 'markets', title: 'Global market intelligence', section: 'Geography', theme: 'light', steps: 1, Component: S12,
     sources: ['outputs/api/markets.json', 'data_samples/market_scores_full.csv', 'outputs/tables/geo_forecast_next_quarter.csv'],
-    notes: [
-      'Now geography. The data only records a customer\'s country, so this is all country-level, and it\'s all historical, 2009 to 2011.',
-      'The map defaults to the market score. The UK is grey because it\'s the home market and the reference point, not something we score. You can switch to revenue, customers, repeat rate, or the forecast.',
-      `Let me click through the four markets. Germany: ${MK('DEU').customers} customers, ${fmt.pct(MK('DEU').repeatRate, 0)} repeat rate, forecast around ${fmt.usdK(MK('DEU').forecastNextQuarter ?? 0)} next quarter. France: ${MK('FRA').customers} customers. The Netherlands has only ${MK('NLD').customers} customers but very large orders, about ${fmt.usd(MK('NLD').avgOrderValue)} on average, so it's concentrated in a few importers.`,
-      `Switzerland scores ${MK('CHE').marketScore?.toFixed(1)}. It has ${MK('CHE').customers} customers, ${fmt.pct(MK('CHE').repeatRate, 0)} of them ordered more than once, and a forecast of ${fmt.usd(MK('CHE').forecastNextQuarter ?? 0)} against ${fmt.usd(MK('CHE').sameSeasonLastYear ?? 0)} in the same season last year. The card also shows the pound's recent move in francs, from the enrichment layer.`,
-      `Look at the forecast range, though: ${fmt.usdK(MK('CHE').forecastInterval?.[0] ?? 0)} to ${fmt.usdK(MK('CHE').forecastInterval?.[1] ?? 0)}. Small markets swing with single accounts. So the business message is "investigate Switzerland", not "Switzerland will make exactly this much". The 80% interval is what should drive that decision.`,
-    ],
+    notes: [],
   },
 ]

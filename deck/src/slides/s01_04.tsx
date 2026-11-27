@@ -111,7 +111,7 @@ function S1() {
   return (
     <div className="body cols-37" style={{ alignItems: 'center' }}>
       <div className="stack" style={{ gap: 18 }}>
-        <motion.div className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>CSP 571 · Data Preparation &amp; Analysis · Illinois Tech</motion.div>
+        <motion.div className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>CSP 571 / DS 451 · Data Preparation &amp; Analysis · Illinois Tech</motion.div>
         <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
           style={{ fontFamily: 'var(--font-display)', fontWeight: 460, fontSize: 'clamp(40px, 4.4vw + 6px, 84px)', letterSpacing: '-0.025em', lineHeight: 1.0 }}>
           Terrata<br />Opportunity Engine
@@ -141,7 +141,7 @@ const QUESTIONS = [
   { q: 'What should we recommend?', model: 'Recommendation reranker', a: 'Suggests products new to each customer, with a reason', slide: 11 },
   { q: 'Which customers need attention?', model: 'Value at risk', a: 'Flags high spenders whose next order looks unlikely', slide: 23 },
   { q: 'Which countries merit investigation?', model: 'Market demand model', a: 'Forecasts next-quarter demand with an 80% range', slide: 12 },
-  { q: 'When, and with what, should we approach each market?', model: 'Market playbook', a: 'Dates outreach by each market’s own calendar and currency', slide: 21 },
+  { q: 'When, and with what, should we approach each market?', model: 'Market playbook', a: 'Dates outreach by each market’s own calendar and currency', slide: 25 },
 ]
 function S2({ step, n }: SlideProps) {
   return (
@@ -190,64 +190,6 @@ function S2({ step, n }: SlideProps) {
   )
 }
 
-/* ------------------------------------------------------------------ 3 */
-const STAGES = [
-  { t: 'Descriptive', q: 'What happened?', icon: '▤' },
-  { t: 'Diagnostic', q: 'Who is similar, and why?', icon: '◎' },
-  { t: 'Predictive', q: 'What will happen?', icon: '↗' },
-  { t: 'Prescriptive', q: 'What should we do, and when?', icon: '✦' },
-]
-type Hyp = { id: string; h: string; v: 'ok' | 'no' | 'mid'; isNew?: boolean }
-const HYP: Hyp[] = [
-  { id: 'A', h: 'RFM ranks customers better than chance', v: 'ok' },
-  { id: 'B', h: 'Behaviour improves on RFM', v: 'ok' },
-  { id: 'C', h: 'Annual country economics improve on B', v: 'no' },
-  { id: 'D', h: 'Annual trade flows improve on C', v: 'no' },
-  { id: 'E', h: 'Combined ranking beats RFM, spend, and recency', v: 'mid' },
-  { id: 'F', h: 'Daily context (holidays, weather) improves demand forecasts', v: 'ok', isNew: true },
-  { id: 'G', h: 'Exchange rates measurably move export demand', v: 'no', isNew: true },
-  { id: 'H', h: 'Product names predict a new product’s basket partners', v: 'ok', isNew: true },
-]
-const VERDICT = { ok: 'Supported', no: 'Not supported', mid: 'Partly' }
-function S3({ step, n }: SlideProps) {
-  return (
-    <>
-      <SlideHead n={n} section="Research contribution" title="Four stages, eight tested hypotheses, one rule: beat a simple baseline" />
-      <div className="body" style={{ gridTemplateRows: 'auto 1fr' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', alignItems: 'end' }}>
-          {STAGES.map((s, i) => (
-            <motion.div key={s.t} initial={false} animate={{ opacity: step >= i ? 1 : 0.25 }} transition={{ duration: 0.4 }}
-              style={{ height: 78 + i * 24, background: `color-mix(in srgb, var(--orange) ${16 + i * 24}%, var(--surface))`, borderRadius: '10px 10px 0 0', marginRight: 4, padding: '10px 12px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', color: i >= 2 ? '#fff' : 'var(--ink)' }}>
-              <div style={{ fontSize: 22, lineHeight: 1 }}>{s.icon}</div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.25em' }}>{s.t}</div>
-              <div className="small" style={{ opacity: 0.9 }}>{s.q}</div>
-            </motion.div>
-          ))}
-        </div>
-        <div className="card">
-          <div className="row" style={{ justifyContent: 'space-between' }}>
-            <h3>Pre-registered hypotheses <span className="xsmall muted" style={{ fontWeight: 400 }}>(dashed: added with the enrichment layer)</span></h3>
-            {step >= 4 ? <Tag kind="test" label="verdicts from held-out tests" /> : <span className="xsmall muted">verdicts at the end of this slide</span>}
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 8, marginTop: 10 }}>
-            {HYP.map((h, i) => (
-              <motion.div key={h.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i }}
-                style={{ display: 'grid', gridTemplateColumns: '28px 1fr', gap: 10, alignItems: 'center', padding: '8px 10px', borderRadius: 10, border: `1px ${h.isNew ? 'dashed' : 'solid'} var(--rule-strong)` }}>
-                <span className="num" style={{ width: 26, height: 26, borderRadius: 7, display: 'grid', placeItems: 'center', background: 'var(--sunken)', fontWeight: 700 }}>{h.id}</span>
-                <div>
-                  <div className="small" style={{ fontWeight: 550, lineHeight: 1.3 }}>{h.h}</div>
-                  <div style={{ marginTop: 4, height: 20 }}>{step >= 4 && <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={`pill ${h.v}`}>{h.v === 'ok' ? '✓' : h.v === 'no' ? '✕' : '≈'} {VERDICT[h.v]}</motion.span>}</div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <Sources files={['reports/final_report.md §3', 'experiments/experiment_A–E.json', 'reports/14_enrichment.md']} />
-    </>
-  )
-}
-
 /* ------------------------------------------------------------------ 4 */
 type Src = { id: string; name: string; what: string; key: string; grain: 'year' | 'month' | 'day' | 'item' | 'shape'; angle: number }
 const SRC: Src[] = [
@@ -291,30 +233,31 @@ function Constellation({ hover, setHover }: { hover: string | null; setHover: (s
 }
 function S4({ n }: SlideProps) {
   const [hover, setHover] = useState<string | null>(null)
-  const uk = R.nowcast.uk.rows as { key: string; mae: number }[]
-  const cal = uk.find((r) => r.key === 'calendar')!.mae, best = uk.find((r) => r.key === 'weather')!.mae
-  const ladder = [
-    { g: 'year' as const, l: 'Annual', srcs: 'World Bank · Comtrade', res: 'no gain', tone: 'no' },
-    { g: 'month' as const, l: 'Monthly', srcs: 'OECD confidence · FX', res: 'no gain', tone: 'no' },
-    { g: 'day' as const, l: 'Daily', srcs: 'Holidays · weather', res: `${fmt.signedPct(best / cal - 1, 0)} daily error`, tone: 'ok' },
+  const mechanisms: { g: Src['grain']; src: string; m: string; hover: string }[] = [
+    { g: 'year', src: 'World Bank · Comtrade', m: 'market size, purchasing power, appetite for UK goods', hover: 'year' },
+    { g: 'month', src: 'OECD confidence', m: 'household sentiment in the buyer’s market', hover: 'oecd' },
+    { g: 'day', src: 'FRED · ECB rates', m: 'reporting currency (US$) and the buyer’s own price', hover: 'fred' },
+    { g: 'day', src: 'Holidays', m: 'closures and operating schedules', hover: 'hol' },
+    { g: 'day', src: 'Weather', m: 'which products people want this week', hover: 'wx' },
+    { g: 'item', src: 'Product names', m: 'what a product is, before it has sales', hover: 'sem' },
   ]
   return (
     <>
-      <SlideHead n={n} section="Data architecture" title="One dataset of outcomes, nine sources of context"
-        lede="The required dataset says who bought what, when. Every other source joins on a key it shares with it: country, day, month, or product. Hover a source or a row." />
+      <SlideHead n={n} section="Joining the outside world" title="Country and InvoiceDate open the door to outside data"
+        lede="Online Retail II has no customer addresses, only a country and a timestamp. Those two fields are enough to attach context, at whatever resolution each source offers. Hover a source." />
       <div className="body cols-73" style={{ alignItems: 'center' }}>
         <div className="card no-swipe" style={{ padding: 8 }}><Constellation hover={hover} setHover={setHover} /></div>
         <div className="stack">
-          <h3 style={{ fontSize: '1.05em' }}>Join resolution decides whether context helps</h3>
-          {ladder.map((r, i) => (
-            <motion.div key={r.g} className="card" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.15 }}
-              onMouseEnter={() => setHover(r.g)} onMouseLeave={() => setHover(null)}
-              style={{ borderLeft: `5px solid ${GRAIN_COLOR[r.g]}`, padding: '10px 14px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 4, alignItems: 'center' }}>
-              <div><div style={{ fontWeight: 650 }}>{r.l}</div><div className="xsmall muted">{r.srcs}</div></div>
-              <span className={`pill ${r.tone}`}>{r.tone === 'ok' ? '✓' : '✕'} {r.res}</span>
+          <h3 style={{ fontSize: '1.05em' }}>Each source tests a different mechanism</h3>
+          {mechanisms.map((r, i) => (
+            <motion.div key={r.src} className="card" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.1 }}
+              onMouseEnter={() => setHover(r.hover)} onMouseLeave={() => setHover(null)}
+              style={{ borderLeft: `5px solid ${GRAIN_COLOR[r.g]}`, padding: '7px 12px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 4, alignItems: 'center' }}>
+              <div><div style={{ fontWeight: 650 }} className="small">{r.src}</div><div className="xsmall muted">{r.m}</div></div>
+              <span className="mono xsmall muted">{r.g === 'item' ? 'per product' : `per ${r.g}`}</span>
             </motion.div>
           ))}
-          <div className="callout blue small">Lagged to what a planner would have known (annual data: <i>t − 1</i>; confidence: one month). National data describes a market, never a customer.</div>
+          <div className="callout blue small">Lagged to what a planner would have known (annual: <i>t − 1</i>; confidence: one month). National data describes a market, never a customer.</div>
         </div>
       </div>
       <Sources files={['docs/data_sources.md', 'config/datasets.yaml', 'reports/09_external_data_ablation.md', 'reports/14_enrichment.md']} tags={['historical']} />
@@ -327,42 +270,16 @@ export const slides1to4: SlideDef[] = [
   {
     id: 'opening', title: 'Terrata Opportunity Engine', section: 'Opening', theme: 'dark', steps: 1, Component: S1,
     sources: ['reports/final_report.md (abstract)', 'data_samples/clean_sales_lines_sample.csv', 'outputs/api/markets.json'],
-    notes: [
-      'Hi everyone. My project is the Terrata Opportunity Engine. The short version: I took two years of raw transaction lines from an online wholesaler and asked whether I could turn them into a ranked list of things the business should actually do next.',
-      'What you see on the right is literally that pipeline. The rows on the left are real cleaned sales lines from the dataset. They feed four models (repeat purchase, customer value, recommendations, and market demand), and those produce signals like the orange markets on the map, which are the four countries with the highest market scores.',
-      'The research question is on the slide: can behaviour, product relationships, and external geographic-economic data find actionable opportunities better than standard descriptive analytics? The answer is "yes, mostly, but not for the reason you might expect." Annual external data turns out to be the weak part; daily external data is not.',
-      'Every number in this deck comes from the saved pipeline outputs. Nothing is typed in by hand, and each slide shows which file it came from.',
-    ],
+    notes: [],
   },
   {
     id: 'problem', title: 'The business problem', section: 'Problem', theme: 'light', steps: 3, Component: S2,
     sources: ['reports/final_report.md §2', 'outputs/metrics/cleaningSummary.json', 'outputs/metrics/edaRevenue.json'],
-    notes: [
-      `Here is the business. It's a UK giftware wholesaler, so the customers are mostly small shops. After cleaning, and converted to US dollars at each invoice's exchange rate, we have about $${(K.netRevenue / 1e6).toFixed(1)} million in revenue, ${fmt.int(K.orders)} orders, ${fmt.int(K.customers)} identified customers, ${fmt.int(K.products)} products, and ${K.countries} countries.`,
-      `A normal BI dashboard shows exactly this left panel. It tells you the top 10% of customers bring in ${fmt.pct(K.concentration.customerTop10Share, 0)} of identified revenue, which is useful, but it doesn't tell an account manager whom to call on Monday morning.`,
-      '(Advance) These are the five decisions the business really needs to make: who will buy next, what to recommend, which customers need attention, which countries are worth a closer look, and when and how to approach each market.',
-      '(Advance) Each question becomes a model later in the talk. The rest of the presentation is basically me working through these five questions one at a time and checking each answer against a baseline.',
-    ],
-  },
-  {
-    id: 'contribution', title: 'Research contribution', section: 'Approach', theme: 'light', steps: 5, Component: S3,
-    sources: ['reports/final_report.md §3, §9', 'experiments/experiment_A.json … experiment_E.json'],
-    notes: [
-      'The project moves through the four classic levels of analytics. Descriptive first: clean the data and find out what happened.',
-      '(Advance) Diagnostic: segment customers and test which differences are real. (Advance) Predictive: build models that are scored on a time period they never saw. (Advance) Prescriptive: combine everything into ranked opportunities with evidence attached.',
-      'The important design decision was that every model has to beat something a business could already do without ML: an RFM rule, last quarter\'s spend, a bestseller list, or "same quarter last year" for countries.',
-      'I wrote down the hypotheses before running them. A to D add one block of information at a time: RFM, then behaviour, then annual World Bank context, then annual trade data. E backtests the full opportunity ranking. F to H came with the enrichment layer: daily context for demand, exchange rates for exports, and product names for new products.',
-      '(Advance) Spoiler for the verdicts: behaviour helps; annual external context does not; daily context does; exchange rates are not detectable; and product names carry real signal. The combined ranking wins on some metrics but not all. I\'ll show each of these honestly.',
-    ],
+    notes: [],
   },
   {
     id: 'data', title: 'Dataset architecture', section: 'Data', theme: 'light', steps: 1, Component: S4,
     sources: ['docs/data_sources.md', 'reports/09_external_data_ablation.md', 'outputs/metrics/rawProfile.json'],
-    notes: [
-      'Online Retail II is the core: about 1.07 million invoice lines. It\'s the only dataset with outcomes, meaning who bought what and when. Everything around it is context, and each source joins on a key it shares with the transactions.',
-      'The original brief had two: World Bank indicators and UN Comtrade trade flows, both one value per country per year, lagged a year so I never use information a planner wouldn\'t have had.',
-      'I added seven more: daily exchange rates from the Federal Reserve and the ECB, public-holiday calendars, daily weather, OECD consumer confidence, the product names themselves as text, and Natural Earth shapes for the maps.',
-      'The right-hand panel is the main finding of the whole data-integration effort, so I\'ll say it now: annual and monthly context never improved a model; daily context did. Join resolution, not data volume, decides whether context helps.',
-    ],
+    notes: [],
   },
 ]

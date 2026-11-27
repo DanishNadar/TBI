@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { R, fmt } from '../data'
-import { SlideHead, Sources, Stat, Tag, Seg, HBars, Expander, useWidth } from '../components/ui'
+import { SlideHead, Sources, Stat, Tag, Seg, HBars, Expander, useWidth, ResearchStrip } from '../components/ui'
 import type { SlideDef, SlideProps } from '../deck/types'
 
 /* ------------------------------------------------------------------ 13 ablation */
@@ -56,6 +56,8 @@ function S13({ step, n }: SlideProps) {
     <>
       <SlideHead n={n} section="External-data ablation" title="Did more data improve predictions?"
         lede="Same task, same split, same model families. Only the feature set changes. If World Bank or Comtrade information helps, the error should drop by more than noise." />
+      <ResearchStrip logic={{ q: 'Do annual national indicators add predictive signal?', m: 'ablation: add one block, hold data, split, and models fixed', e: 'customer A→D and market feature sets; bootstrap CI, Wilcoxon',
+        r: 'no reliable gain at either level', i: 'one value per country-year barely varies', n: 'test context that moves daily' }} />
       <div className="body cols-2">
         <div className="card stack">
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -163,6 +165,8 @@ function S14({ n }: SlideProps) {
     <>
       <SlideHead n={n} section="System architecture" title="The Opportunity Engine: from models to ranked decisions"
         lede="Nine stages, each reproducible from the pipeline. Select a stage to inspect it." />
+      <ResearchStrip logic={{ q: 'How do separate predictions become one decision?', m: 'percentile-normalize components × documented weights', e: `backtest at ${R.engine.backtestCutoff}; ${R.engine.sensitivityScenarios} weight scenarios`,
+        r: `top-500 capture ${fmt.pct(ENG.revenueCaptureAt500 as number)} vs RFM ${fmt.pct(RFMS.revenueCaptureAt500 as number)}`, i: 'a ranking index, not a probability', n: 'show real, verbatim opportunities' }} />
       <div className="body" style={{ gridTemplateRows: 'auto 1fr' }}>
         <div className="no-swipe" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(118px, 1fr))', gap: 8, position: 'relative' }}>
           {STAGES.map((s, i) => (
@@ -365,73 +369,6 @@ function S16({ step, n }: SlideProps) {
   )
 }
 
-/* ------------------------------------------------------------------ 17 Terrata */
-function S17({ step, n }: SlideProps) {
-  const feat = R.geoFeatureCHE
-  const lanes = [
-    { t: 'Inputs', items: ['Transactions (any currency → US$)', 'Annual + daily context: 9 sources'], built: true },
-    { t: 'Engine', items: ['Python pipeline, seed 571, tested', 'FastAPI: opportunities, markets, GeoJSON'], built: true },
-    { t: 'Contract', items: ['Schema 1.0.0 opportunities', '{data, meta}, evidence, GeoJSON'], built: true },
-    { t: 'Terrata (Next.js)', items: ['Economic map layer', 'Opportunity dashboard', 'Ask Terrata cites evidence', 'Playbook alerts by date'], built: false },
-  ]
-  const walk = [
-    { t: 'Upload transactions', d: 'Same pipeline cleans, converts, scores.' },
-    { t: 'See markets on the map', d: 'GeoJSON points in the economic layer.' },
-    { t: 'Open an opportunity', d: 'Score, evidence, confidence, action.' },
-    { t: 'Ask Terrata why', d: 'Answers cite only the evidence items.' },
-  ]
-  return (
-    <>
-      <SlideHead n={n} section="Product integration" title="How the research plugs into Terrata"
-        lede="The engine is deliberately independent: no Terrata file was modified. Integration happens through versioned JSON contracts that mirror Terrata’s own types." />
-      <div className="body cols-73">
-        <div className="stack">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
-            {lanes.map((l, i) => (
-              <motion.div key={l.t} className="card" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.12 }}
-                style={{ borderStyle: l.built ? 'solid' : 'dashed', borderColor: l.built ? 'var(--night-rule)' : 'var(--orange-n)' }}>
-                <div className="row" style={{ justifyContent: 'space-between' }}>
-                  <span className="kicker">{l.t}</span>
-                </div>
-                <div style={{ marginTop: 4 }}>{l.built ? <Tag kind="test" label="built & tested" /> : <Tag kind="concept" label="proposed" />}</div>
-                <ul style={{ margin: '8px 0 0', paddingLeft: 16 }} className="small">
-                  {l.items.map((x) => <li key={x} style={{ marginBottom: 4, color: 'var(--night-soft)', overflowWrap: 'anywhere' }}>{x}</li>)}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-          <div className="card">
-            <div className="row" style={{ justifyContent: 'space-between' }}><h3>Intended business experience</h3><Tag kind="concept" /></div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10, marginTop: 8 }}>
-              {walk.map((w, i) => (
-                <motion.div key={w.t} animate={{ opacity: step >= i ? 1 : 0.3 }} style={{ borderLeft: `2px solid ${step >= i ? 'var(--orange-n)' : 'var(--night-rule)'}`, paddingLeft: 10 }}>
-                  <div className="num xsmall" style={{ color: 'var(--orange-n)' }}>{i + 1}</div>
-                  <div style={{ fontWeight: 600, fontSize: '0.92em' }}>{w.t}</div>
-                  <div className="xsmall muted">{w.d}</div>
-                </motion.div>
-              ))}
-            </div>
-            <p className="xsmall muted" style={{ marginTop: 10 }}>Proposed; no screenshots because these screens are not built yet.</p>
-          </div>
-        </div>
-        <div className="stack">
-          <div className="card">
-            <div className="row" style={{ justifyContent: 'space-between' }}><h3>Real API output</h3><span className="xsmall muted mono">GET /api/markets/geojson</span></div>
-            <pre className="mono" style={{ margin: '8px 0 0', fontSize: 11.5, lineHeight: 1.5, whiteSpace: 'pre-wrap', color: '#d7dbe4', background: '#0a111d', padding: 12, borderRadius: 8, overflowX: 'auto' }}>
-{JSON.stringify(feat, null, 2)}
-            </pre>
-            <p className="xsmall muted" style={{ marginTop: 6 }}>1 of {R.geoFeatureCount} features in outputs/api/marketsGeo.json. Coordinates are [lng, lat], the same convention as Terrata’s GeoPoint.</p>
-          </div>
-          <div className="card small">
-            <b>Privacy.</b> Salted pseudonyms, spend in bands, no customer on a map, no national indicator attributed to a person.
-          </div>
-        </div>
-      </div>
-      <Sources files={['docs/terrata_integration.md', 'reports/13_terrata_integration.md', 'outputs/api/marketsGeo.json', 'outputs/api/meta.json']} />
-    </>
-  )
-}
-
 /* ------------------------------------------------------------------ 18 conclusions */
 const rpm = (m: string) => (R.repeat.models as { model: string; rocAuc: number; precisionAt100: number }[]).find((x) => x.model === m)!
 const recm = (m: string) => (R.recs.models as { method: string; hitRateAt10: number }[]).find((x) => x.method === m)!
@@ -446,6 +383,10 @@ const FINDINGS = [
   { t: 'Daily context does: holiday calendars and weather.', e: `Daily UK order error ${ncCal.toFixed(2)} → ${ncBest.toFixed(2)} (${fmt.signedPct(ncBest / ncCal - 1, 0)})`, v: 'yes' },
   { t: 'Reported growth overstated the business; product names solve cold start.', e: `USD growth ${fmt.pct(R.fx.bridge.growthUsd)} vs ${fmt.pct(R.fx.bridge.growthConstantCurrency)} constant-currency · names ${(R.semantics.coldStart.names.precisionAtK / R.semantics.coldStart.random.precisionAtK).toFixed(0)}× chance`, v: 'yes' },
   { t: 'Combining models gives explainable opportunities, not universally better rankings.', e: `Top-500: ${fmt.pct(stratm('Opportunity').revenueCaptureAt500 as number)} vs RFM ${fmt.pct(stratm('RFM').revenueCaptureAt500 as number)}; historical spend ${fmt.pct(stratm('Historical spend').revenueCaptureAt500 as number)} · top-decile value capture ${fmt.pct(valm('gradientBoosting').top10RevenueCapture)}`, v: 'mid' },
+]
+const VERDICTS: [string, 'ok' | 'no' | 'mid', string][] = [
+  ['A', 'ok', 'RFM ranks better than chance'], ['B', 'ok', 'behaviour improves on RFM'], ['C', 'no', 'annual country economics add signal'], ['D', 'no', 'annual trade adds signal'],
+  ['E', 'mid', 'combined ranking beats every baseline'], ['F', 'ok', 'daily holidays + weather improve demand forecasts'], ['G', 'no', 'exchange rates detectably move export demand'], ['H', 'ok', 'product names find a new product’s basket partners'],
 ]
 function S18({ step, n }: SlideProps) {
   return (
@@ -465,6 +406,10 @@ function S18({ step, n }: SlideProps) {
               </div>
             </motion.div>
           ))}
+          <div className="row" style={{ gap: 6, marginTop: 4 }}>
+            <span className="xsmall muted">Hypotheses:</span>
+            {VERDICTS.map(([id, v, label]) => <span key={id} className={`pill ${v}`} title={label}>{id} {v === 'ok' ? '✓' : v === 'no' ? '✕' : '≈'}</span>)}
+          </div>
         </div>
         <div className="stack">
           <div className="card">
@@ -507,76 +452,33 @@ function S18({ step, n }: SlideProps) {
   )
 }
 
-const ABL_RF = (R.marketAblation as Abl[]).filter((a) => a.label.endsWith('· Random forest'))
-const ABL_BEST = ABL_RF.reduce((a, b) => (a.maeLog < b.maeLog ? a : b))
-const ABL_B = (R.customerAblation as { experiment: string; task: string; model: string; delta: number | null }[]).find((c) => c.experiment === 'B' && c.task === 'repeatPurchase' && c.model === 'gradientBoosting')!
 const STRATS = R.engine.rankingComparison as Strat[]
-const ENG = STRATS.find((s) => s.strategy.startsWith('Opportunity'))!, RFMS = STRATS.find((s) => s.strategy.startsWith('RFM'))!, HIST = STRATS.find((s) => s.strategy.startsWith('Historical spend'))!
+const ENG = STRATS.find((s) => s.strategy.startsWith('Opportunity'))!, RFMS = STRATS.find((s) => s.strategy.startsWith('RFM'))!
 
 export const slides13to18: SlideDef[] = [
   {
     id: 'ablation', title: 'Did more data improve predictions?', section: 'Science', theme: 'light', steps: 3, Component: S13,
     sources: ['outputs/tables/geo_external_ablation.csv', 'outputs/tables/exp_customer_ablation.csv', 'reports/09_external_data_ablation.md'],
-    notes: [
-      'This is the central scientific slide, and the result goes against my original hypothesis. I expected World Bank and trade data to help. The question was simple: holding everything else fixed, does adding them reduce error?',
-      `At the country level I compare each feature set's next-quarter error with transactions only, for five model families. The forest plot shows each difference with a bootstrap interval; for the random forest, the best set is ${ABL_BEST.label.split(' · ')[0]} at ${ABL_BEST.maeLog.toFixed(3)} log MAE, and its interval ${ABL_BEST.diffHigh !== null && ABL_BEST.diffHigh > 0 ? 'crosses zero, so it is not statistically conclusive' : 'excludes zero'}.`,
-      `(Advance) At the customer level, experiments A to D: adding behaviour improves PR-AUC by about ${ABL_B.delta?.toFixed(3)}, with an interval above zero. Adding World Bank data makes it slightly worse, and Comtrade doesn't recover it.`,
-      `(Advance) Why? ${fmt.pct(R.kpis.ukRevenueShare, 0)} of revenue is UK, so for most customers the external features are a constant. National indicators are one number per year and barely change in two years. And there are few export markets to learn from, so extra columns mostly add variance.`,
-      'So the question became: what if the context moved at the speed of ordering? That is the next section.',
-    ],
+    notes: [],
   },
   {
     id: 'architecture', title: 'Opportunity Engine architecture', section: 'System', theme: 'dark', steps: 1, Component: S14,
     sources: ['reports/10_opportunity_engine.md', 'docs/architecture.md', 'outputs/metrics/opportunityEngine.json'],
-    notes: [
-      'This is where the pieces come together. Nine stages: clean data, three feature families, trained models, predictions, ranking, evidence and confidence, and finally the business recommendation. You can click each stage.',
-      'The key question is how different model outputs become one priority score. For customer growth it\'s 45% predicted-spend percentile, 35% purchase probability, and 20% historical-spend percentile. Percentiles are used because spend is extremely heavy-tailed; one huge account would otherwise dominate.',
-      'On the right I\'m recomputing the score live for real sample customers from their saved components, and it matches the pipeline\'s stored value.',
-      'The thing I want everyone to remember: the 0 to 100 score is a ranking index, not a probability. A 90 does not mean a 90% chance of success. The calibrated quantities, probability and spend, are shown separately as predicted outcomes.',
-      'Confidence follows Terrata\'s ConfidenceBreakdown structure: weighted factors like order history, recency, and certainty map to HIGH, MEDIUM, LOW, or EMERGING.',
-    ],
+    notes: [],
   },
   {
     id: 'explorer', title: 'Real business recommendations', section: 'Decisions', theme: 'light', steps: 1, Component: S15,
     sources: ['reports/10_opportunity_engine.md', 'outputs/metrics/opportunityEngine.json'],
-    notes: [
-      'Here\'s what the output actually looks like. These four are real opportunities, quoted verbatim from the engine output.',
-      `Let me toggle to "ML prediction" first. A model gives you a few numbers, like a probability and a dollar amount. That's it. A manager can't do anything with that.`,
-      'Now the business recommendation view: a title, a priority score with its components, the evidence, a confidence label, a concrete action, the uncertainty, and the limitations.',
-      'The retention case is a good one: a top-20% spender with a low chance of ordering soon. Its uncertainty note says a low probability isn\'t churn, because seasonal buyers often come back in autumn.',
-      `The cross-sell carries its own "because you bought" rule, and the market candidate carries its forecast range. In total the engine produced ${Object.values(R.engine.opportunityCounts as Record<string, number>).reduce((a, b) => a + b, 0)} opportunities, each quoted here verbatim from the API output.`,
-    ],
+    notes: [],
   },
   {
     id: 'backtest', title: 'Validating business decisions', section: 'Validation', theme: 'light', steps: 3, Component: S16,
     sources: ['outputs/metrics/opportunityEngine.json', 'outputs/tables/opp_backtest_rankings.csv', 'outputs/tables/opp_sensitivity.csv'],
-    notes: [
-      'Is the combined list actually better? Experiment E is a backtest: pretend it\'s September 1st, 2011, rank customers using only what was known then, and see what they actually did.',
-      `At the top 500, the engine's list holds ${fmt.pct(ENG.revenueCaptureAt500 as number)} of next-quarter revenue against ${fmt.pct(RFMS.revenueCaptureAt500 as number)} for RFM. The bootstrap interval for the difference is ${fmt.signedPct(R.engine.engineVsRfm.ciLow)} to ${fmt.signedPct(R.engine.engineVsRfm.ciHigh)}.`,
-      `But I don't want to hide this: ranking by historical spend gets ${fmt.pct(HIST.revenueCaptureAt500 as number)}. If I switch to "ordered within 60 days", the engine is ahead of RFM at the top 100: ${fmt.pct(ENG.purchaseRateAt100 as number, 0)} versus ${fmt.pct(RFMS.purchaseRateAt100 as number, 0)}.`,
-      `(Advance) Retention flags: ${fmt.pct(R.engine.retentionBacktest.flaggedNoOrderRate60d, 0)} of flagged customers didn't order in the next 60 days, against ${fmt.pct(R.engine.retentionBacktest.highValueNoOrderRate60d, 0)} of high spenders overall and ${fmt.pct(R.engine.retentionBacktest.rfmAtRiskNoOrderRate60d, 0)} for RFM's at-risk rule. And the ranking is stable across ${R.engine.sensitivityScenarios} weight scenarios.`,
-      '(Advance) So the honest conclusion: the best strategy depends on the goal. If you only want revenue concentration, sort by spend. If you want fewer wasted calls and a reason attached to each one, the engine is better. That\'s a business decision, not a modelling one.',
-    ],
-  },
-  {
-    id: 'terrata', title: 'Terrata product integration', section: 'Product', theme: 'dark', steps: 4, Component: S17,
-    sources: ['docs/terrata_integration.md', 'reports/13_terrata_integration.md', 'outputs/api/marketsGeo.json'],
-    notes: [
-      'Finally, how this connects to Terrata, which is the location-intelligence product I\'m building. I kept the engine completely independent: no Terrata file was modified. The connection is a versioned API.',
-      'What\'s built and tested: the Python pipeline, a FastAPI service with endpoints for opportunities, markets, GeoJSON, customer insights, and model performance, plus schema tests that check every exported opportunity. The contracts mirror Terrata\'s own types: the data-and-meta envelope, the confidence breakdown, and GeoJSON with longitude first.',
-      'On the right is a real feature from the API output: Switzerland as a point in the "economic" layer. That\'s exactly the shape Terrata\'s map layers already consume.',
-      '(Advance through the walkthrough) The intended experience: a business uploads transactions, sees its markets on the map, opens an opportunity with its evidence, and asks Ask Terrata why. Because explanations are built only from evidence items, the grounded answer can cite them. I\'m labelling these steps as proposed, because the Terrata-side screens don\'t exist yet, so there are no screenshots here.',
-    ],
+    notes: [],
   },
   {
     id: 'conclusions', title: 'Conclusions and future work', section: 'Close', theme: 'dark', steps: 3, Component: S18,
     sources: ['reports/final_report.md', 'reports/12_limitations_ethics.md'],
-    notes: [
-      `To wrap up. Behaviour predicts repeat purchase well, and personalized recommendations clearly beat the bestseller list. Value prediction and segmentation serve different needs. Annual macro data did not help; daily holiday and weather data did, which is the main data-integration lesson.`,
-      'External macro data did not automatically help, and I think that\'s one of the most useful findings. Combining models gives explainable opportunities, but not a ranking that wins on every metric. And all of this sits behind an API that Terrata can use.',
-      'The limitations are real: one retailer, 2009 to 2011, country-level only, and scores that are rankings, not probabilities.',
-      '(Advance) Next steps would be validating on current data, improving calibration, running actual outreach experiments to measure uplift, and adding Terrata\'s local news and events as context.',
-      '(Advance) The one-line takeaway: the project moves a business from knowing what happened to understanding what it should investigate next. Thank you. I\'m happy to take questions or open any slide in the overview.',
-    ],
+    notes: [],
   },
 ]
