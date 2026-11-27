@@ -1,0 +1,121 @@
+{
+  "id": "A",
+  "name": "Traditional baseline",
+  "hypothesis": "Recency, frequency, and monetary value alone rank customers by their next-60-day purchase likelihood and next-90-day spend better than chance.",
+  "featureGroups": [
+    "rfm"
+  ],
+  "runAt": "2026-11-11T00:29:01+00:00",
+  "randomSeed": 571,
+  "features": [
+    "recencyDays",
+    "frequency",
+    "monetary"
+  ],
+  "tasks": {
+    "repeatPurchase": {
+      "target": "purchased (order within 60 days of the cutoff)",
+      "trainCutoffs": [
+        "2010-06-01",
+        "2010-07-01",
+        "2010-08-01",
+        "2010-09-01",
+        "2010-10-01",
+        "2010-11-01",
+        "2010-12-01",
+        "2011-01-01"
+      ],
+      "validationCutoffs": [
+        "2011-04-01",
+        "2011-05-01",
+        "2011-06-01"
+      ],
+      "testCutoffs": [
+        "2011-08-01",
+        "2011-09-01",
+        "2011-10-01"
+      ],
+      "horizonDays": 60
+    },
+    "customerValue": {
+      "target": "futureRevenue (GBP spent within 90 days of the cutoff)",
+      "trainCutoffs": [
+        "2010-06-01",
+        "2010-07-01",
+        "2010-08-01",
+        "2010-09-01",
+        "2010-10-01",
+        "2010-11-01",
+        "2010-12-01"
+      ],
+      "validationCutoffs": [
+        "2011-03-01",
+        "2011-04-01"
+      ],
+      "testCutoffs": [
+        "2011-07-01",
+        "2011-08-01",
+        "2011-09-01"
+      ],
+      "horizonDays": 90
+    }
+  },
+  "results": [
+    {
+      "task": "repeatPurchase",
+      "model": "ridgeLogistic",
+      "features": 3,
+      "rocAuc": 0.7887963378546826,
+      "prAuc": 0.6655040722066754,
+      "mae": null,
+      "deltaPrimary": null,
+      "deltaCiLow": null,
+      "deltaCiHigh": null,
+      "pValue": null,
+      "params": "{'C': 0.01}",
+      "top10RevenueCapture": null
+    },
+    {
+      "task": "repeatPurchase",
+      "model": "gradientBoosting",
+      "features": 3,
+      "rocAuc": 0.7963065197343179,
+      "prAuc": 0.6791297155177515,
+      "mae": null,
+      "deltaPrimary": null,
+      "deltaCiLow": null,
+      "deltaCiHigh": null,
+      "pValue": null,
+      "params": "{'learning_rate': 0.03, 'max_depth': 2}",
+      "top10RevenueCapture": null
+    },
+    {
+      "task": "customerValue",
+      "model": "ridge",
+      "features": 3,
+      "rocAuc": null,
+      "prAuc": null,
+      "mae": 710.2521688132542,
+      "deltaPrimary": null,
+      "deltaCiLow": null,
+      "deltaCiHigh": null,
+      "pValue": null,
+      "params": "{'alpha': 100.0}",
+      "top10RevenueCapture": 0.803762294402898
+    },
+    {
+      "task": "customerValue",
+      "model": "gradientBoosting",
+      "features": 3,
+      "rocAuc": null,
+      "prAuc": null,
+      "mae": 433.562780926013,
+      "deltaPrimary": null,
+      "deltaCiLow": null,
+      "deltaCiHigh": null,
+      "pValue": null,
+      "params": "{'learning_rate': 0.03}",
+      "top10RevenueCapture": 0.8370173471427634
+    }
+  ]
+}

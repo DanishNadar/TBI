@@ -1,0 +1,17 @@
+# Exact versions used for the reported run (Python 3.12, Windows ARM64). pyarrow and statsmodels are intentionally absent: no Windows-ARM64 wheels exist, so frames are stored as pickles and OLS inference is implemented in evaluation/ols.py.
+pandas==3.1.1
+numpy==2.5.4
+scipy==1.16.3
+scikit-learn==1.9.1
+lifelines==0.30.0
+pygam==0.12.0
+matplotlib==3.11.2
+openpyxl==3.1.5
+PyYAML==6.0.3
+requests==2.34.2
+joblib==1.6.0
+pydantic==2.14.3
+fastapi==0.162.4
+uvicorn==0.54.0
+pytest==9.2.0
+httpx==0.28.1

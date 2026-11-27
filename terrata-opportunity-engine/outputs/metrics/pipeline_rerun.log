@@ -1,0 +1,94 @@
+
+=== [customerModels] opportunityEngine.models.repeatPurchase.repeatPurchase
+                 label    rocAuc     prAuc        f1     brier  precisionAt100  precisionAt500                                   params
+6    Gradient boosting  0.809660  0.704253  0.618950  0.163105            0.99           0.966  {'learning_rate': 0.03, 'max_depth': 2}
+5        Random forest  0.803229  0.703133  0.630253  0.163589            0.99           0.972                      {'max_depth': None}
+3  Lasso logistic (L1)  0.798281  0.694992  0.621823  0.168841            0.99           0.956                               {'C': 0.1}
+1  Logistic regression  0.798090  0.694818  0.619993  0.169113            0.99           0.960                         {'C': 1000000.0}
+2  Ridge logistic (L2)  0.798174  0.694812  0.619261  0.169001            0.99           0.958                               {'C': 0.1}
+7            SVM (RBF)  0.786219  0.675887  0.622704  0.166882            0.91           0.890                               {'C': 1.0}
+0    RFM rule baseline  0.783584  0.630233  0.591476  0.169870            0.77           0.784                                       {}
+4        Decision tree  0.756077  0.625812  0.594664  0.179914            0.92           0.926                         {'max_depth': 5}
+
+=== [customerModels] opportunityEngine.models.customerValue.customerValue
+                            label          mae         rmse  valueWeightedMae  top10RevenueCapture  totalBias  spearman                    params
+0       Historical spend baseline   318.365611  1543.790649       8576.727841             0.805515  -0.203949  0.502023                        {}
+5     Gradient boosting (Poisson)   377.975088  1621.674832       5833.007453             0.850037   0.315780  0.560503   {'learning_rate': 0.03}
+4                   Random forest   405.375072  1605.329169       9296.991349             0.847228   0.312000  0.534912  {'min_samples_leaf': 10}
+3   Lasso regression (log target)  1070.804381  9968.652002      32447.127602             0.812791   1.711462  0.557238           {'alpha': 0.01}
+2   Ridge regression (log target)  1142.726462  9741.417880      31160.796433             0.811748   1.869603  0.557042          {'alpha': 100.0}
+1  Linear regression (log target)  1191.596223  9953.284691      31267.623740             0.809838   1.982529  0.556329                        {}
+
+=== [customerModels] opportunityEngine.models.customerValue.survival
+{'event': 'second order on a later day', 'origin': 'first observed order day', 'customers': 4150, 'events': 2665, 'censored': 1485, 'kaplanMeier': {'valueTercile': {'testStatistic': 108.25999241394287, 'pValue': 3.101996774329011e-24, 'degreesOfFreedom': 2}, 'isUk': {'testStatistic': 0.0556551810276547, 'pValue': 0.8134997898616472, 'degreesOfFreedom': 1}, 'acquiredInAutumn': {'testStatistic': 3.631505947507331, 'pValue': 0.05669549330716196, 'degreesOfFreedom': 1}, 'overallMedianDays': 140.0, 'secondOrderWithin90Days': 0.4046090085687821, 'secondOrderWithin180Days': 0.5557369991374714, 'valueTercilePairwise': {'High first order vs Low first order': 1.6306001962442092e-24, 'High first order vs Mid first order': 0.0015187553660869887, 'Low first order vs Mid first order': 8.033281201550704e-13}}, 'firstOrderAfter': '2010-03-01', 'studyEnd': '2011-12-09'}
+                 covariate      coef  hazardRatio     hrLow    hrHigh        pValue   phTestP
+0       logFirstOrderValue  0.179918     1.197120  1.133370  1.264455  1.163707e-10  0.431786
+1       logFirstOrderItems  0.086619     1.090481  1.032631  1.151572  1.842454e-03  0.886506
+2                     isUk  0.049457     1.050700  1.003281  1.100361  3.581918e-02  0.170997
+3         acquiredInAutumn -0.125109     0.882401  0.839249  0.927771  1.005039e-06  0.000023
+4  firstOrderSeasonalShare -0.021947     0.978292  0.927690  1.031655  4.179939e-01  0.680033
+5   firstOrderAvgUnitPrice  0.018508     1.018681  0.973325  1.066150  4.257590e-01  0.080075
+
+Pipeline finished: 3 steps in 212s
+
+=== [opportunities] opportunityEngine.models.opportunityRanking.opportunityEngine
+                        strategy  revenueCaptureAt100  purchaseRateAt100  revenueCaptureAt250  purchaseRateAt250  revenueCaptureAt500  purchaseRateAt500  revenueCaptureAt1000  purchaseRateAt1000  revenueNdcg
+0  Opportunity engine (combined)             0.363756               1.00             0.475104              0.908             0.584158              0.848              0.718079               0.731     0.764747
+1    RFM score (R+F+M quintiles)             0.375043               0.94             0.467273              0.880             0.558997              0.804              0.698442               0.712     0.919700
+2               Historical spend             0.364192               0.84             0.473703              0.768             0.588080              0.760              0.704405               0.666     0.918595
+3    Recency (most recent first)             0.082005               0.66             0.216175              0.656             0.389883              0.646              0.616530               0.618     0.500789
+4      Purchase probability only             0.335134               0.98             0.441498              0.912             0.563417              0.866              0.694039               0.741     0.626582
+5           Predicted spend only             0.382314               0.93             0.487022              0.864             0.587972              0.788              0.715444               0.704     0.898302
+{'k': 500, 'difference': 0.025161301991945884, 'ciLow': 0.013838568367859076, 'ciHigh': 0.04201548317786178, 'pValue': 0.0} {'highValueCustomers': 1044, 'flagged': 122, 'flaggedNoOrderRate60d': 0.8278688524590164, 'highValueNoOrderRate60d': 0.34099616858237547, 'rfmAtRiskCustomers': 485, 'rfmAtRiskNoOrderRate60d': 0.7752577319587629, 'flaggedHistoricalSpend': 845150.0299999999}
+type                    confidence
+cross_sell              LOW             6
+                        MEDIUM         94
+customer_growth         HIGH          300
+customer_retention      HIGH           43
+                        LOW            13
+                        MEDIUM         94
+market_category         EMERGING        2
+                        HIGH           22
+                        LOW            15
+                        MEDIUM         21
+market_growth           LOW             5
+                        MEDIUM         16
+market_investigate      LOW             3
+product_bundle          LOW             7
+                        MEDIUM         23
+segment_product_demand  HIGH            4
+                        MEDIUM          6
+dtype: int64
+
+=== [experiments] opportunityEngine.evaluation.experiments
+   experiment            task             model  features    rocAuc     prAuc          mae  deltaPrimary  deltaCiLow  deltaCiHigh    pValue                                   params  top10RevenueCapture
+0           A  repeatPurchase     ridgeLogistic         3  0.788796  0.665504          NaN           NaN         NaN          NaN       NaN                              {'C': 0.01}                  NaN
+1           A  repeatPurchase  gradientBoosting         3  0.796307  0.679130          NaN           NaN         NaN          NaN       NaN  {'learning_rate': 0.03, 'max_depth': 2}                  NaN
+2           A   customerValue             ridge         3       NaN       NaN   710.252169           NaN         NaN          NaN       NaN                         {'alpha': 100.0}             0.803762
+3           A   customerValue  gradientBoosting         3       NaN       NaN   433.562781           NaN         NaN          NaN       NaN                  {'learning_rate': 0.03}             0.837017
+4           B  repeatPurchase     ridgeLogistic        30  0.798174  0.694812          NaN      0.029308    0.023695     0.035768  0.000000                               {'C': 0.1}                  NaN
+5           B  repeatPurchase  gradientBoosting        30  0.809660  0.704253          NaN      0.025123    0.020709     0.029904  0.000000  {'learning_rate': 0.03, 'max_depth': 2}                  NaN
+6           B   customerValue             ridge        30       NaN       NaN  1142.726462    432.474293  280.099629   551.248637  0.000000                         {'alpha': 100.0}             0.811748
+7           B   customerValue  gradientBoosting        30       NaN       NaN   377.975088    -55.587693  -95.906716    -8.639587  0.013333                  {'learning_rate': 0.03}             0.850037
+8           C  repeatPurchase     ridgeLogistic        36  0.797290  0.693882          NaN     -0.000930   -0.001490    -0.000371  0.000000                               {'C': 0.1}                  NaN
+9           C  repeatPurchase  gradientBoosting        36  0.806989  0.703149          NaN     -0.001104   -0.004033     0.001428  0.526667  {'learning_rate': 0.03, 'max_depth': 3}                  NaN
+10          C   customerValue             ridge        36       NaN       NaN  1850.602202    707.875740  591.166666   826.413991  0.000000                          {'alpha': 0.01}             0.814002
+11          C   customerValue  gradientBoosting        36       NaN       NaN   416.951083     38.975995   30.732633    46.861379  0.000000                  {'learning_rate': 0.03}             0.845681
+12          D  repeatPurchase     ridgeLogistic        40  0.796908  0.693148          NaN     -0.000734   -0.002229     0.000445  0.320000                               {'C': 0.1}                  NaN
+13          D  repeatPurchase  gradientBoosting        40  0.806819  0.702605          NaN     -0.000544   -0.001242     0.000192  0.140000  {'learning_rate': 0.03, 'max_depth': 3}                  NaN
+14          D   customerValue             ridge        40       NaN       NaN  1734.308254   -116.293948 -136.150241   -96.989295  0.000000                         {'alpha': 100.0}             0.814948
+15          D   customerValue  gradientBoosting        40       NaN       NaN   410.378035     -6.573048  -10.626823    -3.174672  0.000000                  {'learning_rate': 0.03}             0.846712
+
+=== [export] opportunityEngine.export.apiExport
+{'meta': 7, 'overview': 4, 'opportunities': 674, 'markets': 40, 'marketDetails': 40, 'customerInsights': 5843, 'products': 561, 'performance': 9, 'research': 4, 'segments': 4, 'marketsGeo': 2}
+
+=== [export] opportunityEngine.export.rExport
+Wrote 6 R input files to C:\Users\Danis\Documents\Development\Terrata_Business_Analysis\terrata-opportunity-engine\data\features\r
+
+=== [reports] opportunityEngine.reporting.componentReports
+Wrote 13 component reports; HS mapping table has 11 rows
+
+=== [reports] opportunityEngine.reporting.finalReport
+Wrote reports/final_report.md, presentation/presentation_outline.md, and README key results
+
+Pipeline finished: 6 steps in 56s

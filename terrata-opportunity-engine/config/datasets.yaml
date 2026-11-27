@@ -1,0 +1,47 @@
+# Dataset definitions. Paths are relative to the repository root.
+
+onlineRetail:
+  name: Online Retail II
+  version: "UCI #502, workbook online_retail_II.xlsx (downloaded archive dated 2023-05-22)"
+  source: https://archive.ics.uci.edu/dataset/502/online_retail+ii
+  license: CC BY 4.0
+  archivePath: C:/Users/Danis/Downloads/451_Data/online+retail+ii.zip
+  workbookPath: data/raw/online_retail_II.xlsx
+  sheets: ["Year 2009-2010", "Year 2010-2011"]
+
+worldBank:
+  name: World Bank World Development Indicators
+  apiBase: https://api.worldbank.org/v2
+  license: CC BY 4.0
+  # Years fetched; features for calendar year t use t-1 values (publication lag)
+  years: [2008, 2009, 2010, 2011]
+  publicationLagYears: 1
+  indicators:
+    NY.GDP.PCAP.CD: gdpPerCapitaUsd
+    NY.GDP.PCAP.PP.CD: gdpPerCapitaPppUsd
+    SP.POP.TOTL: population
+    NE.CON.PRVT.PC.KD: householdConsumptionPerCapitaUsd
+    IT.NET.USER.ZS: internetUsersPct
+    NY.GDP.MKTP.KD.ZG: gdpGrowthPct
+  rawPath: data/external/worldBankIndicators.json
+
+comtrade:
+  name: UN Comtrade (public preview API)
+  apiBase: https://comtradeapi.un.org/public/v1/preview/C/A/HS
+  referenceUrl: https://comtradeapi.un.org/files/v1/app/reference/Reporters.json
+  license: UN Comtrade terms of use (free public preview; attribution required)
+  years: [2008, 2009, 2010, 2011]
+  publicationLagYears: 1
+  flowCode: M
+  # 826 = United Kingdom, 0 = World
+  partnerCodes: [826, 0]
+  # HS chapters that plausibly contain the retailer's gift and homeware lines (see productCategories.py)
+  hsChapters: ["TOTAL", "39", "42", "48", "63", "69", "70", "71", "83", "94", "95"]
+  requestPauseSeconds: 1.2
+  rawPath: data/external/comtradeImports.json
+  reportersPath: data/external/comtradeReporters.json
+
+geography:
+  countriesGeoJsonUrl: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson
+  countriesGeoJsonPath: data/external/ne_110m_admin_0_countries.geojson
+  homeCountryIso3: GBR

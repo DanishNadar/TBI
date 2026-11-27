@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-11-11T00:24:41.520246+00:00",
+  "finishedAt": "2026-11-11T00:28:12.962778+00:00",
+  "steps": [
+    {
+      "stage": "customerModels",
+      "module": "opportunityEngine.models.repeatPurchase.repeatPurchase",
+      "seconds": 176.8
+    },
+    {
+      "stage": "customerModels",
+      "module": "opportunityEngine.models.customerValue.customerValue",
+      "seconds": 32.0
+    },
+    {
+      "stage": "customerModels",
+      "module": "opportunityEngine.models.customerValue.survival",
+      "seconds": 2.7
+    }
+  ]
+}

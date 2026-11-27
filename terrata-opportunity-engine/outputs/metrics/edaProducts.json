@@ -1,0 +1,99 @@
+{
+  "products": 4716,
+  "productsFor80PctRevenue": 1043,
+  "shareOfProductsFor80PctRevenue": 0.22116200169635283,
+  "topProduct": "REGENCY CAKESTAND 3 TIER",
+  "medianBasketItems": 15.0,
+  "meanBasketItems": 25.137995978722863,
+  "categoryShare": {
+    "jewellery": 0.0089,
+    "garden_outdoor": 0.0122,
+    "toys_games": 0.0453,
+    "seasonal": 0.0487,
+    "textiles": 0.0591,
+    "stationery_party": 0.0766,
+    "lighting_candles": 0.0841,
+    "bags": 0.0984,
+    "other": 0.1014,
+    "home_decor": 0.2298,
+    "kitchen_dining": 0.2356
+  },
+  "topLiftPairs": [
+    {
+      "first": "LUNCH BAG SUKI DESIGN",
+      "second": "LUNCH BAG SPACEBOY DESIGN",
+      "lift": 7.793556986585117
+    },
+    {
+      "first": "LUNCH BAG SUKI DESIGN",
+      "second": "LUNCH BAG BLACK SKULL.",
+      "lift": 7.057779219240198
+    },
+    {
+      "first": "LUNCH BAG BLACK SKULL.",
+      "second": "LUNCH BAG SPACEBOY DESIGN",
+      "lift": 7.01834342929703
+    },
+    {
+      "first": "JUMBO STORAGE BAG SUKI",
+      "second": "JUMBO SHOPPER VINTAGE RED PAISLEY",
+      "lift": 6.921577961019489
+    },
+    {
+      "first": "JUMBO STORAGE BAG SUKI",
+      "second": "JUMBO BAG PINK POLKADOT",
+      "lift": 6.780364241471757
+    },
+    {
+      "first": "JUMBO BAG PINK POLKADOT",
+      "second": "JUMBO SHOPPER VINTAGE RED PAISLEY",
+      "lift": 6.741297906147815
+    },
+    {
+      "first": "LUNCH BAG RED RETROSPOT",
+      "second": "LUNCH BAG BLACK SKULL.",
+      "lift": 6.592038820674952
+    },
+    {
+      "first": "LUNCH BAG RED RETROSPOT",
+      "second": "LUNCH BAG SUKI DESIGN",
+      "lift": 6.319616121734369
+    },
+    {
+      "first": "JUMBO BAG RED RETROSPOT",
+      "second": "JUMBO BAG PINK POLKADOT",
+      "lift": 6.239704819103535
+    },
+    {
+      "first": "LUNCH BAG RED RETROSPOT",
+      "second": "LUNCH BAG SPACEBOY DESIGN",
+      "lift": 6.016810144439637
+    }
+  ],
+  "categoryPeakMonth": {
+    "seasonal": 11,
+    "textiles": 11,
+    "garden_outdoor": 5,
+    "toys_games": 11,
+    "lighting_candles": 11,
+    "home_decor": 11,
+    "jewellery": 12,
+    "other": 11,
+    "stationery_party": 11,
+    "kitchen_dining": 11,
+    "bags": 11
+  },
+  "categoryPeakIndex": {
+    "seasonal": 435.3,
+    "textiles": 296.4,
+    "garden_outdoor": 225.2,
+    "toys_games": 211.4,
+    "lighting_candles": 197.5,
+    "home_decor": 168.3,
+    "jewellery": 161.3,
+    "other": 159.6,
+    "stationery_party": 153.9,
+    "kitchen_dining": 146.8,
+    "bags": 143.0
+  }
+}

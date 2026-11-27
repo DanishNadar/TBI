@@ -1,0 +1,67 @@
+{
+  "rows": 1067371,
+  "rowsBySheet": {
+    "Year 2010-2011": 541910,
+    "Year 2009-2010": 525461
+  },
+  "columns": {
+    "invoice": "str",
+    "stockCode": "str",
+    "description": "str",
+    "quantity": "int64",
+    "invoiceDate": "datetime64[us]",
+    "price": "float64",
+    "customerId": "float64",
+    "country": "str"
+  },
+  "missing": {
+    "invoice": 0,
+    "stockCode": 0,
+    "description": 4382,
+    "quantity": 0,
+    "invoiceDate": 0,
+    "price": 0,
+    "customerId": 243007,
+    "country": 0
+  },
+  "missingPct": {
+    "invoice": 0.0,
+    "stockCode": 0.0,
+    "description": 0.411,
+    "quantity": 0.0,
+    "invoiceDate": 0.0,
+    "price": 0.0,
+    "customerId": 22.767,
+    "country": 0.0
+  },
+  "invoices": 53628,
+  "cancellationInvoices": 8292,
+  "cancellationLines": 19494,
+  "adjustmentLines": 6,
+  "customers": 5942,
+  "stockCodes": 5305,
+  "nonStandardStockCodeLines": 6093,
+  "descriptions": 5698,
+  "countries": 43,
+  "dateMin": "2009-12-01T07:45:00",
+  "dateMax": "2011-12-09T12:50:00",
+  "exactDuplicateRows": 34335,
+  "nonPositivePriceLines": 6207,
+  "negativeQuantityLines": 22950,
+  "quantityQuantiles": {
+    "0.001": -112.62999999999988,
+    "0.01": -3.0,
+    "0.5": 3.0,
+    "0.99": 100.0,
+    "0.999": 500.0
+  },
+  "quantityOutlierLinesIqr3": 41406,
+  "quantityIqr3UpperFence": 37.0,
+  "lineRevenue": {
+    "grossPositive": 20972968.138,
+    "negative": -1685717.57,
+    "median": 9.899999999999999,
+    "p99": 180.0,
+    "max": 168469.6
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "asOf": "2011-12-10",
+  "customers": 5843,
+  "chosenK": 4,
+  "chosenGmmByBic": 7,
+  "pcaExplainedVariance": [
+    0.2619,
+    0.1211,
+    0.0998,
+    0.0825,
+    0.0735,
+    0.0666,
+    0.0649,
+    0.0579,
+    0.0529,
+    0.0436,
+    0.0249,
+    0.0237,
+    0.0217,
+    0.0037,
+    0.0009,
+    0.0001
+  ],
+  "comparison": [
+    {
+      "method": "K-Means (k=4)",
+      "silhouette": 0.15258628613881534,
+      "daviesBouldin": 2.0711674158366074,
+      "calinskiHarabasz": 845.414800154003,
+      "ariWithRfm": 0.29666592781107576,
+      "ariKMeansVsGmm": 0.3700168487607881
+    },
+    {
+      "method": "GMM full covariance (k=4)",
+      "silhouette": 0.11913207657506956,
+      "daviesBouldin": 3.070463720259307,
+      "calinskiHarabasz": 541.2831932162,
+      "ariWithRfm": 0.28909688617730384,
+      "ariKMeansVsGmm": 0.3700168487607881
+    }
+  ],
+  "profiles": [
+    {
+      "cluster": 0,
+      "name": "High-value active frequent buyers (high order-timing variability)",
+      "customers": 2403,
+      "customerShare": 0.41126133835358547,
+      "revenueShare": 0.8742966231038646,
+      "medianSpend": 2594.62,
+      "medianOrders": 8.0,
+      "medianRecencyDays": 32.446527777777774,
+      "medianOrderValue": 320.1173333333333,
+      "medianItemsPerOrder": 19.0,
+      "medianReturnRate": 0.003125204660691245,
+      "topCategories": "home decor 23%, kitchen dining 22%, lighting candles 9%",
+      "topCountries": "United Kingdom 92%, Germany 2%, France 2%",
+      "interpretation": "Core accounts that drive most revenue and are buying now.",
+      "strategy": "Protect: account management, early access to seasonal ranges, and cross-sell from co-purchase rules."
+    },
+    {
+      "cluster": 1,
+      "name": "Mid-value lapsed occasional buyers (low order-timing variability)",
+      "customers": 1771,
+      "customerShare": 0.3030977237720349,
+      "revenueShare": 0.07897147161631593,
+      "medianSpend": 542.89,
+      "medianOrders": 2.0,
+      "medianRecencyDays": 373.2673611111111,
+      "medianOrderValue": 304.25,
+      "medianItemsPerOrder": 21.333333333333332,
+      "medianReturnRate": 0.0,
+      "topCategories": "kitchen dining 22%, home decor 22%, stationery party 10%",
+      "topCountries": "United Kingdom 90%, Germany 2%, France 1%",
+      "interpretation": "Moderate customers with average activity.",
+      "strategy": "Nurture: seasonal reminders and category-based recommendations."
+    },
+    {
+      "cluster": 3,
+      "name": "Low-value active one-off buyers (low tenure)",
+      "customers": 625,
+      "customerShare": 0.10696559986308403,
+      "revenueShare": 0.025962871987136992,
+      "medianSpend": 420.5,
+      "medianOrders": 1.0,
+      "medianRecencyDays": 26.480555555555554,
+      "medianOrderValue": 283.68,
+      "medianItemsPerOrder": 18.5,
+      "medianReturnRate": 0.0,
+      "topCategories": "home decor 21%, kitchen dining 20%, seasonal 12%",
+      "topCountries": "United Kingdom 89%, Germany 3%, France 3%",
+      "interpretation": "Mostly single-order customers; many are first-time or occasional buyers.",
+      "strategy": "Convert: a second-order incentive within 30-60 days and bestseller recommendations."
+    },
+    {
+      "cluster": 2,
+      "name": "Low-value lapsed one-off buyers (low product range)",
+      "customers": 1044,
+      "customerShare": 0.17867533801129556,
+      "revenueShare": 0.020769033292682353,
+      "medianSpend": 194.75,
+      "medianOrders": 1.0,
+      "medianRecencyDays": 364.9045138888889,
+      "medianOrderValue": 130.45999999999998,
+      "medianItemsPerOrder": 6.0,
+      "medianReturnRate": 0.0,
+      "topCategories": "kitchen dining 25%, home decor 20%, lighting candles 13%",
+      "topCountries": "United Kingdom 94%, France 1%, Germany 1%",
+      "interpretation": "Mostly single-order customers; many are first-time or occasional buyers.",
+      "strategy": "Convert: a second-order incentive within 30-60 days and bestseller recommendations."
+    }
+  ],
+  "rfmSegmentCounts": {
+    "Hibernating": 1819,
+    "Champions": 1278,
+    "Loyal": 706,
+    "Potential loyalists": 705,
+    "Needs attention": 649,
+    "At risk (high value)": 518,
+    "New": 168
+  }
+}

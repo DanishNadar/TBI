@@ -1,0 +1,162 @@
+{
+  "id": "D",
+  "name": "Trade enrichment",
+  "hypothesis": "Adding lagged UN Comtrade imports from the UK in mapped HS chapters improves customer predictions over Experiment C.",
+  "featureGroups": [
+    "rfm",
+    "behavioral",
+    "geographic",
+    "trade"
+  ],
+  "compareWith": "C",
+  "runAt": "2026-11-11T00:29:01+00:00",
+  "randomSeed": 571,
+  "features": [
+    "recencyDays",
+    "frequency",
+    "monetary",
+    "tenureDays",
+    "avgOrderValue",
+    "avgDistinctProducts",
+    "avgUnitsPerOrder",
+    "avgUnitPrice",
+    "meanIntervalDays",
+    "intervalCv",
+    "recencyToIntervalRatio",
+    "productDiversity",
+    "ordersLast30",
+    "ordersLast90",
+    "revenueLast90",
+    "revenuePrev90",
+    "revenueTrend",
+    "returnRate",
+    "returnOrders",
+    "isUk",
+    "cutoffMonthSin",
+    "cutoffMonthCos",
+    "share_home_decor",
+    "share_kitchen_dining",
+    "share_bags",
+    "share_lighting_candles",
+    "share_stationery_party",
+    "share_seasonal",
+    "share_textiles",
+    "share_toys_games",
+    "logGdpPerCapita",
+    "logPopulation",
+    "internetUsersPct",
+    "logHouseholdConsumptionPc",
+    "gdpGrowthPct",
+    "logDistanceKm",
+    "logUkImportsMappedPc",
+    "ukShareMappedImports",
+    "logUkImportsTotalPc",
+    "tradeMissing"
+  ],
+  "tasks": {
+    "repeatPurchase": {
+      "target": "purchased (order within 60 days of the cutoff)",
+      "trainCutoffs": [
+        "2010-06-01",
+        "2010-07-01",
+        "2010-08-01",
+        "2010-09-01",
+        "2010-10-01",
+        "2010-11-01",
+        "2010-12-01",
+        "2011-01-01"
+      ],
+      "validationCutoffs": [
+        "2011-04-01",
+        "2011-05-01",
+        "2011-06-01"
+      ],
+      "testCutoffs": [
+        "2011-08-01",
+        "2011-09-01",
+        "2011-10-01"
+      ],
+      "horizonDays": 60
+    },
+    "customerValue": {
+      "target": "futureRevenue (GBP spent within 90 days of the cutoff)",
+      "trainCutoffs": [
+        "2010-06-01",
+        "2010-07-01",
+        "2010-08-01",
+        "2010-09-01",
+        "2010-10-01",
+        "2010-11-01",
+        "2010-12-01"
+      ],
+      "validationCutoffs": [
+        "2011-03-01",
+        "2011-04-01"
+      ],
+      "testCutoffs": [
+        "2011-07-01",
+        "2011-08-01",
+        "2011-09-01"
+      ],
+      "horizonDays": 90
+    }
+  },
+  "results": [
+    {
+      "task": "repeatPurchase",
+      "model": "ridgeLogistic",
+      "features": 40,
+      "rocAuc": 0.796908178349728,
+      "prAuc": 0.6931480385597661,
+      "mae": null,
+      "deltaPrimary": -0.0007341147193187236,
+      "deltaCiLow": -0.002228567550108887,
+      "deltaCiHigh": 0.00044454230990732184,
+      "pValue": 0.32,
+      "params": "{'C': 0.1}",
+      "top10RevenueCapture": null
+    },
+    {
+      "task": "repeatPurchase",
+      "model": "gradientBoosting",
+      "features": 40,
+      "rocAuc": 0.8068191602248578,
+      "prAuc": 0.702604664306222,
+      "mae": null,
+      "deltaPrimary": -0.0005444243372019208,
+      "deltaCiLow": -0.0012417522922247958,
+      "deltaCiHigh": 0.00019240156151999175,
+      "pValue": 0.14,
+      "params": "{'learning_rate': 0.03, 'max_depth': 3}",
+      "top10RevenueCapture": null
+    },
+    {
+      "task": "customerValue",
+      "model": "ridge",
+      "features": 40,
+      "rocAuc": null,
+      "prAuc": null,
+      "mae": 1734.3082540779005,
+      "deltaPrimary": -116.29394781892097,
+      "deltaCiLow": -136.15024122087436,
+      "deltaCiHigh": -96.98929500014997,
+      "pValue": 0.0,
+      "params": "{'alpha': 100.0}",
+      "top10RevenueCapture": 0.8149476189532523
+    },
+    {
+      "task": "customerValue",
+      "model": "gradientBoosting",
+      "features": 40,
+      "rocAuc": null,
+      "prAuc": null,
+      "mae": 410.3780349482866,
+      "deltaPrimary": -6.573048075597455,
+      "deltaCiLow": -10.626822791889598,
+      "deltaCiHigh": -3.174671622081458,
+      "pValue": 0.0,
+      "params": "{'learning_rate': 0.03}",
+      "top10RevenueCapture": 0.8467123033681028
+    }
+  ]
+}

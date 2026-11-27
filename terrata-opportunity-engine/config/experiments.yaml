@@ -1,0 +1,38 @@
+# Research experiments. Each compares feature sets on the SAME task, splits, and model families, so differences are attributable to the added information only.
+
+experiments:
+  A:
+    name: Traditional baseline
+    hypothesis: Recency, frequency, and monetary value alone rank customers by their next-60-day purchase likelihood and next-90-day spend better than chance.
+    featureGroups: [rfm]
+  B:
+    name: Behavioural intelligence
+    hypothesis: Adding order rhythm, basket, product-mix, return, and seasonal features improves both customer predictions over RFM (Experiment A).
+    featureGroups: [rfm, behavioral]
+    compareWith: A
+  C:
+    name: Geographic context
+    hypothesis: Adding lagged country-level economic indicators (World Bank) and distance from the UK improves customer predictions over behavioural features (Experiment B).
+    featureGroups: [rfm, behavioral, geographic]
+    compareWith: B
+  D:
+    name: Trade enrichment
+    hypothesis: Adding lagged UN Comtrade imports from the UK in mapped HS chapters improves customer predictions over Experiment C.
+    featureGroups: [rfm, behavioral, geographic, trade]
+    compareWith: C
+  E:
+    name: Combined opportunity intelligence
+    hypothesis: Ranking customers by the combined opportunity score captures more next-90-day revenue among the top-K contacted customers than RFM, historical-spend, or recency rankings.
+    source: opportunityEngine backtest at 2011-09-01
+
+tasks:
+  repeatPurchase:
+    target: purchased (order within 60 days of the cutoff)
+    metricPrimary: prAuc
+    models: [ridgeLogistic, gradientBoosting]
+  customerValue:
+    target: futureRevenue (GBP spent within 90 days of the cutoff)
+    metricPrimary: mae
+    models: [ridge, gradientBoosting]
+
+bootstrapDraws: 300

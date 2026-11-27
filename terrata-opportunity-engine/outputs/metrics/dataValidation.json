@@ -1,0 +1,107 @@
+[
+  {
+    "dataset": "salesLines",
+    "check": "no_cancellations_in_sales",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "positive_quantity",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "positive_price",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "revenue_matches_quantity_times_price",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "no_non_product_codes",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "no_missing_description",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "each_source_row_once",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "near_zero_repeated_lines",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "dates_within_study_period",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "one_date_per_invoice",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "one_country_per_invoice",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "iso3_present_for_named_countries",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "one_description_per_stock_code",
+    "passed": true
+  },
+  {
+    "dataset": "salesLines",
+    "check": "categories_assigned",
+    "passed": true
+  },
+  {
+    "dataset": "customerOrders",
+    "check": "unique_invoice",
+    "passed": true
+  },
+  {
+    "dataset": "customerOrders",
+    "check": "all_orders_have_customer",
+    "passed": true
+  },
+  {
+    "dataset": "customerOrders",
+    "check": "order_revenue_reconciles_with_lines",
+    "passed": true
+  },
+  {
+    "dataset": "customerOrders",
+    "check": "positive_order_revenue",
+    "passed": true
+  },
+  {
+    "dataset": "returnLines",
+    "check": "only_cancellations",
+    "passed": true
+  },
+  {
+    "dataset": "returnLines",
+    "check": "negative_quantity",
+    "passed": true
+  },
+  {
+    "dataset": "returnLines",
+    "check": "positive_return_value",
+    "passed": true
+  }
+]

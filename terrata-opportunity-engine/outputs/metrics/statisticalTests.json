@@ -1,0 +1,92 @@
+{
+  "tests": [
+    {
+      "id": "H1",
+      "question": "Do export and UK order values differ?",
+      "test": "Mann-Whitney U (two-sided)",
+      "unit": "order",
+      "n": "3178 export / 33171 UK",
+      "statistic": 66958364.5,
+      "pValue": 2.635373826748617e-140,
+      "effect": "rank-biserial r = 0.270; medians \u00a3419 vs \u00a3297",
+      "pHolm": 1.3176869133743085e-139,
+      "pBH": 7.906121480245851e-140,
+      "rejectAt05Holm": true
+    },
+    {
+      "id": "H2",
+      "question": "Does order value differ by weekday?",
+      "test": "Kruskal-Wallis",
+      "unit": "order",
+      "n": "36339",
+      "statistic": 47.785309144286366,
+      "pValue": 3.9290000136183624e-09,
+      "effect": "epsilon^2 = 0.0012",
+      "pHolm": 1.571600005447345e-08,
+      "pBH": 7.858000027236725e-09,
+      "rejectAt05Holm": true
+    },
+    {
+      "id": "H3",
+      "question": "Does the repeat-customer rate differ by region?",
+      "test": "Chi-square test of independence",
+      "unit": "customer",
+      "n": "5843",
+      "statistic": 10.21881317609565,
+      "pValue": 0.006039665870327314,
+      "effect": "Cramer's V = 0.042; repeat rates {'Outside Europe': 0.547, 'Rest of Europe': 0.733, 'UK': 0.725}",
+      "pHolm": 0.018118997610981943,
+      "pBH": 0.009059498805490972,
+      "rejectAt05Holm": true
+    },
+    {
+      "id": "H4",
+      "question": "Is country GDP per capita associated with median order value?",
+      "test": "Spearman rank correlation",
+      "unit": "country",
+      "n": "25",
+      "statistic": 0.3538461538461538,
+      "pValue": 0.08268751738668596,
+      "effect": "rho = 0.354",
+      "pHolm": 0.16537503477337193,
+      "pBH": 0.09922502086402316,
+      "rejectAt05Holm": false
+    },
+    {
+      "id": "H5",
+      "question": "Did order value change from 2010 to 2011 (Jan-Nov)?",
+      "test": "Welch t-test on log order value",
+      "unit": "order",
+      "n": "16583 / 16136",
+      "statistic": 0.5710347424461909,
+      "pValue": 0.5679800149890191,
+      "effect": "Cohen's d = 0.006; geometric means \u00a3265 vs \u00a3267",
+      "pHolm": 0.5679800149890191,
+      "pBH": 0.5679800149890191,
+      "rejectAt05Holm": false
+    },
+    {
+      "id": "H6",
+      "question": "Does the category mix differ between UK and export buyers?",
+      "test": "Chi-square test of independence",
+      "unit": "sales line",
+      "n": "998061",
+      "statistic": 5441.4085484637435,
+      "pValue": 0.0,
+      "effect": "Cramer's V = 0.074",
+      "pHolm": 0.0,
+      "pBH": 0.0,
+      "rejectAt05Holm": true
+    }
+  ],
+  "medianOrderValueCi": {
+    "export": [
+      402.92924999999997,
+      440.32587500000005
+    ],
+    "uk": [
+      293.5195,
+      299.52
+    ]
+  }
+}

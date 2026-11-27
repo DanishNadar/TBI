@@ -1,0 +1,805 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.0,
+          53.0
+        ]
+      },
+      "properties": {
+        "countryCode": "GBR",
+        "countryName": "United Kingdom",
+        "revenue": 16319324.46,
+        "customers": 5329,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.0,
+          53.2
+        ]
+      },
+      "properties": {
+        "countryCode": "IRL",
+        "countryName": "Ireland",
+        "revenue": 609479.75,
+        "customers": 3,
+        "marketScore": 56.09,
+        "forecastNextQuarter": 43202.48,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6,
+          52.2
+        ]
+      },
+      "properties": {
+        "countryCode": "NLD",
+        "countryName": "Netherlands",
+        "revenue": 548198.09,
+        "customers": 22,
+        "marketScore": 67.83,
+        "forecastNextQuarter": 64728.31,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4,
+          51.1
+        ]
+      },
+      "properties": {
+        "countryCode": "DEU",
+        "countryName": "Germany",
+        "revenue": 380819.6,
+        "customers": 107,
+        "marketScore": 81.96,
+        "forecastNextQuarter": 52675.03,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.4,
+          46.6
+        ]
+      },
+      "properties": {
+        "countryCode": "FRA",
+        "countryName": "France",
+        "revenue": 309048.19,
+        "customers": 93,
+        "marketScore": 73.7,
+        "forecastNextQuarter": 46507.85,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.0,
+          -25.0
+        ]
+      },
+      "properties": {
+        "countryCode": "AUS",
+        "countryName": "Australia",
+        "revenue": 167368.8,
+        "customers": 15,
+        "marketScore": 67.61,
+        "forecastNextQuarter": 37137.41,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.2,
+          46.8
+        ]
+      },
+      "properties": {
+        "countryCode": "CHE",
+        "countryName": "Switzerland",
+        "revenue": 93564.99,
+        "customers": 22,
+        "marketScore": 82.17,
+        "forecastNextQuarter": 16500.47,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.0,
+          62.0
+        ]
+      },
+      "properties": {
+        "countryCode": "SWE",
+        "countryName": "Sweden",
+        "revenue": 86023.74,
+        "customers": 19,
+        "marketScore": 45.22,
+        "forecastNextQuarter": 9135.41,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.7,
+          40.3
+        ]
+      },
+      "properties": {
+        "countryCode": "ESP",
+        "countryName": "Spain",
+        "revenue": 85197.08,
+        "customers": 38,
+        "marketScore": 51.3,
+        "forecastNextQuarter": 13266.42,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.5,
+          56.0
+        ]
+      },
+      "properties": {
+        "countryCode": "DNK",
+        "countryName": "Denmark",
+        "revenue": 63597.79,
+        "customers": 12,
+        "marketScore": 59.67,
+        "forecastNextQuarter": 5908.85,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.6,
+          50.6
+        ]
+      },
+      "properties": {
+        "countryCode": "BEL",
+        "countryName": "Belgium",
+        "revenue": 56888.02,
+        "customers": 29,
+        "marketScore": 74.35,
+        "forecastNextQuarter": 11830.02,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.2,
+          39.6
+        ]
+      },
+      "properties": {
+        "countryCode": "PRT",
+        "countryName": "Portugal",
+        "revenue": 46978.92,
+        "customers": 22,
+        "marketScore": 58.91,
+        "forecastNextQuarter": 8265.15,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.3,
+          49.3
+        ]
+      },
+      "properties": {
+        "countryCode": "CHI",
+        "countryName": "Channel Islands",
+        "revenue": 43020.48,
+        "customers": 13,
+        "marketScore": 62.61,
+        "forecastNextQuarter": 5448.88,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.0,
+          36.5
+        ]
+      },
+      "properties": {
+        "countryCode": "JPN",
+        "countryName": "Japan",
+        "revenue": 42118.05,
+        "customers": 10,
+        "marketScore": 37.61,
+        "forecastNextQuarter": 4947.83,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.0,
+          61.0
+        ]
+      },
+      "properties": {
+        "countryCode": "NOR",
+        "countryName": "Norway",
+        "revenue": 38440.03,
+        "customers": 12,
+        "marketScore": 53.8,
+        "forecastNextQuarter": 10829.43,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.5,
+          42.8
+        ]
+      },
+      "properties": {
+        "countryCode": "ITA",
+        "countryName": "Italy",
+        "revenue": 28692.5,
+        "customers": 17,
+        "marketScore": 41.96,
+        "forecastNextQuarter": 3966.38,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0,
+          63.0
+        ]
+      },
+      "properties": {
+        "countryCode": "FIN",
+        "countryName": "Finland",
+        "revenue": 25142.75,
+        "customers": 13,
+        "marketScore": 59.35,
+        "forecastNextQuarter": 4931.86,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.2,
+          35.0
+        ]
+      },
+      "properties": {
+        "countryCode": "CYP",
+        "countryName": "Cyprus",
+        "revenue": 24156.01,
+        "customers": 11,
+        "marketScore": 22.83,
+        "forecastNextQuarter": 2844.75,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5,
+          47.5
+        ]
+      },
+      "properties": {
+        "countryCode": "AUT",
+        "countryName": "Austria",
+        "revenue": 20111.7,
+        "customers": 13,
+        "marketScore": 56.96,
+        "forecastNextQuarter": 2540.36,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.0,
+          39.3
+        ]
+      },
+      "properties": {
+        "countryCode": "GRC",
+        "countryName": "Greece",
+        "revenue": 18701.24,
+        "customers": 5,
+        "marketScore": 10.11,
+        "forecastNextQuarter": 66.48,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.2,
+          22.3
+        ]
+      },
+      "properties": {
+        "countryCode": "HKG",
+        "countryName": "Hong Kong SAR, China",
+        "revenue": 13666.45,
+        "customers": 0,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8,
+          1.35
+        ]
+      },
+      "properties": {
+        "countryCode": "SGP",
+        "countryName": "Singapore",
+        "revenue": 13158.16,
+        "customers": 1,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.0,
+          31.4
+        ]
+      },
+      "properties": {
+        "countryCode": "ISR",
+        "countryName": "Israel",
+        "revenue": 11328.81,
+        "customers": 4,
+        "marketScore": 20.11,
+        "forecastNextQuarter": 1294.79,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.3,
+          24.0
+        ]
+      },
+      "properties": {
+        "countryCode": "ARE",
+        "countryName": "United Arab Emirates",
+        "revenue": 10218.57,
+        "customers": 4,
+        "marketScore": 12.28,
+        "forecastNextQuarter": 107.69,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.4,
+          52.1
+        ]
+      },
+      "properties": {
+        "countryCode": "POL",
+        "countryName": "Poland",
+        "revenue": 9923.39,
+        "customers": 6,
+        "marketScore": 29.89,
+        "forecastNextQuarter": 1807.78,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.0,
+          39.5
+        ]
+      },
+      "properties": {
+        "countryCode": "USA",
+        "countryName": "United States",
+        "revenue": 6070.54,
+        "customers": 6,
+        "marketScore": 37.28,
+        "forecastNextQuarter": 71.53,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -18.6,
+          64.9
+        ]
+      },
+      "properties": {
+        "countryCode": "ISL",
+        "countryName": "Iceland",
+        "revenue": 4921.53,
+        "customers": 1,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.9,
+          55.3
+        ]
+      },
+      "properties": {
+        "countryCode": "LTU",
+        "countryName": "Lithuania",
+        "revenue": 4892.68,
+        "customers": 1,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4,
+          35.9
+        ]
+      },
+      "properties": {
+        "countryCode": "MLT",
+        "countryName": "Malta",
+        "revenue": 4737.44,
+        "customers": 2,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.0,
+          58.0
+        ]
+      },
+      "properties": {
+        "countryCode": "CAN",
+        "countryName": "Canada",
+        "revenue": 4332.1,
+        "customers": 5,
+        "marketScore": 36.41,
+        "forecastNextQuarter": 880.06,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.7,
+          -29.0
+        ]
+      },
+      "properties": {
+        "countryCode": "ZAF",
+        "countryName": "South Africa",
+        "revenue": 3369.03,
+        "customers": 2,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.55,
+          26.05
+        ]
+      },
+      "properties": {
+        "countryCode": "BHR",
+        "countryName": "Bahrain",
+        "revenue": 3109.79,
+        "customers": 2,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.0,
+          15.5
+        ]
+      },
+      "properties": {
+        "countryCode": "THA",
+        "countryName": "Thailand",
+        "revenue": 3070.54,
+        "customers": 1,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.9,
+          33.9
+        ]
+      },
+      "properties": {
+        "countryCode": "LBN",
+        "countryName": "Lebanon",
+        "revenue": 1905.58,
+        "customers": 1,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.0,
+          -10.0
+        ]
+      },
+      "properties": {
+        "countryCode": "BRA",
+        "countryName": "Brazil",
+        "revenue": 1411.87,
+        "customers": 2,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.75,
+          32.3
+        ]
+      },
+      "properties": {
+        "countryCode": "BMU",
+        "countryName": "Bermuda",
+        "revenue": 1253.14,
+        "customers": 0,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.8,
+          36.4
+        ]
+      },
+      "properties": {
+        "countryCode": "KOR",
+        "countryName": "Korea, Rep.",
+        "revenue": 949.82,
+        "customers": 1,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.3,
+          49.8
+        ]
+      },
+      "properties": {
+        "countryCode": "CZE",
+        "countryName": "Czechia",
+        "revenue": 786.74,
+        "customers": 1,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.6,
+          24.0
+        ]
+      },
+      "properties": {
+        "countryCode": "SAU",
+        "countryName": "Saudi Arabia",
+        "revenue": 145.92,
+        "customers": 1,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.1,
+          9.6
+        ]
+      },
+      "properties": {
+        "countryCode": "NGA",
+        "countryName": "Nigeria",
+        "revenue": 112.57,
+        "customers": 1,
+        "marketScore": null,
+        "forecastNextQuarter": null,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    }
+  ]
+}

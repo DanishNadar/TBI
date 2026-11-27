@@ -1,0 +1,27 @@
+{
+  "customers": 5843,
+  "repeatCustomerShare": 0.723258600034229,
+  "medianOrders": 3.0,
+  "medianSpend": 851.01,
+  "meanSpend": 2831.3504672257404,
+  "medianRecencyDays": 95.0,
+  "customersByCountryTop": {
+    "United Kingdom": 5329,
+    "Germany": 106,
+    "France": 93,
+    "Spain": 36,
+    "Belgium": 27,
+    "Portugal": 22,
+    "Netherlands": 22,
+    "Switzerland": 20,
+    "Sweden": 19,
+    "Italy": 17
+  },
+  "medianMonth1Retention": 0.20272582813836937,
+  "medianMonth3Retention": 0.19737121051515794,
+  "medianIntervalDays": 32.0,
+  "p75IntervalDays": 71.0,
+  "p90IntervalDays": 148.0,
+  "shareWithin60Days": 0.7076951672862454,
+  "medianObservedLifetimeDays": 381.5
+}

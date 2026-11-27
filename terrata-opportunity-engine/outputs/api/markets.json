@@ -1,0 +1,2969 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "GBR",
+    "countryCodeAlpha2": "GB",
+    "countryName": "United Kingdom",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -2.0,
+        53.0
+      ]
+    },
+    "revenue": 16319324.46,
+    "revenueShare": 0.854136,
+    "customers": 5329,
+    "orders": 35994,
+    "avgOrderValue": 416.24,
+    "repeatRate": 0.7245,
+    "repeatRateInterval": [
+      0.7124,
+      0.7364
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 39778.0,
+      "population2010": 62766365.0,
+      "internetUsersPct2010": 85.0,
+      "householdConsumptionPerCapitaUsd2010": 27217.0,
+      "ukImportsMappedChaptersUsd2010": null,
+      "distanceFromUkKm": 50.0
+    },
+    "topCategories": [
+      {
+        "category": "home_decor",
+        "revenue": 3901512.21
+      },
+      {
+        "category": "kitchen_dining",
+        "revenue": 3580425.65
+      },
+      {
+        "category": "other",
+        "revenue": 1619410.25
+      },
+      {
+        "category": "bags",
+        "revenue": 1616071.87
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-f4cf9599d0",
+      "opp-customer-growth-e75e44aab1",
+      "opp-customer-growth-d9eea3f08d",
+      "opp-customer-growth-e9d574dedb",
+      "opp-customer-growth-f66355aa86",
+      "opp-customer-growth-bdf778dfe9",
+      "opp-customer-growth-4c7af53677",
+      "opp-customer-growth-7761e772ca",
+      "opp-customer-growth-a44aaaabe5",
+      "opp-customer-growth-8630de5bd3",
+      "opp-customer-growth-6d640672e8",
+      "opp-customer-growth-d88efaf7b7",
+      "opp-customer-growth-918907ec0c",
+      "opp-customer-growth-aee4cac52d",
+      "opp-customer-growth-66800af624",
+      "opp-customer-growth-3ee3f5214a",
+      "opp-customer-growth-9b843e8fdf",
+      "opp-customer-growth-0390025c98",
+      "opp-customer-growth-29e9d2413b",
+      "opp-customer-growth-b190c20d60",
+      "opp-customer-growth-ff15471155",
+      "opp-customer-growth-35a9aff3cb",
+      "opp-customer-growth-a55a77281f",
+      "opp-customer-growth-3e33fe6664",
+      "opp-customer-growth-60233e3a42",
+      "opp-customer-growth-872119f809",
+      "opp-customer-growth-d6758b15ac",
+      "opp-customer-growth-e0b48ed8dd",
+      "opp-customer-growth-690ef8482b",
+      "opp-customer-growth-398f884775",
+      "opp-customer-growth-ad18ce2a10",
+      "opp-customer-growth-f7a44f7bb3",
+      "opp-customer-growth-ef870caa40",
+      "opp-customer-growth-b39c703445",
+      "opp-customer-growth-c6c08a2f61",
+      "opp-customer-growth-eb6262c8d1",
+      "opp-customer-growth-b0a8bb2c92",
+      "opp-customer-growth-67c23b847c",
+      "opp-customer-growth-f8461dec16",
+      "opp-customer-growth-14af69dbec",
+      "opp-customer-growth-fe506bf728",
+      "opp-customer-growth-d8d42fa46b",
+      "opp-customer-growth-3e260d53a2",
+      "opp-customer-growth-54b8a1fc63",
+      "opp-customer-growth-a6a718109e",
+      "opp-customer-growth-7a17701226",
+      "opp-customer-growth-fd521e1886",
+      "opp-customer-growth-3b41e2dba7",
+      "opp-customer-growth-dc5a08c7a0",
+      "opp-customer-growth-654ec74fd7",
+      "opp-customer-growth-22d436278c",
+      "opp-customer-growth-e3becaf1be",
+      "opp-customer-growth-ec1a874203",
+      "opp-customer-growth-d98eebcc57",
+      "opp-customer-growth-d45d5d029c",
+      "opp-customer-growth-edbc46f63e",
+      "opp-customer-growth-b075b07700",
+      "opp-customer-growth-973c561390",
+      "opp-customer-growth-033321360f",
+      "opp-customer-growth-01e96e066e",
+      "opp-customer-growth-797a7a4204",
+      "opp-customer-growth-e100ca8c3a",
+      "opp-customer-growth-4bcbd403ca",
+      "opp-customer-growth-f54f0df5fa",
+      "opp-customer-growth-11e981c284",
+      "opp-customer-growth-e7dc646893",
+      "opp-customer-growth-cf76cfa39f",
+      "opp-customer-growth-b2c90b16a2",
+      "opp-customer-growth-f433151053",
+      "opp-customer-growth-82c8c6cdf7",
+      "opp-customer-growth-d36253f2eb",
+      "opp-customer-growth-912cdef31b",
+      "opp-customer-growth-c38594bec2",
+      "opp-customer-growth-506a770977",
+      "opp-customer-growth-8eba98f0d2",
+      "opp-customer-growth-ce6bedca3f",
+      "opp-customer-growth-1031534998",
+      "opp-customer-growth-b8397e7c93",
+      "opp-customer-growth-5a4f72afad",
+      "opp-customer-growth-9bd30342fd",
+      "opp-customer-growth-dc731f13f5",
+      "opp-customer-growth-7bfaa9b4a3",
+      "opp-customer-growth-da02c5e646",
+      "opp-customer-growth-d260847bf6",
+      "opp-customer-growth-5dfe89f12d",
+      "opp-customer-growth-26d1f634cc",
+      "opp-customer-growth-ae80335299",
+      "opp-customer-growth-782c60cb3f",
+      "opp-customer-growth-58ee8678ae",
+      "opp-customer-growth-7e7d9136e2",
+      "opp-customer-growth-ed2334f2e1",
+      "opp-customer-growth-66b8fe6b1a",
+      "opp-customer-growth-0cbfd7dcfb",
+      "opp-customer-growth-ebbfc466c7",
+      "opp-customer-growth-dc9ea746b5",
+      "opp-customer-growth-5672097b89",
+      "opp-customer-growth-b4558e6818",
+      "opp-customer-growth-249bf7424b",
+      "opp-customer-growth-24816f6342",
+      "opp-customer-growth-2ac295f277",
+      "opp-customer-growth-2091f2fa56",
+      "opp-customer-growth-67de2ce326",
+      "opp-customer-growth-96cead450e",
+      "opp-customer-growth-26c1b8d489",
+      "opp-customer-growth-ce1486363f",
+      "opp-customer-growth-bfe109c35b",
+      "opp-customer-growth-a550622b38",
+      "opp-customer-growth-e6379f790b",
+      "opp-customer-growth-c086d47afa",
+      "opp-customer-growth-34b3e9990e",
+      "opp-customer-growth-90a4d52e52",
+      "opp-customer-growth-6e5d2cb597",
+      "opp-customer-growth-14a3aaeaa1",
+      "opp-customer-growth-00358c9450",
+      "opp-customer-growth-5a20ae4889",
+      "opp-customer-growth-6a49f7fee5",
+      "opp-customer-growth-36756dd7e4",
+      "opp-customer-growth-dc2b2fe929",
+      "opp-customer-growth-f0801a7aa4",
+      "opp-customer-growth-a34b63b77e",
+      "opp-customer-growth-84444ff9ec",
+      "opp-customer-growth-cecfeb982d",
+      "opp-customer-growth-2245c3decb",
+      "opp-customer-growth-d1268550d1",
+      "opp-customer-growth-eb81ef8baf",
+      "opp-customer-growth-1403518ce5",
+      "opp-customer-growth-070167a5b8",
+      "opp-customer-growth-9ab23d10f7",
+      "opp-customer-growth-ba93a0ae5f",
+      "opp-customer-growth-5089eecd7d",
+      "opp-customer-growth-f98daa7f55",
+      "opp-customer-growth-c7196b7714",
+      "opp-customer-growth-04442f336f",
+      "opp-customer-growth-1fa9912d0c",
+      "opp-customer-growth-9b07749558",
+      "opp-customer-growth-cc9bd6c639",
+      "opp-customer-growth-806dd8b68e",
+      "opp-customer-growth-c03b82e3f6",
+      "opp-customer-growth-05f9424186",
+      "opp-customer-growth-641db3bce8",
+      "opp-customer-growth-53c1bf1580",
+      "opp-customer-growth-0cfc13a685",
+      "opp-customer-growth-b5b73a6987",
+      "opp-customer-growth-3cf52d04dc",
+      "opp-customer-growth-8b99916ade",
+      "opp-customer-growth-40da37bedd",
+      "opp-customer-growth-2bdc1c4cdc",
+      "opp-customer-growth-7c5665f1b8",
+      "opp-customer-growth-c4ad395f94",
+      "opp-customer-growth-04e6c899a0",
+      "opp-customer-growth-2b094c4248",
+      "opp-customer-growth-359ce24bcb",
+      "opp-customer-growth-efc54f78c3",
+      "opp-customer-growth-8f84837cf0",
+      "opp-customer-growth-5d7456f79a",
+      "opp-customer-growth-1b59d9183e",
+      "opp-customer-growth-e389129c8d",
+      "opp-customer-growth-a0a73bb4f8",
+      "opp-customer-growth-f85f52cdaa",
+      "opp-customer-growth-950a4b8356",
+      "opp-customer-growth-f4690a8930",
+      "opp-customer-growth-84277809a7",
+      "opp-customer-growth-ff509528bf",
+      "opp-customer-growth-bc8ec57819",
+      "opp-customer-growth-3e202088a0",
+      "opp-customer-growth-8f92cad44e",
+      "opp-customer-growth-cd0612712f",
+      "opp-customer-growth-831b82415f",
+      "opp-customer-growth-13fd5e9476",
+      "opp-customer-growth-0f81cabf1d",
+      "opp-customer-growth-5e057cc130",
+      "opp-customer-growth-5a24fa44f7",
+      "opp-customer-growth-d9152b6bf2",
+      "opp-customer-growth-d188f8473c",
+      "opp-customer-growth-d8b613eab3",
+      "opp-customer-growth-24f838b449",
+      "opp-customer-growth-1085fd8ab7",
+      "opp-customer-growth-eebda9bb3e",
+      "opp-customer-growth-a4cf2e2056",
+      "opp-customer-growth-a5ad435231",
+      "opp-customer-growth-36ef41214a",
+      "opp-customer-growth-b4613bfbd2",
+      "opp-customer-growth-89bcb746b7",
+      "opp-customer-growth-cffb6b3935",
+      "opp-customer-growth-c8285074e2",
+      "opp-customer-growth-7eb20a09b4",
+      "opp-customer-growth-390490d440",
+      "opp-customer-growth-c655d4bbfe",
+      "opp-customer-growth-045fdd9e45",
+      "opp-customer-growth-068fa103b7",
+      "opp-customer-growth-3f04164c24",
+      "opp-customer-growth-98d77a2b71",
+      "opp-customer-growth-d902d1c684",
+      "opp-customer-growth-31b69aaaba",
+      "opp-customer-growth-64050a0c15",
+      "opp-customer-growth-6174fe58f3",
+      "opp-customer-growth-61b844a950",
+      "opp-customer-growth-e39411ddeb",
+      "opp-customer-growth-236fb44660",
+      "opp-customer-growth-0f05bcccb1",
+      "opp-customer-growth-e4140e1baa",
+      "opp-customer-growth-f179342af8",
+      "opp-customer-growth-a4f85507a9",
+      "opp-customer-growth-7746d4fda1",
+      "opp-customer-growth-bdc433b086",
+      "opp-customer-growth-6bfa3aa729",
+      "opp-customer-growth-3b0c6f9e0f",
+      "opp-customer-growth-f9a100f2d4",
+      "opp-customer-growth-6a7f4c3cf1",
+      "opp-customer-growth-f116832a0e",
+      "opp-customer-growth-40c1d250c9",
+      "opp-customer-growth-73fdedb8f2",
+      "opp-customer-growth-721b4bf269",
+      "opp-customer-growth-13988e0abd",
+      "opp-customer-growth-65acd6ada2",
+      "opp-customer-growth-84f6a1dfa6",
+      "opp-customer-growth-862223fd8d",
+      "opp-customer-growth-56fdd26be5",
+      "opp-customer-growth-f74588a498",
+      "opp-customer-growth-3cc8035239",
+      "opp-customer-growth-8a3107f2d6",
+      "opp-customer-growth-253591707e",
+      "opp-customer-growth-33f6e97754",
+      "opp-customer-growth-6bb5da214d",
+      "opp-customer-growth-55201ba1af",
+      "opp-customer-growth-098d08de95",
+      "opp-customer-growth-5dcdf92486",
+      "opp-customer-growth-a967179e09",
+      "opp-customer-growth-7963470b9d",
+      "opp-customer-growth-d95e14af1c",
+      "opp-customer-growth-4d14a5995d",
+      "opp-customer-growth-d15fef60f2",
+      "opp-customer-growth-d07b0e879e",
+      "opp-customer-growth-3183f44c8c",
+      "opp-customer-growth-05c5cf7f0c",
+      "opp-customer-growth-0a2e7ebfa1",
+      "opp-customer-growth-1354ada195",
+      "opp-customer-growth-81eff02dc6",
+      "opp-customer-growth-32f25bd926",
+      "opp-customer-growth-1503f87497",
+      "opp-customer-growth-744bd2a469",
+      "opp-customer-growth-f4f16b562b",
+      "opp-customer-growth-d265ad9828",
+      "opp-customer-growth-01b26d4672",
+      "opp-customer-growth-0685c8001a",
+      "opp-customer-growth-1ca5fd212d",
+      "opp-customer-growth-c7d8008f33",
+      "opp-customer-growth-c07a32aade",
+      "opp-customer-growth-5f8114e6e4",
+      "opp-customer-growth-444bd2f66f",
+      "opp-customer-growth-9568c7995e",
+      "opp-customer-growth-f26e2ff4cf",
+      "opp-customer-growth-9cf384a270",
+      "opp-customer-growth-f49b714c38",
+      "opp-customer-growth-0ad1e8e195",
+      "opp-customer-growth-82d5a2a5ad",
+      "opp-customer-growth-b99f5dab46",
+      "opp-customer-growth-11b7f7f598",
+      "opp-customer-growth-0844f6bee4",
+      "opp-customer-growth-5344ac1bbf",
+      "opp-customer-growth-e092270550",
+      "opp-customer-growth-769efc2bea",
+      "opp-customer-growth-981d9e5131",
+      "opp-customer-growth-653ed7af14",
+      "opp-customer-growth-98a1f6e423",
+      "opp-customer-growth-b50ecd4487",
+      "opp-customer-growth-598800d77a",
+      "opp-customer-growth-2581d92723",
+      "opp-customer-growth-09f3a18d39",
+      "opp-customer-growth-c5752834ad",
+      "opp-customer-growth-e40c9777eb",
+      "opp-customer-retention-6db23658a0",
+      "opp-customer-retention-2570901c76",
+      "opp-customer-retention-8cc87015b0",
+      "opp-customer-retention-0584e63a8a",
+      "opp-customer-retention-6dd2583525",
+      "opp-customer-retention-a270c8a21b",
+      "opp-customer-retention-88484305ed",
+      "opp-customer-retention-af3b1cab44",
+      "opp-customer-retention-b699554dd7",
+      "opp-customer-retention-36596d03ce",
+      "opp-customer-retention-4580e450aa",
+      "opp-customer-retention-d5f8517016",
+      "opp-customer-retention-e3b921676c",
+      "opp-customer-retention-eb98b9223a",
+      "opp-customer-retention-270775d98e",
+      "opp-customer-retention-c6de577183",
+      "opp-customer-retention-81d0a082e2",
+      "opp-customer-retention-7e2e60dab3",
+      "opp-customer-retention-beddc34999",
+      "opp-customer-retention-a11501e6e4",
+      "opp-customer-retention-3af0c8bd5c",
+      "opp-customer-retention-f8f78a0a38",
+      "opp-customer-retention-f7fb266fb2",
+      "opp-customer-retention-d266f5d63e",
+      "opp-customer-retention-23e416c6f9",
+      "opp-customer-retention-bbcea5465e",
+      "opp-customer-retention-2770904b10",
+      "opp-customer-retention-783d2e787e",
+      "opp-customer-retention-2ab5e84f25",
+      "opp-customer-retention-26aa59b009",
+      "opp-customer-retention-4084d3cef1",
+      "opp-customer-retention-f3d99c0db5",
+      "opp-customer-retention-ce7f36fcca",
+      "opp-customer-retention-5a8793f950",
+      "opp-customer-retention-7071b48f04",
+      "opp-customer-retention-0d66b810ef",
+      "opp-customer-retention-22c4a38b0f",
+      "opp-customer-retention-cf74de3460",
+      "opp-customer-retention-4b0776d99e",
+      "opp-customer-retention-d5a5b182cd",
+      "opp-customer-retention-0cbafcbfa5",
+      "opp-customer-retention-971ec5883b",
+      "opp-customer-retention-2fb0f5c781",
+      "opp-customer-retention-523c0f5fa7",
+      "opp-customer-retention-7257ea14d4",
+      "opp-customer-retention-d72845b1d5",
+      "opp-customer-retention-399049c86a",
+      "opp-customer-retention-d4a2918dc3",
+      "opp-customer-retention-74881e0ed0",
+      "opp-customer-retention-c9dd1a42c1",
+      "opp-customer-retention-2086b88393",
+      "opp-customer-retention-85504dbf77",
+      "opp-customer-retention-08eee2fc5f",
+      "opp-customer-retention-66ed0ebd1b",
+      "opp-customer-retention-ec324c5888",
+      "opp-customer-retention-fa14177451",
+      "opp-customer-retention-6e9bdf1535",
+      "opp-customer-retention-ace35f1a7d",
+      "opp-customer-retention-d86cb3d830",
+      "opp-customer-retention-1ba6c33409",
+      "opp-customer-retention-6f48dbb134",
+      "opp-customer-retention-d3ccc3c3a4",
+      "opp-customer-retention-0b839b52ea",
+      "opp-customer-retention-cc5bb30584",
+      "opp-customer-retention-0f51351159",
+      "opp-customer-retention-706339408a",
+      "opp-customer-retention-4a912bdcba",
+      "opp-customer-retention-6efcb74199",
+      "opp-customer-retention-22c9d21f3b",
+      "opp-customer-retention-4d939cf34a",
+      "opp-customer-retention-94b6102866",
+      "opp-customer-retention-af41950721",
+      "opp-customer-retention-30de53662d",
+      "opp-customer-retention-9199cd4951",
+      "opp-customer-retention-7380faecfd",
+      "opp-customer-retention-3f9eedfee4",
+      "opp-customer-retention-b8e3b2f1fe",
+      "opp-customer-retention-9a7dfa7508",
+      "opp-customer-retention-cfd5594702",
+      "opp-customer-retention-eb266a6ddf",
+      "opp-customer-retention-2e9e09c022",
+      "opp-customer-retention-89514970e1",
+      "opp-customer-retention-a7ed035bfd",
+      "opp-customer-retention-ba846ba43a",
+      "opp-customer-retention-68a7d80a3e",
+      "opp-customer-retention-4f0c59bead",
+      "opp-customer-retention-d57b737a4b",
+      "opp-customer-retention-9e73e5c860",
+      "opp-customer-retention-46c935ec04",
+      "opp-customer-retention-7dabe6fdba",
+      "opp-customer-retention-7d013b714a",
+      "opp-customer-retention-6f49b07c95",
+      "opp-customer-retention-d76005c8e1",
+      "opp-customer-retention-77efbeb2f5",
+      "opp-customer-retention-b311a5bf11",
+      "opp-customer-retention-dc8d1a3364",
+      "opp-customer-retention-fdcc7dc692",
+      "opp-customer-retention-5fa3a4fe16",
+      "opp-customer-retention-15f7655c3a",
+      "opp-customer-retention-f973f763f1",
+      "opp-customer-retention-6ede7dbab9",
+      "opp-customer-retention-de097dc17e",
+      "opp-customer-retention-9faf79313f",
+      "opp-customer-retention-66ba10dcd3",
+      "opp-customer-retention-97b8df6029",
+      "opp-customer-retention-87e57cc533",
+      "opp-customer-retention-fa2af8812e",
+      "opp-customer-retention-426cafad1c",
+      "opp-cross-sell-e91d61facb",
+      "opp-cross-sell-7b65406c1b",
+      "opp-cross-sell-c06dfa56ae",
+      "opp-cross-sell-7fc38b06dd",
+      "opp-cross-sell-a00def748e",
+      "opp-cross-sell-f0874b192f",
+      "opp-cross-sell-217ed360ef",
+      "opp-cross-sell-d8ae7e9071",
+      "opp-cross-sell-e0ef26d70f",
+      "opp-cross-sell-235cb258a6",
+      "opp-cross-sell-af599c3017",
+      "opp-cross-sell-3157459ce0",
+      "opp-cross-sell-411251f467",
+      "opp-cross-sell-981ec7befb",
+      "opp-cross-sell-df2e506f76",
+      "opp-cross-sell-16c4358255",
+      "opp-cross-sell-423a6be646",
+      "opp-cross-sell-37c514ef11",
+      "opp-cross-sell-91ec9301d3",
+      "opp-cross-sell-d50d71b8fc",
+      "opp-cross-sell-52c153c7ce",
+      "opp-cross-sell-6ef634fcde",
+      "opp-cross-sell-5fcf49a7b0",
+      "opp-cross-sell-04935af5ec",
+      "opp-cross-sell-fb3be4d072",
+      "opp-cross-sell-a5b2d8f10d",
+      "opp-cross-sell-97e93001e4",
+      "opp-cross-sell-5038591e11",
+      "opp-cross-sell-492b859c42",
+      "opp-cross-sell-6846dab4b2",
+      "opp-cross-sell-84ca231d9f",
+      "opp-cross-sell-6b16f87bc2",
+      "opp-cross-sell-2ac5c84638",
+      "opp-cross-sell-f0157888f8",
+      "opp-cross-sell-aab34c5fba",
+      "opp-cross-sell-4765b6b706",
+      "opp-cross-sell-509a6ca724",
+      "opp-cross-sell-8ccf8d06f7",
+      "opp-cross-sell-a57f11e9ea",
+      "opp-cross-sell-758b255576",
+      "opp-cross-sell-94ac6827b3",
+      "opp-cross-sell-afff35c0fc",
+      "opp-cross-sell-dce799fed3",
+      "opp-cross-sell-81f575d298",
+      "opp-cross-sell-a541d588cf",
+      "opp-cross-sell-f6ff10fe62",
+      "opp-cross-sell-7cb7abec6f",
+      "opp-cross-sell-8a1b041286",
+      "opp-cross-sell-89ba255e99",
+      "opp-cross-sell-dfe982abf4",
+      "opp-cross-sell-1647f9c6b0",
+      "opp-cross-sell-faed9fa401",
+      "opp-cross-sell-746048059c",
+      "opp-cross-sell-bf99ae273d",
+      "opp-cross-sell-be59c97fdd",
+      "opp-cross-sell-8317af40b3",
+      "opp-cross-sell-9c9cfb4627",
+      "opp-cross-sell-9381e961f6",
+      "opp-cross-sell-feaf7c954e",
+      "opp-cross-sell-cefa1f4803",
+      "opp-cross-sell-2e44f8e340",
+      "opp-cross-sell-2dbb5c71f7",
+      "opp-cross-sell-9b3a02f277",
+      "opp-cross-sell-8fdc7788f7",
+      "opp-cross-sell-62b2350102",
+      "opp-cross-sell-29eba8b992",
+      "opp-cross-sell-9f55efecd3",
+      "opp-cross-sell-8e37c99be2",
+      "opp-cross-sell-0cc27b2b39",
+      "opp-cross-sell-9cb02a9e1c",
+      "opp-cross-sell-ec8d666e1d",
+      "opp-cross-sell-41ca92cfd2",
+      "opp-cross-sell-10bb0dca10",
+      "opp-cross-sell-e644bf92d4",
+      "opp-cross-sell-affefe0c8e",
+      "opp-cross-sell-e31612b418",
+      "opp-cross-sell-5d2921bef3",
+      "opp-cross-sell-84dc6749d8",
+      "opp-cross-sell-bc2d94829b",
+      "opp-cross-sell-238f01dee1",
+      "opp-cross-sell-ebd7a77416",
+      "opp-cross-sell-de5a15b03d",
+      "opp-cross-sell-6b84cf8715",
+      "opp-cross-sell-aa37261eac",
+      "opp-cross-sell-e68ea2c887"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "IRL",
+    "countryCodeAlpha2": "IE",
+    "countryName": "Ireland",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -8.0,
+        53.2
+      ]
+    },
+    "revenue": 609479.75,
+    "revenueShare": 0.0319,
+    "customers": 3,
+    "orders": 576,
+    "avgOrderValue": 1095.01,
+    "repeatRate": 1.0,
+    "repeatRateInterval": [
+      0.4385,
+      1.0
+    ],
+    "forecastNextQuarter": 43202.48,
+    "forecastInterval": [
+      18237.05,
+      147885.18
+    ],
+    "marketScore": 56.09,
+    "marketCluster": "Developing nearby markets (4)",
+    "context": {
+      "gdpPerCapitaUsd2010": 48624.0,
+      "population2010": 4560155.0,
+      "internetUsersPct2010": 69.8,
+      "householdConsumptionPerCapitaUsd2010": 20393.0,
+      "ukImportsMappedChaptersUsd2010": 1355420487.0,
+      "distanceFromUkKm": 401.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 196710.53
+      },
+      {
+        "category": "home_decor",
+        "revenue": 138739.32
+      },
+      {
+        "category": "other",
+        "revenue": 74193.2
+      },
+      {
+        "category": "lighting_candles",
+        "revenue": 43299.38
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-9f91a42ed4",
+      "opp-customer-growth-5d617fdadd",
+      "opp-customer-retention-1db61d94f0",
+      "opp-cross-sell-eb2a565789",
+      "opp-cross-sell-baf7eed0fe",
+      "opp-market-investigate-6276f1025c",
+      "opp-market-category-1cd375c33b",
+      "opp-market-category-e302288109",
+      "opp-market-category-528e3d4a0d",
+      "opp-market-category-a6e70d7312"
+    ],
+    "dataQuality": "thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "NLD",
+    "countryCodeAlpha2": "NL",
+    "countryName": "Netherlands",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        5.6,
+        52.2
+      ]
+    },
+    "revenue": 548198.09,
+    "revenueShare": 0.028692,
+    "customers": 22,
+    "orders": 216,
+    "avgOrderValue": 2537.95,
+    "repeatRate": 0.6818,
+    "repeatRateInterval": [
+      0.4732,
+      0.8364
+    ],
+    "forecastNextQuarter": 64728.31,
+    "forecastInterval": [
+      27324.03,
+      221568.44
+    ],
+    "marketScore": 67.83,
+    "marketCluster": "Developing nearby markets (3)",
+    "context": {
+      "gdpPerCapitaUsd2010": 51306.0,
+      "population2010": 16615394.0,
+      "internetUsersPct2010": 90.7,
+      "householdConsumptionPerCapitaUsd2010": 20770.0,
+      "ukImportsMappedChaptersUsd2010": 541155010.0,
+      "distanceFromUkKm": 521.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 163567.12
+      },
+      {
+        "category": "home_decor",
+        "revenue": 98022.33
+      },
+      {
+        "category": "bags",
+        "revenue": 79456.44
+      },
+      {
+        "category": "other",
+        "revenue": 48104.78
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-c42fb977a5",
+      "opp-cross-sell-2d3d3c384c",
+      "opp-market-growth-0c346ae1d8",
+      "opp-market-category-3bc595c554",
+      "opp-market-category-148b0b809b",
+      "opp-market-category-db3c766f55",
+      "opp-market-category-7e10c64afc"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "DEU",
+    "countryCodeAlpha2": "DE",
+    "countryName": "Germany",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        10.4,
+        51.1
+      ]
+    },
+    "revenue": 380819.6,
+    "revenueShare": 0.019932,
+    "customers": 107,
+    "orders": 752,
+    "avgOrderValue": 506.41,
+    "repeatRate": 0.7757,
+    "repeatRateInterval": [
+      0.6879,
+      0.8444
+    ],
+    "forecastNextQuarter": 52675.03,
+    "forecastInterval": [
+      22235.82,
+      180309.85
+    ],
+    "marketScore": 81.96,
+    "marketCluster": "Established nearby markets (0)",
+    "context": {
+      "gdpPerCapitaUsd2010": 42397.0,
+      "population2010": 81776930.0,
+      "internetUsersPct2010": 82.0,
+      "householdConsumptionPerCapitaUsd2010": 21162.0,
+      "ukImportsMappedChaptersUsd2010": 1771092017.0,
+      "distanceFromUkKm": 873.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 130175.23
+      },
+      {
+        "category": "home_decor",
+        "revenue": 63080.51
+      },
+      {
+        "category": "other",
+        "revenue": 50530.88
+      },
+      {
+        "category": "bags",
+        "revenue": 39430.96
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-bfd884b997",
+      "opp-customer-growth-f7f9c17fab",
+      "opp-customer-growth-1173b00bed",
+      "opp-customer-growth-c626e38221",
+      "opp-customer-growth-3163986d22",
+      "opp-customer-growth-3ed200453b",
+      "opp-customer-growth-2ff0f435cc",
+      "opp-customer-growth-55bb35c6e8",
+      "opp-customer-growth-6b1122b060",
+      "opp-customer-growth-f9bd7f602b",
+      "opp-customer-growth-88b74a7e58",
+      "opp-customer-growth-15b7960145",
+      "opp-customer-growth-4f46a48ba2",
+      "opp-customer-retention-a22e0cb1f6",
+      "opp-customer-retention-a7f05049d1",
+      "opp-customer-retention-d7770a40bd",
+      "opp-cross-sell-3b0ece0c69",
+      "opp-cross-sell-3c02266f0b",
+      "opp-cross-sell-02c1669112",
+      "opp-cross-sell-13bba58432",
+      "opp-market-growth-55f1f5b994",
+      "opp-market-category-c2e3da0221",
+      "opp-market-category-142b0e95ce",
+      "opp-market-category-cd625d2768",
+      "opp-market-category-72bed25f75"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "FRA",
+    "countryCodeAlpha2": "FR",
+    "countryName": "France",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        2.4,
+        46.6
+      ]
+    },
+    "revenue": 309048.19,
+    "revenueShare": 0.016175,
+    "customers": 93,
+    "orders": 595,
+    "avgOrderValue": 523.61,
+    "repeatRate": 0.6989,
+    "repeatRateInterval": [
+      0.5993,
+      0.7827
+    ],
+    "forecastNextQuarter": 46507.85,
+    "forecastInterval": [
+      19632.39,
+      159199.52
+    ],
+    "marketScore": 73.7,
+    "marketCluster": "Established nearby markets (0)",
+    "context": {
+      "gdpPerCapitaUsd2010": 40695.0,
+      "population2010": 65026211.0,
+      "internetUsersPct2010": 77.3,
+      "householdConsumptionPerCapitaUsd2010": 19675.0,
+      "ukImportsMappedChaptersUsd2010": 1492418926.0,
+      "distanceFromUkKm": 778.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 100912.89
+      },
+      {
+        "category": "home_decor",
+        "revenue": 47165.76
+      },
+      {
+        "category": "other",
+        "revenue": 39525.03
+      },
+      {
+        "category": "bags",
+        "revenue": 32066.86
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-f37e1491f3",
+      "opp-customer-growth-24f006abb8",
+      "opp-customer-growth-80fc925c92",
+      "opp-customer-growth-a17aa189be",
+      "opp-customer-growth-a98a1c3c7d",
+      "opp-customer-growth-9f08978573",
+      "opp-customer-growth-3880c1f792",
+      "opp-customer-growth-3fd7dcc725",
+      "opp-customer-retention-3b49f43126",
+      "opp-customer-retention-a9f80b4eab",
+      "opp-customer-retention-6ac10f60bd",
+      "opp-cross-sell-cb7498b240",
+      "opp-market-growth-9a4c1754c2",
+      "opp-market-category-4304a5bb94",
+      "opp-market-category-267e0d6efc",
+      "opp-market-category-950b3157d9",
+      "opp-market-category-fd935f555f",
+      "opp-market-category-052462b6cd"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "AUS",
+    "countryCodeAlpha2": "AU",
+    "countryName": "Australia",
+    "region": "Oceania",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        134.0,
+        -25.0
+      ]
+    },
+    "revenue": 167368.8,
+    "revenueShare": 0.00876,
+    "customers": 15,
+    "orders": 86,
+    "avgOrderValue": 1946.15,
+    "repeatRate": 0.6667,
+    "repeatRateInterval": [
+      0.4171,
+      0.8482
+    ],
+    "forecastNextQuarter": 37137.41,
+    "forecastInterval": [
+      15676.72,
+      127124.36
+    ],
+    "marketScore": 67.61,
+    "marketCluster": "Developing distant markets (5)",
+    "context": {
+      "gdpPerCapitaUsd2010": 52314.0,
+      "population2010": 22031750.0,
+      "internetUsersPct2010": 76.0,
+      "householdConsumptionPerCapitaUsd2010": 30208.0,
+      "ukImportsMappedChaptersUsd2010": 541870669.0,
+      "distanceFromUkKm": 15220.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 61011.74
+      },
+      {
+        "category": "toys_games",
+        "revenue": 22575.49
+      },
+      {
+        "category": "home_decor",
+        "revenue": 18918.67
+      },
+      {
+        "category": "other",
+        "revenue": 15624.57
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-84909c7ba1",
+      "opp-customer-growth-73e8b27cb3",
+      "opp-customer-retention-2d770ba164",
+      "opp-market-growth-537ae3b176",
+      "opp-market-category-ebfc1c2044",
+      "opp-market-category-f8e2b0b190",
+      "opp-market-category-9f7fcacbce",
+      "opp-market-category-d44e1edbb0",
+      "opp-market-category-fa2be0e48b",
+      "opp-market-category-6b80d49337",
+      "opp-market-category-bf745e93f4"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "CHE",
+    "countryCodeAlpha2": "CH",
+    "countryName": "Switzerland",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        8.2,
+        46.8
+      ]
+    },
+    "revenue": 93564.99,
+    "revenueShare": 0.004897,
+    "customers": 22,
+    "orders": 82,
+    "avgOrderValue": 1176.47,
+    "repeatRate": 0.8636,
+    "repeatRateInterval": [
+      0.6667,
+      0.9525
+    ],
+    "forecastNextQuarter": 16500.47,
+    "forecastInterval": [
+      6964.98,
+      56483.79
+    ],
+    "marketScore": 82.17,
+    "marketCluster": "Developing nearby markets (4)",
+    "context": {
+      "gdpPerCapitaUsd2010": 77956.0,
+      "population2010": 7824909.0,
+      "internetUsersPct2010": 83.9,
+      "householdConsumptionPerCapitaUsd2010": 42899.0,
+      "ukImportsMappedChaptersUsd2010": 1167225633.0,
+      "distanceFromUkKm": 1003.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 26819.4
+      },
+      {
+        "category": "home_decor",
+        "revenue": 20138.02
+      },
+      {
+        "category": "other",
+        "revenue": 10129.1
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 8155.44
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-89f6635a8e",
+      "opp-customer-retention-6e9ec32055",
+      "opp-customer-retention-1801df9142",
+      "opp-customer-retention-a459f2cbd0",
+      "opp-customer-retention-118eb25857",
+      "opp-customer-retention-52252aee91",
+      "opp-cross-sell-adad144b61",
+      "opp-cross-sell-56c7a2e6d8",
+      "opp-market-growth-a3d53c6235",
+      "opp-market-category-c625bfef42",
+      "opp-market-category-722f778924"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "SWE",
+    "countryCodeAlpha2": "SE",
+    "countryName": "Sweden",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        15.0,
+        62.0
+      ]
+    },
+    "revenue": 86023.74,
+    "revenueShare": 0.004502,
+    "customers": 19,
+    "orders": 98,
+    "avgOrderValue": 884.02,
+    "repeatRate": 0.4211,
+    "repeatRateInterval": [
+      0.2314,
+      0.6372
+    ],
+    "forecastNextQuarter": 9135.41,
+    "forecastInterval": [
+      3855.87,
+      31273.06
+    ],
+    "marketScore": 45.22,
+    "marketCluster": "Developing nearby markets (3)",
+    "context": {
+      "gdpPerCapitaUsd2010": 52543.0,
+      "population2010": 9378126.0,
+      "internetUsersPct2010": 90.0,
+      "householdConsumptionPerCapitaUsd2010": 22389.0,
+      "ukImportsMappedChaptersUsd2010": 311345333.0,
+      "distanceFromUkKm": 1418.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 26980.11
+      },
+      {
+        "category": "toys_games",
+        "revenue": 15304.79
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 12839.42
+      },
+      {
+        "category": "bags",
+        "revenue": 9267.6
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-ce48311ace",
+      "opp-market-growth-e452cb9473",
+      "opp-market-category-3c92d57e1a",
+      "opp-market-category-f4a0d11016"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "ESP",
+    "countryCodeAlpha2": "ES",
+    "countryName": "Spain",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -3.7,
+        40.3
+      ]
+    },
+    "revenue": 85197.08,
+    "revenueShare": 0.004459,
+    "customers": 38,
+    "orders": 141,
+    "avgOrderValue": 604.23,
+    "repeatRate": 0.6579,
+    "repeatRateInterval": [
+      0.4989,
+      0.7879
+    ],
+    "forecastNextQuarter": 13266.42,
+    "forecastInterval": [
+      5599.75,
+      45413.57
+    ],
+    "marketScore": 51.3,
+    "marketCluster": "Developing distant markets (2)",
+    "context": {
+      "gdpPerCapitaUsd2010": 30659.0,
+      "population2010": 46576897.0,
+      "internetUsersPct2010": 65.8,
+      "householdConsumptionPerCapitaUsd2010": 15736.0,
+      "ukImportsMappedChaptersUsd2010": 608445935.0,
+      "distanceFromUkKm": 1418.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 35751.79
+      },
+      {
+        "category": "home_decor",
+        "revenue": 13635.04
+      },
+      {
+        "category": "other",
+        "revenue": 7883.54
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 7121.41
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-58a7d409a1",
+      "opp-customer-retention-ca2ebe2c09",
+      "opp-customer-retention-b163e13faf",
+      "opp-customer-retention-6261218088",
+      "opp-customer-retention-e92b026fad",
+      "opp-customer-retention-09f901429d",
+      "opp-cross-sell-ce1a64a736",
+      "opp-cross-sell-3c9d414b3f",
+      "opp-market-growth-d9f35eb161",
+      "opp-market-category-bb58e10bd6"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "DNK",
+    "countryCodeAlpha2": "DK",
+    "countryName": "Denmark",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        9.5,
+        56.0
+      ]
+    },
+    "revenue": 63597.79,
+    "revenueShare": 0.003329,
+    "customers": 12,
+    "orders": 42,
+    "avgOrderValue": 1514.23,
+    "repeatRate": 0.6667,
+    "repeatRateInterval": [
+      0.3906,
+      0.8619
+    ],
+    "forecastNextQuarter": 5908.85,
+    "forecastInterval": [
+      2493.8,
+      20228.52
+    ],
+    "marketScore": 59.67,
+    "marketCluster": "Developing nearby markets (3)",
+    "context": {
+      "gdpPerCapitaUsd2010": 58105.0,
+      "population2010": 5547683.0,
+      "internetUsersPct2010": 88.7,
+      "householdConsumptionPerCapitaUsd2010": 24782.0,
+      "ukImportsMappedChaptersUsd2010": 204885987.0,
+      "distanceFromUkKm": 813.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 24532.38
+      },
+      {
+        "category": "other",
+        "revenue": 12435.55
+      },
+      {
+        "category": "home_decor",
+        "revenue": 9389.01
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 5026.54
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-61304c99d6",
+      "opp-customer-retention-94d7eec57a",
+      "opp-market-growth-eedad4c0d4"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "BEL",
+    "countryCodeAlpha2": "BE",
+    "countryName": "Belgium",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        4.6,
+        50.6
+      ]
+    },
+    "revenue": 56888.02,
+    "revenueShare": 0.002977,
+    "customers": 29,
+    "orders": 143,
+    "avgOrderValue": 397.82,
+    "repeatRate": 0.7586,
+    "repeatRateInterval": [
+      0.5789,
+      0.8778
+    ],
+    "forecastNextQuarter": 11830.02,
+    "forecastInterval": [
+      4993.38,
+      40496.76
+    ],
+    "marketScore": 74.35,
+    "marketCluster": "Established nearby markets (0)",
+    "context": {
+      "gdpPerCapitaUsd2010": 44197.0,
+      "population2010": 10895586.0,
+      "internetUsersPct2010": 77.6,
+      "householdConsumptionPerCapitaUsd2010": 20868.0,
+      "ukImportsMappedChaptersUsd2010": 3813093655.0,
+      "distanceFromUkKm": 526.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 21876.34
+      },
+      {
+        "category": "bags",
+        "revenue": 8076.8
+      },
+      {
+        "category": "home_decor",
+        "revenue": 7347.77
+      },
+      {
+        "category": "toys_games",
+        "revenue": 5431.28
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-2405c2d2f2",
+      "opp-customer-retention-2ffed2d338",
+      "opp-customer-retention-45566c91c0",
+      "opp-cross-sell-c4d1e334ce",
+      "opp-market-growth-daff23448f",
+      "opp-market-category-ee307946c3",
+      "opp-market-category-53f9cd3ed3"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "PRT",
+    "countryCodeAlpha2": "PT",
+    "countryName": "Portugal",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -8.2,
+        39.6
+      ]
+    },
+    "revenue": 46978.92,
+    "revenueShare": 0.002459,
+    "customers": 22,
+    "orders": 84,
+    "avgOrderValue": 564.03,
+    "repeatRate": 0.8182,
+    "repeatRateInterval": [
+      0.6148,
+      0.9269
+    ],
+    "forecastNextQuarter": 8265.15,
+    "forecastInterval": [
+      3488.5,
+      28294.15
+    ],
+    "marketScore": 58.91,
+    "marketCluster": "Developing distant markets (2)",
+    "context": {
+      "gdpPerCapitaUsd2010": 22552.0,
+      "population2010": 10573100.0,
+      "internetUsersPct2010": 53.3,
+      "householdConsumptionPerCapitaUsd2010": 13135.0,
+      "ukImportsMappedChaptersUsd2010": 92721873.0,
+      "distanceFromUkKm": 1563.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 14063.2
+      },
+      {
+        "category": "bags",
+        "revenue": 11589.85
+      },
+      {
+        "category": "home_decor",
+        "revenue": 5767.88
+      },
+      {
+        "category": "other",
+        "revenue": 4186.68
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-5371ebdb3b",
+      "opp-customer-retention-ffca45d653",
+      "opp-cross-sell-ac40169287",
+      "opp-market-growth-e4fd762749",
+      "opp-market-category-f7441feb80",
+      "opp-market-category-6679f49e52"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "CHI",
+    "countryCodeAlpha2": "XC",
+    "countryName": "Channel Islands",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -2.3,
+        49.3
+      ]
+    },
+    "revenue": 43020.48,
+    "revenueShare": 0.002252,
+    "customers": 13,
+    "orders": 53,
+    "avgOrderValue": 811.71,
+    "repeatRate": 0.9231,
+    "repeatRateInterval": [
+      0.6669,
+      0.9863
+    ],
+    "forecastNextQuarter": 5448.88,
+    "forecastInterval": [
+      2299.63,
+      18654.03
+    ],
+    "marketScore": 62.61,
+    "marketCluster": "Developing nearby markets (4)",
+    "context": {
+      "gdpPerCapitaUsd2010": 56123.0,
+      "population2010": 158621.0,
+      "internetUsersPct2010": null,
+      "householdConsumptionPerCapitaUsd2010": null,
+      "ukImportsMappedChaptersUsd2010": null,
+      "distanceFromUkKm": 412.0
+    },
+    "topCategories": [
+      {
+        "category": "home_decor",
+        "revenue": 9653.99
+      },
+      {
+        "category": "kitchen_dining",
+        "revenue": 8892.15
+      },
+      {
+        "category": "bags",
+        "revenue": 6529.91
+      },
+      {
+        "category": "other",
+        "revenue": 5091.56
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-ed2d698781",
+      "opp-customer-retention-baf23cd104",
+      "opp-customer-retention-338e46269b",
+      "opp-customer-retention-ed357b3acf",
+      "opp-market-growth-a85f4540a7"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "JPN",
+    "countryCodeAlpha2": "JP",
+    "countryName": "Japan",
+    "region": "Asia",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        138.0,
+        36.5
+      ]
+    },
+    "revenue": 42118.05,
+    "revenueShare": 0.002204,
+    "customers": 10,
+    "orders": 26,
+    "avgOrderValue": 1619.92,
+    "repeatRate": 0.7,
+    "repeatRateInterval": [
+      0.3968,
+      0.8922
+    ],
+    "forecastNextQuarter": 4947.83,
+    "forecastInterval": [
+      2088.11,
+      16938.91
+    ],
+    "marketScore": 37.61,
+    "marketCluster": "Developing distant markets (5)",
+    "context": {
+      "gdpPerCapitaUsd2010": 45378.0,
+      "population2010": 128070000.0,
+      "internetUsersPct2010": 78.2,
+      "householdConsumptionPerCapitaUsd2010": 18718.0,
+      "ukImportsMappedChaptersUsd2010": 448990565.0,
+      "distanceFromUkKm": 9341.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 11764.03
+      },
+      {
+        "category": "lighting_candles",
+        "revenue": 6808.56
+      },
+      {
+        "category": "other",
+        "revenue": 5792.56
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 5486.45
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-937dc8333e",
+      "opp-customer-retention-ff44c043b9",
+      "opp-customer-retention-15c28a498e",
+      "opp-market-growth-d3faf22a62",
+      "opp-market-category-6845d84861",
+      "opp-market-category-0efaae138c",
+      "opp-market-category-3efe8c0e7f",
+      "opp-market-category-6af0eb5812"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "NOR",
+    "countryCodeAlpha2": "NO",
+    "countryName": "Norway",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        9.0,
+        61.0
+      ]
+    },
+    "revenue": 38440.03,
+    "revenueShare": 0.002012,
+    "customers": 12,
+    "orders": 38,
+    "avgOrderValue": 1011.58,
+    "repeatRate": 0.5,
+    "repeatRateInterval": [
+      0.2538,
+      0.7462
+    ],
+    "forecastNextQuarter": 10829.43,
+    "forecastInterval": [
+      4570.99,
+      37071.71
+    ],
+    "marketScore": 53.8,
+    "marketCluster": "Developing nearby markets (3)",
+    "context": {
+      "gdpPerCapitaUsd2010": 90020.0,
+      "population2010": 4889252.0,
+      "internetUsersPct2010": 93.4,
+      "householdConsumptionPerCapitaUsd2010": 31119.0,
+      "ukImportsMappedChaptersUsd2010": 145344019.0,
+      "distanceFromUkKm": 1108.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 15808.38
+      },
+      {
+        "category": "home_decor",
+        "revenue": 7214.26
+      },
+      {
+        "category": "other",
+        "revenue": 5128.44
+      },
+      {
+        "category": "toys_games",
+        "revenue": 2462.36
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-842a580bd9",
+      "opp-customer-retention-f7683e19b1",
+      "opp-cross-sell-719f560015",
+      "opp-market-growth-d6607a20af",
+      "opp-market-category-5db32e0d43",
+      "opp-market-category-e30d79ca2f",
+      "opp-market-category-531a401910"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "ITA",
+    "countryCodeAlpha2": "IT",
+    "countryName": "Italy",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        12.5,
+        42.8
+      ]
+    },
+    "revenue": 28692.5,
+    "revenueShare": 0.001502,
+    "customers": 17,
+    "orders": 59,
+    "avgOrderValue": 486.31,
+    "repeatRate": 0.6471,
+    "repeatRateInterval": [
+      0.413,
+      0.8269
+    ],
+    "forecastNextQuarter": 3966.38,
+    "forecastInterval": [
+      1673.8,
+      13579.41
+    ],
+    "marketScore": 41.96,
+    "marketCluster": "Developing distant markets (2)",
+    "context": {
+      "gdpPerCapitaUsd2010": 35857.0,
+      "population2010": 59819407.0,
+      "internetUsersPct2010": 53.7,
+      "householdConsumptionPerCapitaUsd2010": 19426.0,
+      "ukImportsMappedChaptersUsd2010": 717631994.0,
+      "distanceFromUkKm": 1561.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 10500.31
+      },
+      {
+        "category": "home_decor",
+        "revenue": 4389.12
+      },
+      {
+        "category": "other",
+        "revenue": 3470.13
+      },
+      {
+        "category": "toys_games",
+        "revenue": 2420.61
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-2eddde7295",
+      "opp-customer-retention-133a0bfd18",
+      "opp-market-growth-4ad6ca01f4",
+      "opp-market-category-8883f3a700"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "FIN",
+    "countryCodeAlpha2": "FI",
+    "countryName": "Finland",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        26.0,
+        63.0
+      ]
+    },
+    "revenue": 25142.75,
+    "revenueShare": 0.001316,
+    "customers": 13,
+    "orders": 54,
+    "avgOrderValue": 465.61,
+    "repeatRate": 0.7692,
+    "repeatRateInterval": [
+      0.4974,
+      0.9182
+    ],
+    "forecastNextQuarter": 4931.86,
+    "forecastInterval": [
+      2081.37,
+      16884.24
+    ],
+    "marketScore": 59.35,
+    "marketCluster": "Developing nearby markets (4)",
+    "context": {
+      "gdpPerCapitaUsd2010": 46506.0,
+      "population2010": 5363352.0,
+      "internetUsersPct2010": 86.9,
+      "householdConsumptionPerCapitaUsd2010": 22495.0,
+      "ukImportsMappedChaptersUsd2010": 83144589.0,
+      "distanceFromUkKm": 1965.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 11444.14
+      },
+      {
+        "category": "home_decor",
+        "revenue": 3458.98
+      },
+      {
+        "category": "other",
+        "revenue": 2421.91
+      },
+      {
+        "category": "bags",
+        "revenue": 1774.55
+      }
+    ],
+    "opportunityIds": [
+      "opp-market-growth-7ab4f62d32",
+      "opp-market-category-12776eac35",
+      "opp-market-category-0385e30289"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "CYP",
+    "countryCodeAlpha2": "CY",
+    "countryName": "Cyprus",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        33.2,
+        35.0
+      ]
+    },
+    "revenue": 24156.01,
+    "revenueShare": 0.001264,
+    "customers": 11,
+    "orders": 34,
+    "avgOrderValue": 710.47,
+    "repeatRate": 0.5455,
+    "repeatRateInterval": [
+      0.2801,
+      0.7873
+    ],
+    "forecastNextQuarter": 2844.75,
+    "forecastInterval": [
+      1200.32,
+      9740.06
+    ],
+    "marketScore": 22.83,
+    "marketCluster": "Developing distant markets (2)",
+    "context": {
+      "gdpPerCapitaUsd2010": 31105.0,
+      "population2010": 1127816.0,
+      "internetUsersPct2010": 53.0,
+      "householdConsumptionPerCapitaUsd2010": 17490.0,
+      "ukImportsMappedChaptersUsd2010": 29292312.0,
+      "distanceFromUkKm": 3400.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 7118.83
+      },
+      {
+        "category": "home_decor",
+        "revenue": 6624.2
+      },
+      {
+        "category": "other",
+        "revenue": 3251.11
+      },
+      {
+        "category": "lighting_candles",
+        "revenue": 2336.44
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-de4fdd7955",
+      "opp-market-growth-89f46f9ee7",
+      "opp-market-category-45df1fb294"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "AUT",
+    "countryCodeAlpha2": "AT",
+    "countryName": "Austria",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        14.5,
+        47.5
+      ]
+    },
+    "revenue": 20111.7,
+    "revenueShare": 0.001053,
+    "customers": 13,
+    "orders": 39,
+    "avgOrderValue": 515.68,
+    "repeatRate": 0.7692,
+    "repeatRateInterval": [
+      0.4974,
+      0.9182
+    ],
+    "forecastNextQuarter": 2540.36,
+    "forecastInterval": [
+      1071.82,
+      8698.11
+    ],
+    "marketScore": 56.96,
+    "marketCluster": "Developing nearby markets (4)",
+    "context": {
+      "gdpPerCapitaUsd2010": 46611.0,
+      "population2010": 8363404.0,
+      "internetUsersPct2010": 75.2,
+      "householdConsumptionPerCapitaUsd2010": 23083.0,
+      "ukImportsMappedChaptersUsd2010": 110318926.0,
+      "distanceFromUkKm": 1319.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 6773.05
+      },
+      {
+        "category": "home_decor",
+        "revenue": 5167.77
+      },
+      {
+        "category": "other",
+        "revenue": 1865.48
+      },
+      {
+        "category": "bags",
+        "revenue": 1754.25
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-463f5b811b",
+      "opp-customer-retention-92105ce0b5",
+      "opp-market-growth-d87226ecae"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "GRC",
+    "countryCodeAlpha2": "GR",
+    "countryName": "Greece",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        22.0,
+        39.3
+      ]
+    },
+    "revenue": 18701.24,
+    "revenueShare": 0.000979,
+    "customers": 5,
+    "orders": 18,
+    "avgOrderValue": 1038.96,
+    "repeatRate": 0.6,
+    "repeatRateInterval": [
+      0.2307,
+      0.8824
+    ],
+    "forecastNextQuarter": 66.48,
+    "forecastInterval": [
+      27.49,
+      229.98
+    ],
+    "marketScore": 10.11,
+    "marketCluster": "Developing distant markets (2)",
+    "context": {
+      "gdpPerCapitaUsd2010": 26653.0,
+      "population2010": 11121341.0,
+      "internetUsersPct2010": 44.4,
+      "householdConsumptionPerCapitaUsd2010": 14666.0,
+      "ukImportsMappedChaptersUsd2010": 64011094.0,
+      "distanceFromUkKm": 2376.0
+    },
+    "topCategories": [
+      {
+        "category": "home_decor",
+        "revenue": 7088.46
+      },
+      {
+        "category": "kitchen_dining",
+        "revenue": 5252.27
+      },
+      {
+        "category": "lighting_candles",
+        "revenue": 2024.85
+      },
+      {
+        "category": "other",
+        "revenue": 1370.9
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-7416d20d3b",
+      "opp-market-growth-881cfeb7d2"
+    ],
+    "dataQuality": "thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "HKG",
+    "countryCodeAlpha2": "HK",
+    "countryName": "Hong Kong SAR, China",
+    "region": "Asia",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        114.2,
+        22.3
+      ]
+    },
+    "revenue": 13666.45,
+    "revenueShare": 0.000715,
+    "customers": 0,
+    "orders": 9,
+    "avgOrderValue": null,
+    "repeatRate": null,
+    "repeatRateInterval": [
+      null,
+      null
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 32550.0,
+      "population2010": 7024200.0,
+      "internetUsersPct2010": 72.0,
+      "householdConsumptionPerCapitaUsd2010": 22893.0,
+      "ukImportsMappedChaptersUsd2010": 878460427.0,
+      "distanceFromUkKm": 9643.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 8047.55
+      },
+      {
+        "category": "other",
+        "revenue": 1659.96
+      },
+      {
+        "category": "bags",
+        "revenue": 1307.45
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 844.56
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "SGP",
+    "countryCodeAlpha2": "SG",
+    "countryName": "Singapore",
+    "region": "Asia",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        103.8,
+        1.35
+      ]
+    },
+    "revenue": 13158.16,
+    "revenueShare": 0.000689,
+    "customers": 1,
+    "orders": 8,
+    "avgOrderValue": 1644.77,
+    "repeatRate": 1.0,
+    "repeatRateInterval": [
+      0.2065,
+      1.0
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 47237.0,
+      "population2010": 5076732.0,
+      "internetUsersPct2010": 71.0,
+      "householdConsumptionPerCapitaUsd2010": 18665.0,
+      "ukImportsMappedChaptersUsd2010": 112588365.0,
+      "distanceFromUkKm": 10935.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 3522.81
+      },
+      {
+        "category": "home_decor",
+        "revenue": 3472.08
+      },
+      {
+        "category": "seasonal",
+        "revenue": 1396.14
+      },
+      {
+        "category": "other",
+        "revenue": 1211.35
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "ISR",
+    "countryCodeAlpha2": "IL",
+    "countryName": "Israel",
+    "region": "Middle East",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        35.0,
+        31.4
+      ]
+    },
+    "revenue": 11328.81,
+    "revenueShare": 0.000593,
+    "customers": 4,
+    "orders": 10,
+    "avgOrderValue": 1487.89,
+    "repeatRate": 0.5,
+    "repeatRateInterval": [
+      0.15,
+      0.85
+    ],
+    "forecastNextQuarter": 1294.79,
+    "forecastInterval": [
+      546.01,
+      4434.51
+    ],
+    "marketScore": 20.11,
+    "marketCluster": "Developing distant markets (5)",
+    "context": {
+      "gdpPerCapitaUsd2010": 31399.0,
+      "population2010": 7623600.0,
+      "internetUsersPct2010": 67.5,
+      "householdConsumptionPerCapitaUsd2010": 17849.0,
+      "ukImportsMappedChaptersUsd2010": 613372000.0,
+      "distanceFromUkKm": 3811.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 4438.62
+      },
+      {
+        "category": "home_decor",
+        "revenue": 2499.42
+      },
+      {
+        "category": "other",
+        "revenue": 1363.35
+      },
+      {
+        "category": "bags",
+        "revenue": 1136.36
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-retention-c831b826b3",
+      "opp-customer-retention-8fede10d5e",
+      "opp-market-investigate-99fb5e7c8b",
+      "opp-market-category-c7f391e14c",
+      "opp-market-category-0c0f4409f2",
+      "opp-market-category-8f0400ef8a"
+    ],
+    "dataQuality": "thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "ARE",
+    "countryCodeAlpha2": "AE",
+    "countryName": "United Arab Emirates",
+    "region": "Middle East",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        54.3,
+        24.0
+      ]
+    },
+    "revenue": 10218.57,
+    "revenueShare": 0.000535,
+    "customers": 4,
+    "orders": 12,
+    "avgOrderValue": 982.5,
+    "repeatRate": 0.5,
+    "repeatRateInterval": [
+      0.15,
+      0.85
+    ],
+    "forecastNextQuarter": 107.69,
+    "forecastInterval": [
+      44.88,
+      371.05
+    ],
+    "marketScore": 12.28,
+    "marketCluster": "Developing distant markets (1)",
+    "context": {
+      "gdpPerCapitaUsd2010": 44795.0,
+      "population2010": 6869838.0,
+      "internetUsersPct2010": 68.0,
+      "householdConsumptionPerCapitaUsd2010": 18543.0,
+      "ukImportsMappedChaptersUsd2010": 980074149.0,
+      "distanceFromUkKm": 5666.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 2807.51
+      },
+      {
+        "category": "home_decor",
+        "revenue": 2235.74
+      },
+      {
+        "category": "other",
+        "revenue": 1817.29
+      },
+      {
+        "category": "seasonal",
+        "revenue": 1115.0
+      }
+    ],
+    "opportunityIds": [
+      "opp-market-investigate-16aec4cc0c",
+      "opp-market-category-30be0a67d9",
+      "opp-market-category-894d2439ee"
+    ],
+    "dataQuality": "thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "POL",
+    "countryCodeAlpha2": "PL",
+    "countryName": "Poland",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        19.4,
+        52.1
+      ]
+    },
+    "revenue": 9923.39,
+    "revenueShare": 0.000519,
+    "customers": 6,
+    "orders": 27,
+    "avgOrderValue": 367.53,
+    "repeatRate": 0.6667,
+    "repeatRateInterval": [
+      0.3,
+      0.9032
+    ],
+    "forecastNextQuarter": 1807.78,
+    "forecastInterval": [
+      762.57,
+      6190.49
+    ],
+    "marketScore": 29.89,
+    "marketCluster": "Developing distant markets (2)",
+    "context": {
+      "gdpPerCapitaUsd2010": 12568.0,
+      "population2010": 38042794.0,
+      "internetUsersPct2010": 62.3,
+      "householdConsumptionPerCapitaUsd2010": 6746.0,
+      "ukImportsMappedChaptersUsd2010": 255709788.0,
+      "distanceFromUkKm": 1445.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 4478.21
+      },
+      {
+        "category": "home_decor",
+        "revenue": 1843.45
+      },
+      {
+        "category": "other",
+        "revenue": 1337.68
+      },
+      {
+        "category": "textiles",
+        "revenue": 622.38
+      }
+    ],
+    "opportunityIds": [
+      "opp-market-growth-df004f89b8",
+      "opp-market-category-7f5d8d1552",
+      "opp-market-category-071187bb38"
+    ],
+    "dataQuality": "thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "USA",
+    "countryCodeAlpha2": "US",
+    "countryName": "United States",
+    "region": "Americas",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -98.0,
+        39.5
+      ]
+    },
+    "revenue": 6070.54,
+    "revenueShare": 0.000318,
+    "customers": 6,
+    "orders": 14,
+    "avgOrderValue": 433.61,
+    "repeatRate": 0.5,
+    "repeatRateInterval": [
+      0.1876,
+      0.8124
+    ],
+    "forecastNextQuarter": 71.53,
+    "forecastInterval": [
+      29.62,
+      247.26
+    ],
+    "marketScore": 37.28,
+    "marketCluster": "Developing distant markets (1)",
+    "context": {
+      "gdpPerCapitaUsd2010": 48643.0,
+      "population2010": 309378227.0,
+      "internetUsersPct2010": 71.7,
+      "householdConsumptionPerCapitaUsd2010": 35650.0,
+      "ukImportsMappedChaptersUsd2010": 1967644932.0,
+      "distanceFromUkKm": 6966.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 3341.79
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 994.35
+      },
+      {
+        "category": "lighting_candles",
+        "revenue": 594.85
+      },
+      {
+        "category": "textiles",
+        "revenue": 306.1
+      }
+    ],
+    "opportunityIds": [
+      "opp-market-growth-aa5ab35a91",
+      "opp-market-category-3dde069fd7",
+      "opp-market-category-29ab2cddcd",
+      "opp-market-category-24c0606a3e",
+      "opp-market-category-9a2e4fb0b4",
+      "opp-market-category-f62de2cf4f",
+      "opp-market-category-3e0bd0574a"
+    ],
+    "dataQuality": "thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "ISL",
+    "countryCodeAlpha2": "IS",
+    "countryName": "Iceland",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -18.6,
+        64.9
+      ]
+    },
+    "revenue": 4921.53,
+    "revenueShare": 0.000258,
+    "customers": 1,
+    "orders": 8,
+    "avgOrderValue": 615.19,
+    "repeatRate": 1.0,
+    "repeatRateInterval": [
+      0.2065,
+      1.0
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 43776.0,
+      "population2010": 318041.0,
+      "internetUsersPct2010": 93.4,
+      "householdConsumptionPerCapitaUsd2010": 24554.0,
+      "ukImportsMappedChaptersUsd2010": 14646373.0,
+      "distanceFromUkKm": 1619.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 1325.93
+      },
+      {
+        "category": "home_decor",
+        "revenue": 917.9
+      },
+      {
+        "category": "other",
+        "revenue": 653.5
+      },
+      {
+        "category": "bags",
+        "revenue": 608.2
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "LTU",
+    "countryCodeAlpha2": "LT",
+    "countryName": "Lithuania",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        23.9,
+        55.3
+      ]
+    },
+    "revenue": 4892.68,
+    "revenueShare": 0.000256,
+    "customers": 1,
+    "orders": 6,
+    "avgOrderValue": 815.45,
+    "repeatRate": 1.0,
+    "repeatRateInterval": [
+      0.2065,
+      1.0
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 11829.0,
+      "population2010": 3097282.0,
+      "internetUsersPct2010": 62.1,
+      "householdConsumptionPerCapitaUsd2010": 6835.0,
+      "ukImportsMappedChaptersUsd2010": 36331765.0,
+      "distanceFromUkKm": 1696.0
+    },
+    "topCategories": [
+      {
+        "category": "home_decor",
+        "revenue": 1181.55
+      },
+      {
+        "category": "toys_games",
+        "revenue": 868.98
+      },
+      {
+        "category": "kitchen_dining",
+        "revenue": 756.0
+      },
+      {
+        "category": "other",
+        "revenue": 628.57
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "MLT",
+    "countryCodeAlpha2": "MT",
+    "countryName": "Malta",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        14.4,
+        35.9
+      ]
+    },
+    "revenue": 4737.44,
+    "revenueShare": 0.000248,
+    "customers": 2,
+    "orders": 7,
+    "avgOrderValue": 676.78,
+    "repeatRate": 1.0,
+    "repeatRateInterval": [
+      0.3424,
+      1.0
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 21947.0,
+      "population2010": 414508.0,
+      "internetUsersPct2010": 63.0,
+      "householdConsumptionPerCapitaUsd2010": 11668.0,
+      "ukImportsMappedChaptersUsd2010": 46187475.0,
+      "distanceFromUkKm": 2292.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 1878.61
+      },
+      {
+        "category": "home_decor",
+        "revenue": 899.77
+      },
+      {
+        "category": "other",
+        "revenue": 511.4
+      },
+      {
+        "category": "lighting_candles",
+        "revenue": 418.01
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "CAN",
+    "countryCodeAlpha2": "CA",
+    "countryName": "Canada",
+    "region": "Americas",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -100.0,
+        58.0
+      ]
+    },
+    "revenue": 4332.1,
+    "revenueShare": 0.000227,
+    "customers": 5,
+    "orders": 7,
+    "avgOrderValue": 618.87,
+    "repeatRate": 0.4,
+    "repeatRateInterval": [
+      0.1176,
+      0.7693
+    ],
+    "forecastNextQuarter": 880.06,
+    "forecastInterval": [
+      370.94,
+      3014.9
+    ],
+    "marketScore": 36.41,
+    "marketCluster": "Developing distant markets (1)",
+    "context": {
+      "gdpPerCapitaUsd2010": 47561.0,
+      "population2010": 34005902.0,
+      "internetUsersPct2010": 80.3,
+      "householdConsumptionPerCapitaUsd2010": 23571.0,
+      "ukImportsMappedChaptersUsd2010": 1111069075.0,
+      "distanceFromUkKm": 5642.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 1920.83
+      },
+      {
+        "category": "home_decor",
+        "revenue": 591.47
+      },
+      {
+        "category": "other",
+        "revenue": 478.32
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 398.18
+      }
+    ],
+    "opportunityIds": [
+      "opp-market-growth-c6f27629d0",
+      "opp-market-category-9b0cce36dc",
+      "opp-market-category-11935c5a17",
+      "opp-market-category-59050351cb"
+    ],
+    "dataQuality": "thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "ZAF",
+    "countryCodeAlpha2": "ZA",
+    "countryName": "South Africa",
+    "region": "Africa",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        24.7,
+        -29.0
+      ]
+    },
+    "revenue": 3369.03,
+    "revenueShare": 0.000176,
+    "customers": 2,
+    "orders": 3,
+    "avgOrderValue": 966.87,
+    "repeatRate": 0.0,
+    "repeatRateInterval": [
+      0.0,
+      0.6576
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 7973.0,
+      "population2010": 52344051.0,
+      "internetUsersPct2010": 24.0,
+      "householdConsumptionPerCapitaUsd2010": 3758.0,
+      "ukImportsMappedChaptersUsd2010": 75786434.0,
+      "distanceFromUkKm": 9478.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 1550.6
+      },
+      {
+        "category": "bags",
+        "revenue": 593.35
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 365.45
+      },
+      {
+        "category": "home_decor",
+        "revenue": 293.6
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "BHR",
+    "countryCodeAlpha2": "BH",
+    "countryName": "Bahrain",
+    "region": "Middle East",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        50.55,
+        26.05
+      ]
+    },
+    "revenue": 3109.79,
+    "revenueShare": 0.000163,
+    "customers": 2,
+    "orders": 10,
+    "avgOrderValue": 338.59,
+    "repeatRate": 1.0,
+    "repeatRateInterval": [
+      0.3424,
+      1.0
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 21819.0,
+      "population2010": 1228543.0,
+      "internetUsersPct2010": 55.0,
+      "householdConsumptionPerCapitaUsd2010": 10678.0,
+      "ukImportsMappedChaptersUsd2010": 18080475.0,
+      "distanceFromUkKm": 5248.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 1053.25
+      },
+      {
+        "category": "lighting_candles",
+        "revenue": 843.44
+      },
+      {
+        "category": "other",
+        "revenue": 587.6
+      },
+      {
+        "category": "home_decor",
+        "revenue": 259.74
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "THA",
+    "countryCodeAlpha2": "TH",
+    "countryName": "Thailand",
+    "region": "Asia",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        101.0,
+        15.5
+      ]
+    },
+    "revenue": 3070.54,
+    "revenueShare": 0.000161,
+    "customers": 1,
+    "orders": 2,
+    "avgOrderValue": 1535.27,
+    "repeatRate": 1.0,
+    "repeatRateInterval": [
+      0.2065,
+      1.0
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 4974.0,
+      "population2010": 68579447.0,
+      "internetUsersPct2010": 22.4,
+      "householdConsumptionPerCapitaUsd2010": 2640.0,
+      "ukImportsMappedChaptersUsd2010": 87195677.0,
+      "distanceFromUkKm": 9478.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 1217.51
+      },
+      {
+        "category": "home_decor",
+        "revenue": 685.1
+      },
+      {
+        "category": "other",
+        "revenue": 456.9
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 388.78
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "LBN",
+    "countryCodeAlpha2": "LB",
+    "countryName": "Lebanon",
+    "region": "Middle East",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        35.9,
+        33.9
+      ]
+    },
+    "revenue": 1905.58,
+    "revenueShare": 0.0001,
+    "customers": 1,
+    "orders": 2,
+    "avgOrderValue": 1693.88,
+    "repeatRate": 0.0,
+    "repeatRateInterval": [
+      0.0,
+      0.7935
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 7626.0,
+      "population2010": 5041288.0,
+      "internetUsersPct2010": 43.7,
+      "householdConsumptionPerCapitaUsd2010": 7611.0,
+      "ukImportsMappedChaptersUsd2010": 9113897.0,
+      "distanceFromUkKm": 3659.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 940.65
+      },
+      {
+        "category": "home_decor",
+        "revenue": 390.98
+      },
+      {
+        "category": "other",
+        "revenue": 213.5
+      },
+      {
+        "category": "toys_games",
+        "revenue": 194.4
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "BRA",
+    "countryCodeAlpha2": "BR",
+    "countryName": "Brazil",
+    "region": "Americas",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -51.0,
+        -10.0
+      ]
+    },
+    "revenue": 1411.87,
+    "revenueShare": 7.4e-05,
+    "customers": 2,
+    "orders": 2,
+    "avgOrderValue": 705.93,
+    "repeatRate": 0.0,
+    "repeatRateInterval": [
+      0.0,
+      0.6576
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 11403.0,
+      "population2010": 193701929.0,
+      "internetUsersPct2010": 40.6,
+      "householdConsumptionPerCapitaUsd2010": 5357.0,
+      "ukImportsMappedChaptersUsd2010": 120966317.0,
+      "distanceFromUkKm": 8397.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 629.98
+      },
+      {
+        "category": "home_decor",
+        "revenue": 439.06
+      },
+      {
+        "category": "other",
+        "revenue": 131.74
+      },
+      {
+        "category": "toys_games",
+        "revenue": 65.8
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "BMU",
+    "countryCodeAlpha2": "BM",
+    "countryName": "Bermuda",
+    "region": "Americas",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -64.75,
+        32.3
+      ]
+    },
+    "revenue": 1253.14,
+    "revenueShare": 6.6e-05,
+    "customers": 0,
+    "orders": 1,
+    "avgOrderValue": null,
+    "repeatRate": null,
+    "repeatRateInterval": [
+      null,
+      null
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 104112.0,
+      "population2010": 63725.0,
+      "internetUsersPct2010": 84.2,
+      "householdConsumptionPerCapitaUsd2010": null,
+      "ukImportsMappedChaptersUsd2010": 1836491.0,
+      "distanceFromUkKm": 5418.0
+    },
+    "topCategories": [
+      {
+        "category": "other",
+        "revenue": 590.74
+      },
+      {
+        "category": "kitchen_dining",
+        "revenue": 356.4
+      },
+      {
+        "category": "bags",
+        "revenue": 121.5
+      },
+      {
+        "category": "toys_games",
+        "revenue": 91.5
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "KOR",
+    "countryCodeAlpha2": "KR",
+    "countryName": "Korea, Rep.",
+    "region": "Asia",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        127.8,
+        36.4
+      ]
+    },
+    "revenue": 949.82,
+    "revenueShare": 5e-05,
+    "customers": 1,
+    "orders": 1,
+    "avgOrderValue": 949.82,
+    "repeatRate": 0.0,
+    "repeatRateInterval": [
+      0.0,
+      0.7935
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 24071.0,
+      "population2010": 49554112.0,
+      "internetUsersPct2010": 83.7,
+      "householdConsumptionPerCapitaUsd2010": 13825.0,
+      "ukImportsMappedChaptersUsd2010": 211444304.0,
+      "distanceFromUkKm": 8959.0
+    },
+    "topCategories": [
+      {
+        "category": "lighting_candles",
+        "revenue": 298.61
+      },
+      {
+        "category": "seasonal",
+        "revenue": 172.38
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 166.2
+      },
+      {
+        "category": "home_decor",
+        "revenue": 159.18
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "CZE",
+    "countryCodeAlpha2": "CZ",
+    "countryName": "Czechia",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        15.3,
+        49.8
+      ]
+    },
+    "revenue": 786.74,
+    "revenueShare": 4.1e-05,
+    "customers": 1,
+    "orders": 2,
+    "avgOrderValue": 393.37,
+    "repeatRate": 1.0,
+    "repeatRateInterval": [
+      0.2065,
+      1.0
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 20160.0,
+      "population2010": 10474410.0,
+      "internetUsersPct2010": 68.8,
+      "householdConsumptionPerCapitaUsd2010": 8213.0,
+      "ukImportsMappedChaptersUsd2010": 118210235.0,
+      "distanceFromUkKm": 1248.0
+    },
+    "topCategories": [
+      {
+        "category": "home_decor",
+        "revenue": 235.04
+      },
+      {
+        "category": "seasonal",
+        "revenue": 121.2
+      },
+      {
+        "category": "kitchen_dining",
+        "revenue": 116.7
+      },
+      {
+        "category": "lighting_candles",
+        "revenue": 112.8
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "SAU",
+    "countryCodeAlpha2": "SA",
+    "countryName": "Saudi Arabia",
+    "region": "Middle East",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        44.6,
+        24.0
+      ]
+    },
+    "revenue": 145.92,
+    "revenueShare": 8e-06,
+    "customers": 1,
+    "orders": 1,
+    "avgOrderValue": 145.92,
+    "repeatRate": 0.0,
+    "repeatRateInterval": [
+      0.0,
+      0.7935
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 22028.0,
+      "population2010": 23978487.0,
+      "internetUsersPct2010": 41.0,
+      "householdConsumptionPerCapitaUsd2010": 8309.0,
+      "ukImportsMappedChaptersUsd2010": 65025148.0,
+      "distanceFromUkKm": 5044.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 117.54
+      },
+      {
+        "category": "lighting_candles",
+        "revenue": 17.4
+      },
+      {
+        "category": "other",
+        "revenue": 10.98
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "NGA",
+    "countryCodeAlpha2": "NG",
+    "countryName": "Nigeria",
+    "region": "Africa",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        8.1,
+        9.6
+      ]
+    },
+    "revenue": 112.57,
+    "revenueShare": 6e-06,
+    "customers": 1,
+    "orders": 1,
+    "avgOrderValue": 112.57,
+    "repeatRate": 0.0,
+    "repeatRateInterval": [
+      0.0,
+      0.7935
+    ],
+    "forecastNextQuarter": null,
+    "forecastInterval": null,
+    "marketScore": null,
+    "marketCluster": null,
+    "context": {
+      "gdpPerCapitaUsd2010": 2202.0,
+      "population2010": 166642886.0,
+      "internetUsersPct2010": 11.5,
+      "householdConsumptionPerCapitaUsd2010": null,
+      "ukImportsMappedChaptersUsd2010": 33266694.0,
+      "distanceFromUkKm": 4911.0
+    },
+    "topCategories": [
+      {
+        "category": "other",
+        "revenue": 38.95
+      },
+      {
+        "category": "kitchen_dining",
+        "revenue": 33.55
+      },
+      {
+        "category": "toys_games",
+        "revenue": 12.92
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 12.2
+      }
+    ],
+    "opportunityIds": [],
+    "dataQuality": "very thin"
+  }
+]

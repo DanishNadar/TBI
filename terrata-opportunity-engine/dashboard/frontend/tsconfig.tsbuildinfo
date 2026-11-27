@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/plotly.d.ts","./src/components/marketmap.tsx","./src/components/ui.tsx","./src/pages/customers.tsx","./src/pages/markets.tsx","./src/pages/modellab.tsx","./src/pages/opportunities.tsx","./src/pages/overview.tsx","./src/pages/products.tsx","./src/pages/research.tsx","./vite.config.ts"],"version":"5.6.3"}

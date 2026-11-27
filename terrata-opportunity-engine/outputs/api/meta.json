@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "engineVersion": "1.0.0",
+  "generatedAt": "2026-11-11T00:28:16+00:00",
+  "analysisPeriod": {
+    "dataFrom": "2009-12-01",
+    "dataTo": "2011-12-09",
+    "scoredAsOf": "2011-12-10"
+  },
+  "sources": [
+    {
+      "id": "online_retail_ii",
+      "name": "Online Retail II",
+      "version": "UCI #502, workbook online_retail_II.xlsx (downloaded archive dated 2023-05-22)",
+      "license": "CC BY 4.0",
+      "url": "https://archive.ics.uci.edu/dataset/502/online_retail+ii"
+    },
+    {
+      "id": "world_bank_wdi",
+      "name": "World Bank World Development Indicators",
+      "license": "CC BY 4.0",
+      "url": "https://api.worldbank.org/v2",
+      "indicators": [
+        "gdpPerCapitaUsd",
+        "gdpPerCapitaPppUsd",
+        "population",
+        "householdConsumptionPerCapitaUsd",
+        "internetUsersPct",
+        "gdpGrowthPct"
+      ],
+      "publicationLagYears": 1
+    },
+    {
+      "id": "un_comtrade",
+      "name": "UN Comtrade (public preview API)",
+      "license": "UN Comtrade terms of use (free public preview; attribution required)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS",
+      "hsChapters": [
+        "TOTAL",
+        "39",
+        "42",
+        "48",
+        "63",
+        "69",
+        "70",
+        "71",
+        "83",
+        "94",
+        "95"
+      ],
+      "publicationLagYears": 1
+    }
+  ],
+  "privacy": "Customer references are salted SHA-256 pseudonyms; spend is reported in bands. No names, addresses, or raw IDs exist in the source data or in these outputs.",
+  "disclaimer": "Retrospective analysis of 2009-2011 data. Scores are relative priority indices, not probabilities. Predicted sales are not guaranteed or incremental."
+}

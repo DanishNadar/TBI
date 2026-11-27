@@ -1,0 +1,448 @@
+
+=== [ingest] opportunityEngine.data.ingest
+Ingested 1,067,371 rows from 2 sheets
+
+=== [clean] opportunityEngine.data.cleaning
+                                  step                                                                                                                                                                    decision  rowsAffected  rowsRemaining  lineRevenueAffected
+0                                  raw                                                                                                                                        Rows read from both workbook sheets.             0        1067371                  NaN
+1                        sheet_overlap                                                                                            Removed rows repeated in both sheets (2010-12-01 to 2010-12-09 appears in each).         22523        1044848                  NaN
+2                     exact_duplicates                                                                      Removed exact repeated lines within a sheet (identical invoice, item, quantity, price, and timestamp).         11812        1033036             54228.42
+3                        cancellations                                                                                                         Moved cancellation invoices (prefix C) to a separate returns table.         19104        1013932          -1462050.61
+4                 bad_debt_adjustments                                                                                                               Removed accounting adjustments (prefix A, 'Adjust bad debt').             6        1013926                  NaN
+5                         non_products                                                                                      Removed postage, fees, manual entries, samples, and test codes (kept in a fees table).          4626        1009300            821351.52
+6                        invalid_price                                                                                                    Removed lines with zero or negative unit price (free items, write-offs).          5962        1003338                  NaN
+7   negative_quantity_non_cancellation                                                                               Removed non-cancellation lines with quantity <= 0 (stock adjustments; none carry a customer).             0        1003338                  NaN
+8                canonical_description                                                                                   Replaced missing or variant descriptions with the stock code's most frequent description.         58119        1003338                  NaN
+9                  missing_description                                                                                                                     Removed lines whose stock code never has a description.             0        1003338                  NaN
+10                     reversed_orders  Removed purchases fully reversed by a matching cancellation within 30 days, and those cancellations (net revenue zero; includes the 80,995- and 74,215-unit order errors).          4418         998920            524987.19
+11                 invoice_consistency                                                                                    Set each invoice's timestamp to its first line and its country to the most common label.          5688         998920                  NaN
+12               missing_customer_flag                                                              Kept lines without a customer ID for revenue, product, and country totals; excluded them from customer models.        226761         998920                  NaN
+
+=== [clean] opportunityEngine.data.validation
+All 21 data validation checks passed
+
+=== [clean] opportunityEngine.data.profiling
+Profiled 1,067,371 raw rows; revenue p99 line £180
+
+=== [external] opportunityEngine.data.externalSources
+{
+ "studyCountries": 40,
+ "worldBank": {
+  "coverageShareByVariable": {
+   "gdpGrowthPct": 1.0,
+   "gdpPerCapitaPppUsd": 0.975,
+   "gdpPerCapitaUsd": 1.0,
+   "householdConsumptionPerCapitaUsd": 0.925,
+   "internetUsersPct": 0.975,
+   "population": 1.0
+  },
+  "missingCountryYearsByVariable": {
+   "gdpGrowthPct": [
+    "CHI"
+   ],
+   "gdpPerCapitaPppUsd": [
+    "CHI"
+   ],
+   "gdpPerCapitaUsd": [
+    "CHI"
+   ],
+   "householdConsumptionPerCapitaUsd": [
+    "BMU",
+    "CHI",
+    "NGA"
+   ],
+   "internetUsersPct": [
+    "CHI"
+   ]
+  },
+  "rows": 960
+ },
+ "comtrade": {
+  "reportersWithData": 38,
+  "missingReporters": [
+   "CHI"
+  ],
+  "rows": 3343,
+  "yearsByReporter": {
+   "ARE": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "AUS": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "AUT": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "BEL": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "BHR": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "BMU": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "BRA": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "CAN": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "CHE": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "CYP": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "CZE": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "DEU": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "DNK": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "ESP": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "FIN": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "FRA": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "GRC": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "HKG": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "IRL": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "ISL": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "ISR": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "ITA": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "JPN": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "KOR": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "LBN": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "LTU": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "MLT": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "NGA": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "NLD": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "NOR": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "POL": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "PRT": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "SAU": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "SGP": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "SWE": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "THA": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "USA": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "ZAF": [
+    2008,
+    2009,
+    2010,
+    2011
+   ]
+  }
+ }
+}
+
+=== [external] opportunityEngine.features.countryContext
+
+=== [eda] opportunityEngine.analysis.edaRevenue
+
+=== [eda] opportunityEngine.analysis.edaCustomers
+
+=== [eda] opportunityEngine.analysis.edaProducts
+
+=== [eda] opportunityEngine.analysis.edaGeography
+
+=== [eda] opportunityEngine.analysis.edaTime
+
+=== [eda] opportunityEngine.analysis.statisticalTests
+   id                             test     statistic         pValue          pHolm                                                                                            effect
+0  H1       Mann-Whitney U (two-sided)  6.695836e+07  2.635374e-140  1.317687e-139                                                     rank-biserial r = 0.270; medians £419 vs £297
+1  H2                   Kruskal-Wallis  4.778531e+01   3.929000e-09   1.571600e-08                                                                                epsilon^2 = 0.0012
+2  H3  Chi-square test of independence  1.021881e+01   6.039666e-03   1.811900e-02  Cramer's V = 0.042; repeat rates {'Outside Europe': 0.547, 'Rest of Europe': 0.733, 'UK': 0.725}
+3  H4        Spearman rank correlation  3.538462e-01   8.268752e-02   1.653750e-01                                                                                       rho = 0.354
+4  H5  Welch t-test on log order value  5.710347e-01   5.679800e-01   5.679800e-01                                                   Cohen's d = 0.006; geometric means £265 vs £267
+5  H6  Chi-square test of independence  5.441409e+03   0.000000e+00   0.000000e+00                                                                                Cramer's V = 0.074
+
+=== [segmentation] opportunityEngine.models.segmentation.segmentation
+   cluster                                                               name  customers  revenueShare  medianSpend  medianOrders  medianRecencyDays
+0        0  High-value active frequent buyers (high order-timing variability)       2403      0.874297      2594.62           8.0          32.446528
+1        1  Mid-value lapsed occasional buyers (low order-timing variability)       1771      0.078971       542.89           2.0         373.267361
+3        3                       Low-value active one-off buyers (low tenure)        625      0.025963       420.50           1.0          26.480556
+2        2                Low-value lapsed one-off buyers (low product range)       1044      0.020769       194.75           1.0         364.904514
+                      method  silhouette  daviesBouldin  calinskiHarabasz  ariWithRfm  ariKMeansVsGmm
+0              K-Means (k=4)    0.152586       2.071167        845.414800    0.296666        0.370017
+1  GMM full covariance (k=4)    0.119132       3.070464        541.283193    0.289097        0.370017
+
+=== [customerModels] opportunityEngine.models.repeatPurchase.repeatPurchase
+                 label    rocAuc     prAuc        f1     brier  precisionAt100  precisionAt500                                   params
+6    Gradient boosting  0.809660  0.704253  0.618950  0.163105            0.99           0.966  {'learning_rate': 0.03, 'max_depth': 2}
+5        Random forest  0.803229  0.703133  0.630253  0.163589            0.99           0.972                      {'max_depth': None}
+3  Lasso logistic (L1)  0.798281  0.694992  0.621823  0.168841            0.99           0.956                               {'C': 0.1}
+1  Logistic regression  0.798090  0.694818  0.619993  0.169113            0.99           0.960                         {'C': 1000000.0}
+2  Ridge logistic (L2)  0.798174  0.694812  0.619261  0.169001            0.99           0.958                               {'C': 0.1}
+7            SVM (RBF)  0.786219  0.675887  0.622704  0.166882            0.91           0.890                               {'C': 1.0}
+0    RFM rule baseline  0.783584  0.630233  0.591476  0.169870            0.77           0.784                                       {}
+4        Decision tree  0.756077  0.625812  0.594664  0.179914            0.92           0.926                         {'max_depth': 5}
+
+=== [customerModels] opportunityEngine.models.customerValue.customerValue
+                            label          mae         rmse  valueWeightedMae  top10RevenueCapture  totalBias  spearman                    params
+0       Historical spend baseline   318.365611  1543.790649       8576.727841             0.805515  -0.203949  0.502023                        {}
+5     Gradient boosting (Poisson)   377.975088  1621.674832       5833.007453             0.850037   0.315780  0.560503   {'learning_rate': 0.03}
+4                   Random forest   405.375072  1605.329169       9296.991349             0.847228   0.312000  0.534912  {'min_samples_leaf': 10}
+3   Lasso regression (log target)  1070.804381  9968.652002      32447.127602             0.812791   1.711462  0.557238           {'alpha': 0.01}
+2   Ridge regression (log target)  1142.726462  9741.417880      31160.796433             0.811748   1.869603  0.557042          {'alpha': 100.0}
+1  Linear regression (log target)  1191.596223  9953.284691      31267.623740             0.809838   1.982529  0.556329                        {}
+
+=== [customerModels] opportunityEngine.models.customerValue.survival
+{'event': 'second order on a later day', 'origin': 'first observed order day', 'customers': 4150, 'events': 2665, 'censored': 1485, 'kaplanMeier': {'valueTercile': {'testStatistic': 108.25999241394287, 'pValue': 3.101996774329011e-24, 'degreesOfFreedom': 2}, 'isUk': {'testStatistic': 0.0556551810276547, 'pValue': 0.8134997898616472, 'degreesOfFreedom': 1}, 'acquiredInAutumn': {'testStatistic': 3.631505947507331, 'pValue': 0.05669549330716196, 'degreesOfFreedom': 1}, 'overallMedianDays': 140.0, 'secondOrderWithin90Days': 0.4046090085687821, 'secondOrderWithin180Days': 0.5557369991374714, 'valueTercilePairwise': {'High first order vs Low first order': 1.6306001962442092e-24, 'High first order vs Mid first order': 0.0015187553660869887, 'Low first order vs Mid first order': 8.033281201550704e-13}}, 'firstOrderAfter': '2010-03-01', 'studyEnd': '2011-12-09'}
+                 covariate      coef  hazardRatio     hrLow    hrHigh        pValue   phTestP
+0       logFirstOrderValue  0.179918     1.197120  1.133370  1.264455  1.163707e-10  0.431786
+1       logFirstOrderItems  0.086619     1.090481  1.032631  1.151572  1.842454e-03  0.886506
+2                     isUk  0.049457     1.050700  1.003281  1.100361  3.581918e-02  0.170997
+3         acquiredInAutumn -0.125109     0.882401  0.839249  0.927771  1.005039e-06  0.000023
+4  firstOrderSeasonalShare -0.021947     0.978292  0.927690  1.031655  4.179939e-01  0.680033
+5   firstOrderAvgUnitPrice  0.018508     1.018681  0.973325  1.066150  4.257590e-01  0.080075
+
+=== [productModels] opportunityEngine.models.recommendations.recommendationEngine
+                            label  precisionAt10  recallAt10  hitRateAt10  ndcgAt10  catalogCoverage
+0                      Popularity       0.050405    0.023131     0.305581  0.052901         0.018288
+1               Association rules       0.057831    0.033459     0.371737  0.064570         0.331471
+2                    Item-item CF       0.059991    0.033841     0.353285  0.069222         0.197104
+3      Matrix factorization (SVD)       0.070612    0.042657     0.408191  0.082456         0.314199
+4  Rank fusion (untrained hybrid)       0.075788    0.044918     0.432493  0.086836         0.204216
+5          Learned reranker (GBM)       0.092979    0.053305     0.490099  0.106732         0.262129
+cold start {'precisionAt10': 0.07447833065810595, 'recallAt10': 0.02944217787373013, 'hitRateAt10': 0.41091492776886035, 'ndcgAt10': 0.08077900584109605, 'catalogCoverage': 0.00254000508001016, 'evaluatedCustomers': 623, 'newCustomers': 624} candidate recall 0.20706374814685619
+
+=== [geographicModels] opportunityEngine.models.geographic.marketModels
+                                      label    maeLog  maeLogCiLow  maeLogCiHigh  diffVsTransactionOnly  diffCiLow  diffCiHigh  wilcoxonPVsTransactionOnly
+14            + UN Comtrade · Random forest  1.120358     0.694935      1.611810              -0.033180  -0.076325    0.004571                    0.104421
+4         Transactions only · Random forest  1.153324     0.707048      1.642780               0.000000   0.000000    0.000000                         NaN
+9              + World Bank · Random forest  1.172485     0.718499      1.682605               0.019054  -0.026785    0.077043                    0.695515
+19                 Combined · Random forest  1.174910     0.724286      1.678108               0.022217  -0.021760    0.068555                    0.383862
+5         Transactions only · GAM (splines)  1.190675     0.750844      1.715394               0.000000   0.000000    0.000000                         NaN
+10             + World Bank · GAM (splines)  1.208672     0.780836      1.741799               0.017369  -0.044195    0.082607                    0.636348
+20                 Combined · GAM (splines)  1.246968     0.792001      1.802322               0.058888  -0.064373    0.172684                    0.695515
+15            + UN Comtrade · GAM (splines)  1.257461     0.839838      1.785884               0.067461   0.015375    0.123701                    0.029950
+7                      + World Bank · Ridge  1.262446     0.839572      1.747355              -0.120854  -0.405403    0.084515                    0.787679
+18                         Combined · Lasso  1.267765     0.827865      1.836154              -0.129035  -0.392233    0.079270                    0.367318
+8                      + World Bank · Lasso  1.272292     0.837921      1.844079              -0.124534  -0.393406    0.079251                    0.335562
+17                         Combined · Ridge  1.278994     0.840649      1.824446              -0.102924  -0.354384    0.103598                    0.906974
+13                    + UN Comtrade · Lasso  1.297051     0.880529      1.776488              -0.104716  -0.397388    0.103221                    0.987840
+12                    + UN Comtrade · Ridge  1.307440     0.896629      1.793887              -0.074815  -0.354315    0.123182                    0.614710
+2                 Transactions only · Ridge  1.379631     0.938407      1.943535               0.000000   0.000000    0.000000                         NaN
+3                 Transactions only · Lasso  1.398842     0.945891      1.994040               0.000000   0.000000    0.000000                         NaN
+1   Transactions only · Multiple regression  1.404378     0.948008      2.008304               0.000000   0.000000    0.000000                         NaN
+0      Historical baseline (seasonal naive)  1.440761     0.838231      2.177158                    NaN        NaN         NaN                         NaN
+6        + World Bank · Multiple regression  1.487371     0.951309      2.175178               0.082509  -0.042670    0.209625                    0.286622
+11      + UN Comtrade · Multiple regression  1.487804     1.007600      2.139612               0.086053  -0.018449    0.205722                    0.442158
+16           Combined · Multiple regression  1.529302     1.041050      2.208702               0.126505  -0.046828    0.292466                    0.179053
+
+=== [opportunities] opportunityEngine.models.opportunityRanking.opportunityEngine
+                        strategy  revenueCaptureAt100  purchaseRateAt100  revenueCaptureAt250  purchaseRateAt250  revenueCaptureAt500  purchaseRateAt500  revenueCaptureAt1000  purchaseRateAt1000  revenueNdcg
+0  Opportunity engine (combined)             0.363756               1.00             0.475104              0.908             0.584158              0.848              0.718079               0.731     0.764747
+1    RFM score (R+F+M quintiles)             0.375043               0.94             0.467273              0.880             0.558997              0.804              0.698442               0.712     0.919700
+2               Historical spend             0.364192               0.84             0.473703              0.768             0.588080              0.760              0.704405               0.666     0.918595
+3    Recency (most recent first)             0.082005               0.66             0.216175              0.656             0.389883              0.646              0.616530               0.618     0.500789
+4      Purchase probability only             0.335134               0.98             0.441498              0.912             0.563417              0.866              0.694039               0.741     0.626582
+5           Predicted spend only             0.382314               0.93             0.487022              0.864             0.587972              0.788              0.715444               0.704     0.898302
+{'k': 500, 'difference': 0.025161301991945884, 'ciLow': 0.013838568367859076, 'ciHigh': 0.04201548317786178, 'pValue': 0.0} {'highValueCustomers': 1044, 'flagged': 122, 'flaggedNoOrderRate60d': 0.8278688524590164, 'highValueNoOrderRate60d': 0.34099616858237547, 'rfmAtRiskCustomers': 485, 'rfmAtRiskNoOrderRate60d': 0.7752577319587629, 'flaggedHistoricalSpend': 845150.0299999999}
+type                    confidence
+cross_sell              LOW             6
+                        MEDIUM         94
+customer_growth         HIGH          300
+customer_retention      HIGH           43
+                        LOW            13
+                        MEDIUM         94
+market_category         EMERGING        2
+                        HIGH           22
+                        LOW            15
+                        MEDIUM         21
+market_growth           LOW             5
+                        MEDIUM         16
+market_investigate      LOW             3
+product_bundle          LOW             7
+                        MEDIUM         23
+segment_product_demand  HIGH            4
+                        MEDIUM          6
+dtype: int64
+
+=== [experiments] opportunityEngine.evaluation.experiments
+   experiment            task             model  features    rocAuc     prAuc          mae  deltaPrimary  deltaCiLow  deltaCiHigh    pValue                                   params  top10RevenueCapture
+0           A  repeatPurchase     ridgeLogistic         3  0.788796  0.665504          NaN           NaN         NaN          NaN       NaN                              {'C': 0.01}                  NaN
+1           A  repeatPurchase  gradientBoosting         3  0.796307  0.679130          NaN           NaN         NaN          NaN       NaN  {'learning_rate': 0.03, 'max_depth': 2}                  NaN
+2           A   customerValue             ridge         3       NaN       NaN   710.252169           NaN         NaN          NaN       NaN                         {'alpha': 100.0}             0.803762
+3           A   customerValue  gradientBoosting         3       NaN       NaN   433.562781           NaN         NaN          NaN       NaN                  {'learning_rate': 0.03}             0.837017
+4           B  repeatPurchase     ridgeLogistic        30  0.798174  0.694812          NaN      0.029308    0.023695     0.035768  0.000000                               {'C': 0.1}                  NaN
+5           B  repeatPurchase  gradientBoosting        30  0.809660  0.704253          NaN      0.025123    0.020709     0.029904  0.000000  {'learning_rate': 0.03, 'max_depth': 2}                  NaN
+6           B   customerValue             ridge        30       NaN       NaN  1142.726462    432.474293  280.099629   551.248637  0.000000                         {'alpha': 100.0}             0.811748
+7           B   customerValue  gradientBoosting        30       NaN       NaN   377.975088    -55.587693  -95.906716    -8.639587  0.013333                  {'learning_rate': 0.03}             0.850037
+8           C  repeatPurchase     ridgeLogistic        36  0.797290  0.693882          NaN     -0.000930   -0.001490    -0.000371  0.000000                               {'C': 0.1}                  NaN
+9           C  repeatPurchase  gradientBoosting        36  0.806989  0.703149          NaN     -0.001104   -0.004033     0.001428  0.526667  {'learning_rate': 0.03, 'max_depth': 3}                  NaN
+10          C   customerValue             ridge        36       NaN       NaN  1850.602202    707.875740  591.166666   826.413991  0.000000                          {'alpha': 0.01}             0.814002
+11          C   customerValue  gradientBoosting        36       NaN       NaN   416.951083     38.975995   30.732633    46.861379  0.000000                  {'learning_rate': 0.03}             0.845681
+12          D  repeatPurchase     ridgeLogistic        40  0.796908  0.693148          NaN     -0.000734   -0.002229     0.000445  0.320000                               {'C': 0.1}                  NaN
+13          D  repeatPurchase  gradientBoosting        40  0.806819  0.702605          NaN     -0.000544   -0.001242     0.000192  0.140000  {'learning_rate': 0.03, 'max_depth': 3}                  NaN
+14          D   customerValue             ridge        40       NaN       NaN  1734.308254   -116.293948 -136.150241   -96.989295  0.000000                         {'alpha': 100.0}             0.814948
+15          D   customerValue  gradientBoosting        40       NaN       NaN   410.378035     -6.573048  -10.626823    -3.174672  0.000000                  {'learning_rate': 0.03}             0.846712
+
+=== [export] opportunityEngine.export.apiExport
+{'meta': 7, 'overview': 4, 'opportunities': 674, 'markets': 40, 'marketDetails': 40, 'customerInsights': 5843, 'products': 561, 'performance': 9, 'research': 4, 'segments': 4, 'marketsGeo': 2}
+
+=== [export] opportunityEngine.export.rExport
+Wrote 6 R input files to C:\Users\Danis\Documents\Development\Terrata_Business_Analysis\terrata-opportunity-engine\data\features\r
+
+Pipeline finished: 22 steps in 691s

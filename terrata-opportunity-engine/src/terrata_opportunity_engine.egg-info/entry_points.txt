@@ -1,0 +1,2 @@
+[console_scripts]
+opportunity-engine = opportunityEngine.pipeline:main

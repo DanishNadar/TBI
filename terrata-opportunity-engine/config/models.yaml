@@ -1,0 +1,98 @@
+# Model hyperparameters and analysis windows. Every model reads its settings from here.
+
+randomSeed: 571
+
+cleaning:
+  # Stock codes that are fees, postage, adjustments, or samples rather than merchandise
+  nonProductStockCodes: ["POST", "DOT", "M", "m", "D", "C2", "C3", "BANK CHARGES", "AMAZONFEE", "PADS", "B", "S", "CRUK", "ADJUST", "ADJUST2", "TEST001", "TEST002", "SP1002", "gift_0001_10", "gift_0001_20", "gift_0001_30", "gift_0001_40", "gift_0001_50", "gift_0001_60", "gift_0001_70", "gift_0001_80", "gift_0001_90"]
+  # Purchases fully reversed by a matching cancellation within this many days are treated as order errors
+  reversalWindowDays: 30
+  # Lines above this quantity are flagged as outliers in the profile (not removed on their own)
+  outlierQuantityFlag: 5000
+
+segmentation:
+  asOf: "2011-12-10"
+  kRange: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  gmmComponents: [2, 3, 4, 5, 6, 7, 8]
+  stabilityBootstraps: 20
+  silhouetteSample: 4000
+  minStabilityAri: 0.80
+  minClusterShare: 0.03
+  # Ridge added to covariance diagonals; zero-inflated features (return rate, category shares) otherwise make components singular
+  gmmRegCovar: 0.001
+
+snapshots:
+  # Monthly cutoffs; features use only rows dated strictly before each cutoff
+  minHistoryDays: 30
+
+repeatPurchase:
+  horizonDays: 60
+  trainCutoffs: ["2010-06-01", "2010-07-01", "2010-08-01", "2010-09-01", "2010-10-01", "2010-11-01", "2010-12-01", "2011-01-01"]
+  validationCutoffs: ["2011-04-01", "2011-05-01", "2011-06-01"]
+  testCutoffs: ["2011-08-01", "2011-09-01", "2011-10-01"]
+  scoringCutoff: "2011-12-10"
+  topK: [100, 500]
+  svmMaxTrainRows: 15000
+  models:
+    logistic: {C: 1000000.0}
+    ridgeLogistic: {Cs: [0.001, 0.01, 0.1, 1.0, 10.0]}
+    lassoLogistic: {Cs: [0.001, 0.01, 0.1, 1.0, 10.0]}
+    decisionTree: {max_depth: [3, 4, 5, 6, 8], min_samples_leaf: 50}
+    randomForest: {n_estimators: 300, max_depth: [6, 10, null], min_samples_leaf: 20}
+    gradientBoosting: {learning_rate: [0.03, 0.1], max_depth: [2, 3], n_estimators: 300}
+    svm: {C: [0.1, 1.0], kernel: rbf}
+
+customerValue:
+  horizonDays: 90
+  trainCutoffs: ["2010-06-01", "2010-07-01", "2010-08-01", "2010-09-01", "2010-10-01", "2010-11-01", "2010-12-01"]
+  validationCutoffs: ["2011-03-01", "2011-04-01"]
+  testCutoffs: ["2011-07-01", "2011-08-01", "2011-09-01"]
+  scoringCutoff: "2011-12-10"
+  alphas: [0.01, 0.1, 1.0, 10.0, 100.0]
+
+survival:
+  # Time from first observed order to second order; customers first seen before this date are excluded because their true first purchase may predate the dataset (left truncation).
+  firstOrderAfter: "2010-03-01"
+  studyEnd: "2011-12-09"
+  # Small ridge penalty (lifelines penalizer) stabilizes the Cox coefficients
+  coxPenalizer: 0.01
+
+recommendations:
+  # Reranker training: history before trainCutoff, labels in [trainCutoff, testCutoff)
+  trainCutoff: "2011-06-01"
+  testCutoff: "2011-09-01"
+  dataEnd: "2011-12-10"
+  k: 10
+  minRuleSupportCount: 30
+  candidatesPerSource: 50
+  negativesPerPositive: 5
+  svdComponents: 64
+  minItemCustomers: 5
+
+geographic:
+  # Seasonal quarters starting December so each year's holiday peak sits in one period
+  periodStart: "2009-12-01"
+  periodMonths: 3
+  periods: 8
+  minCustomersForModel: 3
+  testPeriods: 2
+  alphas: [0.01, 0.1, 1.0, 10.0, 100.0]
+
+opportunities:
+  customerWeights:
+    predictedSpend: 0.45
+    purchaseProbability: 0.35
+    historicalValue: 0.20
+  retentionValueQuantile: 0.80
+  retentionMaxProbability: 0.40
+  marketWeights:
+    forecastRevenue: 0.35
+    growth: 0.20
+    repeatRate: 0.20
+    customerBase: 0.15
+    marketContext: 0.10
+  sensitivityPerturbation: 0.10
+  maxCustomerOpportunities: 300
+  maxProductOpportunities: 200
+  assumedGrossMargin: 0.35
+  assumedCampaignUplift: 0.05

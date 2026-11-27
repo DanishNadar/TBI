@@ -1,0 +1,150 @@
+{
+  "id": "B",
+  "name": "Behavioural intelligence",
+  "hypothesis": "Adding order rhythm, basket, product-mix, return, and seasonal features improves both customer predictions over RFM (Experiment A).",
+  "featureGroups": [
+    "rfm",
+    "behavioral"
+  ],
+  "compareWith": "A",
+  "runAt": "2026-11-11T00:29:01+00:00",
+  "randomSeed": 571,
+  "features": [
+    "recencyDays",
+    "frequency",
+    "monetary",
+    "tenureDays",
+    "avgOrderValue",
+    "avgDistinctProducts",
+    "avgUnitsPerOrder",
+    "avgUnitPrice",
+    "meanIntervalDays",
+    "intervalCv",
+    "recencyToIntervalRatio",
+    "productDiversity",
+    "ordersLast30",
+    "ordersLast90",
+    "revenueLast90",
+    "revenuePrev90",
+    "revenueTrend",
+    "returnRate",
+    "returnOrders",
+    "isUk",
+    "cutoffMonthSin",
+    "cutoffMonthCos",
+    "share_home_decor",
+    "share_kitchen_dining",
+    "share_bags",
+    "share_lighting_candles",
+    "share_stationery_party",
+    "share_seasonal",
+    "share_textiles",
+    "share_toys_games"
+  ],
+  "tasks": {
+    "repeatPurchase": {
+      "target": "purchased (order within 60 days of the cutoff)",
+      "trainCutoffs": [
+        "2010-06-01",
+        "2010-07-01",
+        "2010-08-01",
+        "2010-09-01",
+        "2010-10-01",
+        "2010-11-01",
+        "2010-12-01",
+        "2011-01-01"
+      ],
+      "validationCutoffs": [
+        "2011-04-01",
+        "2011-05-01",
+        "2011-06-01"
+      ],
+      "testCutoffs": [
+        "2011-08-01",
+        "2011-09-01",
+        "2011-10-01"
+      ],
+      "horizonDays": 60
+    },
+    "customerValue": {
+      "target": "futureRevenue (GBP spent within 90 days of the cutoff)",
+      "trainCutoffs": [
+        "2010-06-01",
+        "2010-07-01",
+        "2010-08-01",
+        "2010-09-01",
+        "2010-10-01",
+        "2010-11-01",
+        "2010-12-01"
+      ],
+      "validationCutoffs": [
+        "2011-03-01",
+        "2011-04-01"
+      ],
+      "testCutoffs": [
+        "2011-07-01",
+        "2011-08-01",
+        "2011-09-01"
+      ],
+      "horizonDays": 90
+    }
+  },
+  "results": [
+    {
+      "task": "repeatPurchase",
+      "model": "ridgeLogistic",
+      "features": 30,
+      "rocAuc": 0.798173797372046,
+      "prAuc": 0.6948117787016475,
+      "mae": null,
+      "deltaPrimary": 0.029307706494972052,
+      "deltaCiLow": 0.02369496855442609,
+      "deltaCiHigh": 0.03576823170872623,
+      "pValue": 0.0,
+      "params": "{'C': 0.1}",
+      "top10RevenueCapture": null
+    },
+    {
+      "task": "repeatPurchase",
+      "model": "gradientBoosting",
+      "features": 30,
+      "rocAuc": 0.8096602967670836,
+      "prAuc": 0.7042529531263371,
+      "mae": null,
+      "deltaPrimary": 0.02512323760858559,
+      "deltaCiLow": 0.020708846521307077,
+      "deltaCiHigh": 0.02990396321934013,
+      "pValue": 0.0,
+      "params": "{'learning_rate': 0.03, 'max_depth': 2}",
+      "top10RevenueCapture": null
+    },
+    {
+      "task": "customerValue",
+      "model": "ridge",
+      "features": 30,
+      "rocAuc": null,
+      "prAuc": null,
+      "mae": 1142.726461574124,
+      "deltaPrimary": 432.47429276086973,
+      "deltaCiLow": 280.0996285790273,
+      "deltaCiHigh": 551.248637046927,
+      "pValue": 0.0,
+      "params": "{'alpha': 100.0}",
+      "top10RevenueCapture": 0.8117478389363965
+    },
+    {
+      "task": "customerValue",
+      "model": "gradientBoosting",
+      "features": 30,
+      "rocAuc": null,
+      "prAuc": null,
+      "mae": 377.97508823090067,
+      "deltaPrimary": -55.58769269511231,
+      "deltaCiLow": -95.90671616088154,
+      "deltaCiHigh": -8.639586933815442,
+      "pValue": 0.013333333333333334,
+      "params": "{'learning_rate': 0.03}",
+      "top10RevenueCapture": 0.8500367444646079
+    }
+  ]
+}

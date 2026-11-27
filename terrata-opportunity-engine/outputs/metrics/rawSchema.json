@@ -1,0 +1,35 @@
+{
+  "workbook": "online_retail_II.xlsx",
+  "sheets": {
+    "Year 2009-2010": {
+      "rows": 525461,
+      "columns": {
+        "Invoice": "str",
+        "StockCode": "str",
+        "Description": "str",
+        "Quantity": "int64",
+        "InvoiceDate": "datetime64[us]",
+        "Price": "float64",
+        "Customer ID": "float64",
+        "Country": "str"
+      },
+      "minDate": "2009-12-01T07:45:00",
+      "maxDate": "2010-12-09T20:01:00"
+    },
+    "Year 2010-2011": {
+      "rows": 541910,
+      "columns": {
+        "Invoice": "str",
+        "StockCode": "str",
+        "Description": "str",
+        "Quantity": "int64",
+        "InvoiceDate": "datetime64[us]",
+        "Price": "float64",
+        "Customer ID": "float64",
+        "Country": "str"
+      },
+      "minDate": "2010-12-01T08:26:00",
+      "maxDate": "2011-12-09T12:50:00"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "totalRevenue": 19118859.68,
+  "revenue2010Full": 9230697.83,
+  "revenue2011ToDec9": 9094898.65,
+  "medianOrderValue": 301.56,
+  "meanOrderValue": 454.8813764469741,
+  "peakMonth": "2011-11-01",
+  "yoyGrowthByMonth": {
+    "1": -0.0345,
+    "2": -0.0453,
+    "3": -0.0981,
+    "4": -0.199,
+    "5": 0.1727,
+    "6": 0.0229,
+    "7": 0.1,
+    "8": 0.0729,
+    "9": 0.1859,
+    "10": 0.0022,
+    "11": 0.0269
+  },
+  "concentration": {
+    "customerTop10Share": 0.6315447712886253,
+    "customerTop20Share": 0.7672200703577063,
+    "productTop10Share": 0.6139670621820266,
+    "productTop20Share": 0.7774016813119893,
+    "customerGini": 0.7360844845693504,
+    "productGini": 0.7440707544055125
+  },
+  "ukRevenueShare": 0.8535720609462625,
+  "returnRateByCategory": {
+    "garden_outdoor": 0.0052,
+    "toys_games": 0.0067,
+    "bags": 0.0069,
+    "stationery_party": 0.007,
+    "seasonal": 0.0092,
+    "home_decor": 0.0101,
+    "other": 0.0109,
+    "jewellery": 0.0109,
+    "textiles": 0.0129,
+    "kitchen_dining": 0.0186,
+    "lighting_candles": 0.0262
+  }
+}

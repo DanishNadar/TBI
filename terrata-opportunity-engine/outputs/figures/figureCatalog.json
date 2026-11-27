@@ -1,0 +1,410 @@
+{
+  "cust_cohort_retention": {
+    "group": "Customers",
+    "title": "Cohort retention heatmap",
+    "interpretation": "A median 20% of a new cohort orders again in the following month; retention stays in the teens and rises again each November as earlier customers return for the holiday season. The December 2009 cohort is excluded because it mixes in long-standing customers.",
+    "businessRelevance": "Repeat buying happens but is slow and seasonal, so a structured second-order programme timed before the autumn peak is a clear opportunity.",
+    "png": "outputs/figures/cust_cohort_retention.png",
+    "svg": "outputs/figures/cust_cohort_retention.svg"
+  },
+  "cust_purchase_intervals": {
+    "group": "Customers",
+    "title": "Purchase intervals and observed lifetime",
+    "interpretation": "Half of repeat orders arrive within 32 days of the previous one and 90% within 148 days. Lifetimes are cut off by the two-year window, so they are observed (censored) lifetimes, not true customer lifetimes.",
+    "businessRelevance": "71% of repeat orders arrive within 60 days, so a 60-day window matches the typical repurchase cycle; it is the repeat-purchase target horizon.",
+    "png": "outputs/figures/cust_purchase_intervals.png",
+    "svg": "outputs/figures/cust_purchase_intervals.svg"
+  },
+  "cust_rfm_distributions": {
+    "group": "Customers",
+    "title": "Recency, frequency, and monetary distributions",
+    "interpretation": "28% of customers ordered only once; frequency and spend are right-skewed (median 3 orders, median spend \u00a3851, mean \u00a32.8k).",
+    "businessRelevance": "Skewed distributions call for log transforms or rank scores (RFM quintiles) in models and segments.",
+    "png": "outputs/figures/cust_rfm_distributions.png",
+    "svg": "outputs/figures/cust_rfm_distributions.svg"
+  },
+  "dq_cleaning_impact": {
+    "group": "Data quality",
+    "title": "Rows removed at each cleaning step",
+    "interpretation": "Cleaning keeps 93.6% of raw rows as merchandise sales; the sheet overlap and cancellations are the largest removals. Cancellations are not discarded: they form the returns table used for return-behaviour features.",
+    "businessRelevance": "Every downstream metric is computed on documented, reproducible rules, so revenue and model results can be audited.",
+    "png": "outputs/figures/dq_cleaning_impact.png",
+    "svg": "outputs/figures/dq_cleaning_impact.svg"
+  },
+  "dq_missing_and_issues": {
+    "group": "Data quality",
+    "title": "Missing values and quality issues in the raw workbook",
+    "interpretation": "22.8% of raw rows have no customer ID; 34,335 rows are exact duplicates (mostly the December 2010 overlap between sheets) and 19,494 lines are cancellations.",
+    "businessRelevance": "Customer-level models can use only identified rows, so revenue attributed to customers is a subset of total sales.",
+    "png": "outputs/figures/dq_missing_and_issues.png",
+    "svg": "outputs/figures/dq_missing_and_issues.svg"
+  },
+  "dq_returns_and_outliers": {
+    "group": "Data quality",
+    "title": "Return rate over time and quantity outliers",
+    "interpretation": "Returns average 1.4% of monthly sales value (range 0.6%-5.7%). Quantities are heavy-tailed: the median line is a handful of units while a few wholesale lines exceed 5,000 units.",
+    "businessRelevance": "Return behaviour is a customer-level signal, and extreme quantities mean revenue metrics should use medians or logs.",
+    "png": "outputs/figures/dq_returns_and_outliers.png",
+    "svg": "outputs/figures/dq_returns_and_outliers.svg"
+  },
+  "exp_feature_ablation": {
+    "group": "Research",
+    "title": "Experiments A-D: what each information block adds",
+    "interpretation": "Behavioural features change repeat-purchase PR-AUC by +0.027 on average over RFM; World Bank context adds -0.001 and Comtrade -0.001. Every comparison uses the same customers, cutoffs, and model families, with customer-clustered bootstrap intervals in the experiment table.",
+    "businessRelevance": "Customer behaviour carries the predictive signal; national context mostly duplicates what a customer's own history already reveals.",
+    "png": "outputs/figures/exp_feature_ablation.png",
+    "svg": "outputs/figures/exp_feature_ablation.svg"
+  },
+  "geo_category_index": {
+    "group": "Geography",
+    "title": "Country category preferences",
+    "interpretation": "The strongest over-index is toys games in Sweden (393). Across export markets the median country over-indexes on toys games, kitchen dining and under-indexes on jewellery, textiles, seasonal.",
+    "businessRelevance": "Country-category indices identify which ranges to lead with in each market and feed the geographic opportunity scores.",
+    "png": "outputs/figures/geo_category_index.png",
+    "svg": "outputs/figures/geo_category_index.svg"
+  },
+  "geo_choropleth_revenue": {
+    "group": "Geography",
+    "title": "World map of export revenue",
+    "interpretation": "Export revenue is concentrated in Western Europe, led by Ireland and Netherlands; outside Europe, Australia, Japan, and the United States are the only sizeable markets. Small markets (Channel Islands, Singapore, Hong Kong, Malta) are drawn as dots.",
+    "businessRelevance": "Geographic expansion analysis should focus on European markets where the retailer already has customers to learn from.",
+    "png": "outputs/figures/geo_choropleth_revenue.png",
+    "svg": "outputs/figures/geo_choropleth_revenue.svg"
+  },
+  "geo_country_comparison": {
+    "group": "Geography",
+    "title": "Country comparison: value and repeat buying",
+    "interpretation": "Several export markets out-spend the UK per customer (UK \u00a33,062); intervals for repeat rates are wide because most countries have under 30 customers.",
+    "businessRelevance": "Small-sample countries need interval-aware scoring: a 100% repeat rate from 5 customers is weaker evidence than 80% from 90.",
+    "png": "outputs/figures/geo_country_comparison.png",
+    "svg": "outputs/figures/geo_country_comparison.svg"
+  },
+  "geo_demand_trends": {
+    "group": "Geography",
+    "title": "Demand trends in the largest export markets",
+    "interpretation": "Most large export markets show the same autumn peak as the UK, but quarter-to-quarter swings are large because a handful of importers place most orders.",
+    "businessRelevance": "Country forecasts need wide uncertainty bands; one lost or won account changes a market's quarter.",
+    "png": "outputs/figures/geo_demand_trends.png",
+    "svg": "outputs/figures/geo_demand_trends.svg"
+  },
+  "geo_external_ablation": {
+    "group": "Geography",
+    "title": "External-data ablation for country demand forecasts",
+    "interpretation": "The best configuration is + UN Comtrade \u00b7 Random forest (MAE 1.12 log units). Adding World Bank indicators significantly reduces error for 0 of 5 model families (bootstrap CI of the difference below zero); intervals overlap heavily because only 24 export countries are observed.",
+    "businessRelevance": "External context is reported honestly: where it does not improve forecasts, the engine uses it only as descriptive market context, not as a ranking signal.",
+    "png": "outputs/figures/geo_external_ablation.png",
+    "svg": "outputs/figures/geo_external_ablation.svg"
+  },
+  "geo_forecast_next_quarter": {
+    "group": "Geography",
+    "title": "Next-quarter country demand forecast",
+    "interpretation": "Forecasts use + UN Comtrade \u00b7 Random forest; 80% intervals come from test-period residuals and span roughly a factor of 3.4 above to 2.4 below the point forecast.",
+    "businessRelevance": "Forecast ranges, not point values, should drive market prioritization; narrow-interval markets are safer bets.",
+    "png": "outputs/figures/geo_forecast_next_quarter.png",
+    "svg": "outputs/figures/geo_forecast_next_quarter.svg"
+  },
+  "geo_gdp_vs_order_value": {
+    "group": "Geography",
+    "title": "GDP per capita against median order value",
+    "interpretation": "Across 25 countries with 3+ customers the Spearman correlation is 0.35. Order size is driven by the type of business buying (small shops vs large importers) more than by national income.",
+    "businessRelevance": "National wealth alone is a weak guide to which markets will place large orders; customer behaviour matters more.",
+    "png": "outputs/figures/geo_gdp_vs_order_value.png",
+    "svg": "outputs/figures/geo_gdp_vs_order_value.svg"
+  },
+  "geo_gravity_regression": {
+    "group": "Geography",
+    "title": "Gravity-style regression of country revenue",
+    "interpretation": "With one row per export country, log distance from UK is significant at 5%. Adjusted R\u00b2 is 0.44: macro indicators explain part of which countries buy, but most variation reflects which individual importers the retailer happens to have.",
+    "businessRelevance": "Distance and market size set a ceiling on export potential; actual revenue depends on winning specific trade customers.",
+    "png": "outputs/figures/geo_gravity_regression.png",
+    "svg": "outputs/figures/geo_gravity_regression.svg"
+  },
+  "geo_market_clusters": {
+    "group": "Geography",
+    "title": "Market clustering (PCA biplot)",
+    "interpretation": "K-Means on nine standardized market measures picks k = 6 by silhouette (0.22). Arrows show how each measure loads on the two components; established European markets separate from small, distant ones.",
+    "businessRelevance": "Market clusters suggest different playbooks: deepen accounts in established markets, test demand cautiously in distant ones.",
+    "png": "outputs/figures/geo_market_clusters.png",
+    "svg": "outputs/figures/geo_market_clusters.svg"
+  },
+  "opp_backtest_rankings": {
+    "group": "Opportunity Engine",
+    "title": "Opportunity ranking vs traditional rankings (backtest)",
+    "interpretation": "Contacting the engine's top 500 customers at 2011-09-01 would have reached 58.4% of all revenue in the next 90 days, versus 55.9% for the RFM ranking (difference +2.5 points, 95% CI +1.4 to +4.2).",
+    "businessRelevance": "This is the core test of the research question: the combined predictive ranking finds more future revenue per contact than descriptive segmentation.",
+    "png": "outputs/figures/opp_backtest_rankings.png",
+    "svg": "outputs/figures/opp_backtest_rankings.svg"
+  },
+  "opp_mix_and_markets": {
+    "group": "Opportunity Engine",
+    "title": "Opportunity portfolio and market ranking",
+    "interpretation": "The engine produced 674 opportunities across customers, products, and markets; confidence labels flag where evidence is thin (for example small markets). Switzerland leads the market ranking.",
+    "businessRelevance": "A single ranked, evidence-backed list replaces separate descriptive reports, so teams can act on the strongest opportunities first.",
+    "png": "outputs/figures/opp_mix_and_markets.png",
+    "svg": "outputs/figures/opp_mix_and_markets.svg"
+  },
+  "opp_score_decomposition": {
+    "group": "Opportunity Engine",
+    "title": "Score decomposition of top customer opportunities",
+    "interpretation": "Each bar shows how much predicted spend, purchase probability, and historical value contribute to a customer's priority score; customer references are pseudonyms.",
+    "businessRelevance": "Decomposed scores let an account manager see why a customer is on the list and challenge the ranking when local knowledge disagrees.",
+    "png": "outputs/figures/opp_score_decomposition.png",
+    "svg": "outputs/figures/opp_score_decomposition.svg"
+  },
+  "opp_sensitivity": {
+    "group": "Opportunity Engine",
+    "title": "Sensitivity of the ranking to its weights",
+    "interpretation": "Across 100 random weightings, revenue captured at top 250 stays between 46.6% and 48.1%, and the top-100 list keeps a median Jaccard overlap of 0.92 with the base list. Conclusions do not hinge on the exact weights.",
+    "businessRelevance": "Stable rankings mean account teams receive consistent lists even if business priorities shift the weights slightly.",
+    "png": "outputs/figures/opp_sensitivity.png",
+    "svg": "outputs/figures/opp_sensitivity.svg"
+  },
+  "pred_calibration": {
+    "group": "Predictions",
+    "title": "Probability calibration",
+    "interpretation": "Expected calibration error (decile-weighted): Gradient boosting 0.066, Random forest 0.060, Lasso logistic (L1) 0.084, RFM rule baseline 0.033. RFM rule baseline is best calibrated. Test-period purchase rates differ from training because the test window includes the autumn peak.",
+    "businessRelevance": "Calibrated probabilities can be multiplied by order values to estimate expected revenue; uncalibrated scores can only rank.",
+    "png": "outputs/figures/pred_calibration.png",
+    "svg": "outputs/figures/pred_calibration.svg"
+  },
+  "pred_confusion_matrix": {
+    "group": "Predictions",
+    "title": "Confusion matrix of the best model",
+    "interpretation": "At the validation-chosen threshold (0.47) precision is 0.65 and recall 0.59 on test snapshots.",
+    "businessRelevance": "The threshold trades wasted outreach (false positives) against missed buyers (false negatives); ranking by probability avoids fixing it.",
+    "png": "outputs/figures/pred_confusion_matrix.png",
+    "svg": "outputs/figures/pred_confusion_matrix.svg"
+  },
+  "pred_error_analysis": {
+    "group": "Predictions",
+    "title": "Calibration and error by customer group",
+    "interpretation": "The largest gap between predicted and actual rates is for frequency = 2-3 orders (0.32 predicted vs 0.24 actual). Discrimination is weakest among single-order customers, who have the least history.",
+    "businessRelevance": "Predictions for new and single-order customers carry more uncertainty, so the engine flags them with lower confidence.",
+    "png": "outputs/figures/pred_error_analysis.png",
+    "svg": "outputs/figures/pred_error_analysis.svg"
+  },
+  "pred_feature_importance": {
+    "group": "Predictions",
+    "title": "Feature importance for repeat purchase",
+    "interpretation": "The most important signals are meanIntervalDays, recencyDays, frequency. Lasso logistic regression sets 3 of 30 coefficients to zero, confirming that a compact set of recency, frequency, and recent-activity features carries most of the signal.",
+    "businessRelevance": "Recent ordering rhythm, not lifetime spend, predicts the next order; campaigns should key off recency relative to each customer's own cycle.",
+    "png": "outputs/figures/pred_feature_importance.png",
+    "svg": "outputs/figures/pred_feature_importance.svg"
+  },
+  "pred_roc_pr_curves": {
+    "group": "Predictions",
+    "title": "Repeat-purchase ROC and precision-recall curves",
+    "interpretation": "Gradient boosting reaches ROC-AUC 0.810 and PR-AUC 0.704 on the test period, versus 0.784 and 0.630 for the RFM rule. The positive rate is 33%, so PR-AUC is the stricter measure.",
+    "businessRelevance": "Better ranking means a fixed outreach budget reaches more customers who will actually buy in the next 60 days.",
+    "png": "outputs/figures/pred_roc_pr_curves.png",
+    "svg": "outputs/figures/pred_roc_pr_curves.svg"
+  },
+  "prod_basket_composition": {
+    "group": "Products",
+    "title": "Basket size and category mix",
+    "interpretation": "The median invoice holds 15 distinct products (mean 25.1); kitchen/dining and home decor are the largest categories (24% and 23% of revenue).",
+    "businessRelevance": "Large mixed baskets mean co-purchase patterns are rich enough to support association-rule and collaborative-filtering recommendations.",
+    "png": "outputs/figures/prod_basket_composition.png",
+    "svg": "outputs/figures/prod_basket_composition.svg"
+  },
+  "prod_category_seasonality": {
+    "group": "Products",
+    "title": "Seasonality by product category",
+    "interpretation": "Seasonal (Christmas) goods peak in month 11 at 435% of their average month; lighting, textiles (hot-water bottles) and toys also rise in autumn, while garden items peak in spring and summer.",
+    "businessRelevance": "Recommendations and stock planning should be season-aware: suggest Christmas lines from August, garden lines in spring.",
+    "png": "outputs/figures/prod_category_seasonality.png",
+    "svg": "outputs/figures/prod_category_seasonality.svg"
+  },
+  "prod_copurchase_heatmap": {
+    "group": "Products",
+    "title": "Co-purchase lift heatmap",
+    "interpretation": "The strongest pair is Lunch Bag Suki Design with Lunch Bag Spaceboy Design (lift 7.8): bought together 7.8x more often than if independent. Colour variants of the same design (for example jumbo bags, hanging hearts) cluster together.",
+    "businessRelevance": "Same-design variants are the safest cross-sell: customers who buy one colour often add another.",
+    "png": "outputs/figures/prod_copurchase_heatmap.png",
+    "svg": "outputs/figures/prod_copurchase_heatmap.svg"
+  },
+  "prod_top_products": {
+    "group": "Products",
+    "title": "Top products by revenue and by reach",
+    "interpretation": "Regency Cakestand 3 Tier leads revenue; only 7 of the top-15 revenue products are also top-15 by customer reach, so a few items earn through large wholesale orders while others are bought by many customers in small amounts.",
+    "businessRelevance": "Wide-reach products are natural entry points for cross-selling; high-revenue niche items suit targeted offers to the accounts that buy them.",
+    "png": "outputs/figures/prod_top_products.png",
+    "svg": "outputs/figures/prod_top_products.svg"
+  },
+  "rec_model_comparison": {
+    "group": "Products",
+    "title": "Recommendation accuracy on future purchases",
+    "interpretation": "On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 49.0% and NDCG@10 0.107, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers.",
+    "businessRelevance": "Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.",
+    "png": "outputs/figures/rec_model_comparison.png",
+    "svg": "outputs/figures/rec_model_comparison.svg"
+  },
+  "rec_reranker_importance": {
+    "group": "Products",
+    "title": "Reranker feature importance",
+    "interpretation": "The reranker leans most on customerItemsOwned, matrixFactorizationScore, popularityScore: it blends signals from several recommenders with customer and item context.",
+    "businessRelevance": "Combining evidence sources is what lifts accuracy over any single method.",
+    "png": "outputs/figures/rec_reranker_importance.png",
+    "svg": "outputs/figures/rec_reranker_importance.svg"
+  },
+  "rec_top_rules": {
+    "group": "Products",
+    "title": "Top association rules by lift",
+    "interpretation": "The strongest rules have lift above 324: buying one item makes the paired item many times more likely in the same basket. Most are matching sets (same design in another colour or size).",
+    "businessRelevance": "Rules give a human-readable reason for every cross-sell suggestion, which makes recommendations easy to trust and act on.",
+    "png": "outputs/figures/rec_top_rules.png",
+    "svg": "outputs/figures/rec_top_rules.svg"
+  },
+  "rev_concentration_lorenz": {
+    "group": "Revenue",
+    "title": "Revenue concentration across customers and products",
+    "interpretation": "The top 10% of customers generate 63% of identified revenue and the top 20% generate 77%; the top 20% of products generate 78%.",
+    "businessRelevance": "Losing a few high-value accounts would materially cut revenue, so retention efforts should be ranked by value at risk.",
+    "png": "outputs/figures/rev_concentration_lorenz.png",
+    "svg": "outputs/figures/rev_concentration_lorenz.svg"
+  },
+  "rev_country_contribution": {
+    "group": "Revenue",
+    "title": "Revenue by country",
+    "interpretation": "The United Kingdom provides 85.4% of revenue. Among export markets, Ireland, Netherlands and Germany lead, together 8.0% of total revenue.",
+    "businessRelevance": "Export markets are small individually but they are where geographic growth opportunities and country context can matter.",
+    "png": "outputs/figures/rev_country_contribution.png",
+    "svg": "outputs/figures/rev_country_contribution.svg"
+  },
+  "rev_monthly_trend": {
+    "group": "Revenue",
+    "title": "Monthly revenue and median order value",
+    "interpretation": "Revenue peaks in November 2011 at \u00a31.44M; every year ramps from September to November ahead of Christmas. Median order value stays in a narrow band (\u00a3258-\u00a3321), so the autumn peak comes from more orders rather than larger ones.",
+    "businessRelevance": "Retention and cross-sell campaigns should be timed for late summer, before the autumn order wave.",
+    "png": "outputs/figures/rev_monthly_trend.png",
+    "svg": "outputs/figures/rev_monthly_trend.svg"
+  },
+  "rev_returns_by_category": {
+    "group": "Revenue",
+    "title": "Return rate by category",
+    "interpretation": "Return rates range from 0.5% (garden outdoor) to 2.6% (lighting candles).",
+    "businessRelevance": "Recommendations should avoid pushing categories with high return rates unless margins justify it.",
+    "png": "outputs/figures/rev_returns_by_category.png",
+    "svg": "outputs/figures/rev_returns_by_category.svg"
+  },
+  "rev_seasonality_yoy": {
+    "group": "Revenue",
+    "title": "Seasonality: 2010 versus 2011 by calendar month",
+    "interpretation": "Months Jan-Nov 2011 vs 2010: median year-over-year change +2.3% (range -19.9% to +18.6%). The seasonal shape repeats almost exactly, which makes calendar month a reliable feature.",
+    "businessRelevance": "Demand forecasts must model seasonality explicitly; comparing November with June would mislead.",
+    "png": "outputs/figures/rev_seasonality_yoy.png",
+    "svg": "outputs/figures/rev_seasonality_yoy.svg"
+  },
+  "seg_model_selection": {
+    "group": "Segmentation",
+    "title": "Choosing the number of segments",
+    "interpretation": "The elbow has no sharp kink and silhouettes are low everywhere (0.13-0.20): customers form a continuum, not islands. k = 4 is the most granular solution that stays stable under resampling (bootstrap ARI 0.88) with no cluster under 3% of customers. GMM BIC is lowest at 7 components, but those mixtures fit density detail rather than better-separated groups (see comparison table).",
+    "businessRelevance": "A small number of stable, interpretable segments is more actionable than the statistically finest partition.",
+    "png": "outputs/figures/seg_model_selection.png",
+    "svg": "outputs/figures/seg_model_selection.svg"
+  },
+  "seg_pca_loadings": {
+    "group": "Segmentation",
+    "title": "PCA loadings",
+    "interpretation": "PC1 is driven by total spend, product range, orders: an overall engagement axis. PC2 is driven by tenure, recent spend trend, days since last order.",
+    "businessRelevance": "Loadings show which behaviours move together, so segment descriptions rest on measured structure rather than labels chosen up front.",
+    "png": "outputs/figures/seg_pca_loadings.png",
+    "svg": "outputs/figures/seg_pca_loadings.svg"
+  },
+  "seg_pca_projection": {
+    "group": "Segmentation",
+    "title": "PCA projection with K-Means segments",
+    "interpretation": "Segments separate mainly along PC1 (engagement); overlap in two dimensions is expected because clustering uses all 16 standardized features.",
+    "businessRelevance": "Clusters are gradients of engagement and product mix rather than sharply separated groups, so segment boundaries should guide, not dictate, treatment.",
+    "png": "outputs/figures/seg_pca_projection.png",
+    "svg": "outputs/figures/seg_pca_projection.svg"
+  },
+  "seg_pca_variance": {
+    "group": "Segmentation",
+    "title": "PCA scree plot",
+    "interpretation": "PC1 explains 26% and PC2 12% of variance; 8 components are needed for 80%. Customer behaviour has one dominant engagement axis plus several independent product-mix dimensions.",
+    "businessRelevance": "A single engagement score summarizes much of RFM, but product-mix dimensions carry extra information for recommendations.",
+    "png": "outputs/figures/seg_pca_variance.png",
+    "svg": "outputs/figures/seg_pca_variance.svg"
+  },
+  "seg_profiles": {
+    "group": "Segmentation",
+    "title": "Segment profile heatmap",
+    "interpretation": "Each row shows how a segment differs from the average customer. Names were generated from these measured profiles after clustering.",
+    "businessRelevance": "Profiles translate clusters into concrete differences in spend, timing, and product mix that a marketing team can act on.",
+    "png": "outputs/figures/seg_profiles.png",
+    "svg": "outputs/figures/seg_profiles.svg"
+  },
+  "seg_rfm_segments": {
+    "group": "Segmentation",
+    "title": "RFM baseline segments",
+    "interpretation": "Champions are 22% of customers but 69% of revenue. 'At risk (high value)' customers hold 9% of historical revenue.",
+    "businessRelevance": "RFM answers who was valuable; it cannot say who will buy next or what to offer, which is what the predictive models add.",
+    "png": "outputs/figures/seg_rfm_segments.png",
+    "svg": "outputs/figures/seg_rfm_segments.svg"
+  },
+  "stats_hypothesis_tests": {
+    "group": "Research",
+    "title": "Hypothesis test results (Holm-adjusted)",
+    "interpretation": "4 of 6 null hypotheses are rejected after Holm correction. With hundreds of thousands of lines, tiny effects become significant, so the effect sizes in the table matter more than the p-values.",
+    "businessRelevance": "Statistical significance is reported alongside effect size so that business decisions rest on differences large enough to matter.",
+    "png": "outputs/figures/stats_hypothesis_tests.png",
+    "svg": "outputs/figures/stats_hypothesis_tests.svg"
+  },
+  "surv_cox_hazard_ratios": {
+    "group": "Customers",
+    "title": "Cox model hazard ratios",
+    "interpretation": "Holdout concordance (customers acquired in 2011) is 0.530. The proportional-hazards assumption is questionable for first order Sep-Nov (Schoenfeld test p < 0.05), so those ratios are time-averaged effects.",
+    "businessRelevance": "First-order characteristics give an early, modest signal of which new customers will come back; they complement, not replace, behavioural models.",
+    "png": "outputs/figures/surv_cox_hazard_ratios.png",
+    "svg": "outputs/figures/surv_cox_hazard_ratios.svg"
+  },
+  "surv_kaplan_meier": {
+    "group": "Customers",
+    "title": "Kaplan-Meier curves: time to second order",
+    "interpretation": "Overall, 40% of new customers place a second order within 90 days; the median time to a second order is 140 days. Log-rank tests find a difference by first-order value (p < 0.05) and no clear difference by market (UK vs export), acquisition season; customers whose first order was large return sooner.",
+    "businessRelevance": "The first 90 days after acquisition are the window in which a second order is most likely; onboarding offers belong there.",
+    "png": "outputs/figures/surv_kaplan_meier.png",
+    "svg": "outputs/figures/surv_kaplan_meier.svg"
+  },
+  "time_weekday_hour": {
+    "group": "Time",
+    "title": "Weekday and hour patterns",
+    "interpretation": "Orders cluster on weekdays between 10:00 and 15:00 (busiest: Wed 12:00). Saturday has only 30 orders in two years, consistent with a business-to-business wholesaler that is effectively closed on Saturdays.",
+    "businessRelevance": "Outreach timed for weekday late mornings reaches buyers when they are already ordering.",
+    "png": "outputs/figures/time_weekday_hour.png",
+    "svg": "outputs/figures/time_weekday_hour.svg"
+  },
+  "time_weekly_anomalies": {
+    "group": "Time",
+    "title": "Weekly revenue and anomalies",
+    "interpretation": "7 weeks deviate strongly from the rolling baseline: 5 unusually low (mostly the Christmas-New Year shutdown) and 2 unusually high (short spikes driven by large wholesale orders). None marks a lasting change in demand.",
+    "businessRelevance": "Anomaly flags separate one-off spikes from trend changes, the same idea as Terrata's change detection applied to sales.",
+    "png": "outputs/figures/time_weekly_anomalies.png",
+    "svg": "outputs/figures/time_weekly_anomalies.svg"
+  },
+  "value_decile_calibration": {
+    "group": "Customers",
+    "title": "Decile calibration of predicted spend",
+    "interpretation": "The top predicted decile spends \u00a32.7k on average in the next 90 days versus \u00a316 in the bottom decile; predicted and actual means track each other across deciles.",
+    "businessRelevance": "Predicted spend is usable as an expected-value input to opportunity scoring, with the caveat that individual predictions are noisy.",
+    "png": "outputs/figures/value_decile_calibration.png",
+    "svg": "outputs/figures/value_decile_calibration.svg"
+  },
+  "value_lasso_path": {
+    "group": "Customers",
+    "title": "Lasso coefficient path",
+    "interpretation": "As the penalty relaxes, frequency, monetary, ordersLast90 enter first: they carry the most signal about next-quarter spend. Many features stay near zero until the penalty is small.",
+    "businessRelevance": "Shrinkage shows that a handful of recent-activity measures explain most of future value, which keeps the scoring model explainable.",
+    "png": "outputs/figures/value_lasso_path.png",
+    "svg": "outputs/figures/value_lasso_path.svg"
+  },
+  "value_model_comparison": {
+    "group": "Customers",
+    "title": "Future 90-day spend: model comparison",
+    "interpretation": "The last-90-day spend baseline has the lowest plain MAE (\u00a3318) because most customers spend nothing in a given quarter. Gradient boosting (Poisson) is better where revenue is: value-weighted MAE \u00a35.8k vs \u00a38.6k, and its predicted top 10% hold 85% of the revenue an oracle top 10% would hold (baseline 81%).",
+    "businessRelevance": "Ranking customers by predicted future spend, not past spend, focuses account management on where the next quarter's revenue will come from.",
+    "png": "outputs/figures/value_model_comparison.png",
+    "svg": "outputs/figures/value_model_comparison.svg"
+  }
+}

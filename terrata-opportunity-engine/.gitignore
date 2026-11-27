@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+# Large regenerable data (rerun the pipeline to rebuild)
+data/raw/*.xlsx
+data/interim/
+data/processed/
+data/features/
+outputs/api/customerInsights.json

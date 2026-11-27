@@ -1,0 +1,43 @@
+[
+  {
+    "startedAt": "2026-11-11T00:28:14.663481+00:00",
+    "finishedAt": "2026-11-11T00:29:10.615809+00:00",
+    "arguments": [
+      "--from",
+      "opportunities"
+    ],
+    "fullRun": false,
+    "steps": [
+      {
+        "stage": "opportunities",
+        "module": "opportunityEngine.models.opportunityRanking.opportunityEngine",
+        "seconds": 8.1
+      },
+      {
+        "stage": "experiments",
+        "module": "opportunityEngine.evaluation.experiments",
+        "seconds": 38.7
+      },
+      {
+        "stage": "export",
+        "module": "opportunityEngine.export.apiExport",
+        "seconds": 5.8
+      },
+      {
+        "stage": "export",
+        "module": "opportunityEngine.export.rExport",
+        "seconds": 3.0
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.componentReports",
+        "seconds": 0.3
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.finalReport",
+        "seconds": 0.1
+      }
+    ]
+  }
+]

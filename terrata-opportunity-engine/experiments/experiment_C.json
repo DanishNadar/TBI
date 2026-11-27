@@ -1,0 +1,157 @@
+{
+  "id": "C",
+  "name": "Geographic context",
+  "hypothesis": "Adding lagged country-level economic indicators (World Bank) and distance from the UK improves customer predictions over behavioural features (Experiment B).",
+  "featureGroups": [
+    "rfm",
+    "behavioral",
+    "geographic"
+  ],
+  "compareWith": "B",
+  "runAt": "2026-11-11T00:29:01+00:00",
+  "randomSeed": 571,
+  "features": [
+    "recencyDays",
+    "frequency",
+    "monetary",
+    "tenureDays",
+    "avgOrderValue",
+    "avgDistinctProducts",
+    "avgUnitsPerOrder",
+    "avgUnitPrice",
+    "meanIntervalDays",
+    "intervalCv",
+    "recencyToIntervalRatio",
+    "productDiversity",
+    "ordersLast30",
+    "ordersLast90",
+    "revenueLast90",
+    "revenuePrev90",
+    "revenueTrend",
+    "returnRate",
+    "returnOrders",
+    "isUk",
+    "cutoffMonthSin",
+    "cutoffMonthCos",
+    "share_home_decor",
+    "share_kitchen_dining",
+    "share_bags",
+    "share_lighting_candles",
+    "share_stationery_party",
+    "share_seasonal",
+    "share_textiles",
+    "share_toys_games",
+    "logGdpPerCapita",
+    "logPopulation",
+    "internetUsersPct",
+    "logHouseholdConsumptionPc",
+    "gdpGrowthPct",
+    "logDistanceKm"
+  ],
+  "tasks": {
+    "repeatPurchase": {
+      "target": "purchased (order within 60 days of the cutoff)",
+      "trainCutoffs": [
+        "2010-06-01",
+        "2010-07-01",
+        "2010-08-01",
+        "2010-09-01",
+        "2010-10-01",
+        "2010-11-01",
+        "2010-12-01",
+        "2011-01-01"
+      ],
+      "validationCutoffs": [
+        "2011-04-01",
+        "2011-05-01",
+        "2011-06-01"
+      ],
+      "testCutoffs": [
+        "2011-08-01",
+        "2011-09-01",
+        "2011-10-01"
+      ],
+      "horizonDays": 60
+    },
+    "customerValue": {
+      "target": "futureRevenue (GBP spent within 90 days of the cutoff)",
+      "trainCutoffs": [
+        "2010-06-01",
+        "2010-07-01",
+        "2010-08-01",
+        "2010-09-01",
+        "2010-10-01",
+        "2010-11-01",
+        "2010-12-01"
+      ],
+      "validationCutoffs": [
+        "2011-03-01",
+        "2011-04-01"
+      ],
+      "testCutoffs": [
+        "2011-07-01",
+        "2011-08-01",
+        "2011-09-01"
+      ],
+      "horizonDays": 90
+    }
+  },
+  "results": [
+    {
+      "task": "repeatPurchase",
+      "model": "ridgeLogistic",
+      "features": 36,
+      "rocAuc": 0.7972898297377623,
+      "prAuc": 0.6938821532790849,
+      "mae": null,
+      "deltaPrimary": -0.0009296254225625855,
+      "deltaCiLow": -0.0014895831135706221,
+      "deltaCiHigh": -0.0003709864779197075,
+      "pValue": 0.0,
+      "params": "{'C': 0.1}",
+      "top10RevenueCapture": null
+    },
+    {
+      "task": "repeatPurchase",
+      "model": "gradientBoosting",
+      "features": 36,
+      "rocAuc": 0.8069887646587282,
+      "prAuc": 0.703149088643424,
+      "mae": null,
+      "deltaPrimary": -0.0011038644829131083,
+      "deltaCiLow": -0.0040326848962527195,
+      "deltaCiHigh": 0.0014279924994105098,
+      "pValue": 0.5266666666666666,
+      "params": "{'learning_rate': 0.03, 'max_depth': 3}",
+      "top10RevenueCapture": null
+    },
+    {
+      "task": "customerValue",
+      "model": "ridge",
+      "features": 36,
+      "rocAuc": null,
+      "prAuc": null,
+      "mae": 1850.6022018968215,
+      "deltaPrimary": 707.8757403226975,
+      "deltaCiLow": 591.1666658209285,
+      "deltaCiHigh": 826.4139914852681,
+      "pValue": 0.0,
+      "params": "{'alpha': 0.01}",
+      "top10RevenueCapture": 0.8140020787526818
+    },
+    {
+      "task": "customerValue",
+      "model": "gradientBoosting",
+      "features": 36,
+      "rocAuc": null,
+      "prAuc": null,
+      "mae": 416.95108302388405,
+      "deltaPrimary": 38.975994792983386,
+      "deltaCiLow": 30.732632513647925,
+      "deltaCiHigh": 46.861378621986,
+      "pValue": 0.0,
+      "params": "{'learning_rate': 0.03}",
+      "top10RevenueCapture": 0.8456810666399167
+    }
+  ]
+}

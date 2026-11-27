@@ -1,0 +1,1233 @@
+{
+  "hypothesisTests": [
+    {
+      "id": "H1",
+      "question": "Do export and UK order values differ?",
+      "test": "Mann-Whitney U (two-sided)",
+      "unit": "order",
+      "n": "3178 export / 33171 UK",
+      "statistic": 66958364.5,
+      "pValue": 2.635373826748617e-140,
+      "effect": "rank-biserial r = 0.270; medians \u00a3419 vs \u00a3297",
+      "pHolm": 1.3176869133743085e-139,
+      "pBH": 7.906121480245851e-140,
+      "rejectAt05Holm": true
+    },
+    {
+      "id": "H2",
+      "question": "Does order value differ by weekday?",
+      "test": "Kruskal-Wallis",
+      "unit": "order",
+      "n": "36339",
+      "statistic": 47.785309144286366,
+      "pValue": 3.9290000136183624e-09,
+      "effect": "epsilon^2 = 0.0012",
+      "pHolm": 1.571600005447345e-08,
+      "pBH": 7.858000027236725e-09,
+      "rejectAt05Holm": true
+    },
+    {
+      "id": "H3",
+      "question": "Does the repeat-customer rate differ by region?",
+      "test": "Chi-square test of independence",
+      "unit": "customer",
+      "n": "5843",
+      "statistic": 10.21881317609565,
+      "pValue": 0.006039665870327314,
+      "effect": "Cramer's V = 0.042; repeat rates {'Outside Europe': 0.547, 'Rest of Europe': 0.733, 'UK': 0.725}",
+      "pHolm": 0.018118997610981943,
+      "pBH": 0.009059498805490972,
+      "rejectAt05Holm": true
+    },
+    {
+      "id": "H4",
+      "question": "Is country GDP per capita associated with median order value?",
+      "test": "Spearman rank correlation",
+      "unit": "country",
+      "n": "25",
+      "statistic": 0.3538461538461538,
+      "pValue": 0.08268751738668596,
+      "effect": "rho = 0.354",
+      "pHolm": 0.16537503477337193,
+      "pBH": 0.09922502086402316,
+      "rejectAt05Holm": false
+    },
+    {
+      "id": "H5",
+      "question": "Did order value change from 2010 to 2011 (Jan-Nov)?",
+      "test": "Welch t-test on log order value",
+      "unit": "order",
+      "n": "16583 / 16136",
+      "statistic": 0.5710347424461909,
+      "pValue": 0.5679800149890191,
+      "effect": "Cohen's d = 0.006; geometric means \u00a3265 vs \u00a3267",
+      "pHolm": 0.5679800149890191,
+      "pBH": 0.5679800149890191,
+      "rejectAt05Holm": false
+    },
+    {
+      "id": "H6",
+      "question": "Does the category mix differ between UK and export buyers?",
+      "test": "Chi-square test of independence",
+      "unit": "sales line",
+      "n": "998061",
+      "statistic": 5441.4085484637435,
+      "pValue": 0.0,
+      "effect": "Cramer's V = 0.074",
+      "pHolm": 0.0,
+      "pBH": 0.0,
+      "rejectAt05Holm": true
+    }
+  ],
+  "medianOrderValueCi": {
+    "export": [
+      402.92924999999997,
+      440.32587500000005
+    ],
+    "uk": [
+      293.5195,
+      299.52
+    ]
+  },
+  "experiments": {
+    "customerAblation": [
+      {
+        "experiment": "A",
+        "task": "repeatPurchase",
+        "model": "ridgeLogistic",
+        "features": 3,
+        "rocAuc": 0.7887963378546826,
+        "prAuc": 0.6655040722066754,
+        "mae": null,
+        "deltaPrimary": null,
+        "deltaCiLow": null,
+        "deltaCiHigh": null,
+        "pValue": null,
+        "params": "{'C': 0.01}",
+        "top10RevenueCapture": null
+      },
+      {
+        "experiment": "A",
+        "task": "repeatPurchase",
+        "model": "gradientBoosting",
+        "features": 3,
+        "rocAuc": 0.7963065197343179,
+        "prAuc": 0.6791297155177515,
+        "mae": null,
+        "deltaPrimary": null,
+        "deltaCiLow": null,
+        "deltaCiHigh": null,
+        "pValue": null,
+        "params": "{'learning_rate': 0.03, 'max_depth': 2}",
+        "top10RevenueCapture": null
+      },
+      {
+        "experiment": "A",
+        "task": "customerValue",
+        "model": "ridge",
+        "features": 3,
+        "rocAuc": null,
+        "prAuc": null,
+        "mae": 710.2521688132542,
+        "deltaPrimary": null,
+        "deltaCiLow": null,
+        "deltaCiHigh": null,
+        "pValue": null,
+        "params": "{'alpha': 100.0}",
+        "top10RevenueCapture": 0.803762294402898
+      },
+      {
+        "experiment": "A",
+        "task": "customerValue",
+        "model": "gradientBoosting",
+        "features": 3,
+        "rocAuc": null,
+        "prAuc": null,
+        "mae": 433.562780926013,
+        "deltaPrimary": null,
+        "deltaCiLow": null,
+        "deltaCiHigh": null,
+        "pValue": null,
+        "params": "{'learning_rate': 0.03}",
+        "top10RevenueCapture": 0.8370173471427634
+      },
+      {
+        "experiment": "B",
+        "task": "repeatPurchase",
+        "model": "ridgeLogistic",
+        "features": 30,
+        "rocAuc": 0.798173797372046,
+        "prAuc": 0.6948117787016475,
+        "mae": null,
+        "deltaPrimary": 0.029307706494972052,
+        "deltaCiLow": 0.02369496855442609,
+        "deltaCiHigh": 0.03576823170872623,
+        "pValue": 0.0,
+        "params": "{'C': 0.1}",
+        "top10RevenueCapture": null
+      },
+      {
+        "experiment": "B",
+        "task": "repeatPurchase",
+        "model": "gradientBoosting",
+        "features": 30,
+        "rocAuc": 0.8096602967670836,
+        "prAuc": 0.7042529531263371,
+        "mae": null,
+        "deltaPrimary": 0.02512323760858559,
+        "deltaCiLow": 0.020708846521307077,
+        "deltaCiHigh": 0.02990396321934013,
+        "pValue": 0.0,
+        "params": "{'learning_rate': 0.03, 'max_depth': 2}",
+        "top10RevenueCapture": null
+      },
+      {
+        "experiment": "B",
+        "task": "customerValue",
+        "model": "ridge",
+        "features": 30,
+        "rocAuc": null,
+        "prAuc": null,
+        "mae": 1142.726461574124,
+        "deltaPrimary": 432.47429276086973,
+        "deltaCiLow": 280.0996285790273,
+        "deltaCiHigh": 551.248637046927,
+        "pValue": 0.0,
+        "params": "{'alpha': 100.0}",
+        "top10RevenueCapture": 0.8117478389363965
+      },
+      {
+        "experiment": "B",
+        "task": "customerValue",
+        "model": "gradientBoosting",
+        "features": 30,
+        "rocAuc": null,
+        "prAuc": null,
+        "mae": 377.97508823090067,
+        "deltaPrimary": -55.58769269511231,
+        "deltaCiLow": -95.90671616088154,
+        "deltaCiHigh": -8.639586933815442,
+        "pValue": 0.013333333333333334,
+        "params": "{'learning_rate': 0.03}",
+        "top10RevenueCapture": 0.8500367444646079
+      },
+      {
+        "experiment": "C",
+        "task": "repeatPurchase",
+        "model": "ridgeLogistic",
+        "features": 36,
+        "rocAuc": 0.7972898297377623,
+        "prAuc": 0.6938821532790849,
+        "mae": null,
+        "deltaPrimary": -0.0009296254225625855,
+        "deltaCiLow": -0.0014895831135706221,
+        "deltaCiHigh": -0.0003709864779197075,
+        "pValue": 0.0,
+        "params": "{'C': 0.1}",
+        "top10RevenueCapture": null
+      },
+      {
+        "experiment": "C",
+        "task": "repeatPurchase",
+        "model": "gradientBoosting",
+        "features": 36,
+        "rocAuc": 0.8069887646587282,
+        "prAuc": 0.703149088643424,
+        "mae": null,
+        "deltaPrimary": -0.0011038644829131083,
+        "deltaCiLow": -0.0040326848962527195,
+        "deltaCiHigh": 0.0014279924994105098,
+        "pValue": 0.5266666666666666,
+        "params": "{'learning_rate': 0.03, 'max_depth': 3}",
+        "top10RevenueCapture": null
+      },
+      {
+        "experiment": "C",
+        "task": "customerValue",
+        "model": "ridge",
+        "features": 36,
+        "rocAuc": null,
+        "prAuc": null,
+        "mae": 1850.6022018968215,
+        "deltaPrimary": 707.8757403226975,
+        "deltaCiLow": 591.1666658209285,
+        "deltaCiHigh": 826.4139914852681,
+        "pValue": 0.0,
+        "params": "{'alpha': 0.01}",
+        "top10RevenueCapture": 0.8140020787526818
+      },
+      {
+        "experiment": "C",
+        "task": "customerValue",
+        "model": "gradientBoosting",
+        "features": 36,
+        "rocAuc": null,
+        "prAuc": null,
+        "mae": 416.95108302388405,
+        "deltaPrimary": 38.975994792983386,
+        "deltaCiLow": 30.732632513647925,
+        "deltaCiHigh": 46.861378621986,
+        "pValue": 0.0,
+        "params": "{'learning_rate': 0.03}",
+        "top10RevenueCapture": 0.8456810666399167
+      },
+      {
+        "experiment": "D",
+        "task": "repeatPurchase",
+        "model": "ridgeLogistic",
+        "features": 40,
+        "rocAuc": 0.796908178349728,
+        "prAuc": 0.6931480385597661,
+        "mae": null,
+        "deltaPrimary": -0.0007341147193187236,
+        "deltaCiLow": -0.002228567550108887,
+        "deltaCiHigh": 0.00044454230990732184,
+        "pValue": 0.32,
+        "params": "{'C': 0.1}",
+        "top10RevenueCapture": null
+      },
+      {
+        "experiment": "D",
+        "task": "repeatPurchase",
+        "model": "gradientBoosting",
+        "features": 40,
+        "rocAuc": 0.8068191602248578,
+        "prAuc": 0.702604664306222,
+        "mae": null,
+        "deltaPrimary": -0.0005444243372019208,
+        "deltaCiLow": -0.0012417522922247958,
+        "deltaCiHigh": 0.00019240156151999175,
+        "pValue": 0.14,
+        "params": "{'learning_rate': 0.03, 'max_depth': 3}",
+        "top10RevenueCapture": null
+      },
+      {
+        "experiment": "D",
+        "task": "customerValue",
+        "model": "ridge",
+        "features": 40,
+        "rocAuc": null,
+        "prAuc": null,
+        "mae": 1734.3082540779005,
+        "deltaPrimary": -116.29394781892097,
+        "deltaCiLow": -136.15024122087436,
+        "deltaCiHigh": -96.98929500014997,
+        "pValue": 0.0,
+        "params": "{'alpha': 100.0}",
+        "top10RevenueCapture": 0.8149476189532523
+      },
+      {
+        "experiment": "D",
+        "task": "customerValue",
+        "model": "gradientBoosting",
+        "features": 40,
+        "rocAuc": null,
+        "prAuc": null,
+        "mae": 410.3780349482866,
+        "deltaPrimary": -6.573048075597455,
+        "deltaCiLow": -10.626822791889598,
+        "deltaCiHigh": -3.174671622081458,
+        "pValue": 0.0,
+        "params": "{'learning_rate': 0.03}",
+        "top10RevenueCapture": 0.8467123033681028
+      }
+    ],
+    "experimentE": {
+      "rankingComparison": [
+        {
+          "strategy": "Opportunity engine (combined)",
+          "revenueCaptureAt100": 0.3637557781342131,
+          "purchaseRateAt100": 1.0,
+          "revenueCaptureAt250": 0.475104355086967,
+          "purchaseRateAt250": 0.908,
+          "revenueCaptureAt500": 0.5841582629939818,
+          "purchaseRateAt500": 0.848,
+          "revenueCaptureAt1000": 0.718078882602474,
+          "purchaseRateAt1000": 0.731,
+          "revenueNdcg": 0.7647467727350782
+        },
+        {
+          "strategy": "RFM score (R+F+M quintiles)",
+          "revenueCaptureAt100": 0.3750432777322788,
+          "purchaseRateAt100": 0.94,
+          "revenueCaptureAt250": 0.4672725401547965,
+          "purchaseRateAt250": 0.88,
+          "revenueCaptureAt500": 0.5589969610020359,
+          "purchaseRateAt500": 0.804,
+          "revenueCaptureAt1000": 0.6984421432187685,
+          "purchaseRateAt1000": 0.712,
+          "revenueNdcg": 0.9196999475072369
+        },
+        {
+          "strategy": "Historical spend",
+          "revenueCaptureAt100": 0.36419158203068214,
+          "purchaseRateAt100": 0.84,
+          "revenueCaptureAt250": 0.4737033789259119,
+          "purchaseRateAt250": 0.768,
+          "revenueCaptureAt500": 0.5880803049974641,
+          "purchaseRateAt500": 0.76,
+          "revenueCaptureAt1000": 0.7044052959126326,
+          "purchaseRateAt1000": 0.666,
+          "revenueNdcg": 0.9185953229343565
+        },
+        {
+          "strategy": "Recency (most recent first)",
+          "revenueCaptureAt100": 0.0820052201827999,
+          "purchaseRateAt100": 0.66,
+          "revenueCaptureAt250": 0.21617504472609636,
+          "purchaseRateAt250": 0.656,
+          "revenueCaptureAt500": 0.38988266123371895,
+          "purchaseRateAt500": 0.646,
+          "revenueCaptureAt1000": 0.6165301127348916,
+          "purchaseRateAt1000": 0.618,
+          "revenueNdcg": 0.5007886997307616
+        },
+        {
+          "strategy": "Purchase probability only",
+          "revenueCaptureAt100": 0.33513416549383623,
+          "purchaseRateAt100": 0.98,
+          "revenueCaptureAt250": 0.4414982500498618,
+          "purchaseRateAt250": 0.912,
+          "revenueCaptureAt500": 0.56341700024657,
+          "purchaseRateAt500": 0.866,
+          "revenueCaptureAt1000": 0.6940390028171475,
+          "purchaseRateAt1000": 0.741,
+          "revenueNdcg": 0.6265816733435647
+        },
+        {
+          "strategy": "Predicted spend only",
+          "revenueCaptureAt100": 0.3823143266701847,
+          "purchaseRateAt100": 0.93,
+          "revenueCaptureAt250": 0.48702227540815035,
+          "purchaseRateAt250": 0.864,
+          "revenueCaptureAt500": 0.587971972966182,
+          "purchaseRateAt500": 0.788,
+          "revenueCaptureAt1000": 0.7154441697701065,
+          "purchaseRateAt1000": 0.704,
+          "revenueNdcg": 0.8983015502330457
+        }
+      ],
+      "engineVsRfm": {
+        "k": 500,
+        "difference": 0.025161301991945884,
+        "ciLow": 0.013838568367859076,
+        "ciHigh": 0.04201548317786178,
+        "pValue": 0.0
+      }
+    },
+    "marketAblation": [
+      {
+        "key": "transactionComtrade|randomForest",
+        "featureSet": "transactionComtrade",
+        "family": "randomForest",
+        "label": "+ UN Comtrade \u00b7 Random forest",
+        "maeLog": 1.1203584860227949,
+        "maeLogCiLow": 0.6949347853663853,
+        "maeLogCiHigh": 1.6118099293068253,
+        "rmseLog": 1.9442861668047895,
+        "maePounds": 7535.095167651208,
+        "diffVsTransactionOnly": -0.03318032084208806,
+        "diffCiLow": -0.07632526094703512,
+        "diffCiHigh": 0.004570929828854572,
+        "wilcoxonPVsTransactionOnly": 0.1044208094809278,
+        "cvMae": 1.0638847600520935,
+        "params": "{'min_samples_leaf': 5}"
+      },
+      {
+        "key": "transactionOnly|randomForest",
+        "featureSet": "transactionOnly",
+        "family": "randomForest",
+        "label": "Transactions only \u00b7 Random forest",
+        "maeLog": 1.1533242762503564,
+        "maeLogCiLow": 0.7070483005322352,
+        "maeLogCiHigh": 1.6427801259638644,
+        "rmseLog": 2.0170976908686766,
+        "maePounds": 7884.841471073418,
+        "diffVsTransactionOnly": 0.0,
+        "diffCiLow": 0.0,
+        "diffCiHigh": 0.0,
+        "wilcoxonPVsTransactionOnly": null,
+        "cvMae": 1.0491002320064746,
+        "params": "{'min_samples_leaf': 5}"
+      },
+      {
+        "key": "transactionWorldBank|randomForest",
+        "featureSet": "transactionWorldBank",
+        "family": "randomForest",
+        "label": "+ World Bank \u00b7 Random forest",
+        "maeLog": 1.1724851595898143,
+        "maeLogCiLow": 0.7184994188227963,
+        "maeLogCiHigh": 1.6826050919436217,
+        "rmseLog": 1.989305517477934,
+        "maePounds": 8020.817136752943,
+        "diffVsTransactionOnly": 0.019053983821251463,
+        "diffCiLow": -0.026784824273587016,
+        "diffCiHigh": 0.07704307636486045,
+        "wilcoxonPVsTransactionOnly": 0.6955145633231581,
+        "cvMae": 1.0556662609767404,
+        "params": "{'min_samples_leaf': 5}"
+      },
+      {
+        "key": "combined|randomForest",
+        "featureSet": "combined",
+        "family": "randomForest",
+        "label": "Combined \u00b7 Random forest",
+        "maeLog": 1.1749097543850937,
+        "maeLogCiLow": 0.7242858814435253,
+        "maeLogCiHigh": 1.678107941234212,
+        "rmseLog": 1.9639578844409906,
+        "maePounds": 7981.028727014272,
+        "diffVsTransactionOnly": 0.022217009550112785,
+        "diffCiLow": -0.021759709344573695,
+        "diffCiHigh": 0.06855541121081654,
+        "wilcoxonPVsTransactionOnly": 0.38386207544437667,
+        "cvMae": 1.056936516985305,
+        "params": "{'min_samples_leaf': 5}"
+      },
+      {
+        "key": "transactionOnly|gam",
+        "featureSet": "transactionOnly",
+        "family": "gam",
+        "label": "Transactions only \u00b7 GAM (splines)",
+        "maeLog": 1.1906754540379276,
+        "maeLogCiLow": 0.750843999711758,
+        "maeLogCiHigh": 1.715394433875216,
+        "rmseLog": 2.1162316495167923,
+        "maePounds": 11802.268944077121,
+        "diffVsTransactionOnly": 0.0,
+        "diffCiLow": 0.0,
+        "diffCiHigh": 0.0,
+        "wilcoxonPVsTransactionOnly": null,
+        "cvMae": 1.0304884640516996,
+        "params": "{'lam': 6.0}"
+      },
+      {
+        "key": "transactionWorldBank|gam",
+        "featureSet": "transactionWorldBank",
+        "family": "gam",
+        "label": "+ World Bank \u00b7 GAM (splines)",
+        "maeLog": 1.2086723643632211,
+        "maeLogCiLow": 0.7808355654561733,
+        "maeLogCiHigh": 1.741799487214384,
+        "rmseLog": 2.1217029826229816,
+        "maePounds": 13730.45578266376,
+        "diffVsTransactionOnly": 0.01736929363187781,
+        "diffCiLow": -0.04419487215384525,
+        "diffCiHigh": 0.08260720316369763,
+        "wilcoxonPVsTransactionOnly": 0.6363477608772783,
+        "cvMae": 1.0821626965396924,
+        "params": "{'lam': 6.0}"
+      },
+      {
+        "key": "combined|gam",
+        "featureSet": "combined",
+        "family": "gam",
+        "label": "Combined \u00b7 GAM (splines)",
+        "maeLog": 1.246967768739185,
+        "maeLogCiLow": 0.7920006142318772,
+        "maeLogCiHigh": 1.80232223164315,
+        "rmseLog": 2.1097028858048343,
+        "maePounds": 10583.761054031094,
+        "diffVsTransactionOnly": 0.05888802010383922,
+        "diffCiLow": -0.06437274231182805,
+        "diffCiHigh": 0.17268430065522733,
+        "wilcoxonPVsTransactionOnly": 0.6955145633231581,
+        "cvMae": 1.1181448582654028,
+        "params": "{'lam': 60.0}"
+      },
+      {
+        "key": "transactionComtrade|gam",
+        "featureSet": "transactionComtrade",
+        "family": "gam",
+        "label": "+ UN Comtrade \u00b7 GAM (splines)",
+        "maeLog": 1.2574612387696156,
+        "maeLogCiLow": 0.839838015644856,
+        "maeLogCiHigh": 1.7858836031578877,
+        "rmseLog": 2.1332650803908497,
+        "maePounds": 14503.693036281295,
+        "diffVsTransactionOnly": 0.06746132195698931,
+        "diffCiLow": 0.01537471233295778,
+        "diffCiHigh": 0.1237014929276055,
+        "wilcoxonPVsTransactionOnly": 0.029950257407890035,
+        "cvMae": 1.0568930132764371,
+        "params": "{'lam': 6.0}"
+      },
+      {
+        "key": "transactionWorldBank|ridge",
+        "featureSet": "transactionWorldBank",
+        "family": "ridge",
+        "label": "+ World Bank \u00b7 Ridge",
+        "maeLog": 1.2624455016476726,
+        "maeLogCiLow": 0.8395721214761578,
+        "maeLogCiHigh": 1.7473547048135114,
+        "rmseLog": 2.150831662291365,
+        "maePounds": 17800.313867339362,
+        "diffVsTransactionOnly": -0.1208540289948566,
+        "diffCiLow": -0.4054025040078325,
+        "diffCiHigh": 0.084514747322563,
+        "wilcoxonPVsTransactionOnly": 0.7876787521229787,
+        "cvMae": 1.125716533138156,
+        "params": "{'alpha': 1.0}"
+      },
+      {
+        "key": "combined|lasso",
+        "featureSet": "combined",
+        "family": "lasso",
+        "label": "Combined \u00b7 Lasso",
+        "maeLog": 1.2677654288954698,
+        "maeLogCiLow": 0.8278654860635329,
+        "maeLogCiHigh": 1.8361539300012764,
+        "rmseLog": 2.1963841191786875,
+        "maePounds": 10592.98389457375,
+        "diffVsTransactionOnly": -0.12903465107379095,
+        "diffCiLow": -0.39223292646502605,
+        "diffCiHigh": 0.07926951876151563,
+        "wilcoxonPVsTransactionOnly": 0.36731778078889477,
+        "cvMae": 1.110899460067432,
+        "params": "{'alpha': 0.1}"
+      },
+      {
+        "key": "transactionWorldBank|lasso",
+        "featureSet": "transactionWorldBank",
+        "family": "lasso",
+        "label": "+ World Bank \u00b7 Lasso",
+        "maeLog": 1.2722918314645328,
+        "maeLogCiLow": 0.8379206115955623,
+        "maeLogCiHigh": 1.8440785187359543,
+        "rmseLog": 2.191452870698431,
+        "maePounds": 10551.056916594256,
+        "diffVsTransactionOnly": -0.12453410930331041,
+        "diffCiLow": -0.39340611616916393,
+        "diffCiHigh": 0.07925113045525449,
+        "wilcoxonPVsTransactionOnly": 0.3355623208943683,
+        "cvMae": 1.1018558625086434,
+        "params": "{'alpha': 0.1}"
+      },
+      {
+        "key": "combined|ridge",
+        "featureSet": "combined",
+        "family": "ridge",
+        "label": "Combined \u00b7 Ridge",
+        "maeLog": 1.2789938064940476,
+        "maeLogCiLow": 0.8406492426803007,
+        "maeLogCiHigh": 1.8244457521458823,
+        "rmseLog": 2.16648853924106,
+        "maePounds": 15730.385035835017,
+        "diffVsTransactionOnly": -0.1029241512869172,
+        "diffCiLow": -0.3543840236887602,
+        "diffCiHigh": 0.10359838826282582,
+        "wilcoxonPVsTransactionOnly": 0.9069740528045429,
+        "cvMae": 1.144963957046576,
+        "params": "{'alpha': 10.0}"
+      },
+      {
+        "key": "transactionComtrade|lasso",
+        "featureSet": "transactionComtrade",
+        "family": "lasso",
+        "label": "+ UN Comtrade \u00b7 Lasso",
+        "maeLog": 1.29705074604724,
+        "maeLogCiLow": 0.8805285216514618,
+        "maeLogCiHigh": 1.7764875838918037,
+        "rmseLog": 2.1756368292909234,
+        "maePounds": 18539.40799041335,
+        "diffVsTransactionOnly": -0.1047156300265329,
+        "diffCiLow": -0.3973877218711177,
+        "diffCiHigh": 0.10322067591230719,
+        "wilcoxonPVsTransactionOnly": 0.9878395333266141,
+        "cvMae": 1.0735986003957554,
+        "params": "{'alpha': 0.01}"
+      },
+      {
+        "key": "transactionComtrade|ridge",
+        "featureSet": "transactionComtrade",
+        "family": "ridge",
+        "label": "+ UN Comtrade \u00b7 Ridge",
+        "maeLog": 1.307439517936931,
+        "maeLogCiLow": 0.8966293943644636,
+        "maeLogCiHigh": 1.7938866603520633,
+        "rmseLog": 2.1682205044634753,
+        "maePounds": 19036.796695821493,
+        "diffVsTransactionOnly": -0.07481541518596732,
+        "diffCiLow": -0.35431523784548513,
+        "diffCiHigh": 0.12318247902866858,
+        "wilcoxonPVsTransactionOnly": 0.6147100043878382,
+        "cvMae": 1.069354257540893,
+        "params": "{'alpha': 1.0}"
+      },
+      {
+        "key": "transactionOnly|ridge",
+        "featureSet": "transactionOnly",
+        "family": "ridge",
+        "label": "Transactions only \u00b7 Ridge",
+        "maeLog": 1.3796312997958144,
+        "maeLogCiLow": 0.9384071679328626,
+        "maeLogCiHigh": 1.9435346752894398,
+        "rmseLog": 2.3461454245117017,
+        "maePounds": 245332.30077858057,
+        "diffVsTransactionOnly": 0.0,
+        "diffCiLow": 0.0,
+        "diffCiHigh": 0.0,
+        "wilcoxonPVsTransactionOnly": null,
+        "cvMae": 1.0725556534722445,
+        "params": "{'alpha': 0.01}"
+      },
+      {
+        "key": "transactionOnly|lasso",
+        "featureSet": "transactionOnly",
+        "family": "lasso",
+        "label": "Transactions only \u00b7 Lasso",
+        "maeLog": 1.3988420162467328,
+        "maeLogCiLow": 0.9458911782917141,
+        "maeLogCiHigh": 1.9940403705642211,
+        "rmseLog": 2.4020414403877006,
+        "maePounds": 547186.2236175858,
+        "diffVsTransactionOnly": 0.0,
+        "diffCiLow": 0.0,
+        "diffCiHigh": 0.0,
+        "wilcoxonPVsTransactionOnly": null,
+        "cvMae": 1.0714081794302999,
+        "params": "{'alpha': 0.0001}"
+      },
+      {
+        "key": "transactionOnly|ols",
+        "featureSet": "transactionOnly",
+        "family": "ols",
+        "label": "Transactions only \u00b7 Multiple regression",
+        "maeLog": 1.4043782016728532,
+        "maeLogCiLow": 0.9480080037968226,
+        "maeLogCiHigh": 2.0083036583499716,
+        "rmseLog": 2.418698244733833,
+        "maePounds": 686599.6663737481,
+        "diffVsTransactionOnly": 0.0,
+        "diffCiLow": 0.0,
+        "diffCiHigh": 0.0,
+        "wilcoxonPVsTransactionOnly": null,
+        "cvMae": 1.0710514647333556,
+        "params": "{}"
+      },
+      {
+        "key": "historicalBaseline",
+        "featureSet": "historicalBaseline",
+        "family": "baseline",
+        "label": "Historical baseline (seasonal naive)",
+        "maeLog": 1.4407608244779126,
+        "maeLogCiLow": 0.8382305173891412,
+        "maeLogCiHigh": 2.17715776805738,
+        "rmseLog": 2.647816730688366,
+        "maePounds": 5171.814999999998,
+        "diffVsTransactionOnly": null,
+        "diffCiLow": null,
+        "diffCiHigh": null,
+        "wilcoxonPVsTransactionOnly": null,
+        "cvMae": null,
+        "params": ""
+      },
+      {
+        "key": "transactionWorldBank|ols",
+        "featureSet": "transactionWorldBank",
+        "family": "ols",
+        "label": "+ World Bank \u00b7 Multiple regression",
+        "maeLog": 1.487370610931101,
+        "maeLogCiLow": 0.9513088143218968,
+        "maeLogCiHigh": 2.175177643615797,
+        "rmseLog": 2.624497713691243,
+        "maePounds": 8333216.553309086,
+        "diffVsTransactionOnly": 0.08250933582474451,
+        "diffCiLow": -0.04266952775763594,
+        "diffCiHigh": 0.20962494315821928,
+        "wilcoxonPVsTransactionOnly": 0.28662223525893893,
+        "cvMae": 1.2243144294404766,
+        "params": "{}"
+      },
+      {
+        "key": "transactionComtrade|ols",
+        "featureSet": "transactionComtrade",
+        "family": "ols",
+        "label": "+ UN Comtrade \u00b7 Multiple regression",
+        "maeLog": 1.4878043282616957,
+        "maeLogCiLow": 1.0075995775281308,
+        "maeLogCiHigh": 2.139612018871934,
+        "rmseLog": 2.57853634332669,
+        "maePounds": 4330407.527296932,
+        "diffVsTransactionOnly": 0.08605319032428872,
+        "diffCiLow": -0.01844943479304969,
+        "diffCiHigh": 0.205721938988567,
+        "wilcoxonPVsTransactionOnly": 0.44215758202506805,
+        "cvMae": 1.112342643059055,
+        "params": "{}"
+      },
+      {
+        "key": "combined|ols",
+        "featureSet": "combined",
+        "family": "ols",
+        "label": "Combined \u00b7 Multiple regression",
+        "maeLog": 1.52930167382389,
+        "maeLogCiLow": 1.041050365635094,
+        "maeLogCiHigh": 2.2087017085258016,
+        "rmseLog": 2.5928484902270785,
+        "maePounds": 9194007.843252016,
+        "diffVsTransactionOnly": 0.1265050925259689,
+        "diffCiLow": -0.04682752642645251,
+        "diffCiHigh": 0.2924660085634847,
+        "wilcoxonPVsTransactionOnly": 0.17905311156172843,
+        "cvMae": 1.3218919366089343,
+        "params": "{}"
+      }
+    ],
+    "definitions": {
+      "A": {
+        "name": "Traditional baseline",
+        "hypothesis": "Recency, frequency, and monetary value alone rank customers by their next-60-day purchase likelihood and next-90-day spend better than chance.",
+        "featureGroups": [
+          "rfm"
+        ]
+      },
+      "B": {
+        "name": "Behavioural intelligence",
+        "hypothesis": "Adding order rhythm, basket, product-mix, return, and seasonal features improves both customer predictions over RFM (Experiment A).",
+        "featureGroups": [
+          "rfm",
+          "behavioral"
+        ],
+        "compareWith": "A"
+      },
+      "C": {
+        "name": "Geographic context",
+        "hypothesis": "Adding lagged country-level economic indicators (World Bank) and distance from the UK improves customer predictions over behavioural features (Experiment B).",
+        "featureGroups": [
+          "rfm",
+          "behavioral",
+          "geographic"
+        ],
+        "compareWith": "B"
+      },
+      "D": {
+        "name": "Trade enrichment",
+        "hypothesis": "Adding lagged UN Comtrade imports from the UK in mapped HS chapters improves customer predictions over Experiment C.",
+        "featureGroups": [
+          "rfm",
+          "behavioral",
+          "geographic",
+          "trade"
+        ],
+        "compareWith": "C"
+      },
+      "E": {
+        "name": "Combined opportunity intelligence",
+        "hypothesis": "Ranking customers by the combined opportunity score captures more next-90-day revenue among the top-K contacted customers than RFM, historical-spend, or recency rankings.",
+        "source": "opportunityEngine backtest at 2011-09-01"
+      }
+    },
+    "runAt": "2026-11-11T00:29:01+00:00"
+  },
+  "figures": {
+    "cust_cohort_retention": {
+      "group": "Customers",
+      "title": "Cohort retention heatmap",
+      "interpretation": "A median 20% of a new cohort orders again in the following month; retention stays in the teens and rises again each November as earlier customers return for the holiday season. The December 2009 cohort is excluded because it mixes in long-standing customers.",
+      "businessRelevance": "Repeat buying happens but is slow and seasonal, so a structured second-order programme timed before the autumn peak is a clear opportunity.",
+      "png": "outputs/figures/cust_cohort_retention.png",
+      "svg": "outputs/figures/cust_cohort_retention.svg"
+    },
+    "cust_purchase_intervals": {
+      "group": "Customers",
+      "title": "Purchase intervals and observed lifetime",
+      "interpretation": "Half of repeat orders arrive within 32 days of the previous one and 90% within 148 days. Lifetimes are cut off by the two-year window, so they are observed (censored) lifetimes, not true customer lifetimes.",
+      "businessRelevance": "71% of repeat orders arrive within 60 days, so a 60-day window matches the typical repurchase cycle; it is the repeat-purchase target horizon.",
+      "png": "outputs/figures/cust_purchase_intervals.png",
+      "svg": "outputs/figures/cust_purchase_intervals.svg"
+    },
+    "cust_rfm_distributions": {
+      "group": "Customers",
+      "title": "Recency, frequency, and monetary distributions",
+      "interpretation": "28% of customers ordered only once; frequency and spend are right-skewed (median 3 orders, median spend \u00a3851, mean \u00a32.8k).",
+      "businessRelevance": "Skewed distributions call for log transforms or rank scores (RFM quintiles) in models and segments.",
+      "png": "outputs/figures/cust_rfm_distributions.png",
+      "svg": "outputs/figures/cust_rfm_distributions.svg"
+    },
+    "dq_cleaning_impact": {
+      "group": "Data quality",
+      "title": "Rows removed at each cleaning step",
+      "interpretation": "Cleaning keeps 93.6% of raw rows as merchandise sales; the sheet overlap and cancellations are the largest removals. Cancellations are not discarded: they form the returns table used for return-behaviour features.",
+      "businessRelevance": "Every downstream metric is computed on documented, reproducible rules, so revenue and model results can be audited.",
+      "png": "outputs/figures/dq_cleaning_impact.png",
+      "svg": "outputs/figures/dq_cleaning_impact.svg"
+    },
+    "dq_missing_and_issues": {
+      "group": "Data quality",
+      "title": "Missing values and quality issues in the raw workbook",
+      "interpretation": "22.8% of raw rows have no customer ID; 34,335 rows are exact duplicates (mostly the December 2010 overlap between sheets) and 19,494 lines are cancellations.",
+      "businessRelevance": "Customer-level models can use only identified rows, so revenue attributed to customers is a subset of total sales.",
+      "png": "outputs/figures/dq_missing_and_issues.png",
+      "svg": "outputs/figures/dq_missing_and_issues.svg"
+    },
+    "dq_returns_and_outliers": {
+      "group": "Data quality",
+      "title": "Return rate over time and quantity outliers",
+      "interpretation": "Returns average 1.4% of monthly sales value (range 0.6%-5.7%). Quantities are heavy-tailed: the median line is a handful of units while a few wholesale lines exceed 5,000 units.",
+      "businessRelevance": "Return behaviour is a customer-level signal, and extreme quantities mean revenue metrics should use medians or logs.",
+      "png": "outputs/figures/dq_returns_and_outliers.png",
+      "svg": "outputs/figures/dq_returns_and_outliers.svg"
+    },
+    "exp_feature_ablation": {
+      "group": "Research",
+      "title": "Experiments A-D: what each information block adds",
+      "interpretation": "Behavioural features change repeat-purchase PR-AUC by +0.027 on average over RFM; World Bank context adds -0.001 and Comtrade -0.001. Every comparison uses the same customers, cutoffs, and model families, with customer-clustered bootstrap intervals in the experiment table.",
+      "businessRelevance": "Customer behaviour carries the predictive signal; national context mostly duplicates what a customer's own history already reveals.",
+      "png": "outputs/figures/exp_feature_ablation.png",
+      "svg": "outputs/figures/exp_feature_ablation.svg"
+    },
+    "geo_category_index": {
+      "group": "Geography",
+      "title": "Country category preferences",
+      "interpretation": "The strongest over-index is toys games in Sweden (393). Across export markets the median country over-indexes on toys games, kitchen dining and under-indexes on jewellery, textiles, seasonal.",
+      "businessRelevance": "Country-category indices identify which ranges to lead with in each market and feed the geographic opportunity scores.",
+      "png": "outputs/figures/geo_category_index.png",
+      "svg": "outputs/figures/geo_category_index.svg"
+    },
+    "geo_choropleth_revenue": {
+      "group": "Geography",
+      "title": "World map of export revenue",
+      "interpretation": "Export revenue is concentrated in Western Europe, led by Ireland and Netherlands; outside Europe, Australia, Japan, and the United States are the only sizeable markets. Small markets (Channel Islands, Singapore, Hong Kong, Malta) are drawn as dots.",
+      "businessRelevance": "Geographic expansion analysis should focus on European markets where the retailer already has customers to learn from.",
+      "png": "outputs/figures/geo_choropleth_revenue.png",
+      "svg": "outputs/figures/geo_choropleth_revenue.svg"
+    },
+    "geo_country_comparison": {
+      "group": "Geography",
+      "title": "Country comparison: value and repeat buying",
+      "interpretation": "Several export markets out-spend the UK per customer (UK \u00a33,062); intervals for repeat rates are wide because most countries have under 30 customers.",
+      "businessRelevance": "Small-sample countries need interval-aware scoring: a 100% repeat rate from 5 customers is weaker evidence than 80% from 90.",
+      "png": "outputs/figures/geo_country_comparison.png",
+      "svg": "outputs/figures/geo_country_comparison.svg"
+    },
+    "geo_demand_trends": {
+      "group": "Geography",
+      "title": "Demand trends in the largest export markets",
+      "interpretation": "Most large export markets show the same autumn peak as the UK, but quarter-to-quarter swings are large because a handful of importers place most orders.",
+      "businessRelevance": "Country forecasts need wide uncertainty bands; one lost or won account changes a market's quarter.",
+      "png": "outputs/figures/geo_demand_trends.png",
+      "svg": "outputs/figures/geo_demand_trends.svg"
+    },
+    "geo_external_ablation": {
+      "group": "Geography",
+      "title": "External-data ablation for country demand forecasts",
+      "interpretation": "The best configuration is + UN Comtrade \u00b7 Random forest (MAE 1.12 log units). Adding World Bank indicators significantly reduces error for 0 of 5 model families (bootstrap CI of the difference below zero); intervals overlap heavily because only 24 export countries are observed.",
+      "businessRelevance": "External context is reported honestly: where it does not improve forecasts, the engine uses it only as descriptive market context, not as a ranking signal.",
+      "png": "outputs/figures/geo_external_ablation.png",
+      "svg": "outputs/figures/geo_external_ablation.svg"
+    },
+    "geo_forecast_next_quarter": {
+      "group": "Geography",
+      "title": "Next-quarter country demand forecast",
+      "interpretation": "Forecasts use + UN Comtrade \u00b7 Random forest; 80% intervals come from test-period residuals and span roughly a factor of 3.4 above to 2.4 below the point forecast.",
+      "businessRelevance": "Forecast ranges, not point values, should drive market prioritization; narrow-interval markets are safer bets.",
+      "png": "outputs/figures/geo_forecast_next_quarter.png",
+      "svg": "outputs/figures/geo_forecast_next_quarter.svg"
+    },
+    "geo_gdp_vs_order_value": {
+      "group": "Geography",
+      "title": "GDP per capita against median order value",
+      "interpretation": "Across 25 countries with 3+ customers the Spearman correlation is 0.35. Order size is driven by the type of business buying (small shops vs large importers) more than by national income.",
+      "businessRelevance": "National wealth alone is a weak guide to which markets will place large orders; customer behaviour matters more.",
+      "png": "outputs/figures/geo_gdp_vs_order_value.png",
+      "svg": "outputs/figures/geo_gdp_vs_order_value.svg"
+    },
+    "geo_gravity_regression": {
+      "group": "Geography",
+      "title": "Gravity-style regression of country revenue",
+      "interpretation": "With one row per export country, log distance from UK is significant at 5%. Adjusted R\u00b2 is 0.44: macro indicators explain part of which countries buy, but most variation reflects which individual importers the retailer happens to have.",
+      "businessRelevance": "Distance and market size set a ceiling on export potential; actual revenue depends on winning specific trade customers.",
+      "png": "outputs/figures/geo_gravity_regression.png",
+      "svg": "outputs/figures/geo_gravity_regression.svg"
+    },
+    "geo_market_clusters": {
+      "group": "Geography",
+      "title": "Market clustering (PCA biplot)",
+      "interpretation": "K-Means on nine standardized market measures picks k = 6 by silhouette (0.22). Arrows show how each measure loads on the two components; established European markets separate from small, distant ones.",
+      "businessRelevance": "Market clusters suggest different playbooks: deepen accounts in established markets, test demand cautiously in distant ones.",
+      "png": "outputs/figures/geo_market_clusters.png",
+      "svg": "outputs/figures/geo_market_clusters.svg"
+    },
+    "opp_backtest_rankings": {
+      "group": "Opportunity Engine",
+      "title": "Opportunity ranking vs traditional rankings (backtest)",
+      "interpretation": "Contacting the engine's top 500 customers at 2011-09-01 would have reached 58.4% of all revenue in the next 90 days, versus 55.9% for the RFM ranking (difference +2.5 points, 95% CI +1.4 to +4.2).",
+      "businessRelevance": "This is the core test of the research question: the combined predictive ranking finds more future revenue per contact than descriptive segmentation.",
+      "png": "outputs/figures/opp_backtest_rankings.png",
+      "svg": "outputs/figures/opp_backtest_rankings.svg"
+    },
+    "opp_mix_and_markets": {
+      "group": "Opportunity Engine",
+      "title": "Opportunity portfolio and market ranking",
+      "interpretation": "The engine produced 674 opportunities across customers, products, and markets; confidence labels flag where evidence is thin (for example small markets). Switzerland leads the market ranking.",
+      "businessRelevance": "A single ranked, evidence-backed list replaces separate descriptive reports, so teams can act on the strongest opportunities first.",
+      "png": "outputs/figures/opp_mix_and_markets.png",
+      "svg": "outputs/figures/opp_mix_and_markets.svg"
+    },
+    "opp_score_decomposition": {
+      "group": "Opportunity Engine",
+      "title": "Score decomposition of top customer opportunities",
+      "interpretation": "Each bar shows how much predicted spend, purchase probability, and historical value contribute to a customer's priority score; customer references are pseudonyms.",
+      "businessRelevance": "Decomposed scores let an account manager see why a customer is on the list and challenge the ranking when local knowledge disagrees.",
+      "png": "outputs/figures/opp_score_decomposition.png",
+      "svg": "outputs/figures/opp_score_decomposition.svg"
+    },
+    "opp_sensitivity": {
+      "group": "Opportunity Engine",
+      "title": "Sensitivity of the ranking to its weights",
+      "interpretation": "Across 100 random weightings, revenue captured at top 250 stays between 46.6% and 48.1%, and the top-100 list keeps a median Jaccard overlap of 0.92 with the base list. Conclusions do not hinge on the exact weights.",
+      "businessRelevance": "Stable rankings mean account teams receive consistent lists even if business priorities shift the weights slightly.",
+      "png": "outputs/figures/opp_sensitivity.png",
+      "svg": "outputs/figures/opp_sensitivity.svg"
+    },
+    "pred_calibration": {
+      "group": "Predictions",
+      "title": "Probability calibration",
+      "interpretation": "Expected calibration error (decile-weighted): Gradient boosting 0.066, Random forest 0.060, Lasso logistic (L1) 0.084, RFM rule baseline 0.033. RFM rule baseline is best calibrated. Test-period purchase rates differ from training because the test window includes the autumn peak.",
+      "businessRelevance": "Calibrated probabilities can be multiplied by order values to estimate expected revenue; uncalibrated scores can only rank.",
+      "png": "outputs/figures/pred_calibration.png",
+      "svg": "outputs/figures/pred_calibration.svg"
+    },
+    "pred_confusion_matrix": {
+      "group": "Predictions",
+      "title": "Confusion matrix of the best model",
+      "interpretation": "At the validation-chosen threshold (0.47) precision is 0.65 and recall 0.59 on test snapshots.",
+      "businessRelevance": "The threshold trades wasted outreach (false positives) against missed buyers (false negatives); ranking by probability avoids fixing it.",
+      "png": "outputs/figures/pred_confusion_matrix.png",
+      "svg": "outputs/figures/pred_confusion_matrix.svg"
+    },
+    "pred_error_analysis": {
+      "group": "Predictions",
+      "title": "Calibration and error by customer group",
+      "interpretation": "The largest gap between predicted and actual rates is for frequency = 2-3 orders (0.32 predicted vs 0.24 actual). Discrimination is weakest among single-order customers, who have the least history.",
+      "businessRelevance": "Predictions for new and single-order customers carry more uncertainty, so the engine flags them with lower confidence.",
+      "png": "outputs/figures/pred_error_analysis.png",
+      "svg": "outputs/figures/pred_error_analysis.svg"
+    },
+    "pred_feature_importance": {
+      "group": "Predictions",
+      "title": "Feature importance for repeat purchase",
+      "interpretation": "The most important signals are meanIntervalDays, recencyDays, frequency. Lasso logistic regression sets 3 of 30 coefficients to zero, confirming that a compact set of recency, frequency, and recent-activity features carries most of the signal.",
+      "businessRelevance": "Recent ordering rhythm, not lifetime spend, predicts the next order; campaigns should key off recency relative to each customer's own cycle.",
+      "png": "outputs/figures/pred_feature_importance.png",
+      "svg": "outputs/figures/pred_feature_importance.svg"
+    },
+    "pred_roc_pr_curves": {
+      "group": "Predictions",
+      "title": "Repeat-purchase ROC and precision-recall curves",
+      "interpretation": "Gradient boosting reaches ROC-AUC 0.810 and PR-AUC 0.704 on the test period, versus 0.784 and 0.630 for the RFM rule. The positive rate is 33%, so PR-AUC is the stricter measure.",
+      "businessRelevance": "Better ranking means a fixed outreach budget reaches more customers who will actually buy in the next 60 days.",
+      "png": "outputs/figures/pred_roc_pr_curves.png",
+      "svg": "outputs/figures/pred_roc_pr_curves.svg"
+    },
+    "prod_basket_composition": {
+      "group": "Products",
+      "title": "Basket size and category mix",
+      "interpretation": "The median invoice holds 15 distinct products (mean 25.1); kitchen/dining and home decor are the largest categories (24% and 23% of revenue).",
+      "businessRelevance": "Large mixed baskets mean co-purchase patterns are rich enough to support association-rule and collaborative-filtering recommendations.",
+      "png": "outputs/figures/prod_basket_composition.png",
+      "svg": "outputs/figures/prod_basket_composition.svg"
+    },
+    "prod_category_seasonality": {
+      "group": "Products",
+      "title": "Seasonality by product category",
+      "interpretation": "Seasonal (Christmas) goods peak in month 11 at 435% of their average month; lighting, textiles (hot-water bottles) and toys also rise in autumn, while garden items peak in spring and summer.",
+      "businessRelevance": "Recommendations and stock planning should be season-aware: suggest Christmas lines from August, garden lines in spring.",
+      "png": "outputs/figures/prod_category_seasonality.png",
+      "svg": "outputs/figures/prod_category_seasonality.svg"
+    },
+    "prod_copurchase_heatmap": {
+      "group": "Products",
+      "title": "Co-purchase lift heatmap",
+      "interpretation": "The strongest pair is Lunch Bag Suki Design with Lunch Bag Spaceboy Design (lift 7.8): bought together 7.8x more often than if independent. Colour variants of the same design (for example jumbo bags, hanging hearts) cluster together.",
+      "businessRelevance": "Same-design variants are the safest cross-sell: customers who buy one colour often add another.",
+      "png": "outputs/figures/prod_copurchase_heatmap.png",
+      "svg": "outputs/figures/prod_copurchase_heatmap.svg"
+    },
+    "prod_top_products": {
+      "group": "Products",
+      "title": "Top products by revenue and by reach",
+      "interpretation": "Regency Cakestand 3 Tier leads revenue; only 7 of the top-15 revenue products are also top-15 by customer reach, so a few items earn through large wholesale orders while others are bought by many customers in small amounts.",
+      "businessRelevance": "Wide-reach products are natural entry points for cross-selling; high-revenue niche items suit targeted offers to the accounts that buy them.",
+      "png": "outputs/figures/prod_top_products.png",
+      "svg": "outputs/figures/prod_top_products.svg"
+    },
+    "rec_model_comparison": {
+      "group": "Products",
+      "title": "Recommendation accuracy on future purchases",
+      "interpretation": "On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 49.0% and NDCG@10 0.107, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers.",
+      "businessRelevance": "Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.",
+      "png": "outputs/figures/rec_model_comparison.png",
+      "svg": "outputs/figures/rec_model_comparison.svg"
+    },
+    "rec_reranker_importance": {
+      "group": "Products",
+      "title": "Reranker feature importance",
+      "interpretation": "The reranker leans most on customerItemsOwned, matrixFactorizationScore, popularityScore: it blends signals from several recommenders with customer and item context.",
+      "businessRelevance": "Combining evidence sources is what lifts accuracy over any single method.",
+      "png": "outputs/figures/rec_reranker_importance.png",
+      "svg": "outputs/figures/rec_reranker_importance.svg"
+    },
+    "rec_top_rules": {
+      "group": "Products",
+      "title": "Top association rules by lift",
+      "interpretation": "The strongest rules have lift above 324: buying one item makes the paired item many times more likely in the same basket. Most are matching sets (same design in another colour or size).",
+      "businessRelevance": "Rules give a human-readable reason for every cross-sell suggestion, which makes recommendations easy to trust and act on.",
+      "png": "outputs/figures/rec_top_rules.png",
+      "svg": "outputs/figures/rec_top_rules.svg"
+    },
+    "rev_concentration_lorenz": {
+      "group": "Revenue",
+      "title": "Revenue concentration across customers and products",
+      "interpretation": "The top 10% of customers generate 63% of identified revenue and the top 20% generate 77%; the top 20% of products generate 78%.",
+      "businessRelevance": "Losing a few high-value accounts would materially cut revenue, so retention efforts should be ranked by value at risk.",
+      "png": "outputs/figures/rev_concentration_lorenz.png",
+      "svg": "outputs/figures/rev_concentration_lorenz.svg"
+    },
+    "rev_country_contribution": {
+      "group": "Revenue",
+      "title": "Revenue by country",
+      "interpretation": "The United Kingdom provides 85.4% of revenue. Among export markets, Ireland, Netherlands and Germany lead, together 8.0% of total revenue.",
+      "businessRelevance": "Export markets are small individually but they are where geographic growth opportunities and country context can matter.",
+      "png": "outputs/figures/rev_country_contribution.png",
+      "svg": "outputs/figures/rev_country_contribution.svg"
+    },
+    "rev_monthly_trend": {
+      "group": "Revenue",
+      "title": "Monthly revenue and median order value",
+      "interpretation": "Revenue peaks in November 2011 at \u00a31.44M; every year ramps from September to November ahead of Christmas. Median order value stays in a narrow band (\u00a3258-\u00a3321), so the autumn peak comes from more orders rather than larger ones.",
+      "businessRelevance": "Retention and cross-sell campaigns should be timed for late summer, before the autumn order wave.",
+      "png": "outputs/figures/rev_monthly_trend.png",
+      "svg": "outputs/figures/rev_monthly_trend.svg"
+    },
+    "rev_returns_by_category": {
+      "group": "Revenue",
+      "title": "Return rate by category",
+      "interpretation": "Return rates range from 0.5% (garden outdoor) to 2.6% (lighting candles).",
+      "businessRelevance": "Recommendations should avoid pushing categories with high return rates unless margins justify it.",
+      "png": "outputs/figures/rev_returns_by_category.png",
+      "svg": "outputs/figures/rev_returns_by_category.svg"
+    },
+    "rev_seasonality_yoy": {
+      "group": "Revenue",
+      "title": "Seasonality: 2010 versus 2011 by calendar month",
+      "interpretation": "Months Jan-Nov 2011 vs 2010: median year-over-year change +2.3% (range -19.9% to +18.6%). The seasonal shape repeats almost exactly, which makes calendar month a reliable feature.",
+      "businessRelevance": "Demand forecasts must model seasonality explicitly; comparing November with June would mislead.",
+      "png": "outputs/figures/rev_seasonality_yoy.png",
+      "svg": "outputs/figures/rev_seasonality_yoy.svg"
+    },
+    "seg_model_selection": {
+      "group": "Segmentation",
+      "title": "Choosing the number of segments",
+      "interpretation": "The elbow has no sharp kink and silhouettes are low everywhere (0.13-0.20): customers form a continuum, not islands. k = 4 is the most granular solution that stays stable under resampling (bootstrap ARI 0.88) with no cluster under 3% of customers. GMM BIC is lowest at 7 components, but those mixtures fit density detail rather than better-separated groups (see comparison table).",
+      "businessRelevance": "A small number of stable, interpretable segments is more actionable than the statistically finest partition.",
+      "png": "outputs/figures/seg_model_selection.png",
+      "svg": "outputs/figures/seg_model_selection.svg"
+    },
+    "seg_pca_loadings": {
+      "group": "Segmentation",
+      "title": "PCA loadings",
+      "interpretation": "PC1 is driven by total spend, product range, orders: an overall engagement axis. PC2 is driven by tenure, recent spend trend, days since last order.",
+      "businessRelevance": "Loadings show which behaviours move together, so segment descriptions rest on measured structure rather than labels chosen up front.",
+      "png": "outputs/figures/seg_pca_loadings.png",
+      "svg": "outputs/figures/seg_pca_loadings.svg"
+    },
+    "seg_pca_projection": {
+      "group": "Segmentation",
+      "title": "PCA projection with K-Means segments",
+      "interpretation": "Segments separate mainly along PC1 (engagement); overlap in two dimensions is expected because clustering uses all 16 standardized features.",
+      "businessRelevance": "Clusters are gradients of engagement and product mix rather than sharply separated groups, so segment boundaries should guide, not dictate, treatment.",
+      "png": "outputs/figures/seg_pca_projection.png",
+      "svg": "outputs/figures/seg_pca_projection.svg"
+    },
+    "seg_pca_variance": {
+      "group": "Segmentation",
+      "title": "PCA scree plot",
+      "interpretation": "PC1 explains 26% and PC2 12% of variance; 8 components are needed for 80%. Customer behaviour has one dominant engagement axis plus several independent product-mix dimensions.",
+      "businessRelevance": "A single engagement score summarizes much of RFM, but product-mix dimensions carry extra information for recommendations.",
+      "png": "outputs/figures/seg_pca_variance.png",
+      "svg": "outputs/figures/seg_pca_variance.svg"
+    },
+    "seg_profiles": {
+      "group": "Segmentation",
+      "title": "Segment profile heatmap",
+      "interpretation": "Each row shows how a segment differs from the average customer. Names were generated from these measured profiles after clustering.",
+      "businessRelevance": "Profiles translate clusters into concrete differences in spend, timing, and product mix that a marketing team can act on.",
+      "png": "outputs/figures/seg_profiles.png",
+      "svg": "outputs/figures/seg_profiles.svg"
+    },
+    "seg_rfm_segments": {
+      "group": "Segmentation",
+      "title": "RFM baseline segments",
+      "interpretation": "Champions are 22% of customers but 69% of revenue. 'At risk (high value)' customers hold 9% of historical revenue.",
+      "businessRelevance": "RFM answers who was valuable; it cannot say who will buy next or what to offer, which is what the predictive models add.",
+      "png": "outputs/figures/seg_rfm_segments.png",
+      "svg": "outputs/figures/seg_rfm_segments.svg"
+    },
+    "stats_hypothesis_tests": {
+      "group": "Research",
+      "title": "Hypothesis test results (Holm-adjusted)",
+      "interpretation": "4 of 6 null hypotheses are rejected after Holm correction. With hundreds of thousands of lines, tiny effects become significant, so the effect sizes in the table matter more than the p-values.",
+      "businessRelevance": "Statistical significance is reported alongside effect size so that business decisions rest on differences large enough to matter.",
+      "png": "outputs/figures/stats_hypothesis_tests.png",
+      "svg": "outputs/figures/stats_hypothesis_tests.svg"
+    },
+    "surv_cox_hazard_ratios": {
+      "group": "Customers",
+      "title": "Cox model hazard ratios",
+      "interpretation": "Holdout concordance (customers acquired in 2011) is 0.530. The proportional-hazards assumption is questionable for first order Sep-Nov (Schoenfeld test p < 0.05), so those ratios are time-averaged effects.",
+      "businessRelevance": "First-order characteristics give an early, modest signal of which new customers will come back; they complement, not replace, behavioural models.",
+      "png": "outputs/figures/surv_cox_hazard_ratios.png",
+      "svg": "outputs/figures/surv_cox_hazard_ratios.svg"
+    },
+    "surv_kaplan_meier": {
+      "group": "Customers",
+      "title": "Kaplan-Meier curves: time to second order",
+      "interpretation": "Overall, 40% of new customers place a second order within 90 days; the median time to a second order is 140 days. Log-rank tests find a difference by first-order value (p < 0.05) and no clear difference by market (UK vs export), acquisition season; customers whose first order was large return sooner.",
+      "businessRelevance": "The first 90 days after acquisition are the window in which a second order is most likely; onboarding offers belong there.",
+      "png": "outputs/figures/surv_kaplan_meier.png",
+      "svg": "outputs/figures/surv_kaplan_meier.svg"
+    },
+    "time_weekday_hour": {
+      "group": "Time",
+      "title": "Weekday and hour patterns",
+      "interpretation": "Orders cluster on weekdays between 10:00 and 15:00 (busiest: Wed 12:00). Saturday has only 30 orders in two years, consistent with a business-to-business wholesaler that is effectively closed on Saturdays.",
+      "businessRelevance": "Outreach timed for weekday late mornings reaches buyers when they are already ordering.",
+      "png": "outputs/figures/time_weekday_hour.png",
+      "svg": "outputs/figures/time_weekday_hour.svg"
+    },
+    "time_weekly_anomalies": {
+      "group": "Time",
+      "title": "Weekly revenue and anomalies",
+      "interpretation": "7 weeks deviate strongly from the rolling baseline: 5 unusually low (mostly the Christmas-New Year shutdown) and 2 unusually high (short spikes driven by large wholesale orders). None marks a lasting change in demand.",
+      "businessRelevance": "Anomaly flags separate one-off spikes from trend changes, the same idea as Terrata's change detection applied to sales.",
+      "png": "outputs/figures/time_weekly_anomalies.png",
+      "svg": "outputs/figures/time_weekly_anomalies.svg"
+    },
+    "value_decile_calibration": {
+      "group": "Customers",
+      "title": "Decile calibration of predicted spend",
+      "interpretation": "The top predicted decile spends \u00a32.7k on average in the next 90 days versus \u00a316 in the bottom decile; predicted and actual means track each other across deciles.",
+      "businessRelevance": "Predicted spend is usable as an expected-value input to opportunity scoring, with the caveat that individual predictions are noisy.",
+      "png": "outputs/figures/value_decile_calibration.png",
+      "svg": "outputs/figures/value_decile_calibration.svg"
+    },
+    "value_lasso_path": {
+      "group": "Customers",
+      "title": "Lasso coefficient path",
+      "interpretation": "As the penalty relaxes, frequency, monetary, ordersLast90 enter first: they carry the most signal about next-quarter spend. Many features stay near zero until the penalty is small.",
+      "businessRelevance": "Shrinkage shows that a handful of recent-activity measures explain most of future value, which keeps the scoring model explainable.",
+      "png": "outputs/figures/value_lasso_path.png",
+      "svg": "outputs/figures/value_lasso_path.svg"
+    },
+    "value_model_comparison": {
+      "group": "Customers",
+      "title": "Future 90-day spend: model comparison",
+      "interpretation": "The last-90-day spend baseline has the lowest plain MAE (\u00a3318) because most customers spend nothing in a given quarter. Gradient boosting (Poisson) is better where revenue is: value-weighted MAE \u00a35.8k vs \u00a38.6k, and its predicted top 10% hold 85% of the revenue an oracle top 10% would hold (baseline 81%).",
+      "businessRelevance": "Ranking customers by predicted future spend, not past spend, focuses account management on where the next quarter's revenue will come from.",
+      "png": "outputs/figures/value_model_comparison.png",
+      "svg": "outputs/figures/value_model_comparison.svg"
+    }
+  }
+}

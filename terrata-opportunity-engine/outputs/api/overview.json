@@ -1,0 +1,226 @@
+{
+  "kpis": {
+    "netRevenue": 19118859.68,
+    "orders": 39291,
+    "customers": 5843,
+    "products": 4716,
+    "countries": 40,
+    "dateFrom": "2009-12-01T07:45:00",
+    "dateTo": "2011-12-09T12:50:00",
+    "medianOrderValue": 301.56,
+    "repeatCustomerShare": 0.723258600034229,
+    "exportRevenueShare": 0.14586401395633072
+  },
+  "monthlyRevenue": [
+    {
+      "month": "2009-12",
+      "revenue": 793263.2,
+      "activeCustomers": 951,
+      "medianOrderValue": 301.9,
+      "isPartial": false
+    },
+    {
+      "month": "2010-01",
+      "revenue": 609261.06,
+      "activeCustomers": 698,
+      "medianOrderValue": 309.18,
+      "isPartial": false
+    },
+    {
+      "month": "2010-02",
+      "revenue": 530322.1,
+      "activeCustomers": 768,
+      "medianOrderValue": 295.64,
+      "isPartial": false
+    },
+    {
+      "month": "2010-03",
+      "revenue": 757952.47,
+      "activeCustomers": 1048,
+      "medianOrderValue": 301.5,
+      "isPartial": false
+    },
+    {
+      "month": "2010-04",
+      "revenue": 639523.3,
+      "activeCustomers": 937,
+      "medianOrderValue": 312.8,
+      "isPartial": false
+    },
+    {
+      "month": "2010-05",
+      "revenue": 626498.88,
+      "activeCustomers": 962,
+      "medianOrderValue": 292.36,
+      "isPartial": false
+    },
+    {
+      "month": "2010-06",
+      "revenue": 678318.26,
+      "activeCustomers": 1033,
+      "medianOrderValue": 291.23,
+      "isPartial": false
+    },
+    {
+      "month": "2010-07",
+      "revenue": 621931.18,
+      "activeCustomers": 923,
+      "medianOrderValue": 291.27,
+      "isPartial": false
+    },
+    {
+      "month": "2010-08",
+      "revenue": 667472.23,
+      "activeCustomers": 907,
+      "medianOrderValue": 303.6,
+      "isPartial": false
+    },
+    {
+      "month": "2010-09",
+      "revenue": 858700.53,
+      "activeCustomers": 1131,
+      "medianOrderValue": 306.82,
+      "isPartial": false
+    },
+    {
+      "month": "2010-10",
+      "revenue": 1070686.2,
+      "activeCustomers": 1489,
+      "medianOrderValue": 313.64,
+      "isPartial": false
+    },
+    {
+      "month": "2010-11",
+      "revenue": 1401409.29,
+      "activeCustomers": 1603,
+      "medianOrderValue": 298.18,
+      "isPartial": false
+    },
+    {
+      "month": "2010-12",
+      "revenue": 768622.33,
+      "activeCustomers": 884,
+      "medianOrderValue": 258.32,
+      "isPartial": false
+    },
+    {
+      "month": "2011-01",
+      "revenue": 588255.9,
+      "activeCustomers": 738,
+      "medianOrderValue": 301.98,
+      "isPartial": false
+    },
+    {
+      "month": "2011-02",
+      "revenue": 506306.52,
+      "activeCustomers": 756,
+      "medianOrderValue": 295.8,
+      "isPartial": false
+    },
+    {
+      "month": "2011-03",
+      "revenue": 683612.47,
+      "activeCustomers": 970,
+      "medianOrderValue": 283.61,
+      "isPartial": false
+    },
+    {
+      "month": "2011-04",
+      "revenue": 512229.49,
+      "activeCustomers": 850,
+      "medianOrderValue": 294.66,
+      "isPartial": false
+    },
+    {
+      "month": "2011-05",
+      "revenue": 734687.98,
+      "activeCustomers": 1052,
+      "medianOrderValue": 302.47,
+      "isPartial": false
+    },
+    {
+      "month": "2011-06",
+      "revenue": 693855.94,
+      "activeCustomers": 987,
+      "medianOrderValue": 281.31,
+      "isPartial": false
+    },
+    {
+      "month": "2011-07",
+      "revenue": 684145.49,
+      "activeCustomers": 945,
+      "medianOrderValue": 301.26,
+      "isPartial": false
+    },
+    {
+      "month": "2011-08",
+      "revenue": 716158.2,
+      "activeCustomers": 933,
+      "medianOrderValue": 304.2,
+      "isPartial": false
+    },
+    {
+      "month": "2011-09",
+      "revenue": 1018294.44,
+      "activeCustomers": 1255,
+      "medianOrderValue": 321.01,
+      "isPartial": false
+    },
+    {
+      "month": "2011-10",
+      "revenue": 1073066.44,
+      "activeCustomers": 1356,
+      "medianOrderValue": 310.51,
+      "isPartial": false
+    },
+    {
+      "month": "2011-11",
+      "revenue": 1439152.18,
+      "activeCustomers": 1657,
+      "medianOrderValue": 294.58,
+      "isPartial": false
+    },
+    {
+      "month": "2011-12",
+      "revenue": 445133.6,
+      "activeCustomers": 610,
+      "medianOrderValue": 295.6,
+      "isPartial": true
+    }
+  ],
+  "headlineFindings": [
+    {
+      "title": "Predictive ranking beats RFM",
+      "value": "58.4% vs 55.9%",
+      "detail": "Share of next-90-day revenue held by the top 500 customers at the 2011-09-01 backtest: opportunity engine vs RFM score."
+    },
+    {
+      "title": "Repeat-purchase model",
+      "value": "ROC-AUC 0.810",
+      "detail": "Gradient boosting on Aug-Oct 2011 test snapshots vs 0.784 for the RFM rule baseline."
+    },
+    {
+      "title": "Cross-sell recommendations",
+      "value": "Hit rate@10 49%",
+      "detail": "Learned reranker vs 31% for a bestseller list, on products new to each customer (Sep-Dec 2011)."
+    },
+    {
+      "title": "Revenue concentration",
+      "value": "Top 10% = 63%",
+      "detail": "Share of identified-customer revenue from the top 10% of customers."
+    }
+  ],
+  "categoryShares": {
+    "jewellery": 0.0089,
+    "garden_outdoor": 0.0122,
+    "toys_games": 0.0453,
+    "seasonal": 0.0487,
+    "textiles": 0.0591,
+    "stationery_party": 0.0766,
+    "lighting_candles": 0.0841,
+    "bags": 0.0984,
+    "other": 0.1014,
+    "home_decor": 0.2298,
+    "kitchen_dining": 0.2356
+  }
+}
