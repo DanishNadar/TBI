@@ -91,8 +91,8 @@
       "totalBias": 0.31199951155700656,
       "top10RevenueCapture": 0.8472282423406939,
       "spearman": 0.5349116300760256,
-      "maeCiLow": 369.0147601842288,
-      "maeCiHigh": 447.5493007882882,
+      "maeCiLow": 369.01476018422875,
+      "maeCiHigh": 447.54930078828824,
       "validationMae": 407.8535373126349,
       "params": "{'min_samples_leaf': 10}"
     },

@@ -106,7 +106,7 @@
   "geo_external_ablation": {
     "group": "Geography",
     "title": "External-data ablation for country demand forecasts",
-    "interpretation": "The best configuration is + UN Comtrade \u00b7 Random forest (MAE 1.12 log units). Adding World Bank indicators significantly reduces error for 0 of 5 model families (bootstrap CI of the difference below zero); intervals overlap heavily because only 24 export countries are observed.",
+    "interpretation": "The best configuration is + UN Comtrade \u00b7 Random forest (MAE 1.16 log units). Adding World Bank indicators significantly reduces error for 0 of 5 model families (bootstrap CI of the difference below zero); intervals overlap heavily because only 24 export countries are observed.",
     "businessRelevance": "External context is reported honestly: where it does not improve forecasts, the engine uses it only as descriptive market context, not as a ranking signal.",
     "png": "outputs/figures/geo_external_ablation.png",
     "svg": "outputs/figures/geo_external_ablation.svg"
@@ -114,7 +114,7 @@
   "geo_forecast_next_quarter": {
     "group": "Geography",
     "title": "Next-quarter country demand forecast",
-    "interpretation": "Forecasts use + UN Comtrade \u00b7 Random forest; 80% intervals come from test-period residuals and span roughly a factor of 3.4 above to 2.4 below the point forecast.",
+    "interpretation": "Forecasts use + UN Comtrade \u00b7 Random forest; 80% intervals come from test-period residuals and span roughly a factor of 3.7 above to 2.3 below the point forecast.",
     "businessRelevance": "Forecast ranges, not point values, should drive market prioritization; narrow-interval markets are safer bets.",
     "png": "outputs/figures/geo_forecast_next_quarter.png",
     "svg": "outputs/figures/geo_forecast_next_quarter.svg"
@@ -258,7 +258,7 @@
   "rec_model_comparison": {
     "group": "Products",
     "title": "Recommendation accuracy on future purchases",
-    "interpretation": "On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 49.0% and NDCG@10 0.107, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers.",
+    "interpretation": "On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 48.5% and NDCG@10 0.108, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers.",
     "businessRelevance": "Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.",
     "png": "outputs/figures/rec_model_comparison.png",
     "svg": "outputs/figures/rec_model_comparison.svg"
@@ -386,7 +386,7 @@
   "surv_cox_hazard_ratios": {
     "group": "Customers",
     "title": "Cox model hazard ratios",
-    "interpretation": "Holdout concordance (customers acquired in 2011) is 0.530. The proportional-hazards assumption is questionable for first order Sep-Nov (Schoenfeld test p < 0.05), so those ratios are time-averaged effects.",
+    "interpretation": "Holdout concordance (customers acquired in 2011) is 0.528. The proportional-hazards assumption is questionable for first order Sep-Nov (Schoenfeld test p < 0.05), so those ratios are time-averaged effects.",
     "businessRelevance": "First-order characteristics give an early, modest signal of which new customers will come back; they complement, not replace, behavioural models.",
     "png": "outputs/figures/surv_cox_hazard_ratios.png",
     "svg": "outputs/figures/surv_cox_hazard_ratios.svg"
@@ -418,7 +418,7 @@
   "value_decile_calibration": {
     "group": "Customers",
     "title": "Decile calibration of predicted spend",
-    "interpretation": "The top predicted decile spends \u00a32.7k on average in the next 90 days versus \u00a316 in the bottom decile; predicted and actual means track each other across deciles.",
+    "interpretation": "The top predicted decile spends $2.7k on average in the next 90 days versus $16 in the bottom decile; predicted and actual means track each other across deciles.",
     "businessRelevance": "Predicted spend is usable as an expected-value input to opportunity scoring, with the caveat that individual predictions are noisy.",
     "png": "outputs/figures/value_decile_calibration.png",
     "svg": "outputs/figures/value_decile_calibration.svg"
@@ -434,7 +434,7 @@
   "value_model_comparison": {
     "group": "Customers",
     "title": "Future 90-day spend: model comparison",
-    "interpretation": "The last-90-day spend baseline has the lowest plain MAE (\u00a3318) because most customers spend nothing in a given quarter. Gradient boosting (Poisson) is better where revenue is: value-weighted MAE \u00a35.8k vs \u00a38.6k, and its predicted top 10% hold 85% of the revenue an oracle top 10% would hold (baseline 81%).",
+    "interpretation": "The last-90-day spend baseline has the lowest plain MAE ($318) because most customers spend nothing in a given quarter. Gradient boosting (Poisson) is better where revenue is: value-weighted MAE $5.8k vs $8.6k, and its predicted top 10% hold 85% of the revenue an oracle top 10% would hold (baseline 81%).",
     "businessRelevance": "Ranking customers by predicted future spend, not past spend, focuses account management on where the next quarter's revenue will come from.",
     "png": "outputs/figures/value_model_comparison.png",
     "svg": "outputs/figures/value_model_comparison.svg"

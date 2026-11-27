@@ -22,40 +22,40 @@
 ## Results
 | k | inertia | silhouette | calinskiHarabasz | daviesBouldin | stabilityAriMean | stabilityAriStd | smallestClusterShare |
 |---|---|---|---|---|---|---|---|
-| 2 | 76,771 | 0.179 | 1272 | 1.95 | 0.99 | 0.01 | 0.476 |
-| 3 | 69,432 | 0.200 | 1012 | 1.75 | 0.99 | 0.01 | 0.116 |
-| 4 | 65,177 | 0.154 | 845 | 2.07 | 0.88 | 0.09 | 0.107 |
-| 5 | 61,322 | 0.146 | 766 | 1.82 | 0.65 | 0.17 | 0.005 |
-| 6 | 58,169 | 0.154 | 709 | 1.70 | 0.51 | 0.11 | 0.005 |
-| 7 | 54,988 | 0.131 | 681 | 1.79 | 0.68 | 0.15 | 0.005 |
-| 8 | 52,451 | 0.137 | 652 | 1.76 | 0.76 | 0.17 | 0.005 |
-| 9 | 50,051 | 0.140 | 633 | 1.68 | 0.75 | 0.12 | 0.005 |
-| 10 | 47,811 | 0.143 | 619 | 1.60 | 0.85 | 0.09 | 0.003 |
+| 2 | 76,774 | 0.179 | 1272 | 1.95 | 0.99 | 0.01 | 0.475 |
+| 3 | 69,434 | 0.200 | 1012 | 1.75 | 0.98 | 0.01 | 0.116 |
+| 4 | 65,183 | 0.152 | 845 | 2.08 | 0.89 | 0.11 | 0.107 |
+| 5 | 61,289 | 0.156 | 767 | 1.80 | 0.66 | 0.15 | 0.005 |
+| 6 | 58,041 | 0.123 | 713 | 1.93 | 0.74 | 0.19 | 0.005 |
+| 7 | 55,446 | 0.128 | 667 | 1.87 | 0.65 | 0.20 | 0.005 |
+| 8 | 52,919 | 0.139 | 639 | 1.68 | 0.62 | 0.12 | 0.003 |
+| 9 | 50,104 | 0.141 | 631 | 1.71 | 0.80 | 0.10 | 0.005 |
+| 10 | 47,735 | 0.144 | 621 | 1.61 | 0.88 | 0.05 | 0.005 |
 
 Chosen **k = 4**. PCA: the first two components explain 26.2% and 12.1% of variance.
 
 | components | bic | aic | silhouette | meanMaxPosterior |
 |---|---|---|---|---|
-| 2 | 144,056 | 142,021 | 0.161 | 0.997 |
-| 3 | 128,381 | 125,325 | 0.064 | 0.969 |
-| 4 | 118,269 | 114,191 | 0.119 | 0.977 |
-| 5 | 109,931 | 104,833 | 0.106 | 0.967 |
-| 6 | 93,603 | 87,484 | 0.055 | 0.972 |
-| 7 | 89,204 | 82,064 | 0.044 | 0.961 |
-| 8 | 92,269 | 84,107 | 0.050 | 0.972 |
+| 2 | 144,099 | 142,064 | 0.161 | 0.997 |
+| 3 | 127,661 | 124,605 | 0.065 | 0.971 |
+| 4 | 118,166 | 114,089 | 0.119 | 0.978 |
+| 5 | 109,225 | 104,127 | 0.073 | 0.960 |
+| 6 | 96,171 | 90,052 | 0.040 | 0.967 |
+| 7 | 97,320 | 90,180 | 0.025 | 0.949 |
+| 8 | 90,244 | 82,082 | 0.035 | 0.948 |
 
 | method | silhouette | daviesBouldin | calinskiHarabasz | ariWithRfm | ariKMeansVsGmm |
 |---|---|---|---|---|---|
-| K-Means (k=4) | 0.153 | 2.07 | 845 | 0.297 | 0.370 |
-| GMM full covariance (k=4) | 0.119 | 3.07 | 541 | 0.289 | 0.370 |
+| K-Means (k=4) | 0.153 | 2.07 | 845 | 0.295 | 0.370 |
+| GMM full covariance (k=4) | 0.119 | 3.07 | 541 | 0.290 | 0.370 |
 
 ### Segment profiles (names generated from measured medians after clustering)
 | cluster | name | customers | revenueShare | medianSpend | medianOrders | medianRecencyDays | medianOrderValue | topCategories | topCountries |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | High-value active frequent buyers (high order-timing variability) | 2403 | 87.4% | £2,595 | 8 | 32 | £320 | home decor 23%, kitchen dining 22%, lighting candles 9% | United Kingdom 92%, Germany 2%, France 2% |
-| 1 | Mid-value lapsed occasional buyers (low order-timing variability) | 1771 | 7.9% | £543 | 2 | 373 | £304 | kitchen dining 22%, home decor 22%, stationery party 10% | United Kingdom 90%, Germany 2%, France 1% |
-| 3 | Low-value active one-off buyers (low tenure) | 625 | 2.6% | £420 | 1 | 26 | £284 | home decor 21%, kitchen dining 20%, seasonal 12% | United Kingdom 89%, Germany 3%, France 3% |
-| 2 | Low-value lapsed one-off buyers (low product range) | 1044 | 2.1% | £195 | 1 | 365 | £130 | kitchen dining 25%, home decor 20%, lighting candles 13% | United Kingdom 94%, France 1%, Germany 1% |
+| 0 | High-value active frequent buyers (high order-timing variability) | 2425 | 87.6% | $4,075 | 8 | 33 | $506 | home decor 23%, kitchen dining 22%, lighting candles 9% | United Kingdom 92%, Germany 2%, France 2% |
+| 3 | Mid-value lapsed occasional buyers (low order-timing variability) | 1760 | 7.8% | $849 | 2 | 373 | $476 | kitchen dining 22%, home decor 22%, stationery party 10% | United Kingdom 90%, Germany 2%, France 1% |
+| 2 | Low-value active one-off buyers (low tenure) | 625 | 2.6% | $660 | 1 | 26 | $446 | home decor 21%, kitchen dining 20%, seasonal 12% | United Kingdom 89%, Germany 3%, France 3% |
+| 1 | Low-value lapsed one-off buyers (low product range) | 1033 | 2.0% | $302 | 1 | 366 | $203 | kitchen dining 25%, home decor 20%, lighting candles 13% | United Kingdom 94%, France 1%, Germany 1% |
 
 | name | interpretation | strategy |
 |---|---|---|
@@ -67,21 +67,21 @@ Chosen **k = 4**. PCA: the first two components explain 26.2% and 12.1% of varia
 ### RFM baseline segments
 | rfmSegment | customers | revenue | medianRecency | medianFrequency |
 |---|---|---|---|---|
-| Champions | 1278 | £11,430,551 | 16 | 11 |
-| Loyal | 706 | £1,841,981 | 77 | 6 |
-| At risk (high value) | 518 | £1,407,841 | 370 | 5 |
-| Hibernating | 1819 | £696,227 | 422 | 1 |
-| Potential loyalists | 705 | £617,180 | 24 | 3 |
-| Needs attention | 649 | £495,387 | 99 | 2 |
-| New | 168 | £54,413 | 29 | 1 |
+| Champions | 1279 | $18,068,328 | 16 | 11 |
+| Loyal | 705 | $2,897,798 | 78 | 6 |
+| At risk (high value) | 518 | $2,198,872 | 369 | 5 |
+| Hibernating | 1819 | $1,093,614 | 423 | 1 |
+| Potential loyalists | 705 | $978,350 | 24 | 3 |
+| Needs attention | 649 | $785,658 | 99 | 2 |
+| New | 168 | $85,968 | 29 | 1 |
 
 ![RFM baseline segments](../outputs/figures/seg_rfm_segments.png)
 
-*Figure: RFM baseline segments.* Champions are 22% of customers but 69% of revenue. 'At risk (high value)' customers hold 9% of historical revenue. **Business relevance:** RFM answers who was valuable; it cannot say who will buy next or what to offer, which is what the predictive models add.
+*Figure: RFM baseline segments.* Champions are 22% of customers but 69% of revenue. 'At risk (high value)' customers hold 8% of historical revenue. **Business relevance:** RFM answers who was valuable; it cannot say who will buy next or what to offer, which is what the predictive models add.
 
 ![Choosing the number of segments](../outputs/figures/seg_model_selection.png)
 
-*Figure: Choosing the number of segments.* The elbow has no sharp kink and silhouettes are low everywhere (0.13-0.20): customers form a continuum, not islands. k = 4 is the most granular solution that stays stable under resampling (bootstrap ARI 0.88) with no cluster under 3% of customers. GMM BIC is lowest at 7 components, but those mixtures fit density detail rather than better-separated groups (see comparison table). **Business relevance:** A small number of stable, interpretable segments is more actionable than the statistically finest partition.
+*Figure: Choosing the number of segments.* The elbow has no sharp kink and silhouettes are low everywhere (0.12-0.20): customers form a continuum, not islands. k = 4 is the most granular solution that stays stable under resampling (bootstrap ARI 0.89) with no cluster under 3% of customers. GMM BIC is lowest at 8 components, but those mixtures fit density detail rather than better-separated groups (see comparison table). **Business relevance:** A small number of stable, interpretable segments is more actionable than the statistically finest partition.
 
 ![PCA scree plot](../outputs/figures/seg_pca_variance.png)
 
@@ -101,7 +101,7 @@ Chosen **k = 4**. PCA: the first two components explain 26.2% and 12.1% of varia
 
 
 ## Interpretation
-Customers form a continuum dominated by one engagement axis (PC1); silhouettes are low for every k, and K-Means separates engagement tiers more cleanly than GMM. Segments are stable but overlap substantially with RFM (ARI 0.30). **Unsupervised segmentation adds little beyond RFM** for this population; this motivates the predictive models, which do measurably better (reports 5, 10, 11).
+Customers form a continuum dominated by one engagement axis (PC1); silhouettes are low for every k, and K-Means separates engagement tiers more cleanly than GMM. Segments are stable but overlap substantially with RFM (ARI 0.29). **Unsupervised segmentation adds little beyond RFM** for this population; this motivates the predictive models, which do measurably better (reports 5, 10, 11).
 
 | Aspect | Description |
 |---|---|
@@ -111,7 +111,7 @@ Customers form a continuum dominated by one engagement axis (PC1); silhouettes a
 | Methodology | Log transforms, standardization, k selection by stability and size constraints, generated segment names. |
 | Training | Unsupervised fit on all identified customers (no outcome used). |
 | Evaluation | Silhouette, Davies-Bouldin, Calinski-Harabasz, bootstrap ARI, BIC/AIC, agreement with RFM. |
-| Results | k = 4; silhouette 0.153; ARI with RFM 0.30. |
+| Results | k = 4; silhouette 0.153; ARI with RFM 0.29. |
 | Interpretation | Segments are engagement tiers plus a recent one-off-buyer group. |
 | Business implications | Use segments for messaging tone; use predicted probability and value for targeting. |
 | Limitations | Cross-sectional snapshot; continuum structure; names summarize medians and hide within-segment spread. |

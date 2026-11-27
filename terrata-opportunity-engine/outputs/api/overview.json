@@ -1,190 +1,190 @@
 {
   "kpis": {
-    "netRevenue": 19118859.68,
+    "netRevenue": 30184310.85,
     "orders": 39291,
     "customers": 5843,
     "products": 4716,
     "countries": 40,
     "dateFrom": "2009-12-01T07:45:00",
     "dateTo": "2011-12-09T12:50:00",
-    "medianOrderValue": 301.56,
+    "medianOrderValue": 472.62499199999996,
     "repeatCustomerShare": 0.723258600034229,
-    "exportRevenueShare": 0.14586401395633072
+    "exportRevenueShare": 0.14603755829580573
   },
   "monthlyRevenue": [
     {
       "month": "2009-12",
-      "revenue": 793263.2,
+      "revenue": 1296877.76,
       "activeCustomers": 951,
-      "medianOrderValue": 301.9,
+      "medianOrderValue": 493.72,
       "isPartial": false
     },
     {
       "month": "2010-01",
-      "revenue": 609261.06,
+      "revenue": 983128.54,
       "activeCustomers": 698,
-      "medianOrderValue": 309.18,
+      "medianOrderValue": 497.59,
       "isPartial": false
     },
     {
       "month": "2010-02",
-      "revenue": 530322.1,
+      "revenue": 826330.73,
       "activeCustomers": 768,
-      "medianOrderValue": 295.64,
+      "medianOrderValue": 463.27,
       "isPartial": false
     },
     {
       "month": "2010-03",
-      "revenue": 757952.47,
+      "revenue": 1141076.08,
       "activeCustomers": 1048,
-      "medianOrderValue": 301.5,
+      "medianOrderValue": 454.12,
       "isPartial": false
     },
     {
       "month": "2010-04",
-      "revenue": 639523.3,
+      "revenue": 980767.14,
       "activeCustomers": 937,
-      "medianOrderValue": 312.8,
+      "medianOrderValue": 481.5,
       "isPartial": false
     },
     {
       "month": "2010-05",
-      "revenue": 626498.88,
+      "revenue": 918443.08,
       "activeCustomers": 962,
-      "medianOrderValue": 292.36,
+      "medianOrderValue": 433.4,
       "isPartial": false
     },
     {
       "month": "2010-06",
-      "revenue": 678318.26,
+      "revenue": 1000294.43,
       "activeCustomers": 1033,
-      "medianOrderValue": 291.23,
+      "medianOrderValue": 426.36,
       "isPartial": false
     },
     {
       "month": "2010-07",
-      "revenue": 621931.18,
+      "revenue": 951456.5,
       "activeCustomers": 923,
-      "medianOrderValue": 291.27,
+      "medianOrderValue": 443.68,
       "isPartial": false
     },
     {
       "month": "2010-08",
-      "revenue": 667472.23,
+      "revenue": 1044995.65,
       "activeCustomers": 907,
-      "medianOrderValue": 303.6,
+      "medianOrderValue": 472.24,
       "isPartial": false
     },
     {
       "month": "2010-09",
-      "revenue": 858700.53,
+      "revenue": 1341737.98,
       "activeCustomers": 1131,
-      "medianOrderValue": 306.82,
+      "medianOrderValue": 478.88,
       "isPartial": false
     },
     {
       "month": "2010-10",
-      "revenue": 1070686.2,
+      "revenue": 1700595.52,
       "activeCustomers": 1489,
-      "medianOrderValue": 313.64,
+      "medianOrderValue": 498.69,
       "isPartial": false
     },
     {
       "month": "2010-11",
-      "revenue": 1401409.29,
+      "revenue": 2237012.32,
       "activeCustomers": 1603,
-      "medianOrderValue": 298.18,
+      "medianOrderValue": 473.07,
       "isPartial": false
     },
     {
       "month": "2010-12",
-      "revenue": 768622.33,
+      "revenue": 1205386.02,
       "activeCustomers": 884,
-      "medianOrderValue": 258.32,
+      "medianOrderValue": 404.95,
       "isPartial": false
     },
     {
       "month": "2011-01",
-      "revenue": 588255.9,
+      "revenue": 928185.23,
       "activeCustomers": 738,
-      "medianOrderValue": 301.98,
+      "medianOrderValue": 473.13,
       "isPartial": false
     },
     {
       "month": "2011-02",
-      "revenue": 506306.52,
+      "revenue": 816697.06,
       "activeCustomers": 756,
-      "medianOrderValue": 295.8,
+      "medianOrderValue": 476.77,
       "isPartial": false
     },
     {
       "month": "2011-03",
-      "revenue": 683612.47,
+      "revenue": 1103844.29,
       "activeCustomers": 970,
-      "medianOrderValue": 283.61,
+      "medianOrderValue": 457.37,
       "isPartial": false
     },
     {
       "month": "2011-04",
-      "revenue": 512229.49,
+      "revenue": 836986.86,
       "activeCustomers": 850,
-      "medianOrderValue": 294.66,
+      "medianOrderValue": 480.5,
       "isPartial": false
     },
     {
       "month": "2011-05",
-      "revenue": 734687.98,
+      "revenue": 1198068.08,
       "activeCustomers": 1052,
-      "medianOrderValue": 302.47,
+      "medianOrderValue": 493.14,
       "isPartial": false
     },
     {
       "month": "2011-06",
-      "revenue": 693855.94,
+      "revenue": 1126320.24,
       "activeCustomers": 987,
-      "medianOrderValue": 281.31,
+      "medianOrderValue": 455.32,
       "isPartial": false
     },
     {
       "month": "2011-07",
-      "revenue": 684145.49,
+      "revenue": 1106392.57,
       "activeCustomers": 945,
-      "medianOrderValue": 301.26,
+      "medianOrderValue": 485.96,
       "isPartial": false
     },
     {
       "month": "2011-08",
-      "revenue": 716158.2,
+      "revenue": 1171633.25,
       "activeCustomers": 933,
-      "medianOrderValue": 304.2,
+      "medianOrderValue": 498.06,
       "isPartial": false
     },
     {
       "month": "2011-09",
-      "revenue": 1018294.44,
+      "revenue": 1605810.15,
       "activeCustomers": 1255,
-      "medianOrderValue": 321.01,
+      "medianOrderValue": 507.46,
       "isPartial": false
     },
     {
       "month": "2011-10",
-      "revenue": 1073066.44,
+      "revenue": 1690602.18,
       "activeCustomers": 1356,
-      "medianOrderValue": 310.51,
+      "medianOrderValue": 491.29,
       "isPartial": false
     },
     {
       "month": "2011-11",
-      "revenue": 1439152.18,
+      "revenue": 2275172.78,
       "activeCustomers": 1657,
-      "medianOrderValue": 294.58,
+      "medianOrderValue": 463.55,
       "isPartial": false
     },
     {
       "month": "2011-12",
-      "revenue": 445133.6,
+      "revenue": 696496.41,
       "activeCustomers": 610,
-      "medianOrderValue": 295.6,
+      "medianOrderValue": 461.39,
       "isPartial": true
     }
   ],
@@ -212,15 +212,15 @@
   ],
   "categoryShares": {
     "jewellery": 0.0089,
-    "garden_outdoor": 0.0122,
+    "garden_outdoor": 0.0121,
     "toys_games": 0.0453,
-    "seasonal": 0.0487,
+    "seasonal": 0.0489,
     "textiles": 0.0591,
-    "stationery_party": 0.0766,
+    "stationery_party": 0.0765,
     "lighting_candles": 0.0841,
     "bags": 0.0984,
-    "other": 0.1014,
-    "home_decor": 0.2298,
+    "other": 0.1012,
+    "home_decor": 0.23,
     "kitchen_dining": 0.2356
   }
 }

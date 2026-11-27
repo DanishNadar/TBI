@@ -17,13 +17,13 @@
 | Item-item CF | 0.060 | 0.034 | 0.353 | 0.335 | 0.374 | 0.069 | 0.197 |
 | Matrix factorization (SVD) | 0.071 | 0.043 | 0.408 | 0.388 | 0.429 | 0.082 | 0.314 |
 | Rank fusion (untrained hybrid) | 0.076 | 0.045 | 0.432 | 0.410 | 0.454 | 0.087 | 0.204 |
-| Learned reranker (GBM) | 0.093 | 0.053 | 0.490 | 0.467 | 0.510 | 0.107 | 0.262 |
+| Learned reranker (GBM) | 0.093 | 0.053 | 0.485 | 0.463 | 0.507 | 0.108 | 0.252 |
 
 Cold start (624 new customers, popularity fallback): hit rate@10 0.411, NDCG@10 0.081.
 
 ![Recommendation accuracy on future purchases](../outputs/figures/rec_model_comparison.png)
 
-*Figure: Recommendation accuracy on future purchases.* On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 49.0% and NDCG@10 0.107, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers. **Business relevance:** Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.
+*Figure: Recommendation accuracy on future purchases.* On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 48.5% and NDCG@10 0.108, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers. **Business relevance:** Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.
 
 
 ### Strongest association rules
@@ -57,16 +57,16 @@ Cold start (624 new customers, popularity fallback): hit rate@10 0.411, NDCG@10 
 ### Reranker feature importance
 | feature | importance | std |
 |---|---|---|
-| customerItemsOwned | 0.0146 | 0.0000 |
-| matrixFactorizationScore | 0.0107 | 0.0001 |
-| popularityScore | 0.0079 | 0.0003 |
-| ruleLift | 0.0056 | 0.0001 |
-| itemCustomers | 0.0051 | 0.0002 |
-| itemTrend | 0.0034 | 0.0002 |
-| associationRulesScore | 0.0014 | 0.0001 |
-| popularityRank | 0.0014 | 0.0001 |
-| categoryAffinity | 0.0009 | 0.0000 |
-| itemMedianPrice | 0.0001 | 0.0001 |
+| customerItemsOwned | 0.0154 | 0.0000 |
+| matrixFactorizationScore | 0.0114 | 0.0001 |
+| popularityScore | 0.0081 | 0.0003 |
+| itemCustomers | 0.0055 | 0.0002 |
+| ruleLift | 0.0048 | 0.0001 |
+| itemTrend | 0.0035 | 0.0002 |
+| popularityRank | 0.0021 | 0.0001 |
+| associationRulesScore | 0.0010 | 0.0000 |
+| categoryAffinity | 0.0010 | 0.0001 |
+| itemMedianPrice | 0.0004 | 0.0001 |
 
 ![Reranker feature importance](../outputs/figures/rec_reranker_importance.png)
 
@@ -77,7 +77,7 @@ Cold start (624 new customers, popularity fallback): hit rate@10 0.411, NDCG@10 
 `outputs/recommendations/cross_sell_recommendations.csv` lists five new products per customer with reranker score, the owned product and rule behind it (confidence, lift, basket count), the most similar owned product, and category affinity. Report 10 turns the strongest into cross-sell, bundle, and segment-demand opportunities.
 
 ## Interpretation
-The learned reranker finds a future new purchase in the top 10 for 49.0% of customers versus 30.6% for a bestseller list, and NDCG improves from 0.053 to 0.107. Every single source beats popularity; combining them helps most.
+The learned reranker finds a future new purchase in the top 10 for 48.5% of customers versus 30.6% for a bestseller list, and NDCG improves from 0.053 to 0.108. Every single source beats popularity; combining them helps most.
 
 | Aspect | Description |
 |---|---|
@@ -87,7 +87,7 @@ The learned reranker finds a future new purchase in the top 10 for 49.0% of cust
 | Methodology | Candidate generation from four sources, learned reranking, temporal holdout. |
 | Training | 42,168 sampled candidate pairs (7,028 positives). |
 | Evaluation | Precision/recall/hit rate/NDCG@10 and coverage on later purchases of new products, bootstrap CIs. |
-| Results | Reranker hit rate@10 49.0%, NDCG@10 0.107. |
+| Results | Reranker hit rate@10 48.5%, NDCG@10 0.108. |
 | Interpretation | Matching designs and similar-customer signals predict cross-sell. |
 | Business implications | Personalized add-on suggestions on order confirmations and account calls. |
 | Limitations | Co-purchase is not causal; margins and stock are not modelled; candidate recall caps accuracy. |

@@ -18,7 +18,7 @@ Every unit price is converted from sterling at the invoice-day FRED DEXUSUK rate
 | GBP→USD translation | 442,743 |
 | Jan-Nov 2011 | 13,859,713 |
 
-**FX elasticity of export demand.** A two-way fixed-effects panel (440 market-months, 20 export markets with their own currency) regresses log monthly revenue on the log value of the pound in the buyer's currency at lags 0-2, with a country cluster bootstrap. Long-run elasticity -2.91 (95% CI -15.72 to 8.90); placebo lead -9.24 (CI -25.45 to 5.74). Most markets share the euro, so after month effects only a handful of currencies identify the effect: the interval is too wide to act on.
+**FX elasticity of export demand.** A two-way fixed-effects panel (440 market-months, 20 export markets priced outside sterling) regresses log monthly revenue on the log value of the pound in the buyer's currency at lags 0-2, with a country cluster bootstrap. Long-run elasticity -2.91 (95% CI -15.72 to 8.90); placebo lead -9.24 (CI -25.45 to 5.74). Most markets share the euro, so after month effects only a handful of currencies identify the effect: the interval is too wide to act on.
 
 | lagMonths | estimate | ciLow | ciHigh |
 |---|---|---|---|

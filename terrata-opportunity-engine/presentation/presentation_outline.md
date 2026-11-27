@@ -39,7 +39,7 @@
 ![seg_rfm_segments](../outputs/figures/seg_rfm_segments.png)
 ![seg_pca_projection](../outputs/figures/seg_pca_projection.png)
 
-**Speaker notes:** K-Means segments overlap with RFM (ARI 0.30); customers form a continuum. This is the baseline the engine must beat.
+**Speaker notes:** K-Means segments overlap with RFM (ARI 0.29); customers form a continuum. This is the baseline the engine must beat.
 
 ## Slide 5: Who will buy again?
 

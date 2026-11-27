@@ -65,5 +65,151 @@
         "seconds": 70.6
       }
     ]
+  },
+  {
+    "startedAt": "2026-11-27T02:52:22.740338+00:00",
+    "finishedAt": "2026-11-27T03:36:08.489944+00:00",
+    "arguments": [
+      "--from",
+      "external"
+    ],
+    "fullRun": false,
+    "steps": [
+      {
+        "stage": "external",
+        "module": "opportunityEngine.data.externalSources",
+        "seconds": 3.6
+      },
+      {
+        "stage": "external",
+        "module": "opportunityEngine.features.countryContext",
+        "seconds": 0.4
+      },
+      {
+        "stage": "eda",
+        "module": "opportunityEngine.analysis.edaRevenue",
+        "seconds": 40.9
+      },
+      {
+        "stage": "eda",
+        "module": "opportunityEngine.analysis.edaCustomers",
+        "seconds": 24.4
+      },
+      {
+        "stage": "eda",
+        "module": "opportunityEngine.analysis.edaProducts",
+        "seconds": 42.3
+      },
+      {
+        "stage": "eda",
+        "module": "opportunityEngine.analysis.edaGeography",
+        "seconds": 31.8
+      },
+      {
+        "stage": "eda",
+        "module": "opportunityEngine.analysis.edaTime",
+        "seconds": 13.2
+      },
+      {
+        "stage": "eda",
+        "module": "opportunityEngine.analysis.statisticalTests",
+        "seconds": 49.2
+      },
+      {
+        "stage": "segmentation",
+        "module": "opportunityEngine.models.segmentation.segmentation",
+        "seconds": 735.3
+      },
+      {
+        "stage": "customerModels",
+        "module": "opportunityEngine.models.repeatPurchase.repeatPurchase",
+        "seconds": 734.3
+      },
+      {
+        "stage": "customerModels",
+        "module": "opportunityEngine.models.customerValue.customerValue",
+        "seconds": 40.1
+      },
+      {
+        "stage": "customerModels",
+        "module": "opportunityEngine.models.customerValue.survival",
+        "seconds": 3.0
+      },
+      {
+        "stage": "productModels",
+        "module": "opportunityEngine.models.recommendations.recommendationEngine",
+        "seconds": 561.4
+      },
+      {
+        "stage": "geographicModels",
+        "module": "opportunityEngine.models.geographic.marketModels",
+        "seconds": 24.7
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.fxIntelligence",
+        "seconds": 19.9
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.calendarIntelligence",
+        "seconds": 4.4
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.weatherIntelligence",
+        "seconds": 22.7
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.productSemantics",
+        "seconds": 20.7
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.demandNowcast",
+        "seconds": 167.5
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.marketPlaybook",
+        "seconds": 0.1
+      },
+      {
+        "stage": "opportunities",
+        "module": "opportunityEngine.models.opportunityRanking.opportunityEngine",
+        "seconds": 7.4
+      },
+      {
+        "stage": "experiments",
+        "module": "opportunityEngine.evaluation.experiments",
+        "seconds": 66.3
+      },
+      {
+        "stage": "export",
+        "module": "opportunityEngine.export.apiExport",
+        "seconds": 8.3
+      },
+      {
+        "stage": "export",
+        "module": "opportunityEngine.export.rExport",
+        "seconds": 2.6
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.componentReports",
+        "seconds": 0.7
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.enrichmentReport",
+        "seconds": 0.1
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.finalReport",
+        "seconds": 0.1
+      }
+    ]
   }
 ]

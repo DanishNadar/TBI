@@ -12,12 +12,14 @@ The engine produces ranked customer, product, and market opportunities. Each has
 | Question | Traditional baseline | Opportunity Engine component | Evidence |
 |---|---|---|---|
 | Who will order in the next 60 days? | RFM rule: ROC-AUC 0.784, precision@100 0.77 | Gradient boosting: ROC-AUC 0.810, precision@100 0.99 | [report 5](reports/05_repeat_purchase.md) |
-| Who will spend most next quarter? | Last-quarter spend: value-weighted MAE £8,577, top-decile capture 80.6% | Gradient boosting (Poisson): £5,833, 85.0% | [report 6](reports/06_customer_value_survival.md) |
-| What should we offer? | Bestsellers: hit rate@10 30.6% | Learned reranker: 49.0% | [report 7](reports/07_product_intelligence.md) |
+| Who will spend most next quarter? | Last-quarter spend: value-weighted MAE $8,577, top-decile capture 80.6% | Gradient boosting (Poisson): $5,833, 85.0% | [report 6](reports/06_customer_value_survival.md) |
+| What should we offer? | Bestsellers: hit rate@10 30.6% | Learned reranker: 48.5% | [report 7](reports/07_product_intelligence.md) |
 | Whom to contact first? (top 500) | RFM score: 55.9% of next-90-day revenue | Combined score: 58.4% (+2.5 pts, 95% CI +1.4 to +4.2) | [report 10](reports/10_opportunity_engine.md) |
 | Does external context help? | Behaviour-only models | +World Bank ΔPR-AUC -0.0010; +Comtrade -0.0006; no reliable market-level gain (best: + UN Comtrade · Random forest) | [report 9](reports/09_external_data_ablation.md) |
+| Does high-frequency context help? (daily UK orders) | Calendar-only model: MAE 11.66 orders/day | + holidays + weather: 9.70 (-1.96, 95% CI -3.00 to -0.97) | [report 14](reports/14_enrichment.md) |
+| How much of 2011 growth was real? | Reported USD growth 5.6% | Constant-currency growth 2.2%; new products $3.04M vs discontinued $1.02M | [report 14](reports/14_enrichment.md) |
 
-Behaviour and product relationships beat descriptive baselines on every task; national economic and trade context did not improve predictions and is shown as labelled context. 674 opportunities are exported. Full write-up: [final report](reports/final_report.md).
+Behaviour and product relationships beat descriptive baselines on every task; annual national context did not improve predictions and is shown as labelled context, while day-level holiday and weather context did. All money is in US dollars, converted at the invoice-day exchange rate. 674 opportunities are exported. Full write-up: [final report](reports/final_report.md).
 <!-- KEY-RESULTS:END -->
 
 ## Repository layout

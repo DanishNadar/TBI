@@ -34,7 +34,7 @@ The two sheets overlap: both contain 1-9 December 2010. In total there are **1,0
 | Non-standard stock codes (postage, fees, samples, gift vouchers, dog-collar sets `DCGS…`) | 6,093 |
 | Quantity above 3x IQR fence (37 units) | 41,406 |
 
-Line revenue (quantity x price) is heavily skewed: median £9.90, 99th percentile £180, maximum £168,470. Quantity quantiles: 0.1%: -113, 1.0%: -3, 50.0%: 3, 99.0%: 100, 99.9%: 500.
+Line revenue (quantity x price) is heavily skewed: median $15.31, 99th percentile $290, maximum $263,520. Quantity quantiles: 0.1%: -113, 1.0%: -3, 50.0%: 3, 99.0%: 100, 99.9%: 500.
 
 ### Rows by country label (raw)
 | country | rows | invoices | customers |
@@ -58,11 +58,11 @@ Line revenue (quantity x price) is heavily skewed: median £9.90, 99th percentil
 
 ![Return rate over time and quantity outliers](../outputs/figures/dq_returns_and_outliers.png)
 
-*Figure: Return rate over time and quantity outliers.* Returns average 1.4% of monthly sales value (range 0.6%-5.7%). Quantities are heavy-tailed: the median line is a handful of units while a few wholesale lines exceed 5,000 units. **Business relevance:** Return behaviour is a customer-level signal, and extreme quantities mean revenue metrics should use medians or logs.
+*Figure: Return rate over time and quantity outliers.* Returns average 1.4% of monthly sales value (range 0.6%-5.6%). Quantities are heavy-tailed: the median line is a handful of units while a few wholesale lines exceed 5,000 units. **Business relevance:** Return behaviour is a customer-level signal, and extreme quantities mean revenue metrics should use medians or logs.
 
 
 ## Interpretation
-The data describe a UK-based online wholesaler of giftware selling mostly to businesses (median order around £300, no Saturday trading). About a fifth of rows have no customer ID; they can count toward revenue and product analysis but not toward customer models. Country is the only location attribute.
+The data describe a UK-based online wholesaler of giftware selling mostly to businesses (median order around $300, no Saturday trading). About a fifth of rows have no customer ID; they can count toward revenue and product analysis but not toward customer models. Country is the only location attribute.
 
 ## Limitations
 One retailer, two years, no product hierarchy, no prices before discounts, no margins, and no customer attributes beyond country. Missing customer IDs are not random (they concentrate in some invoices), so customer-level totals understate revenue.

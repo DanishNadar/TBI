@@ -3,7 +3,7 @@
   "name": "Combined opportunity intelligence",
   "hypothesis": "Ranking customers by the combined opportunity score captures more next-90-day revenue among the top-K contacted customers than RFM, historical-spend, or recency rankings.",
   "source": "opportunityEngine backtest at 2011-09-01",
-  "runAt": "2026-11-11T00:29:01+00:00",
+  "runAt": "2026-11-27T03:35:56+00:00",
   "randomSeed": 571,
   "results": {
     "rankingComparison": [

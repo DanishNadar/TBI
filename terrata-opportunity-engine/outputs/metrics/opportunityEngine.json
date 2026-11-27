@@ -114,8 +114,8 @@
   "confidenceCounts": {
     "EMERGING": 2,
     "HIGH": 369,
-    "LOW": 49,
-    "MEDIUM": 254
+    "LOW": 61,
+    "MEDIUM": 242
   },
   "evidenceTypeCounts": {
     "demonstrated": 80,

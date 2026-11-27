@@ -12,11 +12,11 @@
         53.0
       ]
     },
-    "revenue": 16319324.46,
-    "revenueShare": 0.854136,
+    "revenue": 25759213.14,
+    "revenueShare": 0.853962,
     "customers": 5329,
     "orders": 35994,
-    "avgOrderValue": 416.24,
+    "avgOrderValue": 656.7,
     "repeatRate": 0.7245,
     "repeatRateInterval": [
       0.7124,
@@ -37,19 +37,19 @@
     "topCategories": [
       {
         "category": "home_decor",
-        "revenue": 3901512.21
+        "revenue": 6165039.23
       },
       {
         "category": "kitchen_dining",
-        "revenue": 3580425.65
-      },
-      {
-        "category": "other",
-        "revenue": 1619410.25
+        "revenue": 5650524.93
       },
       {
         "category": "bags",
-        "revenue": 1616071.87
+        "revenue": 2552086.93
+      },
+      {
+        "category": "other",
+        "revenue": 2550557.52
       }
     ],
     "opportunityIds": [
@@ -332,191 +332,193 @@
       "opp-customer-retention-a270c8a21b",
       "opp-customer-retention-88484305ed",
       "opp-customer-retention-af3b1cab44",
-      "opp-customer-retention-b699554dd7",
       "opp-customer-retention-36596d03ce",
+      "opp-customer-retention-b699554dd7",
       "opp-customer-retention-4580e450aa",
-      "opp-customer-retention-d5f8517016",
       "opp-customer-retention-e3b921676c",
-      "opp-customer-retention-eb98b9223a",
-      "opp-customer-retention-270775d98e",
+      "opp-customer-retention-d5f8517016",
       "opp-customer-retention-c6de577183",
-      "opp-customer-retention-81d0a082e2",
+      "opp-customer-retention-270775d98e",
       "opp-customer-retention-7e2e60dab3",
+      "opp-customer-retention-eb98b9223a",
+      "opp-customer-retention-81d0a082e2",
       "opp-customer-retention-beddc34999",
-      "opp-customer-retention-a11501e6e4",
       "opp-customer-retention-3af0c8bd5c",
-      "opp-customer-retention-f8f78a0a38",
+      "opp-customer-retention-a11501e6e4",
       "opp-customer-retention-f7fb266fb2",
+      "opp-customer-retention-f8f78a0a38",
       "opp-customer-retention-d266f5d63e",
-      "opp-customer-retention-23e416c6f9",
-      "opp-customer-retention-bbcea5465e",
-      "opp-customer-retention-2770904b10",
       "opp-customer-retention-783d2e787e",
-      "opp-customer-retention-2ab5e84f25",
+      "opp-customer-retention-bbcea5465e",
+      "opp-customer-retention-23e416c6f9",
       "opp-customer-retention-26aa59b009",
       "opp-customer-retention-4084d3cef1",
+      "opp-customer-retention-2ab5e84f25",
+      "opp-customer-retention-2770904b10",
       "opp-customer-retention-f3d99c0db5",
       "opp-customer-retention-ce7f36fcca",
       "opp-customer-retention-5a8793f950",
-      "opp-customer-retention-7071b48f04",
       "opp-customer-retention-0d66b810ef",
       "opp-customer-retention-22c4a38b0f",
       "opp-customer-retention-cf74de3460",
-      "opp-customer-retention-4b0776d99e",
       "opp-customer-retention-d5a5b182cd",
+      "opp-customer-retention-7071b48f04",
+      "opp-customer-retention-4b0776d99e",
       "opp-customer-retention-0cbafcbfa5",
-      "opp-customer-retention-971ec5883b",
       "opp-customer-retention-2fb0f5c781",
+      "opp-customer-retention-971ec5883b",
       "opp-customer-retention-523c0f5fa7",
       "opp-customer-retention-7257ea14d4",
       "opp-customer-retention-d72845b1d5",
       "opp-customer-retention-399049c86a",
-      "opp-customer-retention-d4a2918dc3",
-      "opp-customer-retention-74881e0ed0",
       "opp-customer-retention-c9dd1a42c1",
-      "opp-customer-retention-2086b88393",
+      "opp-customer-retention-d4a2918dc3",
       "opp-customer-retention-85504dbf77",
+      "opp-customer-retention-74881e0ed0",
       "opp-customer-retention-08eee2fc5f",
       "opp-customer-retention-66ed0ebd1b",
-      "opp-customer-retention-ec324c5888",
+      "opp-customer-retention-2086b88393",
       "opp-customer-retention-fa14177451",
+      "opp-customer-retention-ec324c5888",
       "opp-customer-retention-6e9bdf1535",
-      "opp-customer-retention-ace35f1a7d",
       "opp-customer-retention-d86cb3d830",
-      "opp-customer-retention-1ba6c33409",
+      "opp-customer-retention-ace35f1a7d",
       "opp-customer-retention-6f48dbb134",
       "opp-customer-retention-d3ccc3c3a4",
+      "opp-customer-retention-1ba6c33409",
       "opp-customer-retention-0b839b52ea",
-      "opp-customer-retention-cc5bb30584",
-      "opp-customer-retention-0f51351159",
-      "opp-customer-retention-706339408a",
       "opp-customer-retention-4a912bdcba",
       "opp-customer-retention-6efcb74199",
+      "opp-customer-retention-706339408a",
+      "opp-customer-retention-cc5bb30584",
       "opp-customer-retention-22c9d21f3b",
+      "opp-customer-retention-0f51351159",
       "opp-customer-retention-4d939cf34a",
       "opp-customer-retention-94b6102866",
-      "opp-customer-retention-af41950721",
       "opp-customer-retention-30de53662d",
+      "opp-customer-retention-af41950721",
       "opp-customer-retention-9199cd4951",
+      "opp-customer-retention-b8e3b2f1fe",
+      "opp-customer-retention-cfd5594702",
       "opp-customer-retention-7380faecfd",
       "opp-customer-retention-3f9eedfee4",
-      "opp-customer-retention-b8e3b2f1fe",
       "opp-customer-retention-9a7dfa7508",
-      "opp-customer-retention-cfd5594702",
       "opp-customer-retention-eb266a6ddf",
+      "opp-customer-retention-a7ed035bfd",
       "opp-customer-retention-2e9e09c022",
       "opp-customer-retention-89514970e1",
-      "opp-customer-retention-a7ed035bfd",
+      "opp-customer-retention-d57b737a4b",
       "opp-customer-retention-ba846ba43a",
       "opp-customer-retention-68a7d80a3e",
-      "opp-customer-retention-4f0c59bead",
-      "opp-customer-retention-d57b737a4b",
       "opp-customer-retention-9e73e5c860",
-      "opp-customer-retention-46c935ec04",
+      "opp-customer-retention-4f0c59bead",
       "opp-customer-retention-7dabe6fdba",
       "opp-customer-retention-7d013b714a",
-      "opp-customer-retention-6f49b07c95",
+      "opp-customer-retention-46c935ec04",
       "opp-customer-retention-d76005c8e1",
-      "opp-customer-retention-77efbeb2f5",
+      "opp-customer-retention-fdcc7dc692",
       "opp-customer-retention-b311a5bf11",
       "opp-customer-retention-dc8d1a3364",
-      "opp-customer-retention-fdcc7dc692",
-      "opp-customer-retention-5fa3a4fe16",
+      "opp-customer-retention-6f49b07c95",
+      "opp-customer-retention-77efbeb2f5",
       "opp-customer-retention-15f7655c3a",
       "opp-customer-retention-f973f763f1",
       "opp-customer-retention-6ede7dbab9",
       "opp-customer-retention-de097dc17e",
-      "opp-customer-retention-9faf79313f",
-      "opp-customer-retention-66ba10dcd3",
+      "opp-customer-retention-5fa3a4fe16",
       "opp-customer-retention-97b8df6029",
+      "opp-customer-retention-66ba10dcd3",
+      "opp-customer-retention-9faf79313f",
+      "opp-customer-retention-426cafad1c",
       "opp-customer-retention-87e57cc533",
       "opp-customer-retention-fa2af8812e",
-      "opp-customer-retention-426cafad1c",
-      "opp-cross-sell-e91d61facb",
+      "opp-customer-retention-6ef1e6909e",
+      "opp-cross-sell-0107e08863",
       "opp-cross-sell-7b65406c1b",
-      "opp-cross-sell-c06dfa56ae",
-      "opp-cross-sell-7fc38b06dd",
-      "opp-cross-sell-a00def748e",
-      "opp-cross-sell-f0874b192f",
+      "opp-cross-sell-27a96973a2",
       "opp-cross-sell-217ed360ef",
       "opp-cross-sell-d8ae7e9071",
-      "opp-cross-sell-e0ef26d70f",
-      "opp-cross-sell-235cb258a6",
-      "opp-cross-sell-af599c3017",
-      "opp-cross-sell-3157459ce0",
-      "opp-cross-sell-411251f467",
+      "opp-cross-sell-b16386e533",
+      "opp-cross-sell-f1fa305cb6",
       "opp-cross-sell-981ec7befb",
-      "opp-cross-sell-df2e506f76",
-      "opp-cross-sell-16c4358255",
-      "opp-cross-sell-423a6be646",
-      "opp-cross-sell-37c514ef11",
-      "opp-cross-sell-91ec9301d3",
-      "opp-cross-sell-d50d71b8fc",
-      "opp-cross-sell-52c153c7ce",
+      "opp-cross-sell-af599c3017",
+      "opp-cross-sell-2005090175",
+      "opp-cross-sell-f0874b192f",
       "opp-cross-sell-6ef634fcde",
-      "opp-cross-sell-5fcf49a7b0",
-      "opp-cross-sell-04935af5ec",
-      "opp-cross-sell-fb3be4d072",
-      "opp-cross-sell-a5b2d8f10d",
-      "opp-cross-sell-97e93001e4",
-      "opp-cross-sell-5038591e11",
-      "opp-cross-sell-492b859c42",
-      "opp-cross-sell-6846dab4b2",
-      "opp-cross-sell-84ca231d9f",
-      "opp-cross-sell-6b16f87bc2",
-      "opp-cross-sell-2ac5c84638",
-      "opp-cross-sell-f0157888f8",
-      "opp-cross-sell-aab34c5fba",
-      "opp-cross-sell-4765b6b706",
-      "opp-cross-sell-509a6ca724",
-      "opp-cross-sell-8ccf8d06f7",
-      "opp-cross-sell-a57f11e9ea",
-      "opp-cross-sell-758b255576",
-      "opp-cross-sell-94ac6827b3",
-      "opp-cross-sell-afff35c0fc",
-      "opp-cross-sell-dce799fed3",
-      "opp-cross-sell-81f575d298",
-      "opp-cross-sell-a541d588cf",
-      "opp-cross-sell-f6ff10fe62",
-      "opp-cross-sell-7cb7abec6f",
-      "opp-cross-sell-8a1b041286",
-      "opp-cross-sell-89ba255e99",
       "opp-cross-sell-dfe982abf4",
-      "opp-cross-sell-1647f9c6b0",
-      "opp-cross-sell-faed9fa401",
-      "opp-cross-sell-746048059c",
-      "opp-cross-sell-bf99ae273d",
-      "opp-cross-sell-be59c97fdd",
-      "opp-cross-sell-8317af40b3",
-      "opp-cross-sell-9c9cfb4627",
-      "opp-cross-sell-9381e961f6",
-      "opp-cross-sell-feaf7c954e",
-      "opp-cross-sell-cefa1f4803",
-      "opp-cross-sell-2e44f8e340",
-      "opp-cross-sell-2dbb5c71f7",
+      "opp-cross-sell-235cb258a6",
+      "opp-cross-sell-423a6be646",
+      "opp-cross-sell-16c4358255",
+      "opp-cross-sell-37c514ef11",
+      "opp-cross-sell-d5f074c883",
+      "opp-cross-sell-3157459ce0",
+      "opp-cross-sell-91ec9301d3",
+      "opp-cross-sell-411251f467",
+      "opp-cross-sell-4765b6b706",
+      "opp-cross-sell-154a0cff50",
+      "opp-cross-sell-fb3be4d072",
+      "opp-cross-sell-e9b57cd390",
+      "opp-cross-sell-8989bb4b3b",
+      "opp-cross-sell-a5b2d8f10d",
+      "opp-cross-sell-cf4fdca8fd",
+      "opp-cross-sell-933e0975ec",
       "opp-cross-sell-9b3a02f277",
+      "opp-cross-sell-04935af5ec",
+      "opp-cross-sell-9e180961c8",
+      "opp-cross-sell-a57f11e9ea",
+      "opp-cross-sell-8932903751",
+      "opp-cross-sell-382f3f570b",
+      "opp-cross-sell-94ac6827b3",
+      "opp-cross-sell-81f575d298",
       "opp-cross-sell-8fdc7788f7",
-      "opp-cross-sell-62b2350102",
-      "opp-cross-sell-29eba8b992",
-      "opp-cross-sell-9f55efecd3",
-      "opp-cross-sell-8e37c99be2",
-      "opp-cross-sell-0cc27b2b39",
-      "opp-cross-sell-9cb02a9e1c",
-      "opp-cross-sell-ec8d666e1d",
-      "opp-cross-sell-41ca92cfd2",
-      "opp-cross-sell-10bb0dca10",
+      "opp-cross-sell-9b9bff9273",
+      "opp-cross-sell-492b859c42",
+      "opp-cross-sell-32a6606157",
+      "opp-cross-sell-f0157888f8",
+      "opp-cross-sell-936bd180e7",
+      "opp-cross-sell-2553a6765f",
+      "opp-cross-sell-2ac5c84638",
+      "opp-cross-sell-360120abae",
+      "opp-cross-sell-e223292eef",
+      "opp-cross-sell-3b8cca9d17",
+      "opp-cross-sell-fbc2965a51",
+      "opp-cross-sell-b8b5910ebd",
+      "opp-cross-sell-df2e506f76",
+      "opp-cross-sell-68406e25ee",
       "opp-cross-sell-e644bf92d4",
-      "opp-cross-sell-affefe0c8e",
-      "opp-cross-sell-e31612b418",
-      "opp-cross-sell-5d2921bef3",
-      "opp-cross-sell-84dc6749d8",
-      "opp-cross-sell-bc2d94829b",
-      "opp-cross-sell-238f01dee1",
+      "opp-cross-sell-dce799fed3",
+      "opp-cross-sell-feaf7c954e",
+      "opp-cross-sell-8a1b041286",
+      "opp-cross-sell-62b2350102",
+      "opp-cross-sell-d8553fc9af",
+      "opp-cross-sell-be59c97fdd",
+      "opp-cross-sell-5afe6c52f0",
+      "opp-cross-sell-89ba255e99",
+      "opp-cross-sell-229207036a",
+      "opp-cross-sell-758b255576",
+      "opp-cross-sell-52c153c7ce",
+      "opp-cross-sell-3319414e9f",
+      "opp-cross-sell-84ca231d9f",
+      "opp-cross-sell-64bea535dc",
+      "opp-cross-sell-c79a07a42d",
+      "opp-cross-sell-62df15faf3",
+      "opp-cross-sell-d6c1e4d6c8",
+      "opp-cross-sell-004711142e",
+      "opp-cross-sell-3bce41d0db",
+      "opp-cross-sell-9b72667797",
+      "opp-cross-sell-326a34cc8c",
+      "opp-cross-sell-5fcf49a7b0",
+      "opp-cross-sell-a6ee7508bf",
+      "opp-cross-sell-1054761860",
+      "opp-cross-sell-9381e961f6",
+      "opp-cross-sell-c9ccd2796d",
+      "opp-cross-sell-a97fd09a96",
+      "opp-cross-sell-2a07cae920",
+      "opp-cross-sell-8efc923f9f",
+      "opp-cross-sell-56fee26511",
       "opp-cross-sell-ebd7a77416",
-      "opp-cross-sell-de5a15b03d",
-      "opp-cross-sell-6b84cf8715",
-      "opp-cross-sell-aa37261eac",
-      "opp-cross-sell-e68ea2c887"
+      "opp-cross-sell-02009d7d62",
+      "opp-cross-sell-f33316d03e"
     ],
     "dataQuality": "adequate"
   },
@@ -533,22 +535,22 @@
         53.2
       ]
     },
-    "revenue": 609479.75,
-    "revenueShare": 0.0319,
+    "revenue": 961507.9,
+    "revenueShare": 0.031876,
     "customers": 3,
     "orders": 576,
-    "avgOrderValue": 1095.01,
+    "avgOrderValue": 1726.93,
     "repeatRate": 1.0,
     "repeatRateInterval": [
       0.4385,
       1.0
     ],
-    "forecastNextQuarter": 43202.48,
+    "forecastNextQuarter": 64835.78,
     "forecastInterval": [
-      18237.05,
-      147885.18
+      27613.65,
+      239544.43
     ],
-    "marketScore": 56.09,
+    "marketScore": 55.22,
     "marketCluster": "Developing nearby markets (4)",
     "context": {
       "gdpPerCapitaUsd2010": 48624.0,
@@ -561,19 +563,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 196710.53
+        "revenue": 310742.01
       },
       {
         "category": "home_decor",
-        "revenue": 138739.32
+        "revenue": 218791.34
       },
       {
         "category": "other",
-        "revenue": 74193.2
+        "revenue": 116713.12
       },
       {
         "category": "lighting_candles",
-        "revenue": 43299.38
+        "revenue": 68089.48
       }
     ],
     "opportunityIds": [
@@ -603,22 +605,22 @@
         52.2
       ]
     },
-    "revenue": 548198.09,
-    "revenueShare": 0.028692,
+    "revenue": 865914.28,
+    "revenueShare": 0.028707,
     "customers": 22,
     "orders": 216,
-    "avgOrderValue": 2537.95,
+    "avgOrderValue": 4008.86,
     "repeatRate": 0.6818,
     "repeatRateInterval": [
       0.4732,
       0.8364
     ],
-    "forecastNextQuarter": 64728.31,
+    "forecastNextQuarter": 102177.09,
     "forecastInterval": [
-      27324.03,
-      221568.44
+      43517.7,
+      377505.35
     ],
-    "marketScore": 67.83,
+    "marketScore": 68.7,
     "marketCluster": "Developing nearby markets (3)",
     "context": {
       "gdpPerCapitaUsd2010": 51306.0,
@@ -631,24 +633,24 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 163567.12
+        "revenue": 258788.26
       },
       {
         "category": "home_decor",
-        "revenue": 98022.33
+        "revenue": 154498.94
       },
       {
         "category": "bags",
-        "revenue": 79456.44
+        "revenue": 125494.2
       },
       {
         "category": "other",
-        "revenue": 48104.78
+        "revenue": 75757.15
       }
     ],
     "opportunityIds": [
       "opp-customer-growth-c42fb977a5",
-      "opp-cross-sell-2d3d3c384c",
+      "opp-cross-sell-d4da96681e",
       "opp-market-growth-0c346ae1d8",
       "opp-market-category-3bc595c554",
       "opp-market-category-148b0b809b",
@@ -670,22 +672,22 @@
         51.1
       ]
     },
-    "revenue": 380819.6,
-    "revenueShare": 0.019932,
+    "revenue": 601024.27,
+    "revenueShare": 0.019925,
     "customers": 107,
     "orders": 752,
-    "avgOrderValue": 506.41,
+    "avgOrderValue": 799.23,
     "repeatRate": 0.7757,
     "repeatRateInterval": [
       0.6879,
       0.8444
     ],
-    "forecastNextQuarter": 52675.03,
+    "forecastNextQuarter": 84203.57,
     "forecastInterval": [
-      22235.82,
-      180309.85
+      35862.59,
+      311100.51
     ],
-    "marketScore": 81.96,
+    "marketScore": 81.09,
     "marketCluster": "Established nearby markets (0)",
     "context": {
       "gdpPerCapitaUsd2010": 42397.0,
@@ -698,19 +700,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 130175.23
+        "revenue": 205516.18
       },
       {
         "category": "home_decor",
-        "revenue": 63080.51
+        "revenue": 99749.36
       },
       {
         "category": "other",
-        "revenue": 50530.88
+        "revenue": 79683.68
       },
       {
         "category": "bags",
-        "revenue": 39430.96
+        "revenue": 62194.34
       }
     ],
     "opportunityIds": [
@@ -731,9 +733,9 @@
       "opp-customer-retention-a7f05049d1",
       "opp-customer-retention-d7770a40bd",
       "opp-cross-sell-3b0ece0c69",
-      "opp-cross-sell-3c02266f0b",
       "opp-cross-sell-02c1669112",
-      "opp-cross-sell-13bba58432",
+      "opp-cross-sell-3c02266f0b",
+      "opp-cross-sell-40af5d0380",
       "opp-market-growth-55f1f5b994",
       "opp-market-category-c2e3da0221",
       "opp-market-category-142b0e95ce",
@@ -755,22 +757,22 @@
         46.6
       ]
     },
-    "revenue": 309048.19,
-    "revenueShare": 0.016175,
+    "revenue": 488620.8,
+    "revenueShare": 0.016199,
     "customers": 93,
     "orders": 595,
-    "avgOrderValue": 523.61,
+    "avgOrderValue": 827.82,
     "repeatRate": 0.6989,
     "repeatRateInterval": [
       0.5993,
       0.7827
     ],
-    "forecastNextQuarter": 46507.85,
+    "forecastNextQuarter": 73854.27,
     "forecastInterval": [
-      19632.39,
-      159199.52
+      31454.72,
+      272864.09
     ],
-    "marketScore": 73.7,
+    "marketScore": 72.83,
     "marketCluster": "Established nearby markets (0)",
     "context": {
       "gdpPerCapitaUsd2010": 40695.0,
@@ -783,19 +785,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 100912.89
+        "revenue": 159351.29
       },
       {
         "category": "home_decor",
-        "revenue": 47165.76
+        "revenue": 74477.72
       },
       {
         "category": "other",
-        "revenue": 39525.03
+        "revenue": 62453.44
       },
       {
         "category": "bags",
-        "revenue": 32066.86
+        "revenue": 50787.25
       }
     ],
     "opportunityIds": [
@@ -810,13 +812,13 @@
       "opp-customer-retention-3b49f43126",
       "opp-customer-retention-a9f80b4eab",
       "opp-customer-retention-6ac10f60bd",
-      "opp-cross-sell-cb7498b240",
+      "opp-cross-sell-3d8cf1401e",
+      "opp-cross-sell-aad6fb3070",
       "opp-market-growth-9a4c1754c2",
       "opp-market-category-4304a5bb94",
       "opp-market-category-267e0d6efc",
       "opp-market-category-950b3157d9",
-      "opp-market-category-fd935f555f",
-      "opp-market-category-052462b6cd"
+      "opp-market-category-fd935f555f"
     ],
     "dataQuality": "adequate"
   },
@@ -833,22 +835,22 @@
         -25.0
       ]
     },
-    "revenue": 167368.8,
-    "revenueShare": 0.00876,
+    "revenue": 267341.35,
+    "revenueShare": 0.008863,
     "customers": 15,
     "orders": 86,
-    "avgOrderValue": 1946.15,
+    "avgOrderValue": 3108.62,
     "repeatRate": 0.6667,
     "repeatRateInterval": [
       0.4171,
       0.8482
     ],
-    "forecastNextQuarter": 37137.41,
+    "forecastNextQuarter": 59997.64,
     "forecastInterval": [
-      15676.72,
-      127124.36
+      25553.04,
+      221669.49
     ],
-    "marketScore": 67.61,
+    "marketScore": 66.74,
     "marketCluster": "Developing distant markets (5)",
     "context": {
       "gdpPerCapitaUsd2010": 52314.0,
@@ -861,32 +863,33 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 61011.74
+        "revenue": 97674.48
       },
       {
         "category": "toys_games",
-        "revenue": 22575.49
+        "revenue": 36116.52
       },
       {
         "category": "home_decor",
-        "revenue": 18918.67
+        "revenue": 29934.32
       },
       {
         "category": "other",
-        "revenue": 15624.57
+        "revenue": 24911.5
       }
     ],
     "opportunityIds": [
       "opp-customer-growth-84909c7ba1",
       "opp-customer-growth-73e8b27cb3",
       "opp-customer-retention-2d770ba164",
+      "opp-cross-sell-61339a6739",
       "opp-market-growth-537ae3b176",
       "opp-market-category-ebfc1c2044",
       "opp-market-category-f8e2b0b190",
       "opp-market-category-9f7fcacbce",
       "opp-market-category-d44e1edbb0",
-      "opp-market-category-fa2be0e48b",
       "opp-market-category-6b80d49337",
+      "opp-market-category-fa2be0e48b",
       "opp-market-category-bf745e93f4"
     ],
     "dataQuality": "adequate"
@@ -904,20 +907,20 @@
         46.8
       ]
     },
-    "revenue": 93564.99,
-    "revenueShare": 0.004897,
+    "revenue": 147415.29,
+    "revenueShare": 0.004887,
     "customers": 22,
     "orders": 82,
-    "avgOrderValue": 1176.47,
+    "avgOrderValue": 1853.28,
     "repeatRate": 0.8636,
     "repeatRateInterval": [
       0.6667,
       0.9525
     ],
-    "forecastNextQuarter": 16500.47,
+    "forecastNextQuarter": 27705.82,
     "forecastInterval": [
-      6964.98,
-      56483.79
+      11799.62,
+      102364.41
     ],
     "marketScore": 82.17,
     "marketCluster": "Developing nearby markets (4)",
@@ -932,19 +935,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 26819.4
+        "revenue": 42390.58
       },
       {
         "category": "home_decor",
-        "revenue": 20138.02
+        "revenue": 31684.87
       },
       {
         "category": "other",
-        "revenue": 10129.1
+        "revenue": 15839.79
       },
       {
         "category": "stationery_party",
-        "revenue": 8155.44
+        "revenue": 12819.62
       }
     ],
     "opportunityIds": [
@@ -954,75 +957,9 @@
       "opp-customer-retention-a459f2cbd0",
       "opp-customer-retention-118eb25857",
       "opp-customer-retention-52252aee91",
-      "opp-cross-sell-adad144b61",
-      "opp-cross-sell-56c7a2e6d8",
       "opp-market-growth-a3d53c6235",
       "opp-market-category-c625bfef42",
       "opp-market-category-722f778924"
-    ],
-    "dataQuality": "adequate"
-  },
-  {
-    "schemaVersion": "1.0.0",
-    "countryCode": "SWE",
-    "countryCodeAlpha2": "SE",
-    "countryName": "Sweden",
-    "region": "Europe",
-    "geometry": {
-      "type": "Point",
-      "coordinates": [
-        15.0,
-        62.0
-      ]
-    },
-    "revenue": 86023.74,
-    "revenueShare": 0.004502,
-    "customers": 19,
-    "orders": 98,
-    "avgOrderValue": 884.02,
-    "repeatRate": 0.4211,
-    "repeatRateInterval": [
-      0.2314,
-      0.6372
-    ],
-    "forecastNextQuarter": 9135.41,
-    "forecastInterval": [
-      3855.87,
-      31273.06
-    ],
-    "marketScore": 45.22,
-    "marketCluster": "Developing nearby markets (3)",
-    "context": {
-      "gdpPerCapitaUsd2010": 52543.0,
-      "population2010": 9378126.0,
-      "internetUsersPct2010": 90.0,
-      "householdConsumptionPerCapitaUsd2010": 22389.0,
-      "ukImportsMappedChaptersUsd2010": 311345333.0,
-      "distanceFromUkKm": 1418.0
-    },
-    "topCategories": [
-      {
-        "category": "kitchen_dining",
-        "revenue": 26980.11
-      },
-      {
-        "category": "toys_games",
-        "revenue": 15304.79
-      },
-      {
-        "category": "stationery_party",
-        "revenue": 12839.42
-      },
-      {
-        "category": "bags",
-        "revenue": 9267.6
-      }
-    ],
-    "opportunityIds": [
-      "opp-customer-growth-ce48311ace",
-      "opp-market-growth-e452cb9473",
-      "opp-market-category-3c92d57e1a",
-      "opp-market-category-f4a0d11016"
     ],
     "dataQuality": "adequate"
   },
@@ -1039,22 +976,22 @@
         40.3
       ]
     },
-    "revenue": 85197.08,
-    "revenueShare": 0.004459,
+    "revenue": 135176.75,
+    "revenueShare": 0.004481,
     "customers": 38,
     "orders": 141,
-    "avgOrderValue": 604.23,
+    "avgOrderValue": 958.7,
     "repeatRate": 0.6579,
     "repeatRateInterval": [
       0.4989,
       0.7879
     ],
-    "forecastNextQuarter": 13266.42,
+    "forecastNextQuarter": 21385.12,
     "forecastInterval": [
-      5599.75,
-      45413.57
+      9107.57,
+      79012.0
     ],
-    "marketScore": 51.3,
+    "marketScore": 53.04,
     "marketCluster": "Developing distant markets (2)",
     "context": {
       "gdpPerCapitaUsd2010": 30659.0,
@@ -1067,19 +1004,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 35751.79
+        "revenue": 56571.38
       },
       {
         "category": "home_decor",
-        "revenue": 13635.04
+        "revenue": 21729.92
       },
       {
         "category": "other",
-        "revenue": 7883.54
+        "revenue": 12553.01
       },
       {
         "category": "stationery_party",
-        "revenue": 7121.41
+        "revenue": 11272.71
       }
     ],
     "opportunityIds": [
@@ -1089,10 +1026,72 @@
       "opp-customer-retention-6261218088",
       "opp-customer-retention-e92b026fad",
       "opp-customer-retention-09f901429d",
-      "opp-cross-sell-ce1a64a736",
-      "opp-cross-sell-3c9d414b3f",
       "opp-market-growth-d9f35eb161",
       "opp-market-category-bb58e10bd6"
+    ],
+    "dataQuality": "adequate"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "countryCode": "SWE",
+    "countryCodeAlpha2": "SE",
+    "countryName": "Sweden",
+    "region": "Europe",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        15.0,
+        62.0
+      ]
+    },
+    "revenue": 135095.91,
+    "revenueShare": 0.004479,
+    "customers": 19,
+    "orders": 98,
+    "avgOrderValue": 1388.5,
+    "repeatRate": 0.4211,
+    "repeatRateInterval": [
+      0.2314,
+      0.6372
+    ],
+    "forecastNextQuarter": 15079.58,
+    "forecastInterval": [
+      6421.97,
+      55715.59
+    ],
+    "marketScore": 46.09,
+    "marketCluster": "Developing nearby markets (3)",
+    "context": {
+      "gdpPerCapitaUsd2010": 52543.0,
+      "population2010": 9378126.0,
+      "internetUsersPct2010": 90.0,
+      "householdConsumptionPerCapitaUsd2010": 22389.0,
+      "ukImportsMappedChaptersUsd2010": 311345333.0,
+      "distanceFromUkKm": 1418.0
+    },
+    "topCategories": [
+      {
+        "category": "kitchen_dining",
+        "revenue": 42654.28
+      },
+      {
+        "category": "toys_games",
+        "revenue": 24084.9
+      },
+      {
+        "category": "stationery_party",
+        "revenue": 20145.42
+      },
+      {
+        "category": "other",
+        "revenue": 14425.05
+      }
+    ],
+    "opportunityIds": [
+      "opp-customer-growth-ce48311ace",
+      "opp-market-growth-e452cb9473",
+      "opp-market-category-3c92d57e1a",
+      "opp-market-category-f4a0d11016"
     ],
     "dataQuality": "adequate"
   },
@@ -1109,20 +1108,20 @@
         56.0
       ]
     },
-    "revenue": 63597.79,
-    "revenueShare": 0.003329,
+    "revenue": 100290.96,
+    "revenueShare": 0.003325,
     "customers": 12,
     "orders": 42,
-    "avgOrderValue": 1514.23,
+    "avgOrderValue": 2387.88,
     "repeatRate": 0.6667,
     "repeatRateInterval": [
       0.3906,
       0.8619
     ],
-    "forecastNextQuarter": 5908.85,
+    "forecastNextQuarter": 9198.16,
     "forecastInterval": [
-      2493.8,
-      20228.52
+      3917.01,
+      33986.12
     ],
     "marketScore": 59.67,
     "marketCluster": "Developing nearby markets (3)",
@@ -1137,19 +1136,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 24532.38
+        "revenue": 38404.34
       },
       {
         "category": "other",
-        "revenue": 12435.55
+        "revenue": 19744.18
       },
       {
         "category": "home_decor",
-        "revenue": 9389.01
+        "revenue": 14844.59
       },
       {
         "category": "stationery_party",
-        "revenue": 5026.54
+        "revenue": 7914.22
       }
     ],
     "opportunityIds": [
@@ -1172,20 +1171,20 @@
         50.6
       ]
     },
-    "revenue": 56888.02,
-    "revenueShare": 0.002977,
+    "revenue": 90232.59,
+    "revenueShare": 0.002991,
     "customers": 29,
     "orders": 143,
-    "avgOrderValue": 397.82,
+    "avgOrderValue": 631.0,
     "repeatRate": 0.7586,
     "repeatRateInterval": [
       0.5789,
       0.8778
     ],
-    "forecastNextQuarter": 11830.02,
+    "forecastNextQuarter": 18640.41,
     "forecastInterval": [
-      4993.38,
-      40496.76
+      7938.57,
+      68871.42
     ],
     "marketScore": 74.35,
     "marketCluster": "Established nearby markets (0)",
@@ -1200,19 +1199,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 21876.34
+        "revenue": 34758.29
       },
       {
         "category": "bags",
-        "revenue": 8076.8
+        "revenue": 12730.32
       },
       {
         "category": "home_decor",
-        "revenue": 7347.77
+        "revenue": 11667.27
       },
       {
         "category": "toys_games",
-        "revenue": 5431.28
+        "revenue": 8621.43
       }
     ],
     "opportunityIds": [
@@ -1239,20 +1238,20 @@
         39.6
       ]
     },
-    "revenue": 46978.92,
-    "revenueShare": 0.002459,
+    "revenue": 74108.85,
+    "revenueShare": 0.002457,
     "customers": 22,
     "orders": 84,
-    "avgOrderValue": 564.03,
+    "avgOrderValue": 889.67,
     "repeatRate": 0.8182,
     "repeatRateInterval": [
       0.6148,
       0.9269
     ],
-    "forecastNextQuarter": 8265.15,
+    "forecastNextQuarter": 13609.97,
     "forecastInterval": [
-      3488.5,
-      28294.15
+      5796.05,
+      50285.99
     ],
     "marketScore": 58.91,
     "marketCluster": "Developing distant markets (2)",
@@ -1267,25 +1266,25 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 14063.2
+        "revenue": 22253.4
       },
       {
         "category": "bags",
-        "revenue": 11589.85
+        "revenue": 18219.06
       },
       {
         "category": "home_decor",
-        "revenue": 5767.88
+        "revenue": 9124.11
       },
       {
         "category": "other",
-        "revenue": 4186.68
+        "revenue": 6588.84
       }
     ],
     "opportunityIds": [
       "opp-customer-retention-5371ebdb3b",
       "opp-customer-retention-ffca45d653",
-      "opp-cross-sell-ac40169287",
+      "opp-cross-sell-7bc63630f4",
       "opp-market-growth-e4fd762749",
       "opp-market-category-f7441feb80",
       "opp-market-category-6679f49e52"
@@ -1305,20 +1304,20 @@
         49.3
       ]
     },
-    "revenue": 43020.48,
-    "revenueShare": 0.002252,
+    "revenue": 67762.86,
+    "revenueShare": 0.002246,
     "customers": 13,
     "orders": 53,
-    "avgOrderValue": 811.71,
+    "avgOrderValue": 1278.54,
     "repeatRate": 0.9231,
     "repeatRateInterval": [
       0.6669,
       0.9863
     ],
-    "forecastNextQuarter": 5448.88,
+    "forecastNextQuarter": 8752.04,
     "forecastInterval": [
-      2299.63,
-      18654.03
+      3727.01,
+      32337.93
     ],
     "marketScore": 62.61,
     "marketCluster": "Developing nearby markets (4)",
@@ -1333,26 +1332,27 @@
     "topCategories": [
       {
         "category": "home_decor",
-        "revenue": 9653.99
+        "revenue": 15196.15
       },
       {
         "category": "kitchen_dining",
-        "revenue": 8892.15
+        "revenue": 14091.96
       },
       {
         "category": "bags",
-        "revenue": 6529.91
+        "revenue": 10333.59
       },
       {
         "category": "other",
-        "revenue": 5091.56
+        "revenue": 7953.45
       }
     ],
     "opportunityIds": [
       "opp-customer-retention-ed2d698781",
-      "opp-customer-retention-baf23cd104",
       "opp-customer-retention-338e46269b",
+      "opp-customer-retention-baf23cd104",
       "opp-customer-retention-ed357b3acf",
+      "opp-cross-sell-3a30ffd946",
       "opp-market-growth-a85f4540a7"
     ],
     "dataQuality": "adequate"
@@ -1370,22 +1370,22 @@
         36.5
       ]
     },
-    "revenue": 42118.05,
-    "revenueShare": 0.002204,
+    "revenue": 67160.71,
+    "revenueShare": 0.002226,
     "customers": 10,
     "orders": 26,
-    "avgOrderValue": 1619.92,
+    "avgOrderValue": 2583.1,
     "repeatRate": 0.7,
     "repeatRateInterval": [
       0.3968,
       0.8922
     ],
-    "forecastNextQuarter": 4947.83,
+    "forecastNextQuarter": 7675.03,
     "forecastInterval": [
-      2088.11,
-      16938.91
+      3268.3,
+      28358.79
     ],
-    "marketScore": 37.61,
+    "marketScore": 36.09,
     "marketCluster": "Developing distant markets (5)",
     "context": {
       "gdpPerCapitaUsd2010": 45378.0,
@@ -1398,19 +1398,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 11764.03
+        "revenue": 18790.13
       },
       {
         "category": "lighting_candles",
-        "revenue": 6808.56
+        "revenue": 10737.65
       },
       {
         "category": "other",
-        "revenue": 5792.56
+        "revenue": 9277.15
       },
       {
         "category": "stationery_party",
-        "revenue": 5486.45
+        "revenue": 8766.37
       }
     ],
     "opportunityIds": [
@@ -1420,6 +1420,7 @@
       "opp-market-growth-d3faf22a62",
       "opp-market-category-6845d84861",
       "opp-market-category-0efaae138c",
+      "opp-market-category-ea1f2d8b07",
       "opp-market-category-3efe8c0e7f",
       "opp-market-category-6af0eb5812"
     ],
@@ -1438,20 +1439,20 @@
         61.0
       ]
     },
-    "revenue": 38440.03,
-    "revenueShare": 0.002012,
+    "revenue": 61137.91,
+    "revenueShare": 0.002027,
     "customers": 12,
     "orders": 38,
-    "avgOrderValue": 1011.58,
+    "avgOrderValue": 1608.89,
     "repeatRate": 0.5,
     "repeatRateInterval": [
       0.2538,
       0.7462
     ],
-    "forecastNextQuarter": 10829.43,
+    "forecastNextQuarter": 17001.88,
     "forecastInterval": [
-      4570.99,
-      37071.71
+      7240.7,
+      62817.71
     ],
     "marketScore": 53.8,
     "marketCluster": "Developing nearby markets (3)",
@@ -1466,19 +1467,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 15808.38
+        "revenue": 25114.97
       },
       {
         "category": "home_decor",
-        "revenue": 7214.26
+        "revenue": 11467.32
       },
       {
         "category": "other",
-        "revenue": 5128.44
+        "revenue": 8193.7
       },
       {
         "category": "toys_games",
-        "revenue": 2462.36
+        "revenue": 3923.1
       }
     ],
     "opportunityIds": [
@@ -1505,22 +1506,22 @@
         42.8
       ]
     },
-    "revenue": 28692.5,
-    "revenueShare": 0.001502,
+    "revenue": 45287.07,
+    "revenueShare": 0.001501,
     "customers": 17,
     "orders": 59,
-    "avgOrderValue": 486.31,
+    "avgOrderValue": 767.58,
     "repeatRate": 0.6471,
     "repeatRateInterval": [
       0.413,
       0.8269
     ],
-    "forecastNextQuarter": 3966.38,
+    "forecastNextQuarter": 7419.56,
     "forecastInterval": [
-      1673.8,
-      13579.41
+      3159.49,
+      27414.93
     ],
-    "marketScore": 41.96,
+    "marketScore": 44.57,
     "marketCluster": "Developing distant markets (2)",
     "context": {
       "gdpPerCapitaUsd2010": 35857.0,
@@ -1533,24 +1534,23 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 10500.31
+        "revenue": 16542.04
       },
       {
         "category": "home_decor",
-        "revenue": 4389.12
+        "revenue": 6926.45
       },
       {
         "category": "other",
-        "revenue": 3470.13
+        "revenue": 5466.91
       },
       {
         "category": "toys_games",
-        "revenue": 2420.61
+        "revenue": 3840.19
       }
     ],
     "opportunityIds": [
       "opp-customer-retention-2eddde7295",
-      "opp-customer-retention-133a0bfd18",
       "opp-market-growth-4ad6ca01f4",
       "opp-market-category-8883f3a700"
     ],
@@ -1569,22 +1569,22 @@
         63.0
       ]
     },
-    "revenue": 25142.75,
-    "revenueShare": 0.001316,
+    "revenue": 39999.45,
+    "revenueShare": 0.001326,
     "customers": 13,
     "orders": 54,
-    "avgOrderValue": 465.61,
+    "avgOrderValue": 740.73,
     "repeatRate": 0.7692,
     "repeatRateInterval": [
       0.4974,
       0.9182
     ],
-    "forecastNextQuarter": 4931.86,
+    "forecastNextQuarter": 7971.8,
     "forecastInterval": [
-      2081.37,
-      16884.24
+      3394.7,
+      29455.26
     ],
-    "marketScore": 59.35,
+    "marketScore": 60.87,
     "marketCluster": "Developing nearby markets (4)",
     "context": {
       "gdpPerCapitaUsd2010": 46506.0,
@@ -1597,19 +1597,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 11444.14
+        "revenue": 18214.62
       },
       {
         "category": "home_decor",
-        "revenue": 3458.98
+        "revenue": 5497.36
       },
       {
         "category": "other",
-        "revenue": 2421.91
+        "revenue": 3846.89
       },
       {
         "category": "bags",
-        "revenue": 1774.55
+        "revenue": 2812.98
       }
     ],
     "opportunityIds": [
@@ -1632,20 +1632,20 @@
         35.0
       ]
     },
-    "revenue": 24156.01,
+    "revenue": 38125.23,
     "revenueShare": 0.001264,
     "customers": 11,
     "orders": 34,
-    "avgOrderValue": 710.47,
+    "avgOrderValue": 1121.33,
     "repeatRate": 0.5455,
     "repeatRateInterval": [
       0.2801,
       0.7873
     ],
-    "forecastNextQuarter": 2844.75,
+    "forecastNextQuarter": 5080.86,
     "forecastInterval": [
-      1200.32,
-      9740.06
+      2163.42,
+      18774.4
     ],
     "marketScore": 22.83,
     "marketCluster": "Developing distant markets (2)",
@@ -1660,19 +1660,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 7118.83
+        "revenue": 11181.33
       },
       {
         "category": "home_decor",
-        "revenue": 6624.2
+        "revenue": 10467.59
       },
       {
         "category": "other",
-        "revenue": 3251.11
+        "revenue": 5139.77
       },
       {
         "category": "lighting_candles",
-        "revenue": 2336.44
+        "revenue": 3691.48
       }
     ],
     "opportunityIds": [
@@ -1695,20 +1695,20 @@
         47.5
       ]
     },
-    "revenue": 20111.7,
-    "revenueShare": 0.001053,
+    "revenue": 31839.77,
+    "revenueShare": 0.001056,
     "customers": 13,
     "orders": 39,
-    "avgOrderValue": 515.68,
+    "avgOrderValue": 816.4,
     "repeatRate": 0.7692,
     "repeatRateInterval": [
       0.4974,
       0.9182
     ],
-    "forecastNextQuarter": 2540.36,
+    "forecastNextQuarter": 3828.02,
     "forecastInterval": [
-      1071.82,
-      8698.11
+      1629.82,
+      14145.67
     ],
     "marketScore": 56.96,
     "marketCluster": "Developing nearby markets (4)",
@@ -1723,19 +1723,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 6773.05
+        "revenue": 10702.81
       },
       {
         "category": "home_decor",
-        "revenue": 5167.77
+        "revenue": 8236.89
       },
       {
         "category": "other",
-        "revenue": 1865.48
+        "revenue": 2936.93
       },
       {
         "category": "bags",
-        "revenue": 1754.25
+        "revenue": 2768.07
       }
     ],
     "opportunityIds": [
@@ -1758,20 +1758,20 @@
         39.3
       ]
     },
-    "revenue": 18701.24,
-    "revenueShare": 0.000979,
+    "revenue": 29506.67,
+    "revenueShare": 0.000978,
     "customers": 5,
     "orders": 18,
-    "avgOrderValue": 1038.96,
+    "avgOrderValue": 1639.26,
     "repeatRate": 0.6,
     "repeatRateInterval": [
       0.2307,
       0.8824
     ],
-    "forecastNextQuarter": 66.48,
+    "forecastNextQuarter": 91.9,
     "forecastInterval": [
-      27.49,
-      229.98
+      38.57,
+      342.22
     ],
     "marketScore": 10.11,
     "marketCluster": "Developing distant markets (2)",
@@ -1786,19 +1786,19 @@
     "topCategories": [
       {
         "category": "home_decor",
-        "revenue": 7088.46
+        "revenue": 11075.02
       },
       {
         "category": "kitchen_dining",
-        "revenue": 5252.27
+        "revenue": 8351.76
       },
       {
         "category": "lighting_candles",
-        "revenue": 2024.85
+        "revenue": 3199.64
       },
       {
         "category": "other",
-        "revenue": 1370.9
+        "revenue": 2177.25
       }
     ],
     "opportunityIds": [
@@ -1820,8 +1820,8 @@
         22.3
       ]
     },
-    "revenue": 13666.45,
-    "revenueShare": 0.000715,
+    "revenue": 21767.69,
+    "revenueShare": 0.000722,
     "customers": 0,
     "orders": 9,
     "avgOrderValue": null,
@@ -1845,19 +1845,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 8047.55
+        "revenue": 12794.15
       },
       {
         "category": "other",
-        "revenue": 1659.96
+        "revenue": 2663.1
       },
       {
         "category": "bags",
-        "revenue": 1307.45
+        "revenue": 2052.9
       },
       {
         "category": "stationery_party",
-        "revenue": 844.56
+        "revenue": 1358.69
       }
     ],
     "opportunityIds": [],
@@ -1876,11 +1876,11 @@
         1.35
       ]
     },
-    "revenue": 13158.16,
-    "revenueShare": 0.000689,
+    "revenue": 20823.54,
+    "revenueShare": 0.00069,
     "customers": 1,
     "orders": 8,
-    "avgOrderValue": 1644.77,
+    "avgOrderValue": 2602.94,
     "repeatRate": 1.0,
     "repeatRateInterval": [
       0.2065,
@@ -1901,19 +1901,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 3522.81
+        "revenue": 5549.31
       },
       {
         "category": "home_decor",
-        "revenue": 3472.08
+        "revenue": 5524.19
       },
       {
         "category": "seasonal",
-        "revenue": 1396.14
+        "revenue": 2223.76
       },
       {
         "category": "other",
-        "revenue": 1211.35
+        "revenue": 1914.92
       }
     ],
     "opportunityIds": [],
@@ -1932,22 +1932,22 @@
         31.4
       ]
     },
-    "revenue": 11328.81,
-    "revenueShare": 0.000593,
+    "revenue": 18197.78,
+    "revenueShare": 0.000603,
     "customers": 4,
     "orders": 10,
-    "avgOrderValue": 1487.89,
+    "avgOrderValue": 2393.71,
     "repeatRate": 0.5,
     "repeatRateInterval": [
       0.15,
       0.85
     ],
-    "forecastNextQuarter": 1294.79,
+    "forecastNextQuarter": 1826.55,
     "forecastInterval": [
-      546.01,
-      4434.51
+      777.37,
+      6751.07
     ],
-    "marketScore": 20.11,
+    "marketScore": 18.37,
     "marketCluster": "Developing distant markets (5)",
     "context": {
       "gdpPerCapitaUsd2010": 31399.0,
@@ -1960,19 +1960,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 4438.62
+        "revenue": 7130.34
       },
       {
         "category": "home_decor",
-        "revenue": 2499.42
+        "revenue": 4005.01
       },
       {
         "category": "other",
-        "revenue": 1363.35
+        "revenue": 2173.0
       },
       {
         "category": "bags",
-        "revenue": 1136.36
+        "revenue": 1850.71
       }
     ],
     "opportunityIds": [
@@ -1998,20 +1998,20 @@
         24.0
       ]
     },
-    "revenue": 10218.57,
-    "revenueShare": 0.000535,
+    "revenue": 16057.33,
+    "revenueShare": 0.000532,
     "customers": 4,
     "orders": 12,
-    "avgOrderValue": 982.5,
+    "avgOrderValue": 1545.6,
     "repeatRate": 0.5,
     "repeatRateInterval": [
       0.15,
       0.85
     ],
-    "forecastNextQuarter": 107.69,
+    "forecastNextQuarter": 133.56,
     "forecastInterval": [
-      44.88,
-      371.05
+      56.31,
+      496.16
     ],
     "marketScore": 12.28,
     "marketCluster": "Developing distant markets (1)",
@@ -2026,19 +2026,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 2807.51
+        "revenue": 4404.45
       },
       {
         "category": "home_decor",
-        "revenue": 2235.74
+        "revenue": 3518.89
       },
       {
         "category": "other",
-        "revenue": 1817.29
+        "revenue": 2859.4
       },
       {
         "category": "seasonal",
-        "revenue": 1115.0
+        "revenue": 1753.26
       }
     ],
     "opportunityIds": [
@@ -2061,22 +2061,22 @@
         52.1
       ]
     },
-    "revenue": 9923.39,
-    "revenueShare": 0.000519,
+    "revenue": 15852.13,
+    "revenueShare": 0.000526,
     "customers": 6,
     "orders": 27,
-    "avgOrderValue": 367.53,
+    "avgOrderValue": 587.12,
     "repeatRate": 0.6667,
     "repeatRateInterval": [
       0.3,
       0.9032
     ],
-    "forecastNextQuarter": 1807.78,
+    "forecastNextQuarter": 2768.5,
     "forecastInterval": [
-      762.57,
-      6190.49
+      1178.56,
+      10231.15
     ],
-    "marketScore": 29.89,
+    "marketScore": 29.02,
     "marketCluster": "Developing distant markets (2)",
     "context": {
       "gdpPerCapitaUsd2010": 12568.0,
@@ -2089,19 +2089,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 4478.21
+        "revenue": 7162.3
       },
       {
         "category": "home_decor",
-        "revenue": 1843.45
+        "revenue": 2953.23
       },
       {
         "category": "other",
-        "revenue": 1337.68
+        "revenue": 2139.44
       },
       {
         "category": "textiles",
-        "revenue": 622.38
+        "revenue": 988.16
       }
     ],
     "opportunityIds": [
@@ -2124,20 +2124,20 @@
         39.5
       ]
     },
-    "revenue": 6070.54,
-    "revenueShare": 0.000318,
+    "revenue": 9628.13,
+    "revenueShare": 0.000319,
     "customers": 6,
     "orders": 14,
-    "avgOrderValue": 433.61,
+    "avgOrderValue": 687.72,
     "repeatRate": 0.5,
     "repeatRateInterval": [
       0.1876,
       0.8124
     ],
-    "forecastNextQuarter": 71.53,
+    "forecastNextQuarter": 96.71,
     "forecastInterval": [
-      29.62,
-      247.26
+      40.62,
+      360.0
     ],
     "marketScore": 37.28,
     "marketCluster": "Developing distant markets (1)",
@@ -2152,19 +2152,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 3341.79
+        "revenue": 5302.9
       },
       {
         "category": "stationery_party",
-        "revenue": 994.35
+        "revenue": 1568.85
       },
       {
         "category": "lighting_candles",
-        "revenue": 594.85
+        "revenue": 930.55
       },
       {
         "category": "textiles",
-        "revenue": 306.1
+        "revenue": 498.35
       }
     ],
     "opportunityIds": [
@@ -2191,11 +2191,11 @@
         64.9
       ]
     },
-    "revenue": 4921.53,
-    "revenueShare": 0.000258,
+    "revenue": 7918.2,
+    "revenueShare": 0.000263,
     "customers": 1,
     "orders": 8,
-    "avgOrderValue": 615.19,
+    "avgOrderValue": 989.78,
     "repeatRate": 1.0,
     "repeatRateInterval": [
       0.2065,
@@ -2216,19 +2216,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 1325.93
+        "revenue": 2136.65
       },
       {
         "category": "home_decor",
-        "revenue": 917.9
+        "revenue": 1472.86
       },
       {
         "category": "other",
-        "revenue": 653.5
+        "revenue": 1053.5
       },
       {
         "category": "bags",
-        "revenue": 608.2
+        "revenue": 982.63
       }
     ],
     "opportunityIds": [],
@@ -2247,11 +2247,11 @@
         55.3
       ]
     },
-    "revenue": 4892.68,
-    "revenueShare": 0.000256,
+    "revenue": 7703.56,
+    "revenueShare": 0.000255,
     "customers": 1,
     "orders": 6,
-    "avgOrderValue": 815.45,
+    "avgOrderValue": 1283.93,
     "repeatRate": 1.0,
     "repeatRateInterval": [
       0.2065,
@@ -2272,19 +2272,19 @@
     "topCategories": [
       {
         "category": "home_decor",
-        "revenue": 1181.55
+        "revenue": 1862.28
       },
       {
         "category": "toys_games",
-        "revenue": 868.98
+        "revenue": 1375.99
       },
       {
         "category": "kitchen_dining",
-        "revenue": 756.0
+        "revenue": 1188.94
       },
       {
         "category": "other",
-        "revenue": 628.57
+        "revenue": 977.19
       }
     ],
     "opportunityIds": [],
@@ -2303,11 +2303,11 @@
         35.9
       ]
     },
-    "revenue": 4737.44,
-    "revenueShare": 0.000248,
+    "revenue": 7549.07,
+    "revenueShare": 0.00025,
     "customers": 2,
     "orders": 7,
-    "avgOrderValue": 676.78,
+    "avgOrderValue": 1078.44,
     "repeatRate": 1.0,
     "repeatRateInterval": [
       0.3424,
@@ -2328,19 +2328,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 1878.61
+        "revenue": 2987.39
       },
       {
         "category": "home_decor",
-        "revenue": 899.77
+        "revenue": 1433.25
       },
       {
         "category": "other",
-        "revenue": 511.4
+        "revenue": 818.9
       },
       {
         "category": "lighting_candles",
-        "revenue": 418.01
+        "revenue": 672.47
       }
     ],
     "opportunityIds": [],
@@ -2359,20 +2359,20 @@
         58.0
       ]
     },
-    "revenue": 4332.1,
-    "revenueShare": 0.000227,
+    "revenue": 6974.2,
+    "revenueShare": 0.000231,
     "customers": 5,
     "orders": 7,
-    "avgOrderValue": 618.87,
+    "avgOrderValue": 996.31,
     "repeatRate": 0.4,
     "repeatRateInterval": [
       0.1176,
       0.7693
     ],
-    "forecastNextQuarter": 880.06,
+    "forecastNextQuarter": 1246.96,
     "forecastInterval": [
-      370.94,
-      3014.9
+      530.52,
+      4609.71
     ],
     "marketScore": 36.41,
     "marketCluster": "Developing distant markets (1)",
@@ -2387,19 +2387,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 1920.83
+        "revenue": 3102.93
       },
       {
         "category": "home_decor",
-        "revenue": 591.47
+        "revenue": 947.98
       },
       {
         "category": "other",
-        "revenue": 478.32
+        "revenue": 768.64
       },
       {
         "category": "stationery_party",
-        "revenue": 398.18
+        "revenue": 638.27
       }
     ],
     "opportunityIds": [
@@ -2423,11 +2423,11 @@
         -29.0
       ]
     },
-    "revenue": 3369.03,
-    "revenueShare": 0.000176,
+    "revenue": 5358.24,
+    "revenueShare": 0.000178,
     "customers": 2,
     "orders": 3,
-    "avgOrderValue": 966.87,
+    "avgOrderValue": 1529.45,
     "repeatRate": 0.0,
     "repeatRateInterval": [
       0.0,
@@ -2448,19 +2448,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 1550.6
+        "revenue": 2473.02
       },
       {
         "category": "bags",
-        "revenue": 593.35
+        "revenue": 944.09
       },
       {
         "category": "stationery_party",
-        "revenue": 365.45
+        "revenue": 579.65
       },
       {
         "category": "home_decor",
-        "revenue": 293.6
+        "revenue": 463.4
       }
     ],
     "opportunityIds": [],
@@ -2479,11 +2479,11 @@
         26.05
       ]
     },
-    "revenue": 3109.79,
-    "revenueShare": 0.000163,
+    "revenue": 4789.23,
+    "revenueShare": 0.000159,
     "customers": 2,
     "orders": 10,
-    "avgOrderValue": 338.59,
+    "avgOrderValue": 525.57,
     "repeatRate": 1.0,
     "repeatRateInterval": [
       0.3424,
@@ -2504,19 +2504,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 1053.25
+        "revenue": 1629.67
       },
       {
         "category": "lighting_candles",
-        "revenue": 843.44
+        "revenue": 1299.6
       },
       {
         "category": "other",
-        "revenue": 587.6
+        "revenue": 919.53
       },
       {
         "category": "home_decor",
-        "revenue": 259.74
+        "revenue": 400.08
       }
     ],
     "opportunityIds": [],
@@ -2535,11 +2535,11 @@
         15.5
       ]
     },
-    "revenue": 3070.54,
-    "revenueShare": 0.000161,
+    "revenue": 4591.7,
+    "revenueShare": 0.000152,
     "customers": 1,
     "orders": 2,
-    "avgOrderValue": 1535.27,
+    "avgOrderValue": 2295.85,
     "repeatRate": 1.0,
     "repeatRateInterval": [
       0.2065,
@@ -2560,19 +2560,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 1217.51
+        "revenue": 1817.55
       },
       {
         "category": "home_decor",
-        "revenue": 685.1
+        "revenue": 1020.26
       },
       {
         "category": "other",
-        "revenue": 456.9
+        "revenue": 687.43
       },
       {
         "category": "stationery_party",
-        "revenue": 388.78
+        "revenue": 577.32
       }
     ],
     "opportunityIds": [],
@@ -2591,11 +2591,11 @@
         33.9
       ]
     },
-    "revenue": 1905.58,
+    "revenue": 3021.53,
     "revenueShare": 0.0001,
     "customers": 1,
     "orders": 2,
-    "avgOrderValue": 1693.88,
+    "avgOrderValue": 2694.12,
     "repeatRate": 0.0,
     "repeatRateInterval": [
       0.0,
@@ -2616,19 +2616,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 940.65
+        "revenue": 1491.63
       },
       {
         "category": "home_decor",
-        "revenue": 390.98
+        "revenue": 621.85
       },
       {
         "category": "other",
-        "revenue": 213.5
+        "revenue": 337.12
       },
       {
         "category": "toys_games",
-        "revenue": 194.4
+        "revenue": 308.27
       }
     ],
     "opportunityIds": [],
@@ -2647,11 +2647,11 @@
         -10.0
       ]
     },
-    "revenue": 1411.87,
-    "revenueShare": 7.4e-05,
+    "revenue": 2284.11,
+    "revenueShare": 7.6e-05,
     "customers": 2,
     "orders": 2,
-    "avgOrderValue": 705.93,
+    "avgOrderValue": 1142.06,
     "repeatRate": 0.0,
     "repeatRateInterval": [
       0.0,
@@ -2672,19 +2672,19 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 629.98
+        "revenue": 1026.48
       },
       {
         "category": "home_decor",
-        "revenue": 439.06
+        "revenue": 710.66
       },
       {
         "category": "other",
-        "revenue": 131.74
+        "revenue": 212.53
       },
       {
         "category": "toys_games",
-        "revenue": 65.8
+        "revenue": 107.22
       }
     ],
     "opportunityIds": [],
@@ -2703,8 +2703,8 @@
         32.3
       ]
     },
-    "revenue": 1253.14,
-    "revenueShare": 6.6e-05,
+    "revenue": 1910.66,
+    "revenueShare": 6.3e-05,
     "customers": 0,
     "orders": 1,
     "avgOrderValue": null,
@@ -2728,19 +2728,19 @@
     "topCategories": [
       {
         "category": "other",
-        "revenue": 590.74
+        "revenue": 900.7
       },
       {
         "category": "kitchen_dining",
-        "revenue": 356.4
+        "revenue": 543.4
       },
       {
         "category": "bags",
-        "revenue": 121.5
+        "revenue": 185.25
       },
       {
         "category": "toys_games",
-        "revenue": 91.5
+        "revenue": 139.51
       }
     ],
     "opportunityIds": [],
@@ -2759,11 +2759,11 @@
         36.4
       ]
     },
-    "revenue": 949.82,
-    "revenueShare": 5e-05,
+    "revenue": 1477.63,
+    "revenueShare": 4.9e-05,
     "customers": 1,
     "orders": 1,
-    "avgOrderValue": 949.82,
+    "avgOrderValue": 1477.63,
     "repeatRate": 0.0,
     "repeatRateInterval": [
       0.0,
@@ -2784,19 +2784,19 @@
     "topCategories": [
       {
         "category": "lighting_candles",
-        "revenue": 298.61
+        "revenue": 464.55
       },
       {
         "category": "seasonal",
-        "revenue": 172.38
+        "revenue": 268.17
       },
       {
         "category": "stationery_party",
-        "revenue": 166.2
+        "revenue": 258.56
       },
       {
         "category": "home_decor",
-        "revenue": 159.18
+        "revenue": 247.64
       }
     ],
     "opportunityIds": [],
@@ -2815,11 +2815,11 @@
         49.8
       ]
     },
-    "revenue": 786.74,
-    "revenueShare": 4.1e-05,
+    "revenue": 1263.52,
+    "revenueShare": 4.2e-05,
     "customers": 1,
     "orders": 2,
-    "avgOrderValue": 393.37,
+    "avgOrderValue": 631.76,
     "repeatRate": 1.0,
     "repeatRateInterval": [
       0.2065,
@@ -2840,19 +2840,19 @@
     "topCategories": [
       {
         "category": "home_decor",
-        "revenue": 235.04
+        "revenue": 380.13
       },
       {
         "category": "seasonal",
-        "revenue": 121.2
+        "revenue": 191.86
       },
       {
         "category": "kitchen_dining",
-        "revenue": 116.7
+        "revenue": 189.6
       },
       {
         "category": "lighting_candles",
-        "revenue": 112.8
+        "revenue": 179.48
       }
     ],
     "opportunityIds": [],
@@ -2871,11 +2871,11 @@
         24.0
       ]
     },
-    "revenue": 145.92,
+    "revenue": 235.02,
     "revenueShare": 8e-06,
     "customers": 1,
     "orders": 1,
-    "avgOrderValue": 145.92,
+    "avgOrderValue": 235.02,
     "repeatRate": 0.0,
     "repeatRateInterval": [
       0.0,
@@ -2896,15 +2896,15 @@
     "topCategories": [
       {
         "category": "kitchen_dining",
-        "revenue": 117.54
+        "revenue": 189.31
       },
       {
         "category": "lighting_candles",
-        "revenue": 17.4
+        "revenue": 28.02
       },
       {
         "category": "other",
-        "revenue": 10.98
+        "revenue": 17.68
       }
     ],
     "opportunityIds": [],
@@ -2923,11 +2923,11 @@
         9.6
       ]
     },
-    "revenue": 112.57,
+    "revenue": 174.65,
     "revenueShare": 6e-06,
     "customers": 1,
     "orders": 1,
-    "avgOrderValue": 112.57,
+    "avgOrderValue": 174.65,
     "repeatRate": 0.0,
     "repeatRateInterval": [
       0.0,
@@ -2948,19 +2948,19 @@
     "topCategories": [
       {
         "category": "other",
-        "revenue": 38.95
+        "revenue": 60.43
       },
       {
         "category": "kitchen_dining",
-        "revenue": 33.55
+        "revenue": 52.05
       },
       {
         "category": "toys_games",
-        "revenue": 12.92
+        "revenue": 20.05
       },
       {
         "category": "stationery_party",
-        "revenue": 12.2
+        "revenue": 18.93
       }
     ],
     "opportunityIds": [],

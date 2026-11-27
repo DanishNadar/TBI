@@ -14,20 +14,20 @@ Same customers, cutoffs, splits, and model families; only the feature set change
 |---|---|---|---|---|---|---|---|---|---|---|
 | A | repeatPurchase | ridgeLogistic | 3 | 0.7888 | 0.6655 | — | — | — | — | — |
 | A | repeatPurchase | gradientBoosting | 3 | 0.7963 | 0.6791 | — | — | — | — | — |
-| A | customerValue | ridge | 3 | — | — | £710.3 | — | — | — | — |
-| A | customerValue | gradientBoosting | 3 | — | — | £433.6 | — | — | — | — |
+| A | customerValue | ridge | 3 | — | — | $710.3 | — | — | — | — |
+| A | customerValue | gradientBoosting | 3 | — | — | $433.6 | — | — | — | — |
 | B | repeatPurchase | ridgeLogistic | 30 | 0.7982 | 0.6948 | — | +0.0293 | +0.0237 | +0.0358 | 0.000 |
 | B | repeatPurchase | gradientBoosting | 30 | 0.8097 | 0.7043 | — | +0.0251 | +0.0207 | +0.0299 | 0.000 |
-| B | customerValue | ridge | 30 | — | — | £1,142.7 | +432.4743 | +280.0996 | +551.2486 | 0.000 |
-| B | customerValue | gradientBoosting | 30 | — | — | £378.0 | -55.5877 | -95.9067 | -8.6396 | 0.013 |
+| B | customerValue | ridge | 30 | — | — | $1,142.7 | +432.4743 | +280.0996 | +551.2486 | 0.000 |
+| B | customerValue | gradientBoosting | 30 | — | — | $378.0 | -55.5877 | -95.9067 | -8.6396 | 0.013 |
 | C | repeatPurchase | ridgeLogistic | 36 | 0.7973 | 0.6939 | — | -0.0009 | -0.0015 | -0.0004 | 0.000 |
 | C | repeatPurchase | gradientBoosting | 36 | 0.8070 | 0.7031 | — | -0.0011 | -0.0040 | +0.0014 | 0.527 |
-| C | customerValue | ridge | 36 | — | — | £1,850.6 | +707.8757 | +591.1667 | +826.4140 | 0.000 |
-| C | customerValue | gradientBoosting | 36 | — | — | £417.0 | +38.9760 | +30.7326 | +46.8614 | 0.000 |
+| C | customerValue | ridge | 36 | — | — | $1,850.6 | +707.8757 | +591.1667 | +826.4140 | 0.000 |
+| C | customerValue | gradientBoosting | 36 | — | — | $417.0 | +38.9760 | +30.7326 | +46.8614 | 0.000 |
 | D | repeatPurchase | ridgeLogistic | 40 | 0.7969 | 0.6931 | — | -0.0007 | -0.0022 | +0.0004 | 0.320 |
 | D | repeatPurchase | gradientBoosting | 40 | 0.8068 | 0.7026 | — | -0.0005 | -0.0012 | +0.0002 | 0.140 |
-| D | customerValue | ridge | 40 | — | — | £1,734.3 | -116.2939 | -136.1502 | -96.9893 | 0.000 |
-| D | customerValue | gradientBoosting | 40 | — | — | £410.4 | -6.5730 | -10.6268 | -3.1747 | 0.000 |
+| D | customerValue | ridge | 40 | — | — | $1,734.3 | -116.2939 | -136.1502 | -96.9893 | 0.000 |
+| D | customerValue | gradientBoosting | 40 | — | — | $410.4 | -6.5730 | -10.6268 | -3.1747 | 0.000 |
 
 ![Experiments A-D: what each information block adds](../outputs/figures/exp_feature_ablation.png)
 
@@ -37,27 +37,27 @@ Same customers, cutoffs, splits, and model families; only the feature set change
 ## Market-level experiment
 | label | maeLog | diffVsTransactionOnly | diffCiLow | diffCiHigh | wilcoxonPVsTransactionOnly |
 |---|---|---|---|---|---|
-| + UN Comtrade · Random forest | 1.120 | -0.033 | -0.076 | +0.005 | 0.104 |
-| Transactions only · Random forest | 1.153 | +0.000 | +0.000 | +0.000 | — |
-| + World Bank · Random forest | 1.172 | +0.019 | -0.027 | +0.077 | 0.696 |
-| Combined · Random forest | 1.175 | +0.022 | -0.022 | +0.069 | 0.384 |
-| Transactions only · GAM (splines) | 1.191 | +0.000 | +0.000 | +0.000 | — |
-| + World Bank · GAM (splines) | 1.209 | +0.017 | -0.044 | +0.083 | 0.636 |
-| Combined · GAM (splines) | 1.247 | +0.059 | -0.064 | +0.173 | 0.696 |
-| + UN Comtrade · GAM (splines) | 1.257 | +0.067 | +0.015 | +0.124 | 0.030 |
-| + World Bank · Ridge | 1.262 | -0.121 | -0.405 | +0.085 | 0.788 |
-| Combined · Lasso | 1.268 | -0.129 | -0.392 | +0.079 | 0.367 |
-| + World Bank · Lasso | 1.272 | -0.125 | -0.393 | +0.079 | 0.336 |
-| Combined · Ridge | 1.279 | -0.103 | -0.354 | +0.104 | 0.907 |
-| + UN Comtrade · Lasso | 1.297 | -0.105 | -0.397 | +0.103 | 0.988 |
-| + UN Comtrade · Ridge | 1.307 | -0.075 | -0.354 | +0.123 | 0.615 |
-| Transactions only · Ridge | 1.380 | +0.000 | +0.000 | +0.000 | — |
-| Transactions only · Lasso | 1.399 | +0.000 | +0.000 | +0.000 | — |
-| Transactions only · Multiple regression | 1.404 | +0.000 | +0.000 | +0.000 | — |
-| Historical baseline (seasonal naive) | 1.441 | — | — | — | — |
-| + World Bank · Multiple regression | 1.487 | +0.083 | -0.043 | +0.210 | 0.287 |
-| + UN Comtrade · Multiple regression | 1.488 | +0.086 | -0.018 | +0.206 | 0.442 |
-| Combined · Multiple regression | 1.529 | +0.127 | -0.047 | +0.292 | 0.179 |
+| + UN Comtrade · Random forest | 1.158 | -0.037 | -0.082 | +0.003 | 0.114 |
+| Transactions only · Random forest | 1.195 | +0.000 | +0.000 | +0.000 | — |
+| Combined · Random forest | 1.212 | +0.018 | -0.041 | +0.074 | 0.629 |
+| + World Bank · Random forest | 1.212 | +0.018 | -0.041 | +0.086 | 0.711 |
+| Transactions only · GAM (splines) | 1.264 | +0.000 | +0.000 | +0.000 | — |
+| + World Bank · GAM (splines) | 1.282 | +0.017 | -0.050 | +0.087 | 0.673 |
+| Transactions only · Ridge | 1.305 | +0.000 | +0.000 | +0.000 | — |
+| Combined · GAM (splines) | 1.307 | +0.045 | -0.077 | +0.161 | 0.923 |
+| + UN Comtrade · GAM (splines) | 1.326 | +0.062 | +0.011 | +0.121 | 0.045 |
+| Combined · Lasso | 1.327 | -0.187 | -0.516 | +0.067 | 0.291 |
+| + World Bank · Lasso | 1.333 | -0.181 | -0.511 | +0.069 | 0.277 |
+| + World Bank · Ridge | 1.336 | +0.034 | -0.072 | +0.135 | 0.310 |
+| Combined · Ridge | 1.343 | +0.039 | -0.088 | +0.164 | 0.572 |
+| + UN Comtrade · Lasso | 1.369 | -0.151 | -0.534 | +0.104 | 0.988 |
+| + UN Comtrade · Ridge | 1.375 | +0.071 | -0.004 | +0.153 | 0.142 |
+| Historical baseline (seasonal naive) | 1.508 | — | — | — | — |
+| Transactions only · Lasso | 1.517 | +0.000 | +0.000 | +0.000 | — |
+| Transactions only · Multiple regression | 1.523 | +0.000 | +0.000 | +0.000 | — |
+| + World Bank · Multiple regression | 1.613 | +0.089 | -0.045 | +0.228 | 0.277 |
+| + UN Comtrade · Multiple regression | 1.613 | +0.093 | -0.020 | +0.222 | 0.407 |
+| Combined · Multiple regression | 1.659 | +0.138 | -0.042 | +0.308 | 0.137 |
 
 
 ## Conclusion

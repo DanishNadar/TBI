@@ -3,7 +3,7 @@
 *CSP 571 Data Preparation & Analysis, Illinois Institute of Technology, Fall 2026. Final project report. All numbers in this report are generated from the pipeline outputs (`python -m opportunityEngine.reporting.finalReport`).*
 
 ## Abstract
-Using 1.07 million transaction lines from a UK online giftware wholesaler (Online Retail II, December 2009 to December 2011), enriched with World Bank indicators and UN Comtrade trade flows, we test whether customer behaviour, product relationships, and geographic-economic context identify actionable opportunities better than descriptive analytics and RFM segmentation. A gradient-boosting repeat-purchase model reaches test ROC-AUC 0.810 (RFM rule 0.784); a learned cross-sell reranker finds a future new purchase in the top 10 for 49% of customers (popularity 31%); and a combined opportunity ranking captures 58.4% of next-quarter revenue among its top 500 customers versus 55.9% for RFM (+2.5 points, 95% CI +1.4 to +4.2). External economic and trade context did **not** improve predictions at customer or market level. The engine outputs 674 ranked, evidence-backed opportunities through a versioned API designed for later integration into Terrata.
+Using 1.07 million transaction lines from a UK online giftware wholesaler (Online Retail II, December 2009 to December 2011), restated in US dollars at invoice-day exchange rates and enriched with World Bank indicators, UN Comtrade trade flows, daily exchange rates, public-holiday calendars, daily weather, and monthly consumer confidence, we test whether customer behaviour, product relationships, and geographic-economic context identify actionable opportunities better than descriptive analytics and RFM segmentation. A gradient-boosting repeat-purchase model reaches test ROC-AUC 0.810 (RFM rule 0.784); a learned cross-sell reranker finds a future new purchase in the top 10 for 49% of customers (popularity 31%); and a combined opportunity ranking captures 58.4% of next-quarter revenue among its top 500 customers versus 55.9% for RFM (+2.5 points, 95% CI +1.4 to +4.2). External economic and trade context did **not** improve predictions at customer or market level. Day-level context does help: holiday calendars and weather cut daily UK order-forecast error by 17% against a calendar-only model. The engine outputs 674 ranked, evidence-backed opportunities through a versioned API designed for later integration into Terrata.
 
 ## 1. Introduction
 Retail analytics usually answers *what happened*: revenue by month, top products, best customers. Decisions need *what to do next*: who will buy again, who is slipping away, what to offer, and which markets to develop. This project builds an **Opportunity Engine** that turns transactions and context into ranked opportunities, each with a score decomposition, predicted outcome, evidence, uncertainty, and limitations. It is also the analytical foundation for **Terrata**, a location-aware intelligence application whose evidence, confidence, and map-layer conventions the engine adopts.
@@ -26,6 +26,8 @@ A wholesaler with 5,843 identified customers, 4,716 products, and buyers in 40 c
 - **Online Retail II** (UCI #502, CC BY 4.0): 1,067,371 rows in two sheets, eight fields (invoice, stock code, description, quantity, invoice date, price, customer ID, country).
 - **World Bank WDI** (CC BY 4.0): GDP per capita (current and PPP), population, household consumption per capita, internet users, GDP growth; 2008-2011; lagged one year.
 - **UN Comtrade** (public preview API): imports from the UK and from the world for 10 HS chapters mapped to the retailer's categories plus totals; 38 reporters, 2008-2011; lagged one year.
+- **FRED DEXUSUK** (daily USD per GBP) converts every price to US dollars at its invoice date; **ECB euro reference rates** give each market's currency per pound.
+- **Nager.Date** public holidays for 35 markets, **Open-Meteo** ERA5 daily weather at each market's label point, **OECD** monthly consumer confidence (report 14).
 - **Natural Earth** 1:110m country polygons (public domain) for maps.
 Details, licensing, coverage, join keys, and limitations: `docs/data_sources.md`.
 
@@ -38,11 +40,11 @@ Raw rows are preserved; ten logged rules produce 998,920 merchandise sales lines
 
 
 ## 6. Exploratory data analysis
-Revenue £19.12M; median order £302; 72% of customers order more than once, with a median of 32 days between order days; export markets (15% of revenue) place larger orders. Strong autumn seasonality, weekday-only trading, and heavy concentration across customers and products (report 3).
+Revenue $30.18M; median order $473; 72% of customers order more than once, with a median of 32 days between order days; export markets (15% of revenue) place larger orders. Strong autumn seasonality, weekday-only trading, and heavy concentration across customers and products (report 3).
 
 ![Monthly revenue and median order value](../outputs/figures/rev_monthly_trend.png)
 
-*Figure: Monthly revenue and median order value.* Revenue peaks in November 2011 at £1.44M; every year ramps from September to November ahead of Christmas. Median order value stays in a narrow band (£258-£321), so the autumn peak comes from more orders rather than larger ones. **Business relevance:** Retention and cross-sell campaigns should be timed for late summer, before the autumn order wave.
+*Figure: Monthly revenue and median order value.* Revenue peaks in November 2011 at $2.28M; every year ramps from September to November ahead of Christmas. Median order value stays in a narrow band ($405-$507), so the autumn peak comes from more orders rather than larger ones. **Business relevance:** Retention and cross-sell campaigns should be timed for late summer, before the autumn order wave.
 
 ![Cohort retention heatmap](../outputs/figures/cust_cohort_retention.png)
 
@@ -54,11 +56,11 @@ Descriptive statistics and distributions; Mann-Whitney, Kruskal-Wallis, chi-squa
 
 | id | question | test | pHolm | effect |
 |---|---|---|---|---|
-| H1 | Do export and UK order values differ? | Mann-Whitney U (two-sided) | 1.32e-139 | rank-biserial r = 0.270; medians £419 vs £297 |
-| H2 | Does order value differ by weekday? | Kruskal-Wallis | 1.57e-08 | epsilon^2 = 0.0012 |
-| H3 | Does the repeat-customer rate differ by region? | Chi-square test of independence | 1.81e-02 | Cramer's V = 0.042; repeat rates {'Outside Europe': 0.547, 'Rest of Europe': 0.733, 'UK': 0.725} |
-| H4 | Is country GDP per capita associated with median order value? | Spearman rank correlation | 1.65e-01 | rho = 0.354 |
-| H5 | Did order value change from 2010 to 2011 (Jan-Nov)? | Welch t-test on log order value | 5.68e-01 | Cohen's d = 0.006; geometric means £265 vs £267 |
+| H1 | Do export and UK order values differ? | Mann-Whitney U (two-sided) | 3.38e-140 | rank-biserial r = 0.271; medians $664 vs $463 |
+| H2 | Does order value differ by weekday? | Kruskal-Wallis | 1.41e-08 | epsilon^2 = 0.0012 |
+| H3 | Does the repeat-customer rate differ by region? | Chi-square test of independence | 1.21e-02 | Cramer's V = 0.042; repeat rates {'Outside Europe': 0.547, 'Rest of Europe': 0.733, 'UK': 0.725} |
+| H4 | Is country GDP per capita associated with median order value? | Spearman rank correlation | 8.06e-02 | rho = 0.356 |
+| H5 | Did order value change from 2010 to 2011 (Jan-Nov)? | Welch t-test on log order value | 8.22e-04 | Cohen's d = 0.040; geometric means $410 vs $427 |
 | H6 | Does the category mix differ between UK and export buyers? | Chi-square test of independence | 0.00e+00 | Cramer's V = 0.074 |
 
 
@@ -83,20 +85,20 @@ All supervised tasks use **time-based snapshots**: features from data strictly b
 *Figure: Repeat-purchase ROC and precision-recall curves.* Gradient boosting reaches ROC-AUC 0.810 and PR-AUC 0.704 on the test period, versus 0.784 and 0.630 for the RFM rule. The positive rate is 33%, so PR-AUC is the stricter measure. **Business relevance:** Better ranking means a fixed outreach budget reaches more customers who will actually buy in the next 60 days.
 
 
-**Customer value.** Gradient boosting (Poisson) reduces value-weighted MAE from £8,577 (last-quarter spend) to £5,833 and raises top-decile revenue capture from 80.6% to 85.0%; plain MAE favours the baseline because most customers spend nothing in a quarter.
+**Customer value.** Gradient boosting (Poisson) reduces value-weighted MAE from $8,577 (last-quarter spend) to $5,833 and raises top-decile revenue capture from 80.6% to 85.0%; plain MAE favours the baseline because most customers spend nothing in a quarter.
 
-**Survival.** 40% of new customers order again within 90 days; median time to second order 140 days; larger first orders return faster (log-rank p = 3.1e-24); Cox holdout concordance 0.530.
+**Survival.** 40% of new customers order again within 90 days; median time to second order 140 days; larger first orders return faster (log-rank p = 4.4e-24); Cox holdout concordance 0.528.
 
-**Segmentation.** k = 4 stable K-Means segments; silhouettes are low and segments overlap with RFM (ARI 0.30).
+**Segmentation.** k = 4 stable K-Means segments; silhouettes are low and segments overlap with RFM (ARI 0.29).
 
-**Recommendations.** Reranker hit rate@10 49.0%, NDCG@10 0.107 versus popularity 30.6% and 0.053.
+**Recommendations.** Reranker hit rate@10 48.5%, NDCG@10 0.108 versus popularity 30.6% and 0.053.
 
 ![Recommendation accuracy on future purchases](../outputs/figures/rec_model_comparison.png)
 
-*Figure: Recommendation accuracy on future purchases.* On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 49.0% and NDCG@10 0.107, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers. **Business relevance:** Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.
+*Figure: Recommendation accuracy on future purchases.* On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 48.5% and NDCG@10 0.108, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers. **Business relevance:** Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.
 
 
-**Markets.** Best demand model + UN Comtrade · Random forest (test MAE 1.12 log units vs 1.44 for seasonal naive). Cross-country gravity regression: adjusted R² 0.44 (n = 33).
+**Markets.** Best demand model + UN Comtrade · Random forest (test MAE 1.16 log units vs 1.51 for seasonal naive). Cross-country gravity regression: adjusted R² 0.44 (n = 33).
 
 ## 11. Model comparisons
 Ensembles lead every supervised task but regularized linear models stay close and remain fully interpretable (report 11). Every learned model beats its traditional baseline on the business-relevant metric.
@@ -129,7 +131,14 @@ Retention flags: 83% of flagged high-value customers did not order in the next 6
 
 *Figure: Experiments A-D: what each information block adds.* Behavioural features change repeat-purchase PR-AUC by +0.027 on average over RFM; World Bank context adds -0.001 and Comtrade -0.001. Every comparison uses the same customers, cutoffs, and model families, with customer-clustered bootstrap intervals in the experiment table. **Business relevance:** Customer behaviour carries the predictive signal; national context mostly duplicates what a customer's own history already reveals.
 
-Behaviour carries the signal. National context, lagged one year and constant across most customers (the UK dominates), leaves repeat-purchase accuracy unchanged (mean ΔPR-AUC -0.0010 for World Bank, -0.0006 for Comtrade), raises customer-value error when World Bank features are added, and trade features only partly offset that; market-level differences are within noise (report 9). The engine therefore shows external indicators as labelled context and weights them at 10% of the market score.
+Behaviour carries the signal. Annual national context, lagged one year and constant across most customers (the UK dominates), leaves repeat-purchase accuracy unchanged (mean ΔPR-AUC -0.0010 for World Bank, -0.0006 for Comtrade), raises customer-value error when World Bank features are added, and trade features only partly offset that; market-level differences are within noise (report 9). The engine therefore shows external indicators as labelled context and weights them at 10% of the market score.
+
+Context that moves at the speed of ordering behaves differently (report 14). In a rolling-origin daily nowcast, holiday calendars and weather reduce UK order error from 11.66 to 9.70 orders per day (-1.96, 95% CI -3.00 to -0.97); exchange rates and consumer confidence add nothing on top. In US dollars, 2011 revenue grew 5.6% but only 2.2% at a constant exchange rate.
+
+![Daily demand nowcast: feature-block ablation](../outputs/figures/nowcast_feature_ablation.png)
+
+*Figure: Daily demand nowcast: feature-block ablation.* Holiday calendars cut day-level error where annual country indicators could not; weather and market signals add little on top. **Business relevance:** High-frequency context earns its place when it moves at the speed of the decision.
+
 
 ## 14. Limitations
 One B2B retailer over two years; country-level geography only; keyword product categories and approximate HS mapping; no margins; retrospective backtests at a single season; assumed uplift for value estimates (report 12).
@@ -150,6 +159,11 @@ Predictive models built on customer behaviour and product relationships produce 
 - World Bank. World Development Indicators. https://api.worldbank.org/v2/ (CC BY 4.0).
 - United Nations. UN Comtrade Database. https://comtradeplus.un.org/
 - Natural Earth. 1:110m Cultural Vectors, Admin 0 Countries (public domain).
+- Federal Reserve Bank of St. Louis. DEXUSUK, U.S. Dollars to U.K. Pound Sterling Spot Exchange Rate. FRED.
+- European Central Bank. Euro foreign exchange reference rates.
+- Nager.Date public holiday API. https://date.nager.at
+- Zippenfenig, P. Open-Meteo historical weather API (ERA5). https://open-meteo.com (CC BY 4.0).
+- OECD. Consumer confidence index (CCI). OECD Data Explorer.
 - Agrawal, R., & Srikant, R. (1994). Fast algorithms for mining association rules. *VLDB*.
 - Duan, N. (1983). Smearing estimate: a nonparametric retransformation method. *JASA*, 78(383).
 - Cox, D. R. (1972). Regression models and life-tables. *JRSS B*, 34(2).

@@ -20,20 +20,21 @@ Lines without a customer ID are **kept** in the sales table (flag `hasCustomer`)
 | step | rowsAffected | rowsRemaining | lineRevenueAffected |
 |---|---|---|---|
 | raw | 0 | 1,067,371 | — |
+| currency_conversion | 1,067,371 | 1,067,371 | — |
 | sheet_overlap | 22,523 | 1,044,848 | — |
-| exact_duplicates | 11,812 | 1,033,036 | 54,228 |
-| cancellations | 19,104 | 1,013,932 | -1,462,051 |
+| exact_duplicates | 11,812 | 1,033,036 | 85,353 |
+| cancellations | 19,104 | 1,013,932 | -2,302,057 |
 | bad_debt_adjustments | 6 | 1,013,926 | — |
-| non_products | 4,626 | 1,009,300 | 821,352 |
+| non_products | 4,626 | 1,009,300 | 1,292,362 |
 | invalid_price | 5,962 | 1,003,338 | — |
 | negative_quantity_non_cancellation | 0 | 1,003,338 | — |
 | canonical_description | 58,119 | 1,003,338 | — |
 | missing_description | 0 | 1,003,338 | — |
-| reversed_orders | 4,418 | 998,920 | 524,987 |
+| reversed_orders | 4,418 | 998,920 | 827,512 |
 | invoice_consistency | 5,688 | 998,920 | — |
 | missing_customer_flag | 226,761 | 998,920 | — |
 
-Outputs: **998,920 sales lines**, 13,496 return lines, 36,369 customer orders, 5,843 customers, 4,716 products, 40 ISO countries; net merchandise revenue £19.12M, of which 86.5% is attributable to identified customers. 27 lines above 5,000 units remain, flagged (`isQuantityOutlier`) rather than removed, because they are genuine wholesale orders.
+Outputs: **998,920 sales lines**, 13,496 return lines, 36,369 customer orders, 5,843 customers, 4,716 products, 40 ISO countries; net merchandise revenue $30.18M, of which 86.5% is attributable to identified customers. 27 lines above 5,000 units remain, flagged (`isQuantityOutlier`) rather than removed, because they are genuine wholesale orders.
 
 Processed datasets: `salesLines` (transaction analysis), `customerOrders` (invoice-level, customer analysis), `returnLines`, `feeLines`; customer, product, and market tables are derived in the feature modules.
 

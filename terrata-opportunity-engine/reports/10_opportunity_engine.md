@@ -54,10 +54,10 @@ Engine vs RFM revenue capture at top 500: +2.5 points (95% bootstrap CI +1.4 to 
 | cross_sell | predicted | 100 | 94.3 |
 | customer_growth | predicted | 300 | 92.4 |
 | customer_retention | predicted | 150 | 78.2 |
-| market_category | demonstrated | 40 | 72.9 |
+| market_category | demonstrated | 40 | 72.7 |
 | market_category | speculative | 20 | 89.2 |
 | market_growth | predicted | 21 | 57.0 |
-| market_investigate | speculative | 3 | 20.1 |
+| market_investigate | speculative | 3 | 18.4 |
 | product_bundle | demonstrated | 30 | 51.7 |
 | segment_product_demand | demonstrated | 10 | 47.8 |
 
@@ -73,27 +73,27 @@ Engine vs RFM revenue capture at top 500: +2.5 points (95% bootstrap CI +1.4 to 
 ### Example opportunities (verbatim from the output)
 **customer_growth: Grow a high-value active frequent buyers account in United Kingdom** (score 98.0, HIGH confidence, predicted)
 
-> Predicted to spend about £14,754 in the next 90 days with a 94% chance of ordering within 60 days. Main reasons: usually orders every 15 days (raises the likelihood); placed 9 orders in the last 90 days (raises the likelihood); has been a customer for 738 days (raises the likelihood).
+> Predicted to spend about $14,754 in the next 90 days with a 94% chance of ordering within 60 days. Main reasons: usually orders every 15 days (raises the likelihood); placed 9 orders in the last 90 days (raises the likelihood); has been a customer for 738 days (raises the likelihood).
 >
-> *Action:* Assign to account management: share new seasonal ranges early and attach the top cross-sell suggestions for this customer. *Uncertainty:* In the 2011-09-01 backtest, 80% of customers with similar predictions spent between £0 and £23,154 when scaled to this prediction; individual spend is far less certain than the ranking.
+> *Action:* Assign to account management: share new seasonal ranges early and attach the top cross-sell suggestions for this customer. *Uncertainty:* In the 2011-09-01 backtest, 80% of customers with similar predictions spent between $0 and $23,154 when scaled to this prediction; individual spend is far less certain than the ranking.
 
 **customer_retention: Re-engage a high-value customer in United Kingdom who has gone quiet** (score 100.0, LOW confidence, predicted)
 
-> In the top 20% of customers by spend (£44,534 to date) but only a 12% chance of ordering in the next 60 days. Main reasons: is 2.4x their usual gap since the last order (lowers the likelihood); has spent £44,534 to date (raises the likelihood); buys 3 different products per order on average (lowers the likelihood).
+> In the top 20% of customers by spend ($44,534 to date) but only a 12% chance of ordering in the next 60 days. Main reasons: is 2.4x their usual gap since the last order (lowers the likelihood); has spent $44,534 to date (raises the likelihood); buys 3 different products per order on average (lowers the likelihood).
 >
 > *Action:* Personal check-in from the account manager with their previously bought ranges; ask about stock needs before the next season. *Uncertainty:* A low probability means an order is unlikely soon, not that the customer has left; seasonal buyers often return in autumn.
 
-**cross_sell: Offer Mini Jigsaw Spaceboy to a high-value active frequent buyers customer** (score 100.0, MEDIUM confidence, predicted)
+**cross_sell: Offer 3 Raffia Ribbons 50'S Christmas to a high-value active frequent buyers customer** (score 100.0, LOW confidence, predicted)
 
-> New to this customer and ranked first among candidate products by the learned reranker. Customers who bought Mini Jigsaw Go To The Fair (which this customer buys) also bought it in 63% of cases (lift 87.9).
+> New to this customer and ranked first among candidate products by the learned reranker. Customers who bought Wooden Heart Christmas Scandinavian (which this customer buys) also bought it in 4% of cases (lift 12.0).
 >
 > *Action:* Include in the customer's next order confirmation or account-manager call as a suggested add-on. *Uncertainty:* In the Sep-Dec 2011 backtest, 49% of customers bought at least one of their top-10 recommended new products; a single suggestion succeeds less often.
 
 **market_growth: Expand in Switzerland** (score 82.2, MEDIUM confidence, predicted)
 
-> Switzerland has 22 customers (86% ordered more than once) and is forecast at £16,500 next quarter (80% range £6,965-£56,484), against £7,631 in the same quarter last year. Market cluster: Developing nearby markets (4).
+> Switzerland has 22 customers (86% ordered more than once) and is forecast at $27,706 next quarter (80% range $11,800-$102,364), against $12,173 in the same quarter last year. Market cluster: Developing nearby markets (4).
 >
-> *Action:* Prioritize account development and localized seasonal catalogues. *Uncertainty:* The 80% forecast interval spans a factor of 8.1; small markets swing with single accounts.
+> *Action:* Prioritize account development and localized seasonal catalogues. *Uncertainty:* The 80% forecast interval spans a factor of 8.7; small markets swing with single accounts.
 
 
 ## Interpretation

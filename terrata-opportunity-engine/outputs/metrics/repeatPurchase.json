@@ -68,7 +68,7 @@
       "prAucCiHigh": 0.7197890455764604,
       "validationPrAuc": 0.6716527811003521,
       "params": "{'learning_rate': 0.03, 'max_depth': 2}",
-      "fitSeconds": 3.4
+      "fitSeconds": 94.0
     },
     {
       "model": "randomForest",
@@ -79,7 +79,7 @@
       "recall": 0.6697283564588626,
       "f1": 0.6302528735632184,
       "brier": 0.16358893682541498,
-      "threshold": 0.3935186918021356,
+      "threshold": 0.39351869180213567,
       "positiveRate": 0.3251986018430251,
       "precisionAt100": 0.99,
       "precisionAt500": 0.972,
@@ -93,7 +93,7 @@
       "prAucCiHigh": 0.7180200644769236,
       "validationPrAuc": 0.6734703898223905,
       "params": "{'max_depth': None}",
-      "fitSeconds": 9.2
+      "fitSeconds": 87.1
     },
     {
       "model": "lassoLogistic",
@@ -118,7 +118,7 @@
       "prAucCiHigh": 0.7103372811775096,
       "validationPrAuc": 0.653456836248814,
       "params": "{'C': 0.1}",
-      "fitSeconds": 2.4
+      "fitSeconds": 3.0
     },
     {
       "model": "logistic",
@@ -143,7 +143,7 @@
       "prAucCiHigh": 0.7102960255803527,
       "validationPrAuc": 0.6526345915714327,
       "params": "{'C': 1000000.0}",
-      "fitSeconds": 0.4
+      "fitSeconds": 0.5
     },
     {
       "model": "ridgeLogistic",
@@ -168,7 +168,7 @@
       "prAucCiHigh": 0.7102980202969704,
       "validationPrAuc": 0.6530822114154421,
       "params": "{'C': 0.1}",
-      "fitSeconds": 0.6
+      "fitSeconds": 0.7
     },
     {
       "model": "svm",
@@ -193,7 +193,7 @@
       "prAucCiHigh": 0.6910507021424924,
       "validationPrAuc": 0.645463271309749,
       "params": "{'C': 1.0}",
-      "fitSeconds": 108.7
+      "fitSeconds": 492.7
     },
     {
       "model": "rfmRule",
@@ -218,7 +218,7 @@
       "prAucCiHigh": 0.6462450076675467,
       "validationPrAuc": 0.5886227981734706,
       "params": "{}",
-      "fitSeconds": 0.1
+      "fitSeconds": 0.2
     },
     {
       "model": "decisionTree",
@@ -243,7 +243,7 @@
       "prAucCiHigh": 0.6430128725761037,
       "validationPrAuc": 0.5907612387458915,
       "params": "{'max_depth': 5}",
-      "fitSeconds": 1.2
+      "fitSeconds": 6.4
     }
   ],
   "calibrationError": {

@@ -13,7 +13,7 @@
       "properties": {
         "countryCode": "GBR",
         "countryName": "United Kingdom",
-        "revenue": 16319324.46,
+        "revenue": 25759213.14,
         "customers": 5329,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -33,10 +33,10 @@
       "properties": {
         "countryCode": "IRL",
         "countryName": "Ireland",
-        "revenue": 609479.75,
+        "revenue": 961507.9,
         "customers": 3,
-        "marketScore": 56.09,
-        "forecastNextQuarter": 43202.48,
+        "marketScore": 55.22,
+        "forecastNextQuarter": 64835.78,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -53,10 +53,10 @@
       "properties": {
         "countryCode": "NLD",
         "countryName": "Netherlands",
-        "revenue": 548198.09,
+        "revenue": 865914.28,
         "customers": 22,
-        "marketScore": 67.83,
-        "forecastNextQuarter": 64728.31,
+        "marketScore": 68.7,
+        "forecastNextQuarter": 102177.09,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -73,10 +73,10 @@
       "properties": {
         "countryCode": "DEU",
         "countryName": "Germany",
-        "revenue": 380819.6,
+        "revenue": 601024.27,
         "customers": 107,
-        "marketScore": 81.96,
-        "forecastNextQuarter": 52675.03,
+        "marketScore": 81.09,
+        "forecastNextQuarter": 84203.57,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -93,10 +93,10 @@
       "properties": {
         "countryCode": "FRA",
         "countryName": "France",
-        "revenue": 309048.19,
+        "revenue": 488620.8,
         "customers": 93,
-        "marketScore": 73.7,
-        "forecastNextQuarter": 46507.85,
+        "marketScore": 72.83,
+        "forecastNextQuarter": 73854.27,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -113,10 +113,10 @@
       "properties": {
         "countryCode": "AUS",
         "countryName": "Australia",
-        "revenue": 167368.8,
+        "revenue": 267341.35,
         "customers": 15,
-        "marketScore": 67.61,
-        "forecastNextQuarter": 37137.41,
+        "marketScore": 66.74,
+        "forecastNextQuarter": 59997.64,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -133,30 +133,10 @@
       "properties": {
         "countryCode": "CHE",
         "countryName": "Switzerland",
-        "revenue": 93564.99,
+        "revenue": 147415.29,
         "customers": 22,
         "marketScore": 82.17,
-        "forecastNextQuarter": 16500.47,
-        "category": "economic",
-        "layer": "opportunity-markets"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.0,
-          62.0
-        ]
-      },
-      "properties": {
-        "countryCode": "SWE",
-        "countryName": "Sweden",
-        "revenue": 86023.74,
-        "customers": 19,
-        "marketScore": 45.22,
-        "forecastNextQuarter": 9135.41,
+        "forecastNextQuarter": 27705.82,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -173,10 +153,30 @@
       "properties": {
         "countryCode": "ESP",
         "countryName": "Spain",
-        "revenue": 85197.08,
+        "revenue": 135176.75,
         "customers": 38,
-        "marketScore": 51.3,
-        "forecastNextQuarter": 13266.42,
+        "marketScore": 53.04,
+        "forecastNextQuarter": 21385.12,
+        "category": "economic",
+        "layer": "opportunity-markets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.0,
+          62.0
+        ]
+      },
+      "properties": {
+        "countryCode": "SWE",
+        "countryName": "Sweden",
+        "revenue": 135095.91,
+        "customers": 19,
+        "marketScore": 46.09,
+        "forecastNextQuarter": 15079.58,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -193,10 +193,10 @@
       "properties": {
         "countryCode": "DNK",
         "countryName": "Denmark",
-        "revenue": 63597.79,
+        "revenue": 100290.96,
         "customers": 12,
         "marketScore": 59.67,
-        "forecastNextQuarter": 5908.85,
+        "forecastNextQuarter": 9198.16,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -213,10 +213,10 @@
       "properties": {
         "countryCode": "BEL",
         "countryName": "Belgium",
-        "revenue": 56888.02,
+        "revenue": 90232.59,
         "customers": 29,
         "marketScore": 74.35,
-        "forecastNextQuarter": 11830.02,
+        "forecastNextQuarter": 18640.41,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -233,10 +233,10 @@
       "properties": {
         "countryCode": "PRT",
         "countryName": "Portugal",
-        "revenue": 46978.92,
+        "revenue": 74108.85,
         "customers": 22,
         "marketScore": 58.91,
-        "forecastNextQuarter": 8265.15,
+        "forecastNextQuarter": 13609.97,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -253,10 +253,10 @@
       "properties": {
         "countryCode": "CHI",
         "countryName": "Channel Islands",
-        "revenue": 43020.48,
+        "revenue": 67762.86,
         "customers": 13,
         "marketScore": 62.61,
-        "forecastNextQuarter": 5448.88,
+        "forecastNextQuarter": 8752.04,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -273,10 +273,10 @@
       "properties": {
         "countryCode": "JPN",
         "countryName": "Japan",
-        "revenue": 42118.05,
+        "revenue": 67160.71,
         "customers": 10,
-        "marketScore": 37.61,
-        "forecastNextQuarter": 4947.83,
+        "marketScore": 36.09,
+        "forecastNextQuarter": 7675.03,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -293,10 +293,10 @@
       "properties": {
         "countryCode": "NOR",
         "countryName": "Norway",
-        "revenue": 38440.03,
+        "revenue": 61137.91,
         "customers": 12,
         "marketScore": 53.8,
-        "forecastNextQuarter": 10829.43,
+        "forecastNextQuarter": 17001.88,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -313,10 +313,10 @@
       "properties": {
         "countryCode": "ITA",
         "countryName": "Italy",
-        "revenue": 28692.5,
+        "revenue": 45287.07,
         "customers": 17,
-        "marketScore": 41.96,
-        "forecastNextQuarter": 3966.38,
+        "marketScore": 44.57,
+        "forecastNextQuarter": 7419.56,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -333,10 +333,10 @@
       "properties": {
         "countryCode": "FIN",
         "countryName": "Finland",
-        "revenue": 25142.75,
+        "revenue": 39999.45,
         "customers": 13,
-        "marketScore": 59.35,
-        "forecastNextQuarter": 4931.86,
+        "marketScore": 60.87,
+        "forecastNextQuarter": 7971.8,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -353,10 +353,10 @@
       "properties": {
         "countryCode": "CYP",
         "countryName": "Cyprus",
-        "revenue": 24156.01,
+        "revenue": 38125.23,
         "customers": 11,
         "marketScore": 22.83,
-        "forecastNextQuarter": 2844.75,
+        "forecastNextQuarter": 5080.86,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -373,10 +373,10 @@
       "properties": {
         "countryCode": "AUT",
         "countryName": "Austria",
-        "revenue": 20111.7,
+        "revenue": 31839.77,
         "customers": 13,
         "marketScore": 56.96,
-        "forecastNextQuarter": 2540.36,
+        "forecastNextQuarter": 3828.02,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -393,10 +393,10 @@
       "properties": {
         "countryCode": "GRC",
         "countryName": "Greece",
-        "revenue": 18701.24,
+        "revenue": 29506.67,
         "customers": 5,
         "marketScore": 10.11,
-        "forecastNextQuarter": 66.48,
+        "forecastNextQuarter": 91.9,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -413,7 +413,7 @@
       "properties": {
         "countryCode": "HKG",
         "countryName": "Hong Kong SAR, China",
-        "revenue": 13666.45,
+        "revenue": 21767.69,
         "customers": 0,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -433,7 +433,7 @@
       "properties": {
         "countryCode": "SGP",
         "countryName": "Singapore",
-        "revenue": 13158.16,
+        "revenue": 20823.54,
         "customers": 1,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -453,10 +453,10 @@
       "properties": {
         "countryCode": "ISR",
         "countryName": "Israel",
-        "revenue": 11328.81,
+        "revenue": 18197.78,
         "customers": 4,
-        "marketScore": 20.11,
-        "forecastNextQuarter": 1294.79,
+        "marketScore": 18.37,
+        "forecastNextQuarter": 1826.55,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -473,10 +473,10 @@
       "properties": {
         "countryCode": "ARE",
         "countryName": "United Arab Emirates",
-        "revenue": 10218.57,
+        "revenue": 16057.33,
         "customers": 4,
         "marketScore": 12.28,
-        "forecastNextQuarter": 107.69,
+        "forecastNextQuarter": 133.56,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -493,10 +493,10 @@
       "properties": {
         "countryCode": "POL",
         "countryName": "Poland",
-        "revenue": 9923.39,
+        "revenue": 15852.13,
         "customers": 6,
-        "marketScore": 29.89,
-        "forecastNextQuarter": 1807.78,
+        "marketScore": 29.02,
+        "forecastNextQuarter": 2768.5,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -513,10 +513,10 @@
       "properties": {
         "countryCode": "USA",
         "countryName": "United States",
-        "revenue": 6070.54,
+        "revenue": 9628.13,
         "customers": 6,
         "marketScore": 37.28,
-        "forecastNextQuarter": 71.53,
+        "forecastNextQuarter": 96.71,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -533,7 +533,7 @@
       "properties": {
         "countryCode": "ISL",
         "countryName": "Iceland",
-        "revenue": 4921.53,
+        "revenue": 7918.2,
         "customers": 1,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -553,7 +553,7 @@
       "properties": {
         "countryCode": "LTU",
         "countryName": "Lithuania",
-        "revenue": 4892.68,
+        "revenue": 7703.56,
         "customers": 1,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -573,7 +573,7 @@
       "properties": {
         "countryCode": "MLT",
         "countryName": "Malta",
-        "revenue": 4737.44,
+        "revenue": 7549.07,
         "customers": 2,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -593,10 +593,10 @@
       "properties": {
         "countryCode": "CAN",
         "countryName": "Canada",
-        "revenue": 4332.1,
+        "revenue": 6974.2,
         "customers": 5,
         "marketScore": 36.41,
-        "forecastNextQuarter": 880.06,
+        "forecastNextQuarter": 1246.96,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -613,7 +613,7 @@
       "properties": {
         "countryCode": "ZAF",
         "countryName": "South Africa",
-        "revenue": 3369.03,
+        "revenue": 5358.24,
         "customers": 2,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -633,7 +633,7 @@
       "properties": {
         "countryCode": "BHR",
         "countryName": "Bahrain",
-        "revenue": 3109.79,
+        "revenue": 4789.23,
         "customers": 2,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -653,7 +653,7 @@
       "properties": {
         "countryCode": "THA",
         "countryName": "Thailand",
-        "revenue": 3070.54,
+        "revenue": 4591.7,
         "customers": 1,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -673,7 +673,7 @@
       "properties": {
         "countryCode": "LBN",
         "countryName": "Lebanon",
-        "revenue": 1905.58,
+        "revenue": 3021.53,
         "customers": 1,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -693,7 +693,7 @@
       "properties": {
         "countryCode": "BRA",
         "countryName": "Brazil",
-        "revenue": 1411.87,
+        "revenue": 2284.11,
         "customers": 2,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -713,7 +713,7 @@
       "properties": {
         "countryCode": "BMU",
         "countryName": "Bermuda",
-        "revenue": 1253.14,
+        "revenue": 1910.66,
         "customers": 0,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -733,7 +733,7 @@
       "properties": {
         "countryCode": "KOR",
         "countryName": "Korea, Rep.",
-        "revenue": 949.82,
+        "revenue": 1477.63,
         "customers": 1,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -753,7 +753,7 @@
       "properties": {
         "countryCode": "CZE",
         "countryName": "Czechia",
-        "revenue": 786.74,
+        "revenue": 1263.52,
         "customers": 1,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -773,7 +773,7 @@
       "properties": {
         "countryCode": "SAU",
         "countryName": "Saudi Arabia",
-        "revenue": 145.92,
+        "revenue": 235.02,
         "customers": 1,
         "marketScore": null,
         "forecastNextQuarter": null,
@@ -793,7 +793,7 @@
       "properties": {
         "countryCode": "NGA",
         "countryName": "Nigeria",
-        "revenue": 112.57,
+        "revenue": 174.65,
         "customers": 1,
         "marketScore": null,
         "forecastNextQuarter": null,

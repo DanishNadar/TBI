@@ -17,12 +17,12 @@ Every comparison below holds the task, data split, and metric fixed; models from
 ## Customer value (90 days; test cutoffs Jul-Sep 2011)
 | label | mae | rmse | valueWeightedMae | top10RevenueCapture | spearman |
 |---|---|---|---|---|---|
-| Historical spend baseline | £318 | £1,544 | £8,577 | 80.6% | 0.502 |
-| Gradient boosting (Poisson) | £378 | £1,622 | £5,833 | 85.0% | 0.561 |
-| Random forest | £405 | £1,605 | £9,297 | 84.7% | 0.535 |
-| Lasso regression (log target) | £1,071 | £9,969 | £32,447 | 81.3% | 0.557 |
-| Ridge regression (log target) | £1,143 | £9,741 | £31,161 | 81.2% | 0.557 |
-| Linear regression (log target) | £1,192 | £9,953 | £31,268 | 81.0% | 0.556 |
+| Historical spend baseline | $318 | $1,544 | $8,577 | 80.6% | 0.502 |
+| Gradient boosting (Poisson) | $378 | $1,622 | $5,833 | 85.0% | 0.561 |
+| Random forest | $405 | $1,605 | $9,297 | 84.7% | 0.535 |
+| Lasso regression (log target) | $1,071 | $9,969 | $32,447 | 81.3% | 0.557 |
+| Ridge regression (log target) | $1,143 | $9,741 | $31,161 | 81.2% | 0.557 |
+| Linear regression (log target) | $1,192 | $9,953 | $31,268 | 81.0% | 0.556 |
 
 ## Recommendations (new products bought Sep-Dec 2011)
 | label | precisionAt10 | recallAt10 | hitRateAt10 | ndcgAt10 | catalogCoverage |
@@ -32,25 +32,25 @@ Every comparison below holds the task, data split, and metric fixed; models from
 | Item-item CF | 0.060 | 0.034 | 0.353 | 0.069 | 0.197 |
 | Matrix factorization (SVD) | 0.071 | 0.043 | 0.408 | 0.082 | 0.314 |
 | Rank fusion (untrained hybrid) | 0.076 | 0.045 | 0.432 | 0.087 | 0.204 |
-| Learned reranker (GBM) | 0.093 | 0.053 | 0.490 | 0.107 | 0.262 |
+| Learned reranker (GBM) | 0.093 | 0.053 | 0.485 | 0.108 | 0.252 |
 
 ## Segmentation (unsupervised; 2011-12-10)
 | method | silhouette | daviesBouldin | calinskiHarabasz | ariWithRfm | ariKMeansVsGmm |
 |---|---|---|---|---|---|
-| K-Means (k=4) | 0.153 | 2.07 | 845 | 0.297 | 0.370 |
-| GMM full covariance (k=4) | 0.119 | 3.07 | 541 | 0.289 | 0.370 |
+| K-Means (k=4) | 0.153 | 2.07 | 845 | 0.295 | 0.370 |
+| GMM full covariance (k=4) | 0.119 | 3.07 | 541 | 0.290 | 0.370 |
 
 ## Country demand (best 8 configurations; last two quarters)
 | label | maeLog | maeLogCiLow | maeLogCiHigh |
 |---|---|---|---|
-| + UN Comtrade · Random forest | 1.120 | 0.695 | 1.612 |
-| Transactions only · Random forest | 1.153 | 0.707 | 1.643 |
-| + World Bank · Random forest | 1.172 | 0.718 | 1.683 |
-| Combined · Random forest | 1.175 | 0.724 | 1.678 |
-| Transactions only · GAM (splines) | 1.191 | 0.751 | 1.715 |
-| + World Bank · GAM (splines) | 1.209 | 0.781 | 1.742 |
-| Combined · GAM (splines) | 1.247 | 0.792 | 1.802 |
-| + UN Comtrade · GAM (splines) | 1.257 | 0.840 | 1.786 |
+| + UN Comtrade · Random forest | 1.158 | 0.708 | 1.685 |
+| Transactions only · Random forest | 1.195 | 0.723 | 1.725 |
+| Combined · Random forest | 1.212 | 0.736 | 1.739 |
+| + World Bank · Random forest | 1.212 | 0.726 | 1.755 |
+| Transactions only · GAM (splines) | 1.264 | 0.800 | 1.822 |
+| + World Bank · GAM (splines) | 1.282 | 0.833 | 1.850 |
+| Transactions only · Ridge | 1.305 | 0.836 | 1.843 |
+| Combined · GAM (splines) | 1.307 | 0.825 | 1.902 |
 
 ## Opportunity ranking backtest (2011-09-01)
 | strategy | revenueCaptureAt100 | revenueCaptureAt500 | purchaseRateAt100 | purchaseRateAt500 |
