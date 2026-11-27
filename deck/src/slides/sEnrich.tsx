@@ -513,6 +513,34 @@ function NowcastLine({ scope }: { scope: 'uk' | 'exports' }) {
     </div>
   )
 }
+/* ------------------------------------------------------------------ resolution zoom: years → days */
+function ResolutionZoom() {
+  const uk = NC.uk.rows as NRow[]
+  const cal = uk.find((r) => r.key === 'calendar')!, wx = uk.find((r) => r.key === 'weather')!, mk = uk.find((r) => r.key === 'markets')!
+  const lanes: { l: string; n: number; res: string; tone: 'no' | 'mid' | 'ok' }[] = [
+    { l: 'Year', n: 2, res: 'World Bank · Comtrade: no reliable gain', tone: 'no' },
+    { l: 'Quarter', n: 8, res: 'country-quarter revenue model (a different task; errors not compared)', tone: 'mid' },
+    { l: 'Month', n: 24, res: `FX & confidence on top of daily context: ${fmt.signedPct(mk.mae / wx.mae - 1, 1)} (no gain)`, tone: 'no' },
+    { l: 'Day', n: 96, res: `holidays + weather: ${fmt.signedPct(wx.mae / cal.mae - 1, 0)} daily order error`, tone: 'ok' },
+  ]
+  return (
+    <div className="card" style={{ padding: '8px 14px', marginBottom: 12 }}>
+      {lanes.map((ln, i) => (
+        <div key={ln.l} style={{ display: 'grid', gridTemplateColumns: '64px 1fr 300px', gap: 10, alignItems: 'center', padding: '2px 0' }}>
+          <span className="mono xsmall" style={{ textTransform: 'uppercase', letterSpacing: '0.08em' }}>{ln.l}</span>
+          <div style={{ display: 'flex', gap: ln.n > 40 ? 1 : 2, height: 12 }}>
+            {Array.from({ length: ln.n }, (_, j) => (
+              <motion.span key={j} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.2 + i * 0.35 + j * (0.25 / ln.n), duration: 0.25 }}
+                style={{ flex: 1, borderRadius: 2, transformOrigin: 'bottom', background: ln.tone === 'ok' ? 'var(--orange)' : ln.tone === 'mid' ? 'var(--cyan)' : 'var(--baseline)', opacity: ln.tone === 'ok' ? 0.9 : 0.5 }} />
+            ))}
+          </div>
+          <motion.span className={`pill ${ln.tone}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 + i * 0.35 }} style={{ justifySelf: 'start', whiteSpace: 'normal' }}>{ln.res}</motion.span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function E5({ step, n }: SlideProps) {
   const [scope, setScope] = useState<'uk' | 'exports'>('uk')
   const rows = NC[scope].rows as NRow[]
@@ -526,8 +554,9 @@ function E5({ step, n }: SlideProps) {
   const ukBest = (NC.uk.rows as NRow[]).find((r) => r.key === 'weather')!
   return (
     <>
-      <SlideHead n={n} section="Beyond the dataset · the payoff" title="Context that moves daily finally beats the calendar"
+      <SlideHead n={n} section="Beyond the dataset · the payoff" title="The discovery: context helps only at the right resolution"
         lede={`Rolling-origin test: for each month of 2011, a Poisson gradient-boosting model trained on all earlier days predicts every day of that month (${NC.uk.testDays} test days). Feature blocks are added one at a time; the baseline already knows weekdays and season.`} />
+      <ResolutionZoom />
       <div className="body cols-37">
         <div className="card stack">
           <div className="row" style={{ justifyContent: 'space-between' }}>

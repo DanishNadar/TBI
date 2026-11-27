@@ -1,7 +1,8 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import type { SlideDef } from './types'
-import { ACTS } from './acts'
+import { ACTS, ACT_VIEW } from './acts'
+import { Globe } from '../components/Globe'
 
 const CHANNEL = 'terrata-deck-sync'
 
@@ -23,9 +24,13 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
   const chan = useRef<BroadcastChannel | null>(null)
   const slide = slides[idx]
 
+  const [actIntro, setActIntro] = useState<number | null>(null)
   const go = useCallback((i: number, s = 0, d?: number) => {
     const ni = Math.max(0, Math.min(slides.length - 1, i))
     setDir(d ?? (ni >= idx ? 1 : -1))
+    // Moving forward into a new act plays a short globe transition (skipped for reduced motion)
+    const entering = ni === idx + 1 && slides[ni].act !== undefined && slides[ni].act !== slides[idx].act && ni > 0
+    if (entering && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setActIntro(slides[ni].act!)
     if (ni !== idx) setVisit((v) => v + 1)
     setIdx(ni)
     setStep(Math.max(0, Math.min(slides[ni].steps - 1, s)))
@@ -39,6 +44,12 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
     if (step > 0) setStep(step - 1)
     else if (idx > 0) go(idx - 1, slides[idx - 1].steps - 1, -1)
   }, [step, idx, slides, go])
+
+  useEffect(() => {
+    if (actIntro === null) return
+    const timer = setTimeout(() => setActIntro(null), 1500)
+    return () => clearTimeout(timer)
+  }, [actIntro])
 
   // hash sync
   useEffect(() => {
@@ -136,7 +147,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.section
             key={`${slide.id}-${visit}`}
-            className={`slide ${slide.theme}`}
+            className={`slide ${slide.theme}${slide.bg ? ` bg-${slide.bg}` : ''}`}
             custom={dir}
             initial={{ opacity: 0, x: dir * 36 }}
             animate={{ opacity: 1, x: 0 }}
@@ -145,7 +156,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
             aria-roledescription="slide"
             aria-label={`${idx + 1} of ${slides.length}: ${slide.title}`}
           >
-            {actStart && slide.act !== undefined && (
+            {actStart && idx > 0 && slide.act !== undefined && (
               <motion.div className={`actband ${slide.theme}`} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
                 <span className="actn">Act {ACTS[slide.act].n}</span><b>{ACTS[slide.act].title}</b><span className="actq">{ACTS[slide.act].question}</span>
               </motion.div>
@@ -159,6 +170,21 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
           </motion.section>
         </AnimatePresence>
       </div>
+
+      <AnimatePresence>
+        {actIntro !== null && (
+          <motion.div className="act-overlay" key={actIntro} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} aria-hidden>
+            <motion.div initial={{ x: -16, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.1, duration: 0.45 }}>
+              <div className="n">Act {ACTS[actIntro].n}</div>
+              <h2>{ACTS[actIntro].title}</h2>
+              <p>{ACTS[actIntro].question}</p>
+            </motion.div>
+            <div style={{ height: 'min(70vh, 520px)' }}>
+              <Globe center={ACT_VIEW[actIntro].center} scale={ACT_VIEW[actIntro].scale * 0.75} spin={4} markers={[{ at: [-2, 53], r: 5, color: '#e2703a', pulse: true }]} highlight={['United Kingdom']} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <nav className="chrome" aria-label="Presentation controls">
         <span className="brand"><i /><span className="bt">Terrata Opportunity Engine</span><span className="hide-sm muted" style={{ fontWeight: 400 }}>· CSP 571 / DS 451</span></span>

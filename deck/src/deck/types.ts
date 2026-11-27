@@ -13,5 +13,7 @@ export type SlideDef = {
   notes: string[]
   /** index into ACTS (0-5); assigned in App.tsx */
   act?: number
+  /** background treatment: 'grid' = coordinate grid for model slides; default light = topographic, dark = atmosphere */
+  bg?: 'grid'
   sources: string[]
 }

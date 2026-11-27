@@ -27,8 +27,9 @@ const ex0 = (CAL.exportEventStudy as { offset: number; index: number; ciLow: num
 
 export const NOTES: Record<string, string[]> = {
   opening: [
+    'Delivery: The opening plays a short Earth sequence (about four seconds); press Skip intro or simply advance if you need to move on.',
     'Say: My project is the Terrata Opportunity Engine. I started with the CSP 571 / DS 451 dataset, Online Retail II, about 1.07 million invoice lines from a UK giftware wholesaler, and asked how far I could take it: from raw lines to a ranked list of things the business should actually do next.',
-    'Technical: The animation on the right is the real pipeline in miniature. The rows are actual cleaned sales lines, shown in US dollars at their invoice-day exchange rate. They feed four model families, and the outputs become market signals; the orange countries are the four highest market scores.',
+    `Technical: The globe is drawn from the data. The orange point is the retailer in the UK, and every arc goes to one of the ${R.markets.filter((m: { countryCode: string; geometry: unknown }) => m.geometry && m.countryCode !== 'GBR').length} other markets that actually placed orders, with width set by that market’s historical revenue. Nothing here is live; it is 2009 to 2011.`,
     'Why it matters: Most retail analytics stops at “what happened”. The research question is whether behaviour, product relationships, and external context can tell a business what to investigate next, better than descriptive reports.',
     'Limitation: Everything here is historical, one company, 2009 to 2011. I’ll keep separating what was validated from what is proposed.',
     'Transition: The talk has six acts. Act one is simply understanding what this dataset contains.',
@@ -174,7 +175,7 @@ export const NOTES: Record<string, string[]> = {
     'Transition: Now everything has to come together into decisions.',
   ],
   architecture: [
-    'Say: This is where the pieces become one system: clean data, features, trained models, predictions, ranking, evidence and confidence, and the recommendation. Click any stage.',
+    'Say: This is where the pieces become one system: raw transactions, validation, features, models, geographic enrichment, ranking, recommendations, and finally Terrata. Click any stage.',
     `Technical: For customer growth the score is 0.45 × predicted-spend percentile + 0.35 × purchase probability + 0.20 × historical-spend percentile. Percentiles because spend is extremely heavy-tailed. The panel recomputes the score live for real customers from saved components and matches the pipeline.`,
     'Why it matters: The 0-to-100 score is a ranking index, not a probability. A 90 doesn’t mean a 90% chance of anything. Probability and spend are shown separately as predicted outcomes.',
     'Limitation: Weights are documented choices, checked by sensitivity analysis rather than learned.',
@@ -241,6 +242,6 @@ export const NOTES: Record<string, string[]> = {
     `Technical: Annual macro data didn’t help; daily holidays and weather cut daily UK error from ${nc('uk', 'calendar').mae.toFixed(2)} to ${nc('uk', 'weather').mae.toFixed(2)}. Reported growth overstated the business, ${fmt.pct(B.growthUsd)} versus ${fmt.pct(B.growthConstantCurrency)}. Product names help with cold start. The combined ranking is explainable, not universally better. The pills show hypotheses A through H.`,
     'Why it matters: (Advance) Next steps: more backtest cutoffs, calibration, real outreach experiments to measure uplift, weather forecasts instead of observed weather, and the event-context test.',
     'Limitation: One retailer, 2009 to 2011, country-level geography, and rankings rather than probabilities.',
-    'Transition: (Advance) The one-line takeaway: from knowing what happened to understanding what a business should investigate next. Thank you; happy to take questions or jump to any slide.',
+    'Transition: (Advance) Back to the Earth we started with. The solid orange point is the one business actually analysed and validated, the UK wholesaler. The hollow markers that appear are conceptual: places the same architecture could serve, with no accuracy claimed. From one dataset to a world of business intelligence. Thank you; happy to take questions or jump to any slide.',
   ],
 }

@@ -1,8 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { R, fmt } from '../data'
 import { SlideHead, Sources, Stat, Tag, Seg, HBars, Expander, useWidth, ResearchStrip } from '../components/ui'
 import type { SlideDef, SlideProps } from '../deck/types'
+import { Globe } from '../components/Globe'
+import { DATASET_ARCS } from './s01_04'
+import { CONCEPT, VALIDATED } from './sStory'
 
 /* ------------------------------------------------------------------ 13 ablation */
 type Abl = { label: string; maeLog: number; ciLow: number; ciHigh: number; diff: number | null; diffLow: number | null; diffHigh: number | null; p: number | null }
@@ -119,15 +122,14 @@ function S13({ step, n }: SlideProps) {
 /* ------------------------------------------------------------------ 14 architecture */
 const OPP_TOTAL = Object.values(R.engine.opportunityCounts as Record<string, number>).reduce((a, b) => a + b, 0)
 const STAGES = [
-  { t: 'Clean transactions', d: `${fmt.int(R.kpis.salesLines)} sales lines in US$, 10 logged rules, 21 checks.` },
-  { t: 'Customer features', d: '30 leakage-safe columns per monthly snapshot.' },
-  { t: 'Product associations', d: 'Exact pair counts; rules need ≥ 30 shared baskets.' },
-  { t: 'Market & context features', d: 'Country-quarter panel + daily FX, holidays, weather, confidence.' },
-  { t: 'Trained models', d: 'GBM, Poisson GBM, reranker, forest, daily nowcast: each beat its baseline.' },
-  { t: 'Predictions', d: 'P(order), 90-day spend, top-10 products, demand, all with ranges.' },
-  { t: 'Ranking', d: 'Percentiles × documented weights → 0–100 priority index.' },
-  { t: 'Evidence & confidence', d: 'Evidence items with sources; HIGH / MEDIUM / LOW / EMERGING.' },
-  { t: 'Business recommendation', d: `${OPP_TOTAL} opportunities + a dated market playbook.` },
+  { t: 'Raw transactions', d: `${fmt.int(R.kpis.rawRows)} invoice lines, 8 columns, two workbook sheets (Dec 2009 – Dec 2011).` },
+  { t: 'Data validation', d: `10 logged cleaning rules → ${fmt.int(R.kpis.salesLines)} sales lines in US$; 21 automated checks pass.` },
+  { t: 'Feature engineering', d: `${fmt.int(R.grains.snapshotSplits.train + R.grains.snapshotSplits.validation + R.grains.snapshotSplits.test)} leakage-safe customer snapshots; pair statistics; ${R.grains.countryQuarters} country-quarters.` },
+  { t: 'Predictive models', d: 'GBM (60-day purchase), Poisson GBM (90-day value), GBM reranker (cross-sell), random forest (country demand): each beat its baseline on held-out data.' },
+  { t: 'Geographic enrichment', d: `Daily FX, ${R.calendar.holidayMarkets}-market holiday calendars, ERA5 weather, OECD confidence, product families; annual context kept as labelled context only.` },
+  { t: 'Opportunity ranking', d: 'Percentile-normalized components × documented weights → a 0–100 priority index within each opportunity type.' },
+  { t: 'Business recommendations', d: `${OPP_TOTAL} opportunities with evidence, confidence, uncertainty, limitations, and an action; a dated market playbook.` },
+  { t: 'Terrata', d: 'Versioned JSON contracts and GeoJSON served by the API; Terrata-side screens are proposed, not built.' },
 ]
 function ConfidenceMix() {
   const cc = R.engine.confidenceCounts as Record<string, number>
@@ -164,7 +166,7 @@ function S14({ n }: SlideProps) {
   return (
     <>
       <SlideHead n={n} section="System architecture" title="The Opportunity Engine: from models to ranked decisions"
-        lede="Nine stages, each reproducible from the pipeline. Select a stage to inspect it." />
+        lede="Eight stages from raw lines to Terrata, each reproducible from the pipeline. Select a stage to see what it holds." />
       <ResearchStrip logic={{ q: 'How do separate predictions become one decision?', m: 'percentile-normalize components × documented weights', e: `backtest at ${R.engine.backtestCutoff}; ${R.engine.sensitivityScenarios} weight scenarios`,
         r: `top-500 capture ${fmt.pct(ENG.revenueCaptureAt500 as number)} vs RFM ${fmt.pct(RFMS.revenueCaptureAt500 as number)}`, i: 'a ranking index, not a probability', n: 'show real, verbatim opportunities' }} />
       <div className="body" style={{ gridTemplateRows: 'auto 1fr' }}>
@@ -174,8 +176,8 @@ function S14({ n }: SlideProps) {
               style={{ textAlign: 'left', borderRadius: 10, padding: '10px 10px', border: `1px solid ${sel === i ? 'var(--orange-n)' : 'var(--night-rule)'}`, background: sel === i ? 'rgba(226,112,58,0.14)' : 'rgba(20,32,55,0.7)', color: 'var(--night-ink)', position: 'relative', overflow: 'hidden' }}>
               <div className="num xsmall" style={{ color: 'var(--orange-n)' }}>{String(i + 1).padStart(2, '0')}</div>
               <div style={{ fontWeight: 600, fontSize: '0.88em', lineHeight: 1.25 }}>{s.t}</div>
-              <motion.div style={{ position: 'absolute', left: 0, bottom: 0, height: 2, background: 'var(--orange-n)' }}
-                initial={{ width: '0%' }} animate={{ width: ['0%', '100%', '100%'] }} transition={{ duration: 2.4, delay: 0.5 + i * 0.25, times: [0, 0.4, 1] }} />
+              <motion.div style={{ position: 'absolute', left: 0, bottom: 0, height: 2, background: i === STAGES.length - 1 ? 'var(--cyan)' : 'var(--orange-n)' }}
+                initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: 0.45, delay: 0.3 + i * 0.22 }} />
             </motion.button>
           ))}
         </div>
@@ -388,6 +390,29 @@ const VERDICTS: [string, 'ok' | 'no' | 'mid', string][] = [
   ['A', 'ok', 'RFM ranks better than chance'], ['B', 'ok', 'behaviour improves on RFM'], ['C', 'no', 'annual country economics add signal'], ['D', 'no', 'annual trade adds signal'],
   ['E', 'mid', 'combined ranking beats every baseline'], ['F', 'ok', 'daily holidays + weather improve demand forecasts'], ['G', 'no', 'exchange rates detectably move export demand'], ['H', 'ok', 'product names find a new product’s basket partners'],
 ]
+// Closing sequence: back to the Earth, the one analysed business, then the conceptual markets the architecture could serve
+function Finale() {
+  const [grow, setGrow] = useState(false)
+  useEffect(() => { const timer = setTimeout(() => setGrow(true), 1300); return () => clearTimeout(timer) }, [])
+  return (
+    <motion.div className="cine" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} style={{ zIndex: 4, background: 'var(--night)' }}>
+      <div style={{ position: 'absolute', inset: 0, left: '34%' }}>
+        <Globe center={grow ? [-30, 30] : [-2, 50]} scale={grow ? 1 : 1.35} spin={grow ? 2 : 0} arcs={DATASET_ARCS} layers={{ arcs: 1, particles: 1 }}
+          markers={[VALIDATED, ...(grow ? CONCEPT : [])]} highlight={['United Kingdom']} ariaLabel="The analysed UK retailer, then conceptual markets the architecture could serve" />
+      </div>
+      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.7 }}
+        style={{ position: 'absolute', left: 'var(--pad-x)', top: '16%', maxWidth: 'min(600px, 46vw)', display: 'grid', gap: 18 }}>
+        <div className="kicker">Conclusion</div>
+        <div className="title-xl" style={{ fontSize: 'clamp(32px, 3.4vw + 6px, 66px)', textTransform: 'none', letterSpacing: '-0.01em' }}>From one dataset to a world of business intelligence.</div>
+        <p style={{ color: 'var(--night-soft)', fontSize: '1.08em', lineHeight: 1.55 }}>
+          We transformed historical retail transactions into predictive customer, product, and geographic intelligence, learned which external signals actually improved analysis, and developed the foundation for Terrata’s globally applicable business opportunity engine.
+        </p>
+        <div className="xsmall" style={{ color: 'var(--night-muted)' }}>● Solid: the one business analysed and validated (UK, 2009–2011). ○ Hollow: conceptual markets; no accuracy or event impact is claimed there.</div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
 function S18({ step, n }: SlideProps) {
   return (
     <>
@@ -434,18 +459,7 @@ function S18({ step, n }: SlideProps) {
           </div>
         </div>
       </div>
-      <AnimatePresence>
-        {step >= 2 && (
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
-            style={{ marginTop: 20, display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 32px)', flexWrap: 'wrap', justifyContent: 'center', textAlign: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 1.6vw + 8px, 34px)', color: 'var(--night-muted)' }}>From knowing what happened</span>
-            <motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.5, duration: 0.6 }} style={{ height: 2, width: 80, background: 'var(--orange-n)', transformOrigin: 'left' }} />
-            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 1.6vw + 8px, 34px)', color: 'var(--night-ink)' }}>
-              to understanding what a business should <span style={{ color: 'var(--orange-n)' }}>investigate next</span>.
-            </motion.span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{step >= 2 && <Finale />}</AnimatePresence>
       <Sources files={['reports/final_report.md §17', 'reports/12_limitations_ethics.md', 'IMPLEMENTATION_STATUS.md']} />
       <p className="xsmall muted" style={{ marginTop: 4 }}>Data: Chen, D. (2019). Online Retail II. UCI ML Repository, doi:10.24432/C5CG6D (CC BY 4.0) · World Bank WDI · UN Comtrade · FRED DEXUSUK · ECB reference rates · Nager.Date · Open-Meteo ERA5 (CC BY 4.0) · OECD CCI · Natural Earth via world-atlas.</p>
     </>

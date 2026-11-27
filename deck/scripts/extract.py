@@ -264,7 +264,7 @@ data["fx"] = {"bridge": fx["bridge"], "elasticity": fx["elasticity"], "binned": 
 data["calendar"] = {k: calendar[k] for k in ("holidayRows", "holidayMarkets", "ukEvents", "exportEvents", "ukEventStudy", "exportEventStudy", "christmasWindows")}
 holidayCache = J("data/external/publicHolidays.json")
 data["calendar"]["ukHolidays"] = sorted({e["date"]: e["name"] for key in ("GBR:2010", "GBR:2011") for e in holidayCache.get(key, []) if e.get("global", True)}.items())
-data["weather"] = {k: weather[k] for k in ("weeks", "anomalySd", "totalDemand", "categories", "productsTested", "productsSignificant", "coldProducts", "warmProducts")}
+data["weather"] = {k: weather[k] for k in ("weeks", "anomalySd", "totalDemand", "categories", "productsTested", "productsSignificant", "coldProducts", "warmProducts", "weekly")}
 data["nowcast"] = {scope: {"rows": nowcast[scope]["evaluation"]["rows"], "testDays": nowcast[scope]["evaluation"]["testDays"],
                            "holidayDays": nowcast[scope]["evaluation"]["holidayDays"], "meanDailyOrders": nowcast[scope]["evaluation"]["meanDailyOrders"],
                            "sample": nowcast[scope]["sample"]} for scope in ("uk", "exports")}

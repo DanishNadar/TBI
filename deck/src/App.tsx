@@ -22,10 +22,13 @@ const ORDER: [number, string[]][] = [
   [5, ['global', 'terrata', 'events', 'anywhere', 'conclusions']],
 ]
 
+// Model and statistics slides sit on a coordinate grid; other light slides use the topographic background, dark slides the atmosphere
+const GRID = new Set(['features', 'segmentation', 'repeat', 'value', 'network', 'recommendation', 'ablation', 'fx', 'weather', 'nowcast', 'backtest'])
+
 export const SLIDES: SlideDef[] = ORDER.flatMap(([act, ids]) => ids.map((id) => {
   const s = POOL.get(id)
   if (!s) throw new Error(`Unknown slide id: ${id}`)
-  return { ...s, act, notes: NOTES[id] ?? s.notes }
+  return { ...s, act, notes: NOTES[id] ?? s.notes, bg: GRID.has(id) && s.theme === 'light' ? 'grid' as const : s.bg }
 }))
 
 export default function App() {

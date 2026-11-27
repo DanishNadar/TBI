@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useMemo, useState } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import * as d3 from 'd3'
 import { feature } from 'topojson-client'
 import world from 'world-atlas/countries-110m.json'
@@ -289,61 +289,106 @@ function S11({ step, n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 12 map */
-type MapMetric = 'revenue' | 'customers' | 'repeatRate' | 'marketScore' | 'forecastNextQuarter'
+type MapMetric = 'revenue' | 'customers' | 'repeatRate' | 'marketScore' | 'forecastNextQuarter' | 'gdp'
+const METRIC_KIND: Record<MapMetric, { tag: 'historical' | 'prediction' | 'scenario'; label: string }> = {
+  revenue: { tag: 'historical', label: 'Observed 2009–2011' }, customers: { tag: 'historical', label: 'Observed 2009–2011' }, repeatRate: { tag: 'historical', label: 'Observed 2009–2011' },
+  forecastNextQuarter: { tag: 'prediction', label: 'Model prediction' }, marketScore: { tag: 'scenario', label: 'Opportunity score (ranking index)' }, gdp: { tag: 'historical', label: 'External indicator (World Bank 2010)' },
+}
+const metricValue = (m: Market, metric: MapMetric) => (metric === 'gdp' ? m.context.gdpPerCapitaUsd2010 ?? null : (m[metric] as number | null))
 const NAME_FIX: Record<string, string> = { 'Hong Kong SAR, China': 'Hong Kong', 'Korea, Rep.': 'South Korea', 'United States': 'United States of America', Czechia: 'Czechia' }
-function WorldMap({ metric, sel, setSel, scope }: { metric: MapMetric; sel: string; setSel: (c: string) => void; scope: 'europe' | 'world' }) {
+const UK_POINT: [number, number] = [-2, 53]
+const EUROPE_BOX = { type: 'MultiPoint', coordinates: [[-11, 35], [32, 35], [-11, 66], [32, 66]] } as GeoJSON.MultiPoint
+// Animated projection: scale and translate ease toward the target framing whenever the scope or the selected market changes
+function useTweenedProjection(w: number, h: number, target: d3.GeoPermissibleObjects) {
+  const goal = useMemo(() => {
+    const p = d3.geoNaturalEarth1().fitExtent([[16, 16], [w - 16, h - 16]], target)
+    return { k: p.scale(), t: p.translate() as [number, number] }
+  }, [w, h, target])
+  const [cur, setCur] = useState(goal)
+  const reduce = useReducedMotion()
+  useEffect(() => {
+    if (reduce) { setCur(goal); return }
+    let raf = 0
+    const from = { ...cur }, start = performance.now()
+    const tick = (now: number) => {
+      const e = d3.easeCubicInOut(Math.min(1, (now - start) / 650))
+      setCur({ k: from.k + (goal.k - from.k) * e, t: [from.t[0] + (goal.t[0] - from.t[0]) * e, from.t[1] + (goal.t[1] - from.t[1]) * e] })
+      if (e < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [goal, reduce]) // eslint-disable-line react-hooks/exhaustive-deps
+  return useMemo(() => d3.geoNaturalEarth1().scale(cur.k).translate(cur.t), [cur])
+}
+function WorldMap({ metric, sel, setSel, scope }: { metric: MapMetric; sel: string; setSel: (c: string) => void; scope: 'europe' | 'world' | 'focus' }) {
   const [ref, w] = useWidth<HTMLDivElement>(700)
   const [tip, setTip] = useState<TipState>(null)
-  const h = Math.min(500, Math.max(300, w * 0.68))
+  const h = Math.min(470, Math.max(300, w * 0.66))
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const countries = useMemo(() => (feature(world as any, (world as any).objects.countries) as any).features as GeoJSON.Feature[], [])
   const byName = useMemo(() => new Map(markets.map((m) => [NAME_FIX[m.countryName] ?? m.countryName, m])), [])
-  const projection = useMemo(() => {
-    const p = d3.geoNaturalEarth1()
-    if (scope === 'europe') p.fitExtent([[10, 10], [w - 10, h - 10]], { type: 'MultiPoint', coordinates: [[-11, 35], [32, 35], [-11, 66], [32, 66]] } as GeoJSON.MultiPoint)
-    else p.fitExtent([[10, 10], [w - 10, h - 10]], { type: 'Sphere' } as d3.GeoPermissibleObjects)
-    return p
-  }, [w, h, scope])
+  const selMarket = markets.find((m) => m.countryCode === sel)
+  const target = useMemo<d3.GeoPermissibleObjects>(() => {
+    if (scope === 'world') return { type: 'Sphere' } as d3.GeoPermissibleObjects
+    if (scope === 'focus' && selMarket?.geometry) {
+      const [lng, lat] = selMarket.geometry
+      return { type: 'MultiPoint', coordinates: [[Math.min(lng, UK_POINT[0]) - 8, Math.min(lat, UK_POINT[1]) - 6], [Math.max(lng, UK_POINT[0]) + 8, Math.max(lat, UK_POINT[1]) + 6]] } as GeoJSON.MultiPoint
+    }
+    return EUROPE_BOX
+  }, [scope, selMarket])
+  const projection = useTweenedProjection(w, h, target)
   const path = d3.geoPath(projection)
-  const vals = markets.filter((m) => m.countryCode !== 'GBR').map((m) => m[metric] as number | null).filter((v): v is number => v !== null)
-  const color = metric === 'repeatRate'
-    ? d3.scaleSequential([0.3, 1], d3.interpolateRgb('#e3ecf5', '#1f4b72'))
-    : metric === 'marketScore' ? d3.scaleSequential([0, 100], d3.interpolateRgb('#e3ecf5', '#1f4b72'))
-    : d3.scaleSequentialLog([Math.max(1, d3.min(vals)!), d3.max(vals)!], d3.interpolateRgb('#e3ecf5', '#1f4b72'))
+  const vals = markets.filter((m) => m.countryCode !== 'GBR').map((m) => metricValue(m, metric)).filter((v): v is number => v !== null && v > 0)
+  const ramp = d3.interpolateRgb('#16324a', '#9fd6ec')
+  const color = metric === 'repeatRate' ? d3.scaleSequential([0.3, 1], ramp) : metric === 'marketScore' ? d3.scaleSequential([0, 100], ramp)
+    : d3.scaleSequentialLog([Math.max(1, d3.min(vals)!), d3.max(vals)!], ramp)
   const fmtM = (m: Market) => {
-    const v = m[metric] as number | null
+    const v = metricValue(m, metric)
     if (v === null) return 'n/a'
-    return metric === 'repeatRate' ? fmt.pct(v, 0) : metric === 'customers' ? fmt.int(v) : metric === 'marketScore' ? v.toFixed(1) : fmt.usdK(v)
+    return metric === 'repeatRate' ? fmt.pct(v, 0) : metric === 'customers' ? fmt.int(v) : metric === 'marketScore' ? v.toFixed(1) : metric === 'gdp' ? `$${fmt.int(v)} GDP per capita` : fmt.usdK(v)
   }
+  const uk = projection(UK_POINT) ?? [0, 0]
+  const to = selMarket?.geometry ? projection(selMarket.geometry) ?? null : null
+  const arc = to ? `M${uk[0]},${uk[1]} Q${(uk[0] + to[0]) / 2},${Math.min(uk[1], to[1]) - Math.hypot(to[0] - uk[0], to[1] - uk[1]) * 0.35} ${to[0]},${to[1]}` : null
+  const grat = useMemo(() => d3.geoGraticule10(), [])
   return (
     <div className="chartbox no-swipe" ref={ref} onMouseLeave={() => setTip(null)}>
-      <svg width={w} height={h} style={{ display: 'block', background: '#eef2f5', borderRadius: 10 }}>
+      <svg width={w} height={h} style={{ display: 'block', background: 'radial-gradient(600px 400px at 40% 30%, #0d2c47, #071726)', borderRadius: 12 }}>
+        <path d={path(grat) ?? ''} fill="none" stroke="rgba(99,183,216,0.1)" strokeWidth={0.6} />
         {countries.map((f, i) => {
           const m = byName.get((f.properties as { name: string }).name)
-          const v = m ? (m[metric] as number | null) : null
+          const v = m ? metricValue(m, metric) : null
           const isUk = m?.countryCode === 'GBR'
-          const fill = !m ? '#f7f6f2' : isUk ? '#cfd6cf' : v === null ? '#ece9e0' : color(v)
+          const fill = !m ? '#10263a' : isUk ? '#638775' : v === null ? '#1a2f44' : color(v)
           const on = m?.countryCode === sel
           return (
-            <path key={i} d={path(f) ?? ''} fill={fill} stroke={on ? 'var(--orange)' : '#c9c4b6'} strokeWidth={on ? 2.4 : 0.5}
-              style={{ cursor: m ? 'pointer' : 'default' }}
-              onClick={() => m && m.countryCode !== 'GBR' && setSel(m.countryCode)}
-              onMouseMove={(e) => { if (!m) { setTip(null); return } const b = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: e.clientX - b.left, y: e.clientY - b.top, html: <><b>{m.countryName}</b>{isUk && ' (home market, not scored)'}<br />{fmtM(m)}<br />{fmt.int(m.customers)} customers · {fmt.usdK(m.revenue)} revenue</> }) }} />
+            <path key={i} d={path(f) ?? ''} fill={fill} stroke={on ? '#e2703a' : 'rgba(99,183,216,0.28)'} strokeWidth={on ? 2.2 : 0.5}
+              style={{ cursor: m ? 'pointer' : 'default', transition: 'fill .5s' }}
+              onClick={() => m && !isUk && setSel(m.countryCode)}
+              onMouseMove={(e) => { if (!m) { setTip(null); return } const b = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: e.clientX - b.left, y: e.clientY - b.top, html: <><b>{m.countryName}</b>{isUk && ' (origin: the retailer’s home market, not scored)'}<br />{fmtM(m)}<br />{fmt.int(m.customers)} customers · {fmt.usdK(m.revenue)} revenue</> }) }} />
           )
         })}
-        {markets.filter((m) => m.geometry && m.countryCode !== 'GBR' && (scope === 'world' || ['CHI', 'MLT', 'CYP'].includes(m.countryCode))).map((m) => {
+        {markets.filter((m) => m.geometry && m.countryCode !== 'GBR' && ['CHI', 'MLT', 'SGP', 'HKG', 'BHR', 'BMU', 'CYP', 'LBN', 'ISR'].includes(m.countryCode)).map((m) => {
           const [x, y] = projection(m.geometry!) ?? [0, 0]
-          if (scope === 'world' && !['CHI', 'MLT', 'SGP', 'HKG', 'BHR', 'BMU', 'CYP', 'LBN', 'ISR'].includes(m.countryCode)) return null
-          const v = m[metric] as number | null
-          return <circle key={m.countryCode} cx={x} cy={y} r={4} fill={v === null ? '#ccc' : color(v)} stroke={m.countryCode === sel ? 'var(--orange)' : '#fff'} strokeWidth={m.countryCode === sel ? 2.5 : 1}
+          const v = metricValue(m, metric)
+          return <circle key={m.countryCode} cx={x} cy={y} r={3.5} fill={v === null ? '#1a2f44' : color(v)} stroke={m.countryCode === sel ? '#e2703a' : 'rgba(99,183,216,0.6)'} strokeWidth={m.countryCode === sel ? 2.2 : 0.8}
             style={{ cursor: 'pointer' }} onClick={() => setSel(m.countryCode)} />
         })}
+        {arc && (
+          <g>
+            <path id="geoArc" d={arc} fill="none" stroke="#e2703a" strokeWidth={1.6} strokeDasharray="4 3" opacity={0.9} />
+            <circle r={3.2} fill="#ffd6be"><animateMotion dur="1.8s" repeatCount="indefinite" path={arc} /></circle>
+          </g>
+        )}
+        <circle cx={uk[0]} cy={uk[1]} r={5} fill="#e2703a" stroke="#071726" strokeWidth={1.5} />
+        <text x={uk[0] - 8} y={uk[1] - 8} textAnchor="end" fontSize={11} fill="#eef0f4" style={{ paintOrder: 'stroke', stroke: '#071726', strokeWidth: 3 }}>UK origin</text>
       </svg>
       <Tip tip={tip} />
-      <div className="row xsmall muted" style={{ marginTop: 6 }}>
-        <span style={{ width: 120, height: 8, borderRadius: 4, background: 'linear-gradient(90deg,#e3ecf5,#1f4b72)', display: 'inline-block' }} />
-        <span>{metric === 'repeatRate' ? '30% → 100%' : metric === 'marketScore' ? '0 → 100' : 'low → high (log scale)'}</span>
-        <span>· UK shaded grey: the home market is the reference, not scored · small markets drawn as dots</span>
+      <div className="row xsmall" style={{ marginTop: 6, color: 'var(--night-muted)' }}>
+        <span style={{ width: 110, height: 8, borderRadius: 4, background: 'linear-gradient(90deg,#16324a,#9fd6ec)', display: 'inline-block' }} />
+        <span>{metric === 'repeatRate' ? '30% → 100%' : metric === 'marketScore' ? '0 → 100' : 'low → high (log)'}</span>
+        <Tag kind={METRIC_KIND[metric].tag} label={METRIC_KIND[metric].label} />
+        <span>· green = UK origin · dashed arc = UK → selected market</span>
       </div>
     </div>
   )
@@ -366,9 +411,14 @@ function ForecastBar({ m }: { m: Market }) {
 function S12({ n }: SlideProps) {
   const [sel, setSel] = useState('CHE')
   const [metric, setMetric] = useState<MapMetric>('marketScore')
-  const [scope, setScope] = useState<'europe' | 'world'>('europe')
+  const [scope, setScope] = useState<'europe' | 'world' | 'focus'>('focus')
   const m = markets.find((x) => x.countryCode === sel)!
   const tail = (R.fx.tailwinds as { iso3: string; currency: string; poundChangePct: number }[]).find((x) => x.iso3 === sel)
+  const lifts = (R.semantics.marketLift as Record<string, Record<string, number>>)[sel]
+  const themes = R.semantics.themes as { theme: number; label: string }[]
+  const shares = new Map((R.semantics.momentum as { theme: number; share: number }[]).map((x) => [x.theme, x.share]))
+  const favTheme = lifts ? Object.entries(lifts).filter(([k]) => (shares.get(Number(k)) ?? 0) >= 0.02).sort((a, b) => b[1] - a[1])[0] : undefined
+  const fav = favTheme ? { label: themes.find((x) => x.theme === Number(favTheme[0]))!.label, lift: favTheme[1] } : null
   return (
     <>
       <SlideHead n={n} section="Geographic intelligence" title="Where could the business grow?"
@@ -378,8 +428,8 @@ function S12({ n }: SlideProps) {
       <div className="body cols-73">
         <div className="card stack" style={{ padding: 12 }}>
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <Seg value={metric} onChange={setMetric} options={[{ v: 'marketScore', l: 'Market score' }, { v: 'revenue', l: 'Revenue' }, { v: 'customers', l: 'Customers' }, { v: 'repeatRate', l: 'Repeat rate' }, { v: 'forecastNextQuarter', l: 'Forecast' }]} />
-            <Seg value={scope} onChange={setScope} options={[{ v: 'europe', l: 'Europe' }, { v: 'world', l: 'World' }]} />
+            <Seg value={metric} onChange={setMetric} options={[{ v: 'revenue', l: 'Revenue' }, { v: 'customers', l: 'Customers' }, { v: 'repeatRate', l: 'Repeat rate' }, { v: 'forecastNextQuarter', l: 'Forecast' }, { v: 'gdp', l: 'GDP (ext.)' }, { v: 'marketScore', l: 'Opportunity score' }]} />
+            <Seg value={scope} onChange={setScope} options={[{ v: 'focus', l: 'Follow market' }, { v: 'europe', l: 'Europe' }, { v: 'world', l: 'World' }]} />
           </div>
           <WorldMap metric={metric} sel={sel} setSel={setSel} scope={scope} />
         </div>
@@ -401,7 +451,7 @@ function S12({ n }: SlideProps) {
                 <Stat value={fmt.usd(m.avgOrderValue)} label="avg order" />
               </div>
               <div className="small" style={{ marginTop: 10 }}>Repeat rate <b>{fmt.pct(m.repeatRate, 0)}</b>{m.repeatRateInterval && <span className="muted"> (95% interval {fmt.pct(m.repeatRateInterval[0], 0)}–{fmt.pct(m.repeatRateInterval[1], 0)})</span>}</div>
-              <div className="small muted">Leads with: {m.topCategories.slice(0, 3).map((c) => categoryLabel(c.category)).join(', ')}</div>
+              <div className="small muted">Leads with: {m.topCategories.slice(0, 3).map((c) => categoryLabel(c.category)).join(', ')}{fav && <> · over-buys <b style={{ color: 'var(--cyan)' }}>{fav.label}</b> ({fav.lift.toFixed(1)}×)</>}</div>
               {m.forecastNextQuarter && (<>
                 <div className="hr" style={{ margin: '8px 0' }} />
                 <div className="row" style={{ justifyContent: 'space-between' }}><span className="small" style={{ fontWeight: 600 }}>Forecast, Dec 2011 – Feb 2012</span><Tag kind="prediction" /></div>
@@ -443,7 +493,7 @@ export const slides9to12: SlideDef[] = [
     notes: [],
   },
   {
-    id: 'markets', title: 'Global market intelligence', section: 'Geography', theme: 'light', steps: 1, Component: S12,
+    id: 'markets', title: 'Global market intelligence', section: 'Geography', theme: 'dark', steps: 1, Component: S12,
     sources: ['outputs/api/markets.json', 'data_samples/market_scores_full.csv', 'outputs/tables/geo_forecast_next_quarter.csv'],
     notes: [],
   },

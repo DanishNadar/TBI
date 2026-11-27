@@ -1,10 +1,9 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import * as d3 from 'd3'
-import { feature } from 'topojson-client'
-import world from 'world-atlas/countries-110m.json'
 import { R, fmt, titleCase } from '../data'
-import { SlideHead, Sources, Tag, Seg, useWidth } from '../components/ui'
+import { SlideHead, Sources, Tag, Seg } from '../components/ui'
+import { Globe, type GlobeMarker } from '../components/Globe'
 import type { SlideDef, SlideProps } from '../deck/types'
 
 const K = R.kpis
@@ -257,6 +256,16 @@ function SLessons({ n }: SlideProps) {
   )
 }
 
+/* ------------------------------------------------------------------ shared Earth markers: one validated business, conceptual others */
+export const VALIDATED: GlobeMarker = { at: [-2, 53], r: 6, color: '#e2703a', pulse: true, label: 'Validated: UK wholesaler, 2009–2011' }
+export const CONCEPT: GlobeMarker[] = [
+  { at: [-87.63, 41.88], r: 5, hollow: true, label: 'Chicago (concept)' },
+  { at: [-0.13, 51.5], r: 4, hollow: true },
+  { at: [139.69, 35.69], r: 5, hollow: true, label: 'Tokyo (concept)' },
+  { at: [9.99, 53.55], r: 5, hollow: true },
+  { at: [-46.63, -23.55], r: 5, hollow: true, label: 'São Paulo (concept)' },
+]
+
 /* ------------------------------------------------------------------ global architecture */
 const GENERIC = [
   { g: 'Transaction', ori: 'Invoice', ex: 'order or receipt id' },
@@ -293,6 +302,9 @@ function SGlobal({ step, n }: SlideProps) {
           <p className="xsmall muted">Geographic precision follows the data: country here; a city or a store coordinate for a business that records one.</p>
         </div>
         <div className="stack">
+          <div className="card" style={{ height: 230, padding: 0, overflow: 'hidden' }}>
+            <Globe center={[-20, 35]} scale={1.05} spin={3} markers={[VALIDATED, ...(step >= 1 ? CONCEPT : [])]} highlight={['United Kingdom']} ariaLabel="One validated business in the UK; hollow markers are conceptual" />
+          </div>
           <div className="card" style={{ borderLeft: '5px solid var(--green)' }}>
             <div className="row" style={{ justifyContent: 'space-between' }}><h3>Validated</h3><Tag kind="test" /></div>
             <p className="small">One UK giftware wholesaler, Dec 2009 – Dec 2011: chronological test periods, a 2011-09-01 backtest, ablations with bootstrap intervals.</p>
@@ -429,38 +441,24 @@ const SCENARIOS: Scenario[] = [
     signals: ['a major convention nearby', 'a transit line disruption', 'lake-effect weather'], question: 'Does a convention week raise foot-traffic categories, and does a transit outage lower them?', caveat: 'Needs several comparable events in the store’s own history before any estimate is credible.' },
   { id: 'tok', city: 'Tokyo', lnglat: [139.69, 35.69], who: 'A neighbourhood restaurant', data: 'daily covers and dishes sold', precision: 'a single point; events matter within a few blocks',
     signals: ['a local festival (matsuri)', 'unusual heat or a typhoon warning', 'national holidays'], question: 'Do nearby festival days shift covers and the dish mix, beyond the normal weekly pattern?', caveat: 'Small daily counts mean wide intervals; the baseline must already capture day-of-week and season.' },
+  { id: 'lon', city: 'London', lnglat: [-0.13, 51.5], who: 'An independent gift shop', data: 'till receipts and a small online store', precision: 'shop coordinates; online orders by postcode district',
+    signals: ['a nearby street festival', 'rail strikes', 'school holidays'], question: 'Do disruption days move in-store sales online, or lose them?', caveat: 'Same country as the original retailer, but retail rather than wholesale: nothing trained here carries over automatically.' },
   { id: 'ger', city: 'Hamburg', lnglat: [9.99, 53.55], who: 'A B2B supplier in Germany', data: 'invoices to retailers across Europe, like Online Retail II', precision: 'customer country or region, not a point',
     signals: ['buyer-currency moves', 'consumer confidence', 'national holiday calendars'], question: 'Which customer markets should be contacted, and when, given their calendars and conditions?', caveat: 'This is the closest analogue to the validated research, and still needs its own backtest.' },
 ]
 function SAnywhere({ n }: SlideProps) {
   const [sel, setSel] = useState('chi')
   const s = SCENARIOS.find((x) => x.id === sel)!
-  const [ref, w] = useWidth<HTMLDivElement>(700)
-  const h = Math.min(420, Math.max(260, w * 0.52))
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const countries = useMemo(() => (feature(world as any, (world as any).objects.countries) as any).features as GeoJSON.Feature[], [])
-  const projection = useMemo(() => d3.geoNaturalEarth1().fitExtent([[8, 8], [w - 8, h - 8]], { type: 'Sphere' } as d3.GeoPermissibleObjects), [w, h])
-  const path = d3.geoPath(projection)
   return (
     <>
       <SlideHead n={n} section="Conceptual applications" title="Could the same system help a business anywhere?"
-        lede="Three illustrative businesses run through the same framework. These are conceptual scenarios, not observed results: no revenue changes or accuracies are claimed." />
+        lede="Four illustrative businesses run through the same framework. These are conceptual scenarios, not observed results: no revenue changes or accuracies are claimed." />
       <div className="body cols-73">
-        <div className="card no-swipe" ref={ref} style={{ padding: 8 }}>
-          <svg width={w - 16} height={h} style={{ display: 'block', background: '#eef2f5', borderRadius: 10 }}>
-            {countries.map((f, i) => <path key={i} d={path(f) ?? ''} fill="#f7f6f2" stroke="#c9c4b6" strokeWidth={0.5} />)}
-            {SCENARIOS.map((x) => {
-              const [px, py] = projection(x.lnglat) ?? [0, 0]
-              const on = x.id === sel
-              return (
-                <g key={x.id} style={{ cursor: 'pointer' }} onClick={() => setSel(x.id)}>
-                  {on && <circle cx={px} cy={py} r={10} fill="none" stroke="var(--orange)"><animate attributeName="r" values="8;22" dur="2s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite" /></circle>}
-                  <circle cx={px} cy={py} r={on ? 8 : 6} fill={on ? 'var(--orange)' : 'var(--blue)'} stroke="#fff" strokeWidth={2} />
-                  <text x={px + 11} y={py + 4} fontSize={12.5} fontWeight={650} style={{ paintOrder: 'stroke', stroke: '#eef2f5', strokeWidth: 4 }}>{x.city}</text>
-                </g>
-              )
-            })}
-          </svg>
+        <div className="card no-swipe" style={{ padding: 8 }}>
+          <div style={{ height: 'min(52vh, 420px)' }}>
+            <Globe center={[s.lnglat[0], Math.max(-10, Math.min(45, s.lnglat[1]))]} scale={1.15} markers={[VALIDATED, ...SCENARIOS.map((x) => ({ at: x.lnglat, r: x.id === sel ? 7 : 5, hollow: x.id !== sel, color: x.id === sel ? '#e2703a' : undefined, pulse: x.id === sel, label: x.id === sel ? `${x.city} (concept)` : undefined }))]}
+              highlight={['United Kingdom']} ariaLabel="Globe turning to the selected conceptual business" />
+          </div>
           <div className="row" style={{ gap: 6, marginTop: 8 }}>{SCENARIOS.map((x) => <button key={x.id} className={`chip ${sel === x.id ? 'on' : ''}`} onClick={() => setSel(x.id)}>{x.city}: {x.who}</button>)}</div>
         </div>
         <AnimatePresence mode="wait">
@@ -486,8 +484,8 @@ export const storySlides: Record<string, SlideDef> = {
   lineage: { id: 'lineage', title: 'Eight columns, traced', section: 'Data', theme: 'light', steps: 1, Component: SLineage, notes: [], sources: ['outputs/metrics/rawProfile.json', 'data/features/*.pkl'] },
   features: { id: 'features', title: 'Feature engineering', section: 'Features', theme: 'light', steps: 1, Component: SFeatures, notes: [], sources: ['src/opportunityEngine/features/', 'data/features/repeatPurchase_train.pkl'] },
   lessons: { id: 'lessons', title: 'What didn’t work, and what it taught us', section: 'Honesty', theme: 'light', steps: 1, Component: SLessons, notes: [], sources: ['outputs/metrics/*.json', 'outputs/tables/*.csv'] },
-  global: { id: 'global', title: 'From a historical dataset to a global architecture', section: 'Architecture', theme: 'light', steps: 2, Component: SGlobal, notes: [], sources: ['docs/architecture.md', 'reports/12_limitations_ethics.md'] },
+  global: { id: 'global', title: 'From a historical dataset to a global architecture', section: 'Architecture', theme: 'dark', steps: 2, Component: SGlobal, notes: [], sources: ['docs/architecture.md', 'reports/12_limitations_ethics.md'] },
   terrata: { id: 'terrata', title: 'Terrata: fit and integration status', section: 'Terrata', theme: 'dark', steps: 1, Component: STerrata, notes: [], sources: ['docs/terrata_integration.md', 'outputs/api/marketsGeo.json'] },
   events: { id: 'events', title: 'Can real-world events predict business impact?', section: 'Proposed', theme: 'light', steps: 4, Component: SEvents, notes: [], sources: ['proposed design'] },
-  anywhere: { id: 'anywhere', title: 'Could the same system help a business anywhere?', section: 'Concept', theme: 'light', steps: 1, Component: SAnywhere, notes: [], sources: ['illustrative scenarios'] },
+  anywhere: { id: 'anywhere', title: 'Could the same system help a business anywhere?', section: 'Concept', theme: 'dark', steps: 1, Component: SAnywhere, notes: [], sources: ['illustrative scenarios'] },
 }
