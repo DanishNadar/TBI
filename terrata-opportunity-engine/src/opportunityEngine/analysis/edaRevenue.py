@@ -6,7 +6,7 @@ import pandas as pd
 
 from opportunityEngine.analysis.common import PARTIAL_MONTH, giniCoefficient, lorenzCurve, topShare
 from opportunityEngine.config import loadFrame, saveJson, saveTable
-from opportunityEngine.visualization.style import BLUE, MUTED, ORANGE, formatPounds, newFigure, poundsAxis, saveFigure
+from opportunityEngine.visualization.style import BLUE, MUTED, ORANGE, formatUsd, newFigure, usdAxis, saveFigure
 
 
 def monthlySummary(sales: pd.DataFrame, orders: pd.DataFrame) -> pd.DataFrame:
@@ -26,17 +26,17 @@ def plotMonthly(monthly: pd.DataFrame) -> None:
     partial = monthly.loc[monthly["isPartial"]]
     top.scatter(partial.index, partial["revenue"], color=MUTED, zorder=3, label="Dec 2011 (9 days only)")
     top.legend(loc="upper left")
-    poundsAxis(top)
+    usdAxis(top)
     top.set_ylabel("Net merchandise revenue")
     top.set_title("Monthly revenue, Dec 2009 - Dec 2011")
     bottom.plot(full.index, full["customerOrderValueMedian"], color=ORANGE, marker="o", markersize=4)
-    poundsAxis(bottom)
+    usdAxis(bottom)
     bottom.set_ylabel("Median order value")
     bottom.set_title("Median order value (identified customers)")
     peak = full["revenue"].idxmax()
     saveFigure(figure, "rev_monthly_trend", "Revenue", "Monthly revenue and median order value",
-               f"Revenue peaks in {peak:%B %Y} at {formatPounds(full['revenue'].max())}; every year ramps from September to November ahead of Christmas. "
-               f"Median order value stays in a narrow band ({formatPounds(full['customerOrderValueMedian'].min())}-{formatPounds(full['customerOrderValueMedian'].max())}), "
+               f"Revenue peaks in {peak:%B %Y} at {formatUsd(full['revenue'].max())}; every year ramps from September to November ahead of Christmas. "
+               f"Median order value stays in a narrow band ({formatUsd(full['customerOrderValueMedian'].min())}-{formatUsd(full['customerOrderValueMedian'].max())}), "
                "so the autumn peak comes from more orders rather than larger ones.",
                "Retention and cross-sell campaigns should be timed for late summer, before the autumn order wave.")
 
@@ -51,7 +51,7 @@ def plotSeasonality(monthly: pd.DataFrame) -> dict:
         if year in pivot:
             axis.plot(pivot.index, pivot[year], color=color, marker="o", markersize=4, label=str(year))
     axis.set_xticks(range(1, 13), ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])
-    poundsAxis(axis)
+    usdAxis(axis)
     axis.set_ylabel("Revenue")
     axis.legend()
     axis.set_title("Same month, two years: revenue by calendar month")
@@ -96,10 +96,10 @@ def plotCountryContribution(sales: pd.DataFrame) -> pd.DataFrame:
     nonUk = byCountry.drop("United Kingdom").head(12)
     figure, (left, right) = newFigure(11, 4.5, ncols=2, gridspec_kw={"width_ratios": [1, 2.2]})
     left.bar(["United Kingdom", "All other countries"], [byCountry["United Kingdom"], byCountry.drop("United Kingdom").sum()], color=[BLUE, ORANGE], width=0.6)
-    poundsAxis(left)
+    usdAxis(left)
     left.set_title("Home market vs export")
     right.barh(nonUk.index[::-1], nonUk.values[::-1], color=ORANGE, height=0.6)
-    poundsAxis(right, "x")
+    usdAxis(right, "x")
     right.set_title("Top 12 non-UK countries by revenue")
     saveFigure(figure, "rev_country_contribution", "Revenue", "Revenue by country",
                f"The United Kingdom provides {share['United Kingdom']:.1%} of revenue. Among export markets, {nonUk.index[0]}, {nonUk.index[1]} and {nonUk.index[2]} lead, "

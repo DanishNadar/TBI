@@ -14,31 +14,34 @@ function CustomerCard({ c, tone, title }: { c: Cust; tone: 'a' | 'b'; title: str
   return (
     <div className="card" style={{ borderTop: `4px solid ${col}` }}>
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <h3>{title}</h3><span className="xsmall muted mono">sample {c.id} · {c.country}</span>
+        <h3>{title}</h3><span className="xsmall muted mono">{c.country}</span>
       </div>
       <div className="xsmall muted" style={{ marginBottom: 6 }}>RFM: {c.rfm}</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
         <Stat sm value={c.frequency} label="orders to date" />
-        <Stat sm value={fmt.gbpK(c.monetary)} label="spent to date" />
+        <Stat sm value={fmt.usdK(c.monetary)} label="spent to date" />
         <Stat sm value={`${Math.round(c.recency)}d`} label="since last order" />
       </div>
       <div className="hr" style={{ margin: '8px 0' }} />
       <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 8 }}>
-        <div className="stat sm"><div className="v" style={{ color: col }}>{fmt.gbp(c.predictedSpend)}</div><div className="l">predicted spend, next 90 days</div></div>
+        <div className="stat sm"><div className="v" style={{ color: col }}>{fmt.usd(c.predictedSpend)}</div><div className="l">predicted spend, next 90 days</div></div>
         <div className="stat sm"><div className="v">{fmt.pct(c.prob, 0)}</div><div className="l">P(order in 60 days)</div></div>
       </div>
-      <div className="xsmall muted" style={{ marginTop: 6 }}>Empirical 80% range: {fmt.gbp(c.spendLow80)} – {fmt.gbp(c.spendHigh80)}. Individual spend is far less certain than the ranking.</div>
+      <div className="xsmall muted" style={{ marginTop: 6 }}>Empirical 80% range: {fmt.usd(c.spendLow80)} – {fmt.usd(c.spendHigh80)}</div>
     </div>
   )
 }
 function S9({ step, n }: SlideProps) {
-  const sample = R.oppFrameSample as Cust[]
-  const a = sample.find((s) => s.id === 'S088')!
-  const b = sample.find((s) => s.id === 'S040')!
-  type V = { model: string; label: string; mae: number; maeCiLow: number; maeCiHigh: number; valueWeightedMae: number; top10RevenueCapture: number }
+  const a = R.customers.active as Cust
+  const b = R.customers.quiet as Cust
+  type V = { model: string; label: string; mae: number; maeCiLow: number; maeCiHigh: number; valueWeightedMae: number; top10RevenueCapture: number; totalBias: number }
   const vm = (R.value.models as V[]).filter((m) => ['historicalBaseline', 'gradientBoosting', 'randomForest'].includes(m.model))
   const tone = (m: V) => (m.model === 'gradientBoosting' ? 'hl' : m.model === 'historicalBaseline' ? 'base' : undefined) as 'hl' | 'base' | undefined
   const S = R.survival
+  const base = vm.find((m) => m.model === 'historicalBaseline')!, gb = vm.find((m) => m.model === 'gradientBoosting')!
+  const linear = (R.value.models as V[]).filter((m) => ['linear', 'ridge', 'lasso'].includes(m.model))
+  const maxMae = Math.max(...vm.map((m) => m.maeCiHigh)) * 1.1
+  const maxVw = Math.max(...vm.map((m) => m.valueWeightedMae)) * 1.15
   return (
     <>
       <SlideHead n={n} section="Predictive modelling · customer value" title="How much will a customer spend in the next 90 days?"
@@ -58,7 +61,7 @@ function S9({ step, n }: SlideProps) {
                 <Stat sm value={`${S.medianDays} days`} label="median time to second order" />
                 <Stat sm value={S.holdoutConcordance.toFixed(2)} label="Cox holdout concordance (weak)" />
               </div>
-              <p className="xsmall muted" style={{ marginTop: 6 }}>Kaplan–Meier, {fmt.int(S.customers)} customers; {fmt.int(S.censored)} without a second order yet are censored, not “lost”. Bigger first orders return faster (log-rank p = 3.1 × 10⁻²⁴); UK vs export: no difference.</p>
+              <p className="xsmall muted" style={{ marginTop: 6 }}>Kaplan–Meier, {fmt.int(S.customers)} customers ({fmt.int(S.censored)} censored, not “lost”). Bigger first orders return faster (log-rank p = {S.logrank.valueTercile.pValue.toExponential(1)}).</p>
               <div style={{ marginTop: 8 }}><Expander label="Show the Kaplan–Meier figure from the pipeline"><Figure src="surv_kaplan_meier.png" alt="Kaplan-Meier curves of time to second order" caption="outputs/figures/surv_kaplan_meier.png" /></Expander></div>
             </motion.div>
           )}</AnimatePresence>
@@ -66,27 +69,27 @@ function S9({ step, n }: SlideProps) {
         <div className="card stack" style={{ opacity: step >= 1 ? 1 : 0.25, transition: 'opacity .4s' }}>
           <div className="row" style={{ justifyContent: 'space-between' }}><h3>Test period (Jul–Sep 2011 cutoffs)</h3><Tag kind="test" /></div>
           <div>
-            <div className="small" style={{ fontWeight: 600 }}>Plain MAE: average £ error per customer <span className="muted">(lower is better)</span></div>
-            <HBars rows={vm.map((m) => ({ label: m.label, value: m.mae, lo: m.maeCiLow, hi: m.maeCiHigh, tone: tone(m) }))} domain={[0, 500]} format={fmt.gbp} height={22} />
+            <div className="small" style={{ fontWeight: 600 }}>Plain MAE: average $ error per customer <span className="muted">(lower is better)</span></div>
+            <HBars rows={vm.map((m) => ({ label: m.label, value: m.mae, lo: m.maeCiLow, hi: m.maeCiHigh, tone: tone(m) }))} domain={[0, maxMae]} format={fmt.usd} height={22} />
           </div>
           <div>
             <div className="small" style={{ fontWeight: 600 }}>Value-weighted MAE: errors weighted by actual spend <span className="muted">(lower is better)</span></div>
-            <HBars rows={vm.map((m) => ({ label: m.label, value: m.valueWeightedMae, tone: tone(m) }))} domain={[0, 10000]} format={fmt.gbpK} height={22} />
+            <HBars rows={vm.map((m) => ({ label: m.label, value: m.valueWeightedMae, tone: tone(m) }))} domain={[0, maxVw]} format={fmt.usdK} height={22} />
           </div>
           <div>
             <div className="small" style={{ fontWeight: 600 }}>Top-decile revenue capture <span className="muted">(higher is better)</span></div>
             <HBars rows={vm.map((m) => ({ label: m.label, value: m.top10RevenueCapture, tone: tone(m) }))} domain={[0.7, 0.9]} format={(v) => fmt.pct(v)} height={22} />
           </div>
           <div className="callout small">
-            <b>Gradient boosting does not win every metric.</b> Last quarter’s spend has the lowest plain MAE (£318 vs £378): “zero” is right for most customers. Where the money is, Poisson GBM wins: value-weighted MAE £5,833 vs £8,577, top-decile capture 85.0% vs 80.6%. Finding valuable accounts matters more than being close on small ones.
+            <b>{base.mae < gb.mae ? 'Plain MAE favours the baseline' : 'GBM wins plain MAE too'}</b> ({fmt.usd(base.mae)} vs {fmt.usd(gb.mae)}): “zero” is right for most customers. Where the money is, Poisson GBM wins: {fmt.usdK(gb.valueWeightedMae)} vs {fmt.usdK(base.valueWeightedMae)} value-weighted, top-decile capture {fmt.pct(gb.top10RevenueCapture)} vs {fmt.pct(base.top10RevenueCapture)}.
           </div>
           <Expander label="Regularization and why the linear models look bad">
-            <p>Linear, ridge and lasso regressions on log spend had plain MAE £1,071–£1,192 and value-weighted MAE above £31k. Ridge (L2) shrinks all coefficients; lasso (L1) can set some exactly to zero, which selects features. On log spend they rank customers about as well as the ensembles (Spearman ≈ 0.56) but over-predict totals after back-transforming a target with many zeros.</p>
-            <p>All models over-predict the test-period total (+32% for the chosen model), so predicted spend is used to rank, not as a revenue forecast.</p>
+            <p>Linear, ridge and lasso on log spend: plain MAE {fmt.usd(Math.min(...linear.map((m) => m.mae)))}–{fmt.usd(Math.max(...linear.map((m) => m.mae)))}, value-weighted above {fmt.usdK(Math.min(...linear.map((m) => m.valueWeightedMae)))}. They rank well but over-predict totals after back-transforming a target full of zeros.</p>
+            <p>The chosen model over-predicts the test-period total by {fmt.pct(gb.totalBias, 0)}, so predicted spend ranks customers; it is not a revenue forecast.</p>
           </Expander>
         </div>
       </div>
-      <Sources files={['outputs/api/performance.json (customerValue)', 'data_samples/customer_opportunity_frame_sample.csv', 'outputs/metrics/survival.json', 'reports/06_customer_value_survival.md']} />
+      <Sources files={['outputs/api/performance.json (customerValue)', 'data/features/customerOpportunityFrame.pkl', 'outputs/metrics/survival.json', 'reports/06_customer_value_survival.md']} />
     </>
   )
 }
@@ -170,10 +173,13 @@ function S10({ n }: SlideProps) {
           </motion.div>
           <div className="card sunk small">
             <h3>Reading lift, with this rule</h3>
-            <p>Only <b>{fmt.pct(pB, 2)}</b> of all baskets contain the second item. Among baskets that contain the first, <b>{fmt.pct(selEdge.confidence, 0)}</b> do. Lift = {fmt.pct(selEdge.confidence, 0)} ÷ {fmt.pct(pB, 2)} ≈ <b>{selEdge.lift.toFixed(0)}×</b> more often than chance.</p>
-            <div className="hr" />
-            <p><b>Support</b>: how common the pair is. <b>Confidence</b>: P(B | A). <b>Lift</b>: confidence ÷ P(B); 1 means independent.</p>
-            <p className="muted" style={{ marginTop: 6 }}>Lifts here are huge because these are matching sets. Across the whole catalogue the strongest frequent pair, Lunch Bag Suki + Lunch Bag Spaceboy, has lift 7.8.</p>
+            {[{ l: 'P(B): any basket', v: pB, c: 'var(--baseline)' }, { l: 'P(B | A): baskets with A', v: selEdge.confidence, c: 'var(--orange)' }].map((r) => (
+              <div key={r.l} style={{ margin: '6px 0' }}>
+                <div className="xsmall" style={{ display: 'flex', justifyContent: 'space-between' }}><span>{r.l}</span><b className="num">{fmt.pct(r.v, r.v < 0.1 ? 2 : 0)}</b></div>
+                <div style={{ height: 10, background: 'var(--surface)', borderRadius: 4 }}><motion.div key={selEdge.a + r.l} initial={{ width: 0 }} animate={{ width: `${Math.max(0.6, r.v * 100)}%` }} style={{ height: '100%', background: r.c, borderRadius: 4 }} /></div>
+              </div>
+            ))}
+            <p style={{ marginTop: 6 }}>Lift = ratio of the two bars ≈ <b>{selEdge.lift.toFixed(0)}×</b>; 1 means independent.</p>
           </div>
           <div className="callout small"><b>Association, not causation.</b> A rule says the items travel together; it doesn’t say offering one causes a purchase of the other, and colour variants may even cannibalize each other.</div>
         </div>
@@ -207,7 +213,7 @@ function RecArchitecture({ step }: { step: number }) {
       <path d="M484 105 L 512 105" stroke="var(--rule-strong)" />
       <rect x={512} y={86} width={44} height={38} rx={8} fill="var(--ink)" />
       <text x={534} y={110} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#fff">Top 10</text>
-      <text x={281} y={160} textAnchor="middle" fontSize={10.5} fill="var(--ink-muted)">pool contains 20.7% of future new purchases</text>
+      <text x={281} y={160} textAnchor="middle" fontSize={10.5} fill="var(--ink-muted)">pool contains {fmt.pct(R.recs.candidateRecall)} of future new purchases</text>
       <text x={281} y={174} textAnchor="middle" fontSize={10.5} fill="var(--ink-muted)">(the reranker’s ceiling)</text>
       <text x={434} y={44} textAnchor="middle" fontSize={10.5} fill="var(--ink-muted)">features: items owned, SVD score,</text>
       <text x={434} y={58} textAnchor="middle" fontSize={10.5} fill="var(--ink-muted)">popularity, rule lift, item trend…</text>
@@ -222,6 +228,7 @@ function S11({ step, n }: SlideProps) {
     tone: (m.method === 'reranker' ? 'hl' : m.method === 'popularity' ? 'base' : undefined) as 'hl' | 'base' | undefined,
     note: `NDCG@10 ${m.ndcgAt10.toFixed(3)}` }))
   const cur = models[Math.min(step, models.length - 1)]
+  const pop = models.find((m) => m.method === 'popularity')!, rr = models.find((m) => m.method === 'reranker')!
   return (
     <>
       <SlideHead n={n} section="Recommendations" title="From a bestseller list to personal recommendations"
@@ -233,13 +240,13 @@ function S11({ step, n }: SlideProps) {
           </div>
           <HBars rows={rows} reveal={step + 1} domain={[0, 0.55]} format={(v) => fmt.pct(v)} height={34} />
           <div className="row" style={{ alignItems: 'flex-end', gap: 28 }}>
-            <div className="stat"><div className="v" style={{ color: 'var(--baseline)' }}>30.6%</div><div className="l">popularity</div></div>
+            <div className="stat"><div className="v" style={{ color: 'var(--baseline)' }}>{fmt.pct(pop.hitRateAt10)}</div><div className="l">popularity</div></div>
             <div style={{ fontSize: 28, color: 'var(--orange)' }}>→</div>
-            <motion.div className="stat accent" animate={{ opacity: step >= 5 ? 1 : 0.2 }}><div className="v">49.0%</div><div className="l">learned reranker</div></motion.div>
-            <div className="small muted grow">NDCG@10 doubles too: 0.053 → 0.107. Bars show 95% bootstrap intervals over {fmt.int(R.recs.customersWithNewPurchases)} customers.</div>
+            <motion.div className="stat accent" animate={{ opacity: step >= 5 ? 1 : 0.2 }}><div className="v">{fmt.pct(rr.hitRateAt10)}</div><div className="l">learned reranker</div></motion.div>
+            <div className="small muted grow">NDCG@10 {pop.ndcgAt10.toFixed(3)} → {rr.ndcgAt10.toFixed(3)} · 95% bootstrap intervals over {fmt.int(R.recs.customersWithNewPurchases)} customers.</div>
           </div>
           <div className="callout blue small">
-            <b>Hit Rate@10</b> = share of customers for whom <i>at least one</i> of their 10 recommendations was among the new products they actually bought later. It is <b>not</b> a 49% conversion rate per product: a single suggestion succeeds far less often (reranker precision@10 = {fmt.pct(R.recs.models.find((m: { method: string }) => m.method === 'reranker').precisionAt10, 1)}).
+            <b>Hit Rate@10</b> = share of customers with <i>at least one</i> of 10 suggestions among their later new purchases. Not a conversion rate: one suggestion lands {fmt.pct(R.recs.models.find((m: { method: string }) => m.method === 'reranker').precisionAt10, 1)} of the time.
           </div>
         </div>
         <div className="stack">
@@ -258,7 +265,7 @@ function S11({ step, n }: SlideProps) {
               reranker: 'A gradient-boosted classifier trained on Jun–Sep 2011 outcomes learns how to weigh the four signals plus customer and item context.',
             }[cur.method]}
           </motion.div>
-          <p className="xsmall muted">Cold start: 624 customers first seen in the test window get the popularity list (hit rate 41.1%). Products bought by fewer than 5 customers are excluded.</p>
+          <p className="xsmall muted">Cold start: {fmt.int(R.recs.coldStart.newCustomers)} brand-new customers get the popularity list (hit rate {fmt.pct(R.recs.coldStart.hitRateAt10)}).</p>
         </div>
       </div>
       <Sources files={['outputs/api/performance.json (recommendations)', 'outputs/tables/rec_model_comparison.csv', 'reports/07_product_intelligence.md']} tags={['test']} />
@@ -291,7 +298,7 @@ function WorldMap({ metric, sel, setSel, scope }: { metric: MapMetric; sel: stri
   const fmtM = (m: Market) => {
     const v = m[metric] as number | null
     if (v === null) return 'n/a'
-    return metric === 'repeatRate' ? fmt.pct(v, 0) : metric === 'customers' ? fmt.int(v) : metric === 'marketScore' ? v.toFixed(1) : fmt.gbpK(v)
+    return metric === 'repeatRate' ? fmt.pct(v, 0) : metric === 'customers' ? fmt.int(v) : metric === 'marketScore' ? v.toFixed(1) : fmt.usdK(v)
   }
   return (
     <div className="chartbox no-swipe" ref={ref} onMouseLeave={() => setTip(null)}>
@@ -306,7 +313,7 @@ function WorldMap({ metric, sel, setSel, scope }: { metric: MapMetric; sel: stri
             <path key={i} d={path(f) ?? ''} fill={fill} stroke={on ? 'var(--orange)' : '#c9c4b6'} strokeWidth={on ? 2.4 : 0.5}
               style={{ cursor: m ? 'pointer' : 'default' }}
               onClick={() => m && m.countryCode !== 'GBR' && setSel(m.countryCode)}
-              onMouseMove={(e) => { if (!m) { setTip(null); return } const b = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: e.clientX - b.left, y: e.clientY - b.top, html: <><b>{m.countryName}</b>{isUk && ' (home market, not scored)'}<br />{fmtM(m)}<br />{fmt.int(m.customers)} customers · {fmt.gbpK(m.revenue)} revenue</> }) }} />
+              onMouseMove={(e) => { if (!m) { setTip(null); return } const b = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: e.clientX - b.left, y: e.clientY - b.top, html: <><b>{m.countryName}</b>{isUk && ' (home market, not scored)'}<br />{fmtM(m)}<br />{fmt.int(m.customers)} customers · {fmt.usdK(m.revenue)} revenue</> }) }} />
           )
         })}
         {markets.filter((m) => m.geometry && m.countryCode !== 'GBR' && (scope === 'world' || ['CHI', 'MLT', 'CYP'].includes(m.countryCode))).map((m) => {
@@ -336,8 +343,8 @@ function ForecastBar({ m }: { m: Market }) {
       <div style={{ position: 'absolute', left: x(lo), width: `calc(${x(hi)} - ${x(lo)})`, top: 14, height: 12, background: 'var(--orange-soft)', border: '1px solid #efc4ad', borderRadius: 6 }} />
       <div style={{ position: 'absolute', left: x(m.forecastNextQuarter), top: 9, width: 3, height: 22, background: 'var(--orange)', borderRadius: 2 }} />
       {m.sameSeasonLastYear !== null && <div title="same season last year" style={{ position: 'absolute', left: `calc(${x(m.sameSeasonLastYear)} - 5px)`, top: 15, width: 10, height: 10, borderRadius: 5, background: 'var(--blue)' }} />}
-      <div className="xsmall num" style={{ position: 'absolute', left: 0, top: 34 }}>£0</div>
-      <div className="xsmall num" style={{ position: 'absolute', right: 0, top: 34 }}>{fmt.gbpK(hi)}</div>
+      <div className="xsmall num" style={{ position: 'absolute', left: 0, top: 34 }}>$0</div>
+      <div className="xsmall num" style={{ position: 'absolute', right: 0, top: 34 }}>{fmt.usdK(hi)}</div>
     </div>
   )
 }
@@ -346,6 +353,7 @@ function S12({ n }: SlideProps) {
   const [metric, setMetric] = useState<MapMetric>('marketScore')
   const [scope, setScope] = useState<'europe' | 'world'>('europe')
   const m = markets.find((x) => x.countryCode === sel)!
+  const tail = (R.fx.tailwinds as { iso3: string; currency: string; poundChangePct: number }[]).find((x) => x.iso3 === sel)
   return (
     <>
       <SlideHead n={n} section="Geographic intelligence" title="Where could the business grow?"
@@ -371,19 +379,19 @@ function S12({ n }: SlideProps) {
               <div className="xsmall muted">{m.marketCluster ?? 'not clustered'} · data quality: {m.dataQuality}</div>
               <div className="row" style={{ marginTop: 6 }}><Tag kind="historical" label="Historical 2009–2011" /></div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 10 }}>
-                <Stat value={fmt.gbpK(m.revenue)} label="revenue" />
+                <Stat value={fmt.usdK(m.revenue)} label="revenue" />
                 <Stat value={fmt.int(m.customers)} label="customers" />
-                <Stat value={fmt.gbp(m.avgOrderValue)} label="avg order" />
+                <Stat value={fmt.usd(m.avgOrderValue)} label="avg order" />
               </div>
               <div className="small" style={{ marginTop: 10 }}>Repeat rate <b>{fmt.pct(m.repeatRate, 0)}</b>{m.repeatRateInterval && <span className="muted"> (95% interval {fmt.pct(m.repeatRateInterval[0], 0)}–{fmt.pct(m.repeatRateInterval[1], 0)})</span>}</div>
               <div className="small muted">Leads with: {m.topCategories.slice(0, 3).map((c) => categoryLabel(c.category)).join(', ')}</div>
               {m.forecastNextQuarter && (<>
                 <div className="hr" style={{ margin: '8px 0' }} />
                 <div className="row" style={{ justifyContent: 'space-between' }}><span className="small" style={{ fontWeight: 600 }}>Forecast, Dec 2011 – Feb 2012</span><Tag kind="prediction" /></div>
-                <div className="small"><b style={{ color: 'var(--orange)' }}>{fmt.gbp(m.forecastNextQuarter)}</b> <span className="muted">80% range {fmt.gbp(m.forecastInterval![0])}–{fmt.gbp(m.forecastInterval![1])} · <span style={{ color: 'var(--blue)' }}>●</span> same season last year {fmt.gbp(m.sameSeasonLastYear ?? 0)}</span></div>
+                <div className="small"><b style={{ color: 'var(--orange)' }}>{fmt.usd(m.forecastNextQuarter)}</b> <span className="muted">80% range {fmt.usd(m.forecastInterval![0])}–{fmt.usd(m.forecastInterval![1])} · <span style={{ color: 'var(--blue)' }}>●</span> same season last year {fmt.usd(m.sameSeasonLastYear ?? 0)}</span></div>
                 <ForecastBar m={m} />
               </>)}
-              <div className="xsmall muted">Context (2010): GDP per capita ${fmt.int(m.context.gdpPerCapitaUsd2010 ?? 0)} · population {((m.context.population2010 ?? 0) / 1e6).toFixed(1)}M · {fmt.int(m.context.distanceFromUkKm ?? 0)} km from UK</div>
+              <div className="xsmall muted">Context (2010): GDP per capita ${fmt.int(m.context.gdpPerCapitaUsd2010 ?? 0)} · {fmt.int(m.context.distanceFromUkKm ?? 0)} km from UK{tail && <> · <b style={{ color: tail.poundChangePct < 0 ? 'var(--blue)' : 'var(--orange)' }}>£ {tail.poundChangePct > 0 ? '+' : ''}{tail.poundChangePct.toFixed(1)}% in {tail.currency}</b> (Sep–Nov 2011)</>}</div>
             </motion.div>
           </AnimatePresence>
           <Expander label="How the market score is built">
@@ -392,21 +400,27 @@ function S12({ n }: SlideProps) {
           </Expander>
         </div>
       </div>
-      <Sources files={['outputs/api/markets.json', 'data_samples/market_scores_full.csv', 'outputs/tables/geo_forecast_next_quarter.csv', 'reports/08_geographic_market_analysis.md']} />
+      <Sources files={['outputs/api/markets.json', 'data/features/marketScores.pkl', 'outputs/metrics/enrichmentFx.json', 'outputs/tables/geo_forecast_next_quarter.csv', 'reports/08_geographic_market_analysis.md']} />
     </>
   )
 }
+
+const CA = R.customers.active as Cust, CB = R.customers.quiet as Cust
+type VM = { model: string; mae: number; valueWeightedMae: number; top10RevenueCapture: number }
+const VB = (R.value.models as VM[]).find((m) => m.model === 'historicalBaseline')!, VG = (R.value.models as VM[]).find((m) => m.model === 'gradientBoosting')!
+const REC = (m: string) => (R.recs.models as { method: string; hitRateAt10: number; precisionAt10: number }[]).find((x) => x.method === m)!
+const MK = (c: string) => markets.find((m) => m.countryCode === c)!
 
 export const slides9to12: SlideDef[] = [
   {
     id: 'value', title: 'Estimating future customer value', section: 'Predictive', theme: 'light', steps: 3, Component: S9,
     sources: ['outputs/api/performance.json', 'outputs/tables/value_model_comparison.csv', 'data_samples/customer_opportunity_frame_sample.csv', 'outputs/metrics/survival.json'],
     notes: [
-      'Knowing who will order is half the story; the other half is how much. The target here is pounds spent in the next 90 days, and it\'s zero if they don\'t order.',
-      'These are two real customers from the scored sample. The left one has ordered 17 times and last ordered four days ago; the model expects about £11,400 next quarter. The right one has 13 orders but went silent 400 days ago; the model expects about £170. Lifetime value alone wouldn\'t separate them like that.',
-      '(Advance) This is where I want to be careful. On plain MAE, the naive baseline (just repeat last quarter\'s spend) wins: £318 against £378. That\'s because most customers spend nothing in a quarter, and the baseline gets all those zeros right.',
-      'But a business cares about getting the big accounts right. Value-weighted MAE, which weights errors by actual spend, drops from £8,577 to £5,833 with Poisson gradient boosting, and its predicted top 10% holds 85% of the revenue an oracle top 10% would, versus 80.6%. So I picked the model by value-weighted error, and I documented that choice.',
-      '(Advance) Survival analysis looks at time to a second order. Customers who never reorder within the data are censored, not counted as lost. 40% of new customers come back within 90 days, and the median is 140 days. A bigger first order means a faster return. The Cox model\'s holdout concordance is only 0.53, though, so first-order information is a weak early signal.',
+      `Knowing who will order is half the story; the other half is how much. The target here is US dollars spent in the next 90 days, and it's zero if they don't order.`,
+      `These are two real customers from the scored base. The left one has ordered ${CA.frequency} times and last ordered ${Math.round(CA.recency)} days ago; the model expects about ${fmt.usd(CA.predictedSpend)} next quarter. The right one has ${CB.frequency} orders but went silent ${Math.round(CB.recency)} days ago; the model expects about ${fmt.usd(CB.predictedSpend)}. Lifetime value alone wouldn't separate them like that.`,
+      `(Advance) This is where I want to be careful. On plain MAE, the naive baseline (just repeat last quarter's spend) scores ${fmt.usd(VB.mae)} against ${fmt.usd(VG.mae)} for gradient boosting. Most customers spend nothing in a quarter, and the baseline gets all those zeros right.`,
+      `But a business cares about getting the big accounts right. Value-weighted MAE, which weights errors by actual spend, drops from ${fmt.usd(VB.valueWeightedMae)} to ${fmt.usd(VG.valueWeightedMae)} with Poisson gradient boosting, and its predicted top 10% holds ${fmt.pct(VG.top10RevenueCapture, 0)} of the revenue an oracle top 10% would, versus ${fmt.pct(VB.top10RevenueCapture, 0)}. So I picked the model by value-weighted error, and I documented that choice.`,
+      `(Advance) Survival analysis looks at time to a second order. Customers who never reorder within the data are censored, not counted as lost. ${fmt.pct(R.survival.within90, 0)} of new customers come back within 90 days, and the median is ${R.survival.medianDays} days. A bigger first order means a faster return. The Cox model's holdout concordance is only ${R.survival.holdoutConcordance.toFixed(2)}, though, so first-order information is a weak early signal.`,
     ],
   },
   {
@@ -415,8 +429,8 @@ export const slides9to12: SlideDef[] = [
     notes: [
       'Now products. This network is built from the actual association rules: each dot is a product and each line is a pair that shared at least 30 invoices.',
       'The clusters are very telling: they\'re mostly the same design in a different colour or size. The big one is herb markers: rosemary, thyme, basil, mint. People buy the set.',
-      'Three numbers describe a rule. Support is how common the pair is. Confidence is the probability of B given A. Lift compares that confidence to how common B is anyway. With the egg cosies, almost nobody buys the blue one, but 84% of baskets with the pink one also have the blue one, which gives a lift of about 650. Lift of 1 means the items are independent.',
-      'Those lifts are extreme because they\'re matching sets. A more typical strong pair, the Suki and Spaceboy lunch bags, has a lift of 7.8.',
+      'Three numbers describe a rule. Support is how common the pair is. Confidence is the probability of B given A. Lift compares that confidence to how common B is anyway; the two bars on the right show exactly that ratio for the selected rule. Lift of 1 means the items are independent.',
+      'Those lifts are extreme because they\'re matching sets: the same design in another colour or size.',
       'And the caveat: this is association, not causation. It tells us what travels together, not that recommending one causes a sale. That\'s why the next slide tests recommendations on future purchases.',
     ],
   },
@@ -425,10 +439,10 @@ export const slides9to12: SlideDef[] = [
     sources: ['outputs/api/performance.json', 'outputs/tables/rec_model_comparison.csv', 'outputs/tables/rec_reranker_importance.csv'],
     notes: [
       'This is my favourite result. The test: for each customer, recommend ten products they have never bought, using only history before September 2011, then check what new products they actually bought from September to December.',
-      'The baseline is the bestseller list, same for everyone: 30.6% hit rate. (Advance through the bars.) Association rules get to 37%. Item-item collaborative filtering is around 35. SVD, which learns latent taste factors, gets 41. Simply averaging the ranks of all four gets 43.',
-      '(Advance) Then the learned reranker. It\'s a gradient-boosted classifier that takes candidates from all four generators and learns how to weigh them using customer and item context. It reaches 49.0%, and the confidence intervals don\'t overlap with popularity.',
-      'I want to be precise about the metric. Hit rate at 10 means at least one of the ten suggestions was among the new products the customer actually bought later. It is not a 49% conversion rate. Precision at 10 is about 9%, so any single suggestion lands much less often.',
-      '(Advance) The architecture is candidate generation then reranking, which is how large recommenders usually work. One limitation shows up on the diagram: the candidate pool only contains about 21% of future new purchases, so that\'s the ceiling for any reranker.',
+      `The baseline is the bestseller list, same for everyone: ${fmt.pct(REC('popularity').hitRateAt10)} hit rate. (Advance through the bars.) Association rules, item-item collaborative filtering, SVD, and a simple rank fusion of all four each improve on it.`,
+      `(Advance) Then the learned reranker. It's a gradient-boosted classifier that takes candidates from all four generators and learns how to weigh them using customer and item context. It reaches ${fmt.pct(REC('reranker').hitRateAt10)}, and the confidence intervals don't overlap with popularity.`,
+      `I want to be precise about the metric. Hit rate at 10 means at least one of the ten suggestions was among the new products the customer actually bought later. It is not a conversion rate. Precision at 10 is about ${fmt.pct(REC('reranker').precisionAt10, 0)}, so any single suggestion lands much less often.`,
+      `(Advance) The architecture is candidate generation then reranking, which is how large recommenders usually work. One limitation shows up on the diagram: the candidate pool only contains about ${fmt.pct(R.recs.candidateRecall, 0)} of future new purchases, so that's the ceiling for any reranker.`,
     ],
   },
   {
@@ -437,9 +451,9 @@ export const slides9to12: SlideDef[] = [
     notes: [
       'Now geography. The data only records a customer\'s country, so this is all country-level, and it\'s all historical, 2009 to 2011.',
       'The map defaults to the market score. The UK is grey because it\'s the home market and the reference point, not something we score. You can switch to revenue, customers, repeat rate, or the forecast.',
-      'Let me click through the four markets. Germany: 107 customers, 78% repeat rate, forecast around £53k next quarter. France is similar with 93 customers. The Netherlands has only 22 customers but very large orders, about £2,500 on average, so it\'s concentrated in a few importers.',
-      'Switzerland comes out on top of the market ranking at 82.2. It has 22 customers, 86% of them ordered more than once, and a forecast of £16,500 against £7,631 in the same season last year.',
-      'Look at the forecast range, though: £7k to £56k. That\'s a factor of eight. Small markets swing with single accounts. So the business message is "investigate Switzerland", not "Switzerland will make £16,500". The 80% interval is what should drive that decision.',
+      `Let me click through the four markets. Germany: ${MK('DEU').customers} customers, ${fmt.pct(MK('DEU').repeatRate, 0)} repeat rate, forecast around ${fmt.usdK(MK('DEU').forecastNextQuarter ?? 0)} next quarter. France: ${MK('FRA').customers} customers. The Netherlands has only ${MK('NLD').customers} customers but very large orders, about ${fmt.usd(MK('NLD').avgOrderValue)} on average, so it's concentrated in a few importers.`,
+      `Switzerland scores ${MK('CHE').marketScore?.toFixed(1)}. It has ${MK('CHE').customers} customers, ${fmt.pct(MK('CHE').repeatRate, 0)} of them ordered more than once, and a forecast of ${fmt.usd(MK('CHE').forecastNextQuarter ?? 0)} against ${fmt.usd(MK('CHE').sameSeasonLastYear ?? 0)} in the same season last year. The card also shows the pound's recent move in francs, from the enrichment layer.`,
+      `Look at the forecast range, though: ${fmt.usdK(MK('CHE').forecastInterval?.[0] ?? 0)} to ${fmt.usdK(MK('CHE').forecastInterval?.[1] ?? 0)}. Small markets swing with single accounts. So the business message is "investigate Switzerland", not "Switzerland will make exactly this much". The 80% interval is what should drive that decision.`,
     ],
   },
 ]

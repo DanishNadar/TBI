@@ -62,6 +62,6 @@ def drawChoropleth(axis, values: pd.Series, label: str, logScale: bool = True, e
     if logScale:
         ticks = np.arange(np.ceil(norm.vmin), np.floor(norm.vmax) + 1)
         mappable.set_ticks(ticks)
-        mappable.set_ticklabels([f"£{10 ** tick:,.0f}" for tick in ticks])
+        mappable.set_ticklabels([f"${10 ** tick:,.0f}" for tick in ticks])
     mappable.set_label(label, color=MUTED)
     mappable.outline.set_edgecolor(AXIS)

@@ -23,7 +23,7 @@ from opportunityEngine.data.countries import countryReference
 from opportunityEngine.data.productCategories import categoryChapters, categoryHsTable
 from opportunityEngine.evaluation.ols import fitOls
 from opportunityEngine.features.marketFeatures import MARKET_FEATURE_SETS, buildMarketPanel
-from opportunityEngine.visualization.style import BLUE, CATEGORICAL, INK_SECONDARY, MUTED, ORANGE, formatPounds, newFigure, saveFigure
+from opportunityEngine.visualization.style import BLUE, CATEGORICAL, INK_SECONDARY, MUTED, ORANGE, formatUsd, newFigure, saveFigure
 
 FAMILY_LABELS = {"ols": "Multiple regression", "ridge": "Ridge", "lasso": "Lasso", "randomForest": "Random forest", "gam": "GAM (splines)"}
 SET_LABELS = {"historicalBaseline": "Historical baseline (seasonal naive)", "transactionOnly": "Transactions only", "transactionWorldBank": "+ World Bank",
@@ -120,7 +120,7 @@ def runAblation(panel: pd.DataFrame, settings: dict) -> tuple[pd.DataFrame, pd.D
             "label": SET_LABELS[featureSet] + (f" · {FAMILY_LABELS[family]}" if family else ""),
             "maeLog": errors.mean(), "maeLogCiLow": np.quantile(maeDraws, 0.025), "maeLogCiHigh": np.quantile(maeDraws, 0.975),
             "rmseLog": np.sqrt(np.mean(errors ** 2)),
-            "maePounds": np.mean(np.abs(np.expm1(actual) - np.expm1(predictions[key].to_numpy()))),
+            "maeUsd": np.mean(np.abs(np.expm1(actual) - np.expm1(predictions[key].to_numpy()))),
             "diffVsTransactionOnly": np.mean(differenceDraws) if family else np.nan,
             "diffCiLow": np.quantile(differenceDraws, 0.025) if family else np.nan, "diffCiHigh": np.quantile(differenceDraws, 0.975) if family else np.nan,
             "wilcoxonPVsTransactionOnly": wilcoxonP,
@@ -284,7 +284,7 @@ def plotDemandTrends(panel: pd.DataFrame) -> None:
         series = panel.loc[panel["iso3"] == iso].sort_values("period")
         axis.bar(series["periodStart"].dt.strftime("%b %y"), series["revenue"], color=[ORANGE if month == 9 else BLUE for month in series["periodStart"].dt.month], width=0.7)
         axis.set_title(names.get(iso, iso), fontsize=10)
-        axis.yaxis.set_major_formatter(FuncFormatter(lambda value, _: formatPounds(value)))
+        axis.yaxis.set_major_formatter(FuncFormatter(lambda value, _: formatUsd(value)))
         axis.tick_params(axis="x", rotation=60, labelsize=7)
     figure.suptitle("Quarterly revenue, top 8 export markets (orange = Sep-Nov peak quarter)", x=0.01, ha="left", fontweight="bold")
     saveFigure(figure, "geo_demand_trends", "Geography", "Demand trends in the largest export markets",
@@ -324,7 +324,7 @@ def plotForecast(forecast: pd.DataFrame) -> None:
     axis.scatter(top["sameSeasonLastYearRevenue"], positions, color=ORANGE, marker="D", s=30, label="Same quarter a year earlier", zorder=3)
     axis.set_yticks(positions, [names.get(iso, iso) for iso in top["iso3"]])
     axis.set_xscale("log")
-    axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: formatPounds(value)))
+    axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: formatUsd(value)))
     axis.legend(loc="lower right")
     axis.set_title("Forecast revenue, Dec 2011 - Feb 2012 (top 15 export markets)")
     saveFigure(figure, "geo_forecast_next_quarter", "Geography", "Next-quarter country demand forecast",

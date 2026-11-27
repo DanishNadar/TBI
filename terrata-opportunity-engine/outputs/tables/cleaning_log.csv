@@ -1,14 +1,15 @@
 step,decision,rowsAffected,rowsRemaining,lineRevenueAffected
 raw,Rows read from both workbook sheets.,0,1067371,
+currency_conversion,Restated every unit price from GBP to USD at the invoice-day FRED rate (original kept as priceGbp).,1067371,1067371,
 sheet_overlap,Removed rows repeated in both sheets (2010-12-01 to 2010-12-09 appears in each).,22523,1044848,
-exact_duplicates,"Removed exact repeated lines within a sheet (identical invoice, item, quantity, price, and timestamp).",11812,1033036,54228.42
-cancellations,Moved cancellation invoices (prefix C) to a separate returns table.,19104,1013932,-1462050.61
+exact_duplicates,"Removed exact repeated lines within a sheet (identical invoice, item, quantity, price, and timestamp).",11812,1033036,85353.39
+cancellations,Moved cancellation invoices (prefix C) to a separate returns table.,19104,1013932,-2302056.61
 bad_debt_adjustments,"Removed accounting adjustments (prefix A, 'Adjust bad debt').",6,1013926,
-non_products,"Removed postage, fees, manual entries, samples, and test codes (kept in a fees table).",4626,1009300,821351.52
+non_products,"Removed postage, fees, manual entries, samples, and test codes (kept in a fees table).",4626,1009300,1292361.76
 invalid_price,"Removed lines with zero or negative unit price (free items, write-offs).",5962,1003338,
 negative_quantity_non_cancellation,Removed non-cancellation lines with quantity <= 0 (stock adjustments; none carry a customer).,0,1003338,
 canonical_description,Replaced missing or variant descriptions with the stock code's most frequent description.,58119,1003338,
 missing_description,Removed lines whose stock code never has a description.,0,1003338,
-reversed_orders,"Removed purchases fully reversed by a matching cancellation within 30 days, and those cancellations (net revenue zero; includes the 80,995- and 74,215-unit order errors).",4418,998920,524987.19
+reversed_orders,"Removed purchases fully reversed by a matching cancellation within 30 days, and those cancellations (net revenue zero; includes the 80,995- and 74,215-unit order errors).",4418,998920,827511.61
 invoice_consistency,Set each invoice's timestamp to its first line and its country to the most common label.,5688,998920,
 missing_customer_flag,"Kept lines without a customer ID for revenue, product, and country totals; excluded them from customer models.",226761,998920,

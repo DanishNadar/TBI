@@ -1,0 +1,713 @@
+{
+  "weeks": 101,
+  "anomalySd": 2.1885327446346783,
+  "totalDemand": {
+    "pctPerDegree": 1.0770574294647324,
+    "ciLow": -1.053455840747515,
+    "ciHigh": 3.5148283683106865
+  },
+  "categories": [
+    {
+      "category": "jewellery",
+      "pctPerDegree": -2.1373496600728754,
+      "ciLow": -6.621349890715095,
+      "ciHigh": 1.0987557895178626,
+      "revenueShare": 0.009704198008253149
+    },
+    {
+      "category": "kitchen_dining",
+      "pctPerDegree": -0.8130560690661821,
+      "ciLow": -1.5646639344725666,
+      "ciHigh": 0.23645808000397092,
+      "revenueShare": 0.22056693960555654
+    },
+    {
+      "category": "other",
+      "pctPerDegree": -0.38837916011417223,
+      "ciLow": -1.809893570565482,
+      "ciHigh": 0.9559629510280301,
+      "revenueShare": 0.09886169017093005
+    },
+    {
+      "category": "home_decor",
+      "pctPerDegree": -0.18582167331849603,
+      "ciLow": -1.4231798191051828,
+      "ciHigh": 0.6677552694931442,
+      "revenueShare": 0.2385153535868072
+    },
+    {
+      "category": "textiles",
+      "pctPerDegree": -0.0480208526846229,
+      "ciLow": -2.8028358079732114,
+      "ciHigh": 4.507108013541002,
+      "revenueShare": 0.06239959199470056
+    },
+    {
+      "category": "lighting_candles",
+      "pctPerDegree": 0.09653017962512686,
+      "ciLow": -2.7298098395661765,
+      "ciHigh": 1.822921926373185,
+      "revenueShare": 0.0865442190637846
+    },
+    {
+      "category": "toys_games",
+      "pctPerDegree": 0.7733903478207366,
+      "ciLow": -0.493523453006052,
+      "ciHigh": 2.6038885963157186,
+      "revenueShare": 0.041902080147846375
+    },
+    {
+      "category": "bags",
+      "pctPerDegree": 1.533417133852842,
+      "ciLow": -0.9075660185877337,
+      "ciHigh": 3.6855985525376176,
+      "revenueShare": 0.10022665399134059
+    },
+    {
+      "category": "stationery_party",
+      "pctPerDegree": 1.5681159840841168,
+      "ciLow": 0.012212494721635587,
+      "ciHigh": 3.1377205461759075,
+      "revenueShare": 0.07818684775587122
+    },
+    {
+      "category": "seasonal",
+      "pctPerDegree": 2.723390237211356,
+      "ciLow": -1.1135976732707855,
+      "ciHigh": 7.455320077832109,
+      "revenueShare": 0.05013025674223531
+    },
+    {
+      "category": "garden_outdoor",
+      "pctPerDegree": 3.511839610888512,
+      "ciLow": -1.5754540121925213,
+      "ciHigh": 10.233220560400268,
+      "revenueShare": 0.012962168932674255
+    }
+  ],
+  "coldProducts": [
+    {
+      "stockCode": "84880",
+      "description": "WHITE WIRE EGG HOLDER",
+      "pctPerDegree": -23.417837675185798,
+      "tStat": -4.512537083075966,
+      "revenue": 14317.891026000001
+    },
+    {
+      "stockCode": "22358",
+      "description": "KINGS CHOICE TEA CADDY",
+      "pctPerDegree": -14.015694285436405,
+      "tStat": -3.7059190363701466,
+      "revenue": 11700.622713
+    },
+    {
+      "stockCode": "21042",
+      "description": "RED SPOTTY APRON",
+      "pctPerDegree": -15.61758033329452,
+      "tStat": -3.635201971321602,
+      "revenue": 11479.859626000001
+    },
+    {
+      "stockCode": "22061",
+      "description": "LARGE CAKE STAND HANGING STRAWBERY",
+      "pctPerDegree": -16.695471392266295,
+      "tStat": -3.3409387731191402,
+      "revenue": 25105.263842
+    },
+    {
+      "stockCode": "21735",
+      "description": "TWO DOOR CURIO CABINET",
+      "pctPerDegree": -14.796801521356242,
+      "tStat": -3.13739774093672,
+      "revenue": 15264.710779999998
+    },
+    {
+      "stockCode": "20754",
+      "description": "RETROSPOT RED WASHING UP GLOVES",
+      "pctPerDegree": -13.0433434350227,
+      "tStat": -3.1261198330908755,
+      "revenue": 11487.022397
+    },
+    {
+      "stockCode": "21781",
+      "description": "MA CAMPAGNE CUTLERY BOX",
+      "pctPerDegree": -11.676027199257758,
+      "tStat": -3.1242816230625916,
+      "revenue": 13715.625903999999
+    },
+    {
+      "stockCode": "21361",
+      "description": "LOVE LARGE WOOD LETTERS",
+      "pctPerDegree": -14.327591500834687,
+      "tStat": -3.110174677660117,
+      "revenue": 10466.623701999999
+    }
+  ],
+  "warmProducts": [
+    {
+      "stockCode": "22621",
+      "description": "TRADITIONAL KNITTING NANCY",
+      "pctPerDegree": 41.76118118125463,
+      "tStat": 4.515027802993615,
+      "revenue": 18325.881203999998
+    },
+    {
+      "stockCode": "22429",
+      "description": "ENAMEL MEASURING JUG CREAM",
+      "pctPerDegree": 22.09530184296779,
+      "tStat": 3.92950262573348,
+      "revenue": 12117.679119
+    },
+    {
+      "stockCode": "84978",
+      "description": "HANGING HEART JAR T-LIGHT HOLDER",
+      "pctPerDegree": 11.989689877759442,
+      "tStat": 3.832534247118965,
+      "revenue": 40190.154554
+    },
+    {
+      "stockCode": "21891",
+      "description": "TRADITIONAL WOODEN SKIPPING ROPE",
+      "pctPerDegree": 28.81472092391077,
+      "tStat": 3.7771795831282207,
+      "revenue": 21580.507447
+    },
+    {
+      "stockCode": "22424",
+      "description": "ENAMEL BREAD BIN CREAM",
+      "pctPerDegree": 17.725519701080373,
+      "tStat": 3.4888993871936917,
+      "revenue": 27835.749954
+    },
+    {
+      "stockCode": "22302",
+      "description": "COFFEE MUG PEARS DESIGN",
+      "pctPerDegree": 22.79315682415145,
+      "tStat": 3.2320258782290154,
+      "revenue": 13636.861130000001
+    },
+    {
+      "stockCode": "85066",
+      "description": "CREAM SWEETHEART MINI CHEST",
+      "pctPerDegree": 12.987707761990333,
+      "tStat": 3.0870739583549174,
+      "revenue": 54532.268119
+    },
+    {
+      "stockCode": "22138",
+      "description": "BAKING SET 9 PIECE RETROSPOT",
+      "pctPerDegree": 16.328745476923412,
+      "tStat": 2.8448317045313987,
+      "revenue": 52979.776996
+    }
+  ],
+  "productsTested": 459,
+  "productsSignificant": 26,
+  "weekly": [
+    {
+      "week": "2009-12-07",
+      "temperatureAnomaly": 2.924423963133641,
+      "temperatureC": 5.528571428571429
+    },
+    {
+      "week": "2009-12-14",
+      "temperatureAnomaly": -1.9660596359830962,
+      "temperatureC": 0.5428571428571428
+    },
+    {
+      "week": "2010-01-04",
+      "temperatureAnomaly": -4.652321775641815,
+      "temperatureC": -2.4285714285714284
+    },
+    {
+      "week": "2010-01-11",
+      "temperatureAnomaly": -0.6189580045817135,
+      "temperatureC": 1.6428571428571428
+    },
+    {
+      "week": "2010-01-18",
+      "temperatureAnomaly": 1.1336405529953917,
+      "temperatureC": 4.057142857142857
+    },
+    {
+      "week": "2010-01-25",
+      "temperatureAnomaly": -2.187557603686636,
+      "temperatureC": 1.457142857142857
+    },
+    {
+      "week": "2010-02-01",
+      "temperatureAnomaly": 0.07764976958525331,
+      "temperatureC": 3.385714285714286
+    },
+    {
+      "week": "2010-02-08",
+      "temperatureAnomaly": -2.440092165898618,
+      "temperatureC": 1.0714285714285714
+    },
+    {
+      "week": "2010-02-15",
+      "temperatureAnomaly": -3.4175115207373272,
+      "temperatureC": 0.31428571428571433
+    },
+    {
+      "week": "2010-02-22",
+      "temperatureAnomaly": -0.443778801843318,
+      "temperatureC": 2.957142857142857
+    },
+    {
+      "week": "2010-03-01",
+      "temperatureAnomaly": -2.4656682027649772,
+      "temperatureC": 1.5999999999999999
+    },
+    {
+      "week": "2010-03-08",
+      "temperatureAnomaly": -1.9896313364055302,
+      "temperatureC": 3.3000000000000003
+    },
+    {
+      "week": "2010-03-15",
+      "temperatureAnomaly": 1.6546082949308756,
+      "temperatureC": 7.82857142857143
+    },
+    {
+      "week": "2010-03-22",
+      "temperatureAnomaly": 0.4619815668202767,
+      "temperatureC": 8.157142857142857
+    },
+    {
+      "week": "2010-03-29",
+      "temperatureAnomaly": -2.859216589861751,
+      "temperatureC": 5.585714285714286
+    },
+    {
+      "week": "2010-04-05",
+      "temperatureAnomaly": -0.3472350230414745,
+      "temperatureC": 8.685714285714285
+    },
+    {
+      "week": "2010-04-12",
+      "temperatureAnomaly": -2.416820276497696,
+      "temperatureC": 7.314285714285715
+    },
+    {
+      "week": "2010-04-19",
+      "temperatureAnomaly": -2.0170506912442394,
+      "temperatureC": 8.1
+    },
+    {
+      "week": "2010-04-26",
+      "temperatureAnomaly": 0.7767281105990785,
+      "temperatureC": 11.042857142857143
+    },
+    {
+      "week": "2010-05-03",
+      "temperatureAnomaly": -3.055990783410138,
+      "temperatureC": 7.814285714285715
+    },
+    {
+      "week": "2010-05-10",
+      "temperatureAnomaly": -3.752534562211981,
+      "temperatureC": 7.471428571428571
+    },
+    {
+      "week": "2010-05-17",
+      "temperatureAnomaly": 2.819354838709678,
+      "temperatureC": 14.700000000000001
+    },
+    {
+      "week": "2010-05-24",
+      "temperatureAnomaly": -0.3573732718894015,
+      "temperatureC": 12.242857142857144
+    },
+    {
+      "week": "2010-05-31",
+      "temperatureAnomaly": 1.9403225806451618,
+      "temperatureC": 15.114285714285714
+    },
+    {
+      "week": "2010-06-07",
+      "temperatureAnomaly": 0.008986175115207575,
+      "temperatureC": 13.614285714285716
+    },
+    {
+      "week": "2010-06-14",
+      "temperatureAnomaly": -2.4956221198156685,
+      "temperatureC": 12.185714285714285
+    },
+    {
+      "week": "2010-06-21",
+      "temperatureAnomaly": 2.8440092165898627,
+      "temperatureC": 18.114285714285717
+    },
+    {
+      "week": "2010-06-28",
+      "temperatureAnomaly": 2.4292626728110602,
+      "temperatureC": 18.385714285714283
+    },
+    {
+      "week": "2010-07-05",
+      "temperatureAnomaly": 1.713364055299539,
+      "temperatureC": 18.071428571428573
+    },
+    {
+      "week": "2010-07-12",
+      "temperatureAnomaly": -0.3255760368663597,
+      "temperatureC": 15.742857142857144
+    },
+    {
+      "week": "2010-07-19",
+      "temperatureAnomaly": 1.0820276497695853,
+      "temperatureC": 17.071428571428573
+    },
+    {
+      "week": "2010-07-26",
+      "temperatureAnomaly": 0.5721198156682027,
+      "temperatureC": 16.37142857142857
+    },
+    {
+      "week": "2010-08-02",
+      "temperatureAnomaly": -0.5691244239631329,
+      "temperatureC": 15.242857142857146
+    },
+    {
+      "week": "2010-08-09",
+      "temperatureAnomaly": -0.37373271889400933,
+      "temperatureC": 15.27142857142857
+    },
+    {
+      "week": "2010-08-16",
+      "temperatureAnomaly": 1.3170506912442395,
+      "temperatureC": 16.342857142857145
+    },
+    {
+      "week": "2010-08-23",
+      "temperatureAnomaly": -1.499308755760369,
+      "temperatureC": 13.328571428571427
+    },
+    {
+      "week": "2010-08-30",
+      "temperatureAnomaly": -0.8970046082949314,
+      "temperatureC": 13.557142857142859
+    },
+    {
+      "week": "2010-09-06",
+      "temperatureAnomaly": 0.8370967741935486,
+      "temperatureC": 14.728571428571428
+    },
+    {
+      "week": "2010-09-13",
+      "temperatureAnomaly": -1.4403225806451612,
+      "temperatureC": 12.642857142857144
+    },
+    {
+      "week": "2010-09-20",
+      "temperatureAnomaly": -1.4170506912442395,
+      "temperatureC": 12.585714285714287
+    },
+    {
+      "week": "2010-09-27",
+      "temperatureAnomaly": -1.074654377880184,
+      "temperatureC": 12.328571428571431
+    },
+    {
+      "week": "2010-10-04",
+      "temperatureAnomaly": 1.0877880184331796,
+      "temperatureC": 13.471428571428572
+    },
+    {
+      "week": "2010-10-11",
+      "temperatureAnomaly": -2.605837173579108,
+      "temperatureC": 8.900000000000002
+    },
+    {
+      "week": "2010-10-18",
+      "temperatureAnomaly": -3.692703533026113,
+      "temperatureC": 6.857142857142857
+    },
+    {
+      "week": "2010-10-25",
+      "temperatureAnomaly": 0.14316436251920095,
+      "temperatureC": 9.471428571428572
+    },
+    {
+      "week": "2010-11-01",
+      "temperatureAnomaly": 1.4839477726574495,
+      "temperatureC": 10.414285714285715
+    },
+    {
+      "week": "2010-11-08",
+      "temperatureAnomaly": -2.480030721966206,
+      "temperatureC": 5.914285714285714
+    },
+    {
+      "week": "2010-11-15",
+      "temperatureAnomaly": -2.2735023041474656,
+      "temperatureC": 4.428571428571428
+    },
+    {
+      "week": "2010-11-22",
+      "temperatureAnomaly": -5.699385560675883,
+      "temperatureC": -0.20000000000000004
+    },
+    {
+      "week": "2010-11-29",
+      "temperatureAnomaly": -5.596313364055299,
+      "temperatureC": -1.3714285714285714
+    },
+    {
+      "week": "2010-12-06",
+      "temperatureAnomaly": -2.540860215053763,
+      "temperatureC": 0.17142857142857146
+    },
+    {
+      "week": "2010-12-13",
+      "temperatureAnomaly": -3.0121710315568575,
+      "temperatureC": -0.5142857142857142
+    },
+    {
+      "week": "2010-12-20",
+      "temperatureAnomaly": -6.3115949320597355,
+      "temperatureC": -3.9142857142857146
+    },
+    {
+      "week": "2011-01-03",
+      "temperatureAnomaly": 0.0826464783264391,
+      "temperatureC": 2.2714285714285714
+    },
+    {
+      "week": "2011-01-10",
+      "temperatureAnomaly": 5.456839230441328,
+      "temperatureC": 7.757142857142857
+    },
+    {
+      "week": "2011-01-17",
+      "temperatureAnomaly": -0.6822580645161292,
+      "temperatureC": 2.057142857142857
+    },
+    {
+      "week": "2011-01-24",
+      "temperatureAnomaly": -1.6119815668202766,
+      "temperatureC": 2.014285714285714
+    },
+    {
+      "week": "2011-01-31",
+      "temperatureAnomaly": 2.9205069124423964,
+      "temperatureC": 6.271428571428572
+    },
+    {
+      "week": "2011-02-07",
+      "temperatureAnomaly": 3.5161290322580645,
+      "temperatureC": 6.957142857142857
+    },
+    {
+      "week": "2011-02-14",
+      "temperatureAnomaly": 0.5255760368663593,
+      "temperatureC": 4.314285714285714
+    },
+    {
+      "week": "2011-02-21",
+      "temperatureAnomaly": 3.257603686635945,
+      "temperatureC": 6.628571428571428
+    },
+    {
+      "week": "2011-02-28",
+      "temperatureAnomaly": -1.2119815668202765,
+      "temperatureC": 2.6999999999999997
+    },
+    {
+      "week": "2011-03-07",
+      "temperatureAnomaly": 0.5396313364055296,
+      "temperatureC": 5.7
+    },
+    {
+      "week": "2011-03-14",
+      "temperatureAnomaly": 0.012903225806451677,
+      "temperatureC": 6.014285714285714
+    },
+    {
+      "week": "2011-03-21",
+      "temperatureAnomaly": 1.1311059907834105,
+      "temperatureC": 8.62857142857143
+    },
+    {
+      "week": "2011-03-28",
+      "temperatureAnomaly": 1.728341013824885,
+      "temperatureC": 10.085714285714287
+    },
+    {
+      "week": "2011-04-04",
+      "temperatureAnomaly": 2.080645161290323,
+      "temperatureC": 11.028571428571428
+    },
+    {
+      "week": "2011-04-11",
+      "temperatureAnomaly": 0.08801843317972365,
+      "temperatureC": 9.742857142857144
+    },
+    {
+      "week": "2011-04-18",
+      "temperatureAnomaly": 3.9430875576036875,
+      "temperatureC": 14.014285714285714
+    },
+    {
+      "week": "2011-04-25",
+      "temperatureAnomaly": 0.7870967741935482,
+      "temperatureC": 11.014285714285716
+    },
+    {
+      "week": "2011-05-02",
+      "temperatureAnomaly": 1.7237327188940097,
+      "temperatureC": 12.485714285714286
+    },
+    {
+      "week": "2011-05-09",
+      "temperatureAnomaly": 0.15483870967742014,
+      "temperatureC": 11.371428571428572
+    },
+    {
+      "week": "2011-05-16",
+      "temperatureAnomaly": 0.8290322580645161,
+      "temperatureC": 12.571428571428571
+    },
+    {
+      "week": "2011-05-23",
+      "temperatureAnomaly": -0.521198156682028,
+      "temperatureC": 11.971428571428572
+    },
+    {
+      "week": "2011-05-30",
+      "temperatureAnomaly": 0.1866359447004611,
+      "temperatureC": 13.328571428571431
+    },
+    {
+      "week": "2011-06-06",
+      "temperatureAnomaly": -2.119585253456221,
+      "temperatureC": 11.342857142857142
+    },
+    {
+      "week": "2011-06-13",
+      "temperatureAnomaly": -0.7933179723502306,
+      "temperatureC": 13.785714285714286
+    },
+    {
+      "week": "2011-06-20",
+      "temperatureAnomaly": -0.00737327188940056,
+      "temperatureC": 15.157142857142857
+    },
+    {
+      "week": "2011-06-27",
+      "temperatureAnomaly": -0.49101382488479295,
+      "temperatureC": 15.385714285714286
+    },
+    {
+      "week": "2011-07-04",
+      "temperatureAnomaly": -0.5571428571428577,
+      "temperatureC": 15.785714285714286
+    },
+    {
+      "week": "2011-07-11",
+      "temperatureAnomaly": -1.1580645161290322,
+      "temperatureC": 14.942857142857141
+    },
+    {
+      "week": "2011-07-18",
+      "temperatureAnomaly": -2.023732718894009,
+      "temperatureC": 14.0
+    },
+    {
+      "week": "2011-07-25",
+      "temperatureAnomaly": -0.2622119815668206,
+      "temperatureC": 15.542857142857141
+    },
+    {
+      "week": "2011-08-01",
+      "temperatureAnomaly": 1.6748847926267292,
+      "temperatureC": 17.47142857142857
+    },
+    {
+      "week": "2011-08-08",
+      "temperatureAnomaly": 0.2032258064516123,
+      "temperatureC": 15.928571428571429
+    },
+    {
+      "week": "2011-08-15",
+      "temperatureAnomaly": 0.17811059907834068,
+      "temperatureC": 15.27142857142857
+    },
+    {
+      "week": "2011-08-22",
+      "temperatureAnomaly": -0.23317972350230448,
+      "temperatureC": 14.614285714285714
+    },
+    {
+      "week": "2011-08-29",
+      "temperatureAnomaly": 0.3405529953917047,
+      "temperatureC": 14.871428571428572
+    },
+    {
+      "week": "2011-09-05",
+      "temperatureAnomaly": 1.1629032258064516,
+      "temperatureC": 15.114285714285714
+    },
+    {
+      "week": "2011-09-12",
+      "temperatureAnomaly": -0.6497695852534555,
+      "temperatureC": 13.385714285714286
+    },
+    {
+      "week": "2011-09-19",
+      "temperatureAnomaly": -0.3437788018433177,
+      "temperatureC": 13.700000000000001
+    },
+    {
+      "week": "2011-09-26",
+      "temperatureAnomaly": 4.202304147465438,
+      "temperatureC": 17.714285714285715
+    },
+    {
+      "week": "2011-10-03",
+      "temperatureAnomaly": 1.8188940092165897,
+      "temperatureC": 14.37142857142857
+    },
+    {
+      "week": "2011-10-10",
+      "temperatureAnomaly": 1.8251152073732726,
+      "temperatureC": 13.442857142857147
+    },
+    {
+      "week": "2011-10-17",
+      "temperatureAnomaly": -1.0914746543778797,
+      "temperatureC": 9.614285714285716
+    },
+    {
+      "week": "2011-10-24",
+      "temperatureAnomaly": 1.6275729646697388,
+      "temperatureC": 11.1
+    },
+    {
+      "week": "2011-10-31",
+      "temperatureAnomaly": 2.470967741935483,
+      "temperatureC": 11.414285714285713
+    },
+    {
+      "week": "2011-11-07",
+      "temperatureAnomaly": 1.9982334869431644,
+      "temperatureC": 10.557142857142859
+    },
+    {
+      "week": "2011-11-14",
+      "temperatureAnomaly": 1.5645161290322582,
+      "temperatureC": 8.528571428571428
+    },
+    {
+      "week": "2011-11-21",
+      "temperatureAnomaly": 2.9619047619047616,
+      "temperatureC": 8.585714285714285
+    },
+    {
+      "week": "2011-11-28",
+      "temperatureAnomaly": 2.1611367127496157,
+      "temperatureC": 6.628571428571428
+    }
+  ]
+}

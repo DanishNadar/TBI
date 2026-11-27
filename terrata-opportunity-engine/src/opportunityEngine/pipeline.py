@@ -23,10 +23,13 @@ STAGES: list[tuple[str, list[str]]] = [
                         "opportunityEngine.models.customerValue.survival"]),
     ("productModels", ["opportunityEngine.models.recommendations.recommendationEngine"]),
     ("geographicModels", ["opportunityEngine.models.geographic.marketModels"]),
+    ("enrichment", ["opportunityEngine.enrichment.fxIntelligence", "opportunityEngine.enrichment.calendarIntelligence",
+                    "opportunityEngine.enrichment.weatherIntelligence", "opportunityEngine.enrichment.productSemantics",
+                    "opportunityEngine.enrichment.demandNowcast", "opportunityEngine.enrichment.marketPlaybook"]),
     ("opportunities", ["opportunityEngine.models.opportunityRanking.opportunityEngine"]),
     ("experiments", ["opportunityEngine.evaluation.experiments"]),
     ("export", ["opportunityEngine.export.apiExport", "opportunityEngine.export.rExport"]),
-    ("reports", ["opportunityEngine.reporting.componentReports", "opportunityEngine.reporting.finalReport"]),
+    ("reports", ["opportunityEngine.reporting.componentReports", "opportunityEngine.reporting.enrichmentReport", "opportunityEngine.reporting.finalReport"]),
 ]
 
 

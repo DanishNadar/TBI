@@ -46,9 +46,9 @@ export function MarketMap({ markets, metric, selected, onSelect }: { markets: Ma
       const describe = (code: string) => {
         const market = (instance as unknown as { markets?: Market[] }).markets?.find((entry) => entry.countryCode === code);
         if (!market) return null;
-        return `<strong>${market.countryName}</strong><br/>Revenue £${Math.round(market.revenue).toLocaleString()}<br/>${market.customers} customers` +
+        return `<strong>${market.countryName}</strong><br/>Revenue $${Math.round(market.revenue).toLocaleString()}<br/>${market.customers} customers` +
           (market.marketScore !== null ? `<br/>Market score ${market.marketScore.toFixed(1)}` : '') +
-          (market.forecastNextQuarter !== null ? `<br/>Forecast next quarter £${Math.round(market.forecastNextQuarter).toLocaleString()}` : '');
+          (market.forecastNextQuarter !== null ? `<br/>Forecast next quarter $${Math.round(market.forecastNextQuarter).toLocaleString()}` : '');
       };
       for (const layer of ['country-fill', 'market-points']) {
         instance.on('mousemove', layer, (event) => {
@@ -103,7 +103,7 @@ export function MarketMap({ markets, metric, selected, onSelect }: { markets: Ma
   }, [markets, metric, selected, low, high]);
 
   const isLog = LOG_METRICS.includes(metric);
-  const label = (value: number) => (isLog ? (metric === 'customers' ? Math.round(10 ** value).toLocaleString() : `£${Math.round(10 ** value).toLocaleString()}`) :
+  const label = (value: number) => (isLog ? (metric === 'customers' ? Math.round(10 ** value).toLocaleString() : `$${Math.round(10 ** value).toLocaleString()}`) :
     metric === 'repeatRate' ? `${Math.round(value * 100)}%` : value.toFixed(0));
   return (
     <div className="map-wrap">

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { R, fmt } from '../data'
-import { SlideHead, Sources, Tag, Seg, HBars, Expander, useWidth } from '../components/ui'
+import { SlideHead, Sources, Stat, Tag, Seg, HBars, Expander, useWidth } from '../components/ui'
 import type { SlideDef, SlideProps } from '../deck/types'
 
 /* ------------------------------------------------------------------ 13 ablation */
@@ -47,6 +47,9 @@ function S13({ step, n }: SlideProps) {
   const naive = all.find((a) => a.label.startsWith('Historical baseline'))!
   const fr = SETS.map((s) => all.find((a) => a.label === `${s} · ${fam}`)!).filter(Boolean)
   const best = fr.reduce((a, b) => (a.maeLog < b.maeLog ? a : b))
+  const valueRows = R.customerAblation as { experiment: string; task: string; model: string; mae: number | null }[]
+  const valB = valueRows.find((c) => c.experiment === 'B' && c.task === 'customerValue' && c.model === 'gradientBoosting')!.mae!
+  const valC = valueRows.find((c) => c.experiment === 'C' && c.task === 'customerValue' && c.model === 'gradientBoosting')!.mae!
   const cust = (R.customerAblation as { experiment: string; task: string; model: string; prAuc: number | null; delta: number | null; deltaLow: number | null; deltaHigh: number | null; p: number | null }[])
     .filter((c) => c.task === 'repeatPurchase' && c.model === 'gradientBoosting')
   return (
@@ -63,8 +66,8 @@ function S13({ step, n }: SlideProps) {
             rows={fr.map((r) => ({ label: r.label.split(' · ')[0], value: r.maeLog, lo: r.ciLow, hi: r.ciHigh, tone: r === best ? 'hl' : r.label.startsWith('Transactions') ? 'base' : undefined }))} />
           <div className="small" style={{ fontWeight: 600 }}>Difference from transactions-only (bootstrap 95% CI)</div>
           <Forest rows={fr.filter((r) => !r.label.startsWith('Transactions')).map((r) => ({ label: r.label.split(' · ')[0], d: r.diff!, lo: r.diffLow!, hi: r.diffHigh!, p: r.p, best: r === best }))} />
-          {fam === 'Random forest' && (
-            <div className="callout small"><b>Comtrade + random forest is the lowest error observed: 1.120 vs 1.153.</b> But the difference, −0.033, has a 95% interval of −0.076 to +0.005 that includes zero (Wilcoxon p = 0.10). Not statistically conclusive.</div>
+          {best !== fr[0] && best.diff !== null && (
+            <div className="callout small"><b>Lowest error: {best.label.split(' · ')[0]} ({best.maeLog.toFixed(3)} vs {fr[0].maeLog.toFixed(3)}).</b> Difference {best.diff.toFixed(3)}, 95% CI {best.diffLow!.toFixed(3)} to {best.diffHigh!.toFixed(3)}{best.diffHigh! > 0 ? ': includes zero, not conclusive.' : '.'}</div>
           )}
         </div>
         <div className="stack">
@@ -84,22 +87,21 @@ function S13({ step, n }: SlideProps) {
                 ))}
               </tbody>
             </table>
-            <p className="xsmall muted" style={{ marginTop: 6 }}>Behaviour adds +0.025. Country context subtracts a little; for 90-day value, World Bank features raise error (MAE £378 → £417).</p>
+            <p className="xsmall muted" style={{ marginTop: 6 }}>For 90-day value, World Bank features raise error: MAE {fmt.usd(valB)} → {fmt.usd(valC)}.</p>
           </div>
           <AnimatePresence>{step >= 2 && (
-            <motion.div className="card sunk small" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-              <h3>Why extra variables failed to help</h3>
-              <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
-                <li>85% of revenue is UK: for most customers the external features are the same constant.</li>
-                <li>Indicators are annual and national; they barely move over two years.</li>
-                <li>A customer’s own history already reveals what its market implies.</li>
-                <li>Only 24 export countries: more columns add variance faster than signal.</li>
-              </ul>
+            <motion.div className="card sunk" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
+              <h3>Why annual context could not help</h3>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 6 }}>
+                <Stat sm value={fmt.pct(R.kpis.ukRevenueShare, 0)} label="of revenue is UK: one constant for most customers" />
+                <Stat sm value="1" label="value per country per year, vs ~600 trading days" />
+                <Stat sm value={String(R.markets.filter((m: { countryCode: string; marketScore: number | null }) => m.marketScore !== null).length)} label="scored export markets to learn from" />
+              </div>
             </motion.div>
           )}</AnimatePresence>
           {step >= 2 && (
             <motion.div className="callout" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} style={{ fontSize: '1.08em' }}>
-              <b>More data is useful only when it adds reliable predictive information.</b> The engine keeps external indicators as labelled context and weights them at 10% of the market score.
+              <b>So the question became: what if context matched the speed of ordering?</b> The enrichment section joins daily and monthly sources to answer it.
             </motion.div>
           )}
           <Expander label="What is an ablation study?">
@@ -113,16 +115,17 @@ function S13({ step, n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 14 architecture */
+const OPP_TOTAL = Object.values(R.engine.opportunityCounts as Record<string, number>).reduce((a, b) => a + b, 0)
 const STAGES = [
-  { t: 'Clean transactions', d: `${fmt.int(R.kpis.salesLines)} sales lines, ${fmt.int(R.kpis.returnLines)} returns, ${fmt.int(R.kpis.orders)} orders after 10 logged rules and 21 checks.` },
-  { t: 'Customer features', d: '30 leakage-safe columns per monthly snapshot: RFM, order rhythm, basket, product mix, returns, seasonality.' },
-  { t: 'Product associations', d: 'Exact pair counts from a sparse invoice × product matrix; rules need ≥ 30 shared baskets.' },
-  { t: 'Geographic features', d: 'Country-quarter panel for 24 export markets with lagged World Bank and Comtrade context.' },
-  { t: 'Trained models', d: 'Gradient boosting (repeat purchase), Poisson GBM (value), GBM reranker (cross-sell), random forest (demand). Each beat its baseline on held-out data.' },
-  { t: 'Predictions', d: 'P(order in 60 days), 90-day spend with an empirical 80% range, top-10 new products, next-quarter country demand with an 80% range.' },
-  { t: 'Ranking', d: 'Percentile-normalized components combined with documented weights into a 0–100 priority index within each opportunity type.' },
-  { t: 'Evidence & confidence', d: 'Evidence items with sources; HIGH / MEDIUM / LOW / EMERGING from weighted factors (history, recency, certainty, sample size).' },
-  { t: 'Business recommendation', d: '674 opportunities, each with explanation, predicted outcome, uncertainty, limitations, and a suggested action.' },
+  { t: 'Clean transactions', d: `${fmt.int(R.kpis.salesLines)} sales lines in US$, 10 logged rules, 21 checks.` },
+  { t: 'Customer features', d: '30 leakage-safe columns per monthly snapshot.' },
+  { t: 'Product associations', d: 'Exact pair counts; rules need ≥ 30 shared baskets.' },
+  { t: 'Market & context features', d: 'Country-quarter panel + daily FX, holidays, weather, confidence.' },
+  { t: 'Trained models', d: 'GBM, Poisson GBM, reranker, forest, daily nowcast: each beat its baseline.' },
+  { t: 'Predictions', d: 'P(order), 90-day spend, top-10 products, demand, all with ranges.' },
+  { t: 'Ranking', d: 'Percentiles × documented weights → 0–100 priority index.' },
+  { t: 'Evidence & confidence', d: 'Evidence items with sources; HIGH / MEDIUM / LOW / EMERGING.' },
+  { t: 'Business recommendation', d: `${OPP_TOTAL} opportunities + a dated market playbook.` },
 ]
 function ConfidenceMix() {
   const cc = R.engine.confidenceCounts as Record<string, number>
@@ -146,9 +149,8 @@ function ConfidenceMix() {
 type FrameRow = { id: string; prob: number; pctSpend: number; pctHistorical: number; engineScore: number; predictedSpend: number; frequency: number; recency: number }
 function S14({ n }: SlideProps) {
   const [sel, setSel] = useState(4)
-  const sample = R.oppFrameSample as FrameRow[]
-  const picks = ['S074', 'S088', 'S054', 'S040'].map((id) => sample.find((s) => s.id === id)!)
-  const [cust, setCust] = useState('S088')
+  const picks = ['active', 'middle', 'low', 'quiet'].map((k) => R.customers[k] as FrameRow)
+  const [cust, setCust] = useState('A')
   const c = picks.find((p) => p.id === cust)!
   const W = R.engine.weights
   const parts = [
@@ -198,7 +200,7 @@ function S14({ n }: SlideProps) {
           <div className="card stack">
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <h3>Customer-growth score, decomposed</h3>
-              <Seg value={cust} onChange={setCust} options={picks.map((p) => ({ v: p.id, l: p.id }))} />
+              <Seg value={cust} onChange={setCust} options={picks.map((p, i) => ({ v: p.id, l: ['Active', 'Median', 'Low', 'Quiet'][i] }))} />
             </div>
             <div style={{ display: 'flex', height: 34, borderRadius: 6, overflow: 'hidden', background: 'rgba(255,255,255,0.05)', gap: 2 }}>
               {parts.map((p) => (
@@ -215,63 +217,34 @@ function S14({ n }: SlideProps) {
               <div className="row" style={{ justifyContent: 'space-between', borderTop: '1px solid var(--night-rule)', paddingTop: 6 }}>
                 <span>Priority score</span><span className="num" style={{ fontSize: '1.4em', color: 'var(--orange-n)', fontWeight: 700 }}>{total.toFixed(1)}</span>
               </div>
-              <span className="xsmall muted">Pipeline value for {c.id}: {c.engineScore.toFixed(2)} (recomputed here from its saved components). Sample customer: {c.frequency} orders, last {Math.round(c.recency)} days ago.</span>
+              <span className="xsmall muted">Pipeline value {c.engineScore.toFixed(2)}, recomputed here from saved components · {c.frequency} orders, last {Math.round(c.recency)} days ago</span>
             </div>
-            <div className="callout small"><b>The 0–100 score is a weighted ranking index, not a probability of success.</b> A score of 90 means “ranks above most customers on these weighted signals.” Calibrated quantities (probability, spend) are shown separately as predicted outcomes.</div>
+            <div className="callout small"><b>A ranking index, not a probability.</b> 90 means “ranks above most customers”; calibrated quantities are shown separately.</div>
           </div>
         </div>
       </div>
-      <Sources files={['reports/10_opportunity_engine.md', 'docs/architecture.md', 'outputs/metrics/opportunityEngine.json', 'data_samples/customer_opportunity_frame_sample.csv']} />
+      <Sources files={['reports/10_opportunity_engine.md', 'docs/architecture.md', 'outputs/metrics/opportunityEngine.json', 'data/features/customerOpportunityFrame.pkl']} />
     </>
   )
 }
 
 /* ------------------------------------------------------------------ 15 explorer */
-type Opp = {
-  id: string; type: string; typeLabel: string; title: string; score: number; confidence: string; evidenceType: string
-  rawModel: { k: string; v: string }[]; explanation: string; action: string; uncertainty: string; scoreDef: { k: string; w: string }[]; limits: string
-}
-const OPPS: Opp[] = [
-  {
-    id: 'growth', type: 'customer_growth', typeLabel: 'Customer growth', title: 'Grow a high-value active frequent buyers account in United Kingdom', score: 98.0, confidence: 'HIGH', evidenceType: 'predicted',
-    rawModel: [{ k: 'P(order ≤ 60 days)', v: '0.94' }, { k: 'predicted 90-day spend', v: '£14,754' }, { k: 'segment', v: 'High-value active frequent buyers' }],
-    explanation: 'Predicted to spend about £14,754 in the next 90 days with a 94% chance of ordering within 60 days. Main reasons: usually orders every 15 days (raises the likelihood); placed 9 orders in the last 90 days (raises the likelihood); has been a customer for 738 days (raises the likelihood).',
-    action: 'Assign to account management: share new seasonal ranges early and attach the top cross-sell suggestions for this customer.',
-    uncertainty: 'In the 2011-09-01 backtest, 80% of customers with similar predictions spent between £0 and £23,154 when scaled to this prediction; individual spend is far less certain than the ranking.',
-    scoreDef: [{ k: 'Predicted spend percentile', w: '0.45' }, { k: 'P(order in 60 days)', w: '0.35' }, { k: 'Spend-to-date percentile', w: '0.20' }],
-    limits: 'Predicted sales are not incremental revenue; outreach uplift is not measured.',
-  },
-  {
-    id: 'retention', type: 'customer_retention', typeLabel: 'Customer retention', title: 'Re-engage a high-value customer in United Kingdom who has gone quiet', score: 100.0, confidence: 'LOW', evidenceType: 'predicted',
-    rawModel: [{ k: 'P(order ≤ 60 days)', v: '0.12' }, { k: 'spend to date', v: '£44,534' }, { k: 'recency vs usual gap', v: '2.4×' }],
-    explanation: 'In the top 20% of customers by spend (£44,534 to date) but only a 12% chance of ordering in the next 60 days. Main reasons: is 2.4x their usual gap since the last order (lowers the likelihood); has spent £44,534 to date (raises the likelihood); buys 3 different products per order on average (lowers the likelihood).',
-    action: 'Personal check-in from the account manager with their previously bought ranges; ask about stock needs before the next season.',
-    uncertainty: 'A low probability means an order is unlikely soon, not that the customer has left; seasonal buyers often return in autumn.',
-    scoreDef: [{ k: 'Value at risk percentile = 12-month spend × (1 − P(order))', w: '1.00' }],
-    limits: 'Not a churn prediction. Low confidence: unusual ordering history for this account.',
-  },
-  {
-    id: 'crosssell', type: 'cross_sell', typeLabel: 'Cross-sell', title: 'Offer Mini Jigsaw Spaceboy to a high-value active frequent buyers customer', score: 100.0, confidence: 'MEDIUM', evidenceType: 'predicted',
-    rawModel: [{ k: 'reranker rank', v: '#1 of candidates' }, { k: 'rule confidence', v: '63%' }, { k: 'rule lift', v: '87.9' }],
-    explanation: 'New to this customer and ranked first among candidate products by the learned reranker. Customers who bought Mini Jigsaw Go To The Fair (which this customer buys) also bought it in 63% of cases (lift 87.9).',
-    action: 'Include in the customer’s next order confirmation or account-manager call as a suggested add-on.',
-    uncertainty: 'In the Sep-Dec 2011 backtest, 49% of customers bought at least one of their top-10 recommended new products; a single suggestion succeeds less often.',
-    scoreDef: [{ k: 'Reranker score percentile', w: '0.50' }, { k: 'Customer engine-score percentile', w: '0.50' }],
-    limits: 'Co-purchase is not causal; margins and stock levels are not modelled.',
-  },
-  {
-    id: 'market', type: 'market_growth', typeLabel: 'Market expansion', title: 'Expand in Switzerland', score: 82.2, confidence: 'MEDIUM', evidenceType: 'predicted',
-    rawModel: [{ k: 'forecast next quarter', v: '£16,500' }, { k: '80% range', v: '£6,965 – £56,484' }, { k: 'customers / repeat', v: '22 / 86%' }],
-    explanation: 'Switzerland has 22 customers (86% ordered more than once) and is forecast at £16,500 next quarter (80% range £6,965-£56,484), against £7,631 in the same quarter last year. Market cluster: Developing nearby markets (4).',
-    action: 'Prioritize account development and localized seasonal catalogues.',
-    uncertainty: 'The 80% forecast interval spans a factor of 8.1; small markets swing with single accounts.',
-    scoreDef: [{ k: 'Forecast revenue', w: '0.35' }, { k: 'Growth vs last year', w: '0.20' }, { k: 'Repeat rate (shrunk)', w: '0.20' }, { k: 'Customer base', w: '0.15' }, { k: 'Economic context', w: '0.10' }],
-    limits: 'Country-level only; 2009–2011 data; external context is descriptive, not predictive.',
-  },
-]
+type Example = { type: string; typeLabel: string; title: string; score: number; confidence: string; evidenceType: string; explanation: string; action: string
+  uncertainty: string; limits: string; components: { name: string; weight: number; value: number; contribution: number; raw: number | null; rawUnit: string | null }[]
+  evidence: { label: string; value: number | string; unit: string | null }[] }
+const COMPONENT_LABEL: Record<string, string> = { predictedSpend: 'Predicted spend percentile', purchaseProbability: 'P(order in 60 days)', historicalValue: 'Spend-to-date percentile',
+  valueAtRisk: 'Value at risk percentile', recommendationStrength: 'Reranker score percentile', customerPriority: 'Customer score percentile', forecastRevenue: 'Forecast revenue',
+  growth: 'Growth vs last year', repeatRate: 'Repeat rate (shrunk)', customerBase: 'Customer base', marketContext: 'Economic context' }
+const usdText = (s: string) => s.replace(/£/g, '$')
+const OPPS = (R.examples as Example[]).map((o) => ({
+  id: o.type, typeLabel: o.typeLabel, title: o.title, score: o.score, confidence: o.confidence, evidenceType: o.evidenceType,
+  rawModel: o.evidence.slice(0, 3).map((e) => ({ k: e.label, v: typeof e.value === 'number' ? (e.unit === 'USD' ? fmt.usd(e.value) : e.unit === 'probability' ? e.value.toFixed(2) : fmt.int(e.value)) : String(e.value) })),
+  explanation: usdText(o.explanation), action: o.action, uncertainty: usdText(o.uncertainty),
+  scoreDef: o.components.map((c) => ({ k: COMPONENT_LABEL[c.name] ?? c.name, w: c.weight.toFixed(2) })), limits: o.limits,
+}))
 const CONF_COLOR: Record<string, string> = { HIGH: 'var(--green)', MEDIUM: 'var(--amber)', LOW: 'var(--red)', EMERGING: 'var(--blue)' }
 function S15({ n }: SlideProps) {
-  const [sel, setSel] = useState('growth')
+  const [sel, setSel] = useState(OPPS[0].id)
   const [view, setView] = useState<'opp' | 'raw'>('opp')
   const o = OPPS.find((x) => x.id === sel)!
   const counts = R.engine.opportunityCounts as Record<string, number>
@@ -331,10 +304,10 @@ function S15({ n }: SlideProps) {
               </motion.div>
             )}
           </AnimatePresence>
-          <p className="xsmall muted">Customer references are pseudonyms; explanations are built only from each opportunity’s own evidence items. Text quoted from reports/10_opportunity_engine.md.</p>
+          <p className="xsmall muted">Quoted verbatim from outputs/api/opportunities.json; explanations use only each opportunity’s own evidence items.</p>
         </div>
       </div>
-      <Sources files={['reports/10_opportunity_engine.md (example opportunities)', 'outputs/metrics/opportunityEngine.json']} />
+      <Sources files={['outputs/api/opportunities.json (top-ranked of each type)', 'outputs/metrics/opportunityEngine.json']} />
     </>
   )
 }
@@ -349,6 +322,7 @@ function S16({ step, n }: SlideProps) {
   const rows = strat.map((s) => ({ label: name(s.strategy), value: s[`${metric}At${k}`] as number,
     tone: (s.strategy.startsWith('Opportunity') ? 'hl' : s.strategy.startsWith('RFM') ? 'base' : undefined) as 'hl' | 'base' | undefined }))
   const ev = R.engine.engineVsRfm, rb = R.engine.retentionBacktest, sens = R.engine.sensitivity
+  const eng = strat.find((s) => s.strategy.startsWith('Opportunity'))!, rfm = strat.find((s) => s.strategy.startsWith('RFM'))!, hist = strat.find((s) => s.strategy.startsWith('Historical spend'))!
   return (
     <>
       <SlideHead n={n} section="Validation · Experiment E" title="Would the engine’s list have found more revenue?"
@@ -360,11 +334,10 @@ function S16({ step, n }: SlideProps) {
             <Seg value={k} onChange={setK} options={[{ v: '100', l: 'Top 100' }, { v: '250', l: 'Top 250' }, { v: '500', l: 'Top 500' }, { v: '1000', l: 'Top 1000' }]} />
           </div>
           <HBars key={k + metric} rows={rows} domain={metric === 'revenueCapture' ? [0, 0.8] : [0, 1]} format={(v) => fmt.pct(v)} height={34} />
-          {metric === 'revenueCapture' && k === '500' && (
-            <div className="callout small"><b>Top 500: engine 58.4% vs RFM 55.9%</b>, a gain of +{(ev.difference * 100).toFixed(1)} points (95% CI +{(ev.ciLow * 100).toFixed(1)} to +{(ev.ciHigh * 100).toFixed(1)}). <b>But simply ranking by historical spend captures 58.8%</b>, and predicted spend alone matches that.</div>
+          {metric === 'revenueCapture' && (
+            <div className="callout small"><b>Top {k}: engine {fmt.pct(eng[`revenueCaptureAt${k}`] as number)} vs RFM {fmt.pct(rfm[`revenueCaptureAt${k}`] as number)}</b>{k === '500' && <> ({fmt.signedPct(ev.difference)}, 95% CI {fmt.signedPct(ev.ciLow)} to {fmt.signedPct(ev.ciHigh)})</>}. Ranking by historical spend alone: {fmt.pct(hist[`revenueCaptureAt${k}`] as number)}.</div>
           )}
-          {metric === 'revenueCapture' && k === '100' && <div className="callout small"><b>At the very top, the engine loses:</b> 36.4% vs 37.5% for RFM, and predicted spend alone reaches 38.2%.</div>}
-          {metric === 'purchaseRate' && <div className="callout blue small">On “will they actually order?”, the engine beats RFM at every list size: 100% of its top 100 ordered within 60 days, versus 94% for RFM.</div>}
+          {metric === 'purchaseRate' && <div className="callout blue small">Ordered within 60 days, top {k}: engine {fmt.pct(eng[`purchaseRateAt${k}`] as number, 0)} vs RFM {fmt.pct(rfm[`purchaseRateAt${k}`] as number, 0)}.</div>}
           <Tag kind="test" label="backtest on held-out outcomes" />
         </div>
         <div className="stack">
@@ -378,11 +351,11 @@ function S16({ step, n }: SlideProps) {
             ]} domain={[0, 1]} format={(v) => fmt.pct(v)} height={28} />
           </div>
           <div className="card sunk small" style={{ opacity: step >= 1 ? 1 : 0.25 }}>
-            <b>Sensitivity.</b> Across 106 weight scenarios, top-250 revenue capture stays between {fmt.pct(sens.captureMin)} and {fmt.pct(sens.captureMax)}; the top-100 list keeps a median Jaccard overlap of {sens.medianTop100Jaccard.toFixed(2)}. The conclusions don’t hinge on the exact weights.
+            <b>Sensitivity.</b> Across {R.engine.sensitivityScenarios} weight scenarios, top-250 capture stays within {fmt.pct(sens.captureMin)}–{fmt.pct(sens.captureMax)}; top-100 Jaccard overlap {sens.medianTop100Jaccard.toFixed(2)}.
           </div>
           {step >= 2 && (
             <motion.div className="callout" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <b>The best ranking depends on the objective.</b> Maximize next-quarter revenue per call → rank by spend. Avoid wasted calls on customers who won’t order → the combined engine. Protect relationships → retention flags. The engine trades a little revenue concentration for customers who are more likely to order, and it shows its reasons.
+              <b>The best ranking depends on the objective.</b> Revenue per call → rank by spend. Fewer wasted calls → the engine. Protect relationships → retention flags.
             </motion.div>
           )}
         </div>
@@ -396,16 +369,16 @@ function S16({ step, n }: SlideProps) {
 function S17({ step, n }: SlideProps) {
   const feat = R.geoFeatureCHE
   const lanes = [
-    { t: 'Inputs', items: ['Historical or uploaded business transactions', 'External market context (World Bank, Comtrade)'], built: true },
-    { t: 'Engine', items: ['Python pipeline: 22 steps, seed 571, 43 tests', 'FastAPI: opportunities, markets, GeoJSON, customer insights, model performance'], built: true },
-    { t: 'Contract', items: ['Structured opportunities, schema 1.0.0', '{data, meta} envelopes, ConfidenceBreakdown, evidence, GeoJSON [lng, lat]'], built: true },
-    { t: 'Terrata (Next.js)', items: ['Markets in the “economic” map layer', 'Opportunity dashboard', 'Ask Terrata cites evidence', 'Score-change alerts'], built: false },
+    { t: 'Inputs', items: ['Transactions (any currency → US$)', 'Annual + daily context: 9 sources'], built: true },
+    { t: 'Engine', items: ['Python pipeline, seed 571, tested', 'FastAPI: opportunities, markets, GeoJSON'], built: true },
+    { t: 'Contract', items: ['Schema 1.0.0 opportunities', '{data, meta}, evidence, GeoJSON'], built: true },
+    { t: 'Terrata (Next.js)', items: ['Economic map layer', 'Opportunity dashboard', 'Ask Terrata cites evidence', 'Playbook alerts by date'], built: false },
   ]
   const walk = [
-    { t: 'Upload or connect transactions', d: 'A business-plan user brings their own sales history; the same pipeline cleans, validates, and scores it.' },
-    { t: 'See markets on the map', d: 'Each market is a GeoJSON point in Terrata’s existing economic layer, with score, forecast, and customers.' },
-    { t: 'Open an opportunity', d: 'Score components, evidence, confidence, predicted outcome, limitations, and a suggested action.' },
-    { t: 'Ask Terrata why', d: 'Grounded answers may only cite the opportunity’s own evidence items; unsupported sentences are dropped.' },
+    { t: 'Upload transactions', d: 'Same pipeline cleans, converts, scores.' },
+    { t: 'See markets on the map', d: 'GeoJSON points in the economic layer.' },
+    { t: 'Open an opportunity', d: 'Score, evidence, confidence, action.' },
+    { t: 'Ask Terrata why', d: 'Answers cite only the evidence items.' },
   ]
   return (
     <>
@@ -438,7 +411,7 @@ function S17({ step, n }: SlideProps) {
                 </motion.div>
               ))}
             </div>
-            <p className="xsmall muted" style={{ marginTop: 10 }}>Described from docs/terrata_integration.md. No Terrata screenshots are shown because these screens are not built yet.</p>
+            <p className="xsmall muted" style={{ marginTop: 10 }}>Proposed; no screenshots because these screens are not built yet.</p>
           </div>
         </div>
         <div className="stack">
@@ -450,7 +423,7 @@ function S17({ step, n }: SlideProps) {
             <p className="xsmall muted" style={{ marginTop: 6 }}>1 of {R.geoFeatureCount} features in outputs/api/marketsGeo.json. Coordinates are [lng, lat], the same convention as Terrata’s GeoPoint.</p>
           </div>
           <div className="card small">
-            <b>Privacy carried over.</b> Customer IDs become salted SHA-256 pseudonyms; spend is shown in bands; no customer is ever placed on a map; national indicators are never attributed to a person.
+            <b>Privacy.</b> Salted pseudonyms, spend in bands, no customer on a map, no national indicator attributed to a person.
           </div>
         </div>
       </div>
@@ -460,13 +433,19 @@ function S17({ step, n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 18 conclusions */
+const rpm = (m: string) => (R.repeat.models as { model: string; rocAuc: number; precisionAt100: number }[]).find((x) => x.model === m)!
+const recm = (m: string) => (R.recs.models as { method: string; hitRateAt10: number }[]).find((x) => x.method === m)!
+const valm = (m: string) => (R.value.models as { model: string; top10RevenueCapture: number }[]).find((x) => x.model === m)!
+const stratm = (s: string) => (R.engine.rankingComparison as Record<string, number | string>[]).find((x) => String(x.strategy).startsWith(s))!
+const ncUk = R.nowcast.uk.rows as { key: string; mae: number }[]
+const ncCal = ncUk.find((r) => r.key === 'calendar')!.mae, ncBest = ncUk.find((r) => r.key === 'weather')!.mae
 const FINDINGS = [
-  { t: 'Customer behaviour supports meaningful repeat-purchase prediction.', e: 'ROC-AUC 0.810 vs 0.784; precision@100 0.99 vs 0.77', v: 'yes' },
-  { t: 'Personalized recommendations substantially beat generic popularity.', e: 'Hit Rate@10 49.0% vs 30.6%', v: 'yes' },
-  { t: 'Customer value and segmentation prioritize different business needs.', e: 'Top-decile capture 85.0% vs 80.6%; segments ≈ RFM (ARI 0.30)', v: 'yes' },
-  { t: 'External macroeconomic context does not automatically improve forecasts.', e: 'Best market gain −0.033 log MAE, CI includes 0', v: 'no' },
-  { t: 'Combining models gives explainable opportunities, not universally better rankings.', e: 'Top-500: 58.4% vs RFM 55.9%; historical spend 58.8%', v: 'mid' },
-  { t: 'Terrata can use these methods as a reusable intelligence foundation.', e: 'Versioned API, 674 opportunities, schema-tested', v: 'yes' },
+  { t: 'Customer behaviour supports meaningful repeat-purchase prediction.', e: `ROC-AUC ${rpm('gradientBoosting').rocAuc.toFixed(3)} vs ${rpm('rfmRule').rocAuc.toFixed(3)}; precision@100 ${rpm('gradientBoosting').precisionAt100.toFixed(2)} vs ${rpm('rfmRule').precisionAt100.toFixed(2)}`, v: 'yes' },
+  { t: 'Personalized recommendations substantially beat generic popularity.', e: `Hit Rate@10 ${fmt.pct(recm('reranker').hitRateAt10)} vs ${fmt.pct(recm('popularity').hitRateAt10)}`, v: 'yes' },
+  { t: 'Annual macroeconomic context does not improve forecasts.', e: 'Every World Bank / Comtrade gain is within noise', v: 'no' },
+  { t: 'Daily context does: holiday calendars and weather.', e: `Daily UK order error ${ncCal.toFixed(2)} → ${ncBest.toFixed(2)} (${fmt.signedPct(ncBest / ncCal - 1, 0)})`, v: 'yes' },
+  { t: 'Reported growth overstated the business; product names solve cold start.', e: `USD growth ${fmt.pct(R.fx.bridge.growthUsd)} vs ${fmt.pct(R.fx.bridge.growthConstantCurrency)} constant-currency · names ${(R.semantics.coldStart.names.precisionAtK / R.semantics.coldStart.random.precisionAtK).toFixed(0)}× chance`, v: 'yes' },
+  { t: 'Combining models gives explainable opportunities, not universally better rankings.', e: `Top-500: ${fmt.pct(stratm('Opportunity').revenueCaptureAt500 as number)} vs RFM ${fmt.pct(stratm('RFM').revenueCaptureAt500 as number)}; historical spend ${fmt.pct(stratm('Historical spend').revenueCaptureAt500 as number)} · top-decile value capture ${fmt.pct(valm('gradientBoosting').top10RevenueCapture)}`, v: 'mid' },
 ]
 function S18({ step, n }: SlideProps) {
   return (
@@ -492,7 +471,7 @@ function S18({ step, n }: SlideProps) {
             <h3>Limitations that travel with every result</h3>
             <ul className="small" style={{ margin: '6px 0 0', paddingLeft: 18, color: 'var(--night-soft)' }}>
               <li>One UK wholesaler, historical data from 2009–2011</li>
-              <li>Country-level geography only</li>
+              <li>Country-level geography; FX effect not identifiable in two years</li>
               <li>Priority scores are rankings, not probabilities</li>
               <li>Predicted sales are not proven incremental revenue</li>
               <li>Not validated for arbitrary modern businesses</li>
@@ -504,6 +483,7 @@ function S18({ step, n }: SlideProps) {
               <li>Validate on contemporary business data and more backtest cutoffs</li>
               <li>Better probability calibration and value intervals</li>
               <li>Real intervention experiments (A/B outreach) to measure uplift</li>
+              <li>Weather forecasts (not observed weather) for true forward forecasts</li>
               <li>Join Terrata’s local news and event intelligence as context</li>
             </ul>
           </div>
@@ -522,10 +502,16 @@ function S18({ step, n }: SlideProps) {
         )}
       </AnimatePresence>
       <Sources files={['reports/final_report.md §17', 'reports/12_limitations_ethics.md', 'IMPLEMENTATION_STATUS.md']} />
-      <p className="xsmall muted" style={{ marginTop: 4 }}>Data: Chen, D. (2019). Online Retail II. UCI ML Repository, doi:10.24432/C5CG6D (CC BY 4.0) · World Bank WDI (CC BY 4.0) · UN Comtrade · Natural Earth via world-atlas.</p>
+      <p className="xsmall muted" style={{ marginTop: 4 }}>Data: Chen, D. (2019). Online Retail II. UCI ML Repository, doi:10.24432/C5CG6D (CC BY 4.0) · World Bank WDI · UN Comtrade · FRED DEXUSUK · ECB reference rates · Nager.Date · Open-Meteo ERA5 (CC BY 4.0) · OECD CCI · Natural Earth via world-atlas.</p>
     </>
   )
 }
+
+const ABL_RF = (R.marketAblation as Abl[]).filter((a) => a.label.endsWith('· Random forest'))
+const ABL_BEST = ABL_RF.reduce((a, b) => (a.maeLog < b.maeLog ? a : b))
+const ABL_B = (R.customerAblation as { experiment: string; task: string; model: string; delta: number | null }[]).find((c) => c.experiment === 'B' && c.task === 'repeatPurchase' && c.model === 'gradientBoosting')!
+const STRATS = R.engine.rankingComparison as Strat[]
+const ENG = STRATS.find((s) => s.strategy.startsWith('Opportunity'))!, RFMS = STRATS.find((s) => s.strategy.startsWith('RFM'))!, HIST = STRATS.find((s) => s.strategy.startsWith('Historical spend'))!
 
 export const slides13to18: SlideDef[] = [
   {
@@ -533,10 +519,10 @@ export const slides13to18: SlideDef[] = [
     sources: ['outputs/tables/geo_external_ablation.csv', 'outputs/tables/exp_customer_ablation.csv', 'reports/09_external_data_ablation.md'],
     notes: [
       'This is the central scientific slide, and the result goes against my original hypothesis. I expected World Bank and trade data to help. The question was simple: holding everything else fixed, does adding them reduce error?',
-      'At the country level, the best configuration I observed is random forest plus Comtrade, with log MAE 1.120 versus 1.153 for transactions only. That looks like a win. But the forest plot shows the difference, minus 0.033, with a 95% interval from minus 0.076 to plus 0.005. It crosses zero, and the Wilcoxon p-value is 0.10. So it\'s not statistically conclusive. If you switch the model family to GAM, Comtrade actually makes things significantly worse.',
-      '(Advance) At the customer level, experiments A to D: adding behaviour improves PR-AUC by about 0.025, with an interval clearly above zero. Adding World Bank data makes it slightly worse, and Comtrade doesn\'t recover it.',
-      '(Advance) Why? 85% of revenue is UK, so for most customers the external features are a constant. National indicators barely change in two years. A customer\'s own history already reflects its market. And with only 24 export countries, extra columns mostly add variance.',
-      'So the lesson is: more data is useful only when it adds reliable predictive information. The engine still shows external indicators, but as labelled context, and they get just 10% of the market score.',
+      `At the country level I compare each feature set's next-quarter error with transactions only, for five model families. The forest plot shows each difference with a bootstrap interval; for the random forest, the best set is ${ABL_BEST.label.split(' · ')[0]} at ${ABL_BEST.maeLog.toFixed(3)} log MAE, and its interval ${ABL_BEST.diffHigh !== null && ABL_BEST.diffHigh > 0 ? 'crosses zero, so it is not statistically conclusive' : 'excludes zero'}.`,
+      `(Advance) At the customer level, experiments A to D: adding behaviour improves PR-AUC by about ${ABL_B.delta?.toFixed(3)}, with an interval above zero. Adding World Bank data makes it slightly worse, and Comtrade doesn't recover it.`,
+      `(Advance) Why? ${fmt.pct(R.kpis.ukRevenueShare, 0)} of revenue is UK, so for most customers the external features are a constant. National indicators are one number per year and barely change in two years. And there are few export markets to learn from, so extra columns mostly add variance.`,
+      'So the question became: what if the context moved at the speed of ordering? That is the next section.',
     ],
   },
   {
@@ -555,10 +541,10 @@ export const slides13to18: SlideDef[] = [
     sources: ['reports/10_opportunity_engine.md', 'outputs/metrics/opportunityEngine.json'],
     notes: [
       'Here\'s what the output actually looks like. These four are real opportunities, quoted verbatim from the engine output.',
-      'Let me toggle to "ML prediction" first. For the growth customer, a model gives you 0.94 and £14,754. That\'s it. A manager can\'t do anything with that.',
-      'Now the business recommendation view: a title, a priority score with its components, the evidence (usually orders every 15 days, nine orders in the last 90 days), a confidence label, a concrete action, the uncertainty, and the limitations.',
-      'The retention case is a good one: top-20% spender, £44,534 to date, but only a 12% chance of ordering in 60 days. Its uncertainty note says a low probability isn\'t churn, because seasonal buyers often come back in autumn. And confidence is LOW, which is the engine being honest.',
-      'The cross-sell suggests Mini Jigsaw Spaceboy because customers who buy the "Go To The Fair" jigsaw also bought it 63% of the time. Switzerland is the market candidate, with the wide forecast range we saw earlier. In total the engine produced 674 opportunities.',
+      `Let me toggle to "ML prediction" first. A model gives you a few numbers, like a probability and a dollar amount. That's it. A manager can't do anything with that.`,
+      'Now the business recommendation view: a title, a priority score with its components, the evidence, a confidence label, a concrete action, the uncertainty, and the limitations.',
+      'The retention case is a good one: a top-20% spender with a low chance of ordering soon. Its uncertainty note says a low probability isn\'t churn, because seasonal buyers often come back in autumn.',
+      `The cross-sell carries its own "because you bought" rule, and the market candidate carries its forecast range. In total the engine produced ${Object.values(R.engine.opportunityCounts as Record<string, number>).reduce((a, b) => a + b, 0)} opportunities, each quoted here verbatim from the API output.`,
     ],
   },
   {
@@ -566,9 +552,9 @@ export const slides13to18: SlideDef[] = [
     sources: ['outputs/metrics/opportunityEngine.json', 'outputs/tables/opp_backtest_rankings.csv', 'outputs/tables/opp_sensitivity.csv'],
     notes: [
       'Is the combined list actually better? Experiment E is a backtest: pretend it\'s September 1st, 2011, rank customers using only what was known then, and see what they actually did.',
-      'At the top 500, the engine\'s list holds 58.4% of next-quarter revenue against 55.9% for RFM. That\'s +2.5 points with a bootstrap interval of +1.4 to +4.2, so it\'s a real gain over RFM.',
-      'But I don\'t want to hide this: ranking by historical spend gets 58.8%, slightly higher. And at the top 100 the engine is behind RFM, 36.4 versus 37.5. If I switch to "ordered within 60 days", though, the engine wins at every list size; 100% of its top 100 ordered.',
-      '(Advance) Retention flags: 83% of flagged customers didn\'t order in the next 60 days, against 34% of high spenders overall and 78% for RFM\'s at-risk rule. And the ranking is stable across 106 weight scenarios.',
+      `At the top 500, the engine's list holds ${fmt.pct(ENG.revenueCaptureAt500 as number)} of next-quarter revenue against ${fmt.pct(RFMS.revenueCaptureAt500 as number)} for RFM. The bootstrap interval for the difference is ${fmt.signedPct(R.engine.engineVsRfm.ciLow)} to ${fmt.signedPct(R.engine.engineVsRfm.ciHigh)}.`,
+      `But I don't want to hide this: ranking by historical spend gets ${fmt.pct(HIST.revenueCaptureAt500 as number)}. If I switch to "ordered within 60 days", the engine is ahead of RFM at the top 100: ${fmt.pct(ENG.purchaseRateAt100 as number, 0)} versus ${fmt.pct(RFMS.purchaseRateAt100 as number, 0)}.`,
+      `(Advance) Retention flags: ${fmt.pct(R.engine.retentionBacktest.flaggedNoOrderRate60d, 0)} of flagged customers didn't order in the next 60 days, against ${fmt.pct(R.engine.retentionBacktest.highValueNoOrderRate60d, 0)} of high spenders overall and ${fmt.pct(R.engine.retentionBacktest.rfmAtRiskNoOrderRate60d, 0)} for RFM's at-risk rule. And the ranking is stable across ${R.engine.sensitivityScenarios} weight scenarios.`,
       '(Advance) So the honest conclusion: the best strategy depends on the goal. If you only want revenue concentration, sort by spend. If you want fewer wasted calls and a reason attached to each one, the engine is better. That\'s a business decision, not a modelling one.',
     ],
   },
@@ -586,7 +572,7 @@ export const slides13to18: SlideDef[] = [
     id: 'conclusions', title: 'Conclusions and future work', section: 'Close', theme: 'dark', steps: 3, Component: S18,
     sources: ['reports/final_report.md', 'reports/12_limitations_ethics.md'],
     notes: [
-      'To wrap up. Behaviour predicts repeat purchase well: 0.81 ROC-AUC and 99 of the top 100 correct. Personalized recommendations clearly beat the bestseller list, 49 versus 31 percent. Value prediction and segmentation serve different needs.',
+      `To wrap up. Behaviour predicts repeat purchase well, and personalized recommendations clearly beat the bestseller list. Value prediction and segmentation serve different needs. Annual macro data did not help; daily holiday and weather data did, which is the main data-integration lesson.`,
       'External macro data did not automatically help, and I think that\'s one of the most useful findings. Combining models gives explainable opportunities, but not a ranking that wins on every metric. And all of this sits behind an API that Terrata can use.',
       'The limitations are real: one retailer, 2009 to 2011, country-level only, and scores that are rankings, not probabilities.',
       '(Advance) Next steps would be validating on current data, improving calibration, running actual outreach experiments to measure uplift, and adding Terrata\'s local news and events as context.',

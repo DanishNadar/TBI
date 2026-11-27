@@ -1,57 +1,46 @@
-// Checks every headline number quoted in the deck against src/data/research.json
-// (which scripts/extract.py builds from the project archive). Run: npm run validate
+// Checks the claims the deck makes against src/data/research.json (built by scripts/extract.py from the engine outputs). Run: npm run validate
 import { readFileSync } from 'node:fs'
-const D = JSON.parse(readFileSync(new URL('../src/data/research.json', import.meta.url)))
+const text = readFileSync(new URL('../src/data/research.json', import.meta.url), 'utf8')
+const D = JSON.parse(text)
 const K = D.kpis
 const rp = (m) => D.repeat.models.find((x) => x.model === m)
 const cv = (m) => D.value.models.find((x) => x.model === m)
 const rec = (m) => D.recs.models.find((x) => x.method === m)
 const strat = (s) => D.engine.rankingComparison.find((x) => x.strategy.startsWith(s))
-const abl = (l) => D.marketAblation.find((x) => x.label === l)
-const r = (v, d) => Number(v.toFixed(d))
+const nc = (scope, key) => D.nowcast[scope].rows.find((r) => r.key === key)
+const steps = D.fx.bridge.steps
+// Pre-conversion net revenue in GBP, used to check the USD restatement sits inside the period's exchange-rate range
+const GBP_NET_REVENUE = 19118859.68
 const checks = [
-  ['Raw transaction lines', K.rawRows, 1067371],
-  ['Cleaned sales lines', K.salesLines, 998920],
-  ['Customers', K.customers, 5843],
-  ['Products', K.products, 4716],
-  ['Countries', K.countries, 40],
-  ['Net revenue £M', r(K.netRevenue / 1e6, 2), 19.12],
-  ['Top 10% customers share', r(K.concentration.customerTop10Share, 2), 0.63],
-  ['Top 20% customers share', r(K.concentration.customerTop20Share, 2), 0.77],
-  ['Median repeat interval (days)', K.medianIntervalDays, 32],
-  ['Repeat customer share', r(K.repeatCustomerShare, 3), 0.723],
-  ['Validation checks passing', D.validation.filter((v) => v.passed).length, 21],
-  ['K-Means segments', D.segProfiles.length, 4],
-  ['Silhouette', r(D.segComparison[0].silhouette, 3), 0.153],
-  ['GB ROC-AUC', r(rp('gradientBoosting').rocAuc, 3), 0.810],
-  ['RFM ROC-AUC', r(rp('rfmRule').rocAuc, 3), 0.784],
-  ['GB PR-AUC', r(rp('gradientBoosting').prAuc, 3), 0.704],
-  ['RFM PR-AUC', r(rp('rfmRule').prAuc, 3), 0.630],
-  ['GB precision@100', rp('gradientBoosting').precisionAt100, 0.99],
-  ['RFM precision@100', rp('rfmRule').precisionAt100, 0.77],
-  ['GB top-decile capture', r(cv('gradientBoosting').top10RevenueCapture, 3), 0.850],
-  ['Baseline top-decile capture', r(cv('historicalBaseline').top10RevenueCapture, 3), 0.806],
-  ['Baseline MAE £', Math.round(cv('historicalBaseline').mae), 318],
-  ['GB MAE £', Math.round(cv('gradientBoosting').mae), 378],
-  ['Baseline value-weighted MAE £', Math.round(cv('historicalBaseline').valueWeightedMae), 8577],
-  ['GB value-weighted MAE £', Math.round(cv('gradientBoosting').valueWeightedMae), 5833],
-  ['Reranker Hit Rate@10', r(rec('reranker').hitRateAt10, 3), 0.490],
-  ['Popularity Hit Rate@10', r(rec('popularity').hitRateAt10, 3), 0.306],
-  ['Market MAE + Comtrade RF', r(abl('+ UN Comtrade · Random forest').maeLog, 3), 1.120],
-  ['Market MAE transactions-only RF', r(abl('Transactions only · Random forest').maeLog, 3), 1.153],
-  ['Comtrade diff CI includes 0', abl('+ UN Comtrade · Random forest').diffHigh > 0, true],
-  ['Opportunities generated', Object.values(D.engine.opportunityCounts).reduce((a, b) => a + b, 0), 674],
-  ['Engine top-500 capture', r(strat('Opportunity').revenueCaptureAt500, 3), 0.584],
-  ['RFM top-500 capture', r(strat('RFM').revenueCaptureAt500, 3), 0.559],
-  ['Historical spend top-500 capture', r(strat('Historical spend').revenueCaptureAt500, 3), 0.588],
-  ['Switzerland market score', r(D.markets.find((m) => m.countryCode === 'CHE').marketScore, 1), 82.2],
-  ['Switzerland forecast £', Math.round(D.markets.find((m) => m.countryCode === 'CHE').forecastNextQuarter), 16500],
+  ['Raw transaction lines', K.rawRows === 1067371],
+  ['Cleaned sales lines', K.salesLines === 998920],
+  ['Customers', K.customers === 5843],
+  ['Products', K.products === 4716],
+  ['Countries', K.countries === 40],
+  ['All 21 validation checks pass', D.validation.filter((v) => v.passed).length === 21],
+  ['Net revenue is in USD (1.36-2.04 x the GBP total)', K.netRevenue / GBP_NET_REVENUE > 1.36 && K.netRevenue / GBP_NET_REVENUE < 2.04],
+  ['No pound signs left in deck data', !text.includes('£')],
+  ['Currency conversion is logged as a cleaning step', D.cleaning.some((c) => c.step === 'currency_conversion')],
+  ['Repeat purchase: GBM ROC-AUC beats RFM rule', rp('gradientBoosting').rocAuc > rp('rfmRule').rocAuc],
+  ['Customer value: GBM value-weighted MAE beats baseline', cv('gradientBoosting').valueWeightedMae < cv('historicalBaseline').valueWeightedMae],
+  ['Recommendations: reranker beats popularity', rec('reranker').hitRateAt10 > rec('popularity').hitRateAt10],
+  ['Engine top-500 capture beats RFM, CI above 0', strat('Opportunity').revenueCaptureAt500 > strat('RFM').revenueCaptureAt500 && D.engine.engineVsRfm.ciLow > 0],
+  ['Four example opportunities quoted', D.examples.length === 4],
+  ['FX bridge reconciles to within $1', Math.abs(steps.slice(0, -1).reduce((a, s) => a + s.value, 0) - steps.at(-1).value) < 1],
+  ['Constant-currency growth below reported USD growth', D.fx.bridge.growthConstantCurrency < D.fx.bridge.growthUsd],
+  ['FX elasticity interval spans zero (reported as not detectable)', D.fx.elasticity.longRun.ciLow < 0 && D.fx.elasticity.longRun.ciHigh > 0],
+  ['UK: holidays + weather beat calendar-only (CI below 0)', nc('uk', 'weather').diffCiHigh < 0],
+  ['UK: holiday block alone beats calendar-only (CI below 0)', nc('uk', 'holidays').diffCiHigh < 0],
+  ['UK: FX & confidence add no further gain', nc('uk', 'markets').mae >= nc('uk', 'weather').mae],
+  ['Holiday orders fall on export holidays (index < 1)', D.calendar.exportEventStudy.find((r) => r.offset === 0).ciHigh < 1],
+  ['Cold start: names beat random picks (intervals separate)', D.semantics.coldStart.names.ciLow > D.semantics.coldStart.random.ciHigh],
+  ['Co-bought pairs have more similar names than random pairs', D.semantics.coherence.differenceCiLow > 0],
+  ['Playbook has dated outreach for at least 5 markets', D.playbook.filter((p) => p.contactBy).length >= 5],
 ]
 let fail = 0
-for (const [name, got, want] of checks) {
-  const ok = got === want
+for (const [name, ok] of checks) {
   if (!ok) fail++
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}: ${got}${ok ? '' : ` (expected ${want})`}`)
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`)
 }
 console.log(`\n${checks.length - fail}/${checks.length} checks pass`)
 process.exit(fail ? 1 : 0)

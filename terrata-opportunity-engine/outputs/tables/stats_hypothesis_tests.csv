@@ -1,7 +1,7 @@
 id,question,test,unit,n,statistic,pValue,effect,pHolm,pBH,rejectAt05Holm
-H1,Do export and UK order values differ?,Mann-Whitney U (two-sided),order,3178 export / 33171 UK,66958364.5,2.635373826748617e-140,rank-biserial r = 0.270; medians £419 vs £297,1.3176869133743085e-139,7.906121480245851e-140,True
-H2,Does order value differ by weekday?,Kruskal-Wallis,order,36339,47.785309144286366,3.9290000136183624e-09,epsilon^2 = 0.0012,1.571600005447345e-08,7.858000027236725e-09,True
-H3,Does the repeat-customer rate differ by region?,Chi-square test of independence,customer,5843,10.21881317609565,0.006039665870327314,"Cramer's V = 0.042; repeat rates {'Outside Europe': 0.547, 'Rest of Europe': 0.733, 'UK': 0.725}",0.018118997610981943,0.009059498805490972,True
-H4,Is country GDP per capita associated with median order value?,Spearman rank correlation,country,25,0.3538461538461538,0.08268751738668596,rho = 0.354,0.16537503477337193,0.09922502086402316,False
-H5,Did order value change from 2010 to 2011 (Jan-Nov)?,Welch t-test on log order value,order,16583 / 16136,0.5710347424461909,0.5679800149890191,Cohen's d = 0.006; geometric means £265 vs £267,0.5679800149890191,0.5679800149890191,False
+H1,Do export and UK order values differ?,Mann-Whitney U (two-sided),order,3178 export / 33171 UK,66988801.0,6.75201401024107e-141,rank-biserial r = 0.271; medians $664 vs $463,3.376007005120535e-140,2.025604203072321e-140,True
+H2,Does order value differ by weekday?,Kruskal-Wallis,order,36339,48.01439327855026,3.5279740407155484e-09,epsilon^2 = 0.0012,1.4111896162862194e-08,7.055948081431097e-09,True
+H3,Does the repeat-customer rate differ by region?,Chi-square test of independence,customer,5843,10.21881317609565,0.006039665870327314,"Cramer's V = 0.042; repeat rates {'Outside Europe': 0.547, 'Rest of Europe': 0.733, 'UK': 0.725}",0.012079331740654628,0.007247599044392777,True
+H4,Is country GDP per capita associated with median order value?,Spearman rank correlation,country,25,0.3561538461538461,0.08056424160875286,rho = 0.356,0.08056424160875286,0.08056424160875286,False
+H5,Did order value change from 2010 to 2011 (Jan-Nov)?,Welch t-test on log order value,order,16583 / 16136,3.638999029391658,0.0002741209219919182,Cohen's d = 0.040; geometric means $410 vs $427,0.0008223627659757545,0.00041118138298787724,True
 H6,Does the category mix differ between UK and export buyers?,Chi-square test of independence,sales line,998061,5441.4085484637435,0.0,Cramer's V = 0.074,0.0,0.0,True

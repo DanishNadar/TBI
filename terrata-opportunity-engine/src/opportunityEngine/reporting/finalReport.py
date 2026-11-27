@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 
 from opportunityEngine.config import REPO_ROOT, loadConfig, loadJson
-from opportunityEngine.reporting.common import figure, metrics, pct, pounds, readTable, table, write
+from opportunityEngine.reporting.common import figure, metrics, pct, readTable, table, usd, write
 
 
 def collect() -> dict:
@@ -52,13 +52,16 @@ def finalReport(data: dict) -> None:
     gravity = geo["gravity"]["gravity"]
     retention = data["opportunityEngine"]["retentionBacktest"]
     counts = pd.Series([item["type"] for item in data["opportunities"]]).value_counts()
+    ukRows = {row["key"]: row for row in metrics("enrichmentNowcast")["uk"]["evaluation"]["rows"]}
+    ukC, ukW = ukRows["calendar"], ukRows["weather"]
+    fxBridge = metrics("enrichmentFx")["bridge"]
     text = f"""
 # Terrata Opportunity Engine: from transactions to explainable business opportunities
 
 *CSP 571 Data Preparation & Analysis, Illinois Institute of Technology, Fall 2026. Final project report. All numbers in this report are generated from the pipeline outputs (`python -m opportunityEngine.reporting.finalReport`).*
 
 ## Abstract
-Using 1.07 million transaction lines from a UK online giftware wholesaler (Online Retail II, December 2009 to December 2011), enriched with World Bank indicators and UN Comtrade trade flows, we test whether customer behaviour, product relationships, and geographic-economic context identify actionable opportunities better than descriptive analytics and RFM segmentation. A gradient-boosting repeat-purchase model reaches test ROC-AUC {h['bestRepeat']['rocAuc']:.3f} (RFM rule {h['rfmRepeat']['rocAuc']:.3f}); a learned cross-sell reranker finds a future new purchase in the top 10 for {pct(h['reranker']['hitRateAt10'], 0)} of customers (popularity {pct(h['popularity']['hitRateAt10'], 0)}); and a combined opportunity ranking captures {pct(h['engine'][f'revenueCaptureAt{k}'])} of next-quarter revenue among its top {k} customers versus {pct(h['rfm'][f'revenueCaptureAt{k}'])} for RFM ({h['test']['difference'] * 100:+.1f} points, 95% CI {h['test']['ciLow'] * 100:+.1f} to {h['test']['ciHigh'] * 100:+.1f}). {'External economic and trade context did **not** improve predictions at customer or market level.' if not (h['externalHelps'] or h['marketHelps']) else 'External context improved some predictions (see section 13).'} The engine outputs {len(data['opportunities'])} ranked, evidence-backed opportunities through a versioned API designed for later integration into Terrata.
+Using 1.07 million transaction lines from a UK online giftware wholesaler (Online Retail II, December 2009 to December 2011), restated in US dollars at invoice-day exchange rates and enriched with World Bank indicators, UN Comtrade trade flows, daily exchange rates, public-holiday calendars, daily weather, and monthly consumer confidence, we test whether customer behaviour, product relationships, and geographic-economic context identify actionable opportunities better than descriptive analytics and RFM segmentation. A gradient-boosting repeat-purchase model reaches test ROC-AUC {h['bestRepeat']['rocAuc']:.3f} (RFM rule {h['rfmRepeat']['rocAuc']:.3f}); a learned cross-sell reranker finds a future new purchase in the top 10 for {pct(h['reranker']['hitRateAt10'], 0)} of customers (popularity {pct(h['popularity']['hitRateAt10'], 0)}); and a combined opportunity ranking captures {pct(h['engine'][f'revenueCaptureAt{k}'])} of next-quarter revenue among its top {k} customers versus {pct(h['rfm'][f'revenueCaptureAt{k}'])} for RFM ({h['test']['difference'] * 100:+.1f} points, 95% CI {h['test']['ciLow'] * 100:+.1f} to {h['test']['ciHigh'] * 100:+.1f}). {'External economic and trade context did **not** improve predictions at customer or market level.' if not (h['externalHelps'] or h['marketHelps']) else 'External context improved some predictions (see section 13).'} Day-level context does help: holiday calendars and weather cut daily UK order-forecast error by {-ukW['diffVsCalendar'] / ukC['mae']:.0%} against a calendar-only model. The engine outputs {len(data['opportunities'])} ranked, evidence-backed opportunities through a versioned API designed for later integration into Terrata.
 
 ## 1. Introduction
 Retail analytics usually answers *what happened*: revenue by month, top products, best customers. Decisions need *what to do next*: who will buy again, who is slipping away, what to offer, and which markets to develop. This project builds an **Opportunity Engine** that turns transactions and context into ranked opportunities, each with a score decomposition, predicted outcome, evidence, uncertainty, and limitations. It is also the analytical foundation for **Terrata**, a location-aware intelligence application whose evidence, confidence, and map-layer conventions the engine adopts.
@@ -81,6 +84,8 @@ A wholesaler with {clean['customers']:,} identified customers, {clean['products'
 - **Online Retail II** (UCI #502, CC BY 4.0): {raw['rows']:,} rows in two sheets, eight fields (invoice, stock code, description, quantity, invoice date, price, customer ID, country).
 - **World Bank WDI** (CC BY 4.0): GDP per capita (current and PPP), population, household consumption per capita, internet users, GDP growth; 2008-2011; lagged one year.
 - **UN Comtrade** (public preview API): imports from the UK and from the world for 10 HS chapters mapped to the retailer's categories plus totals; {data['externalDataCoverage']['comtrade']['reportersWithData']} reporters, 2008-2011; lagged one year.
+- **FRED DEXUSUK** (daily USD per GBP) converts every price to US dollars at its invoice date; **ECB euro reference rates** give each market's currency per pound.
+- **Nager.Date** public holidays for {metrics('enrichmentCalendar')['holidayMarkets']} markets, **Open-Meteo** ERA5 daily weather at each market's label point, **OECD** monthly consumer confidence (report 14).
 - **Natural Earth** 1:110m country polygons (public domain) for maps.
 Details, licensing, coverage, join keys, and limitations: `docs/data_sources.md`.
 
@@ -90,7 +95,7 @@ Raw rows are preserved; ten logged rules produce {clean['salesLines']:,} merchan
 {figure('dq_cleaning_impact', '../outputs/figures')}
 
 ## 6. Exploratory data analysis
-Revenue {pounds(revenue['totalRevenue'])}; median order {pounds(revenue['medianOrderValue'])}; {pct(customers['repeatCustomerShare'], 0)} of customers order more than once, with a median of {customers['medianIntervalDays']:.0f} days between order days; export markets ({pct(geography['exportRevenueShare'], 0)} of revenue) place larger orders. Strong autumn seasonality, weekday-only trading, and heavy concentration across customers and products (report 3).
+Revenue {usd(revenue['totalRevenue'])}; median order {usd(revenue['medianOrderValue'])}; {pct(customers['repeatCustomerShare'], 0)} of customers order more than once, with a median of {customers['medianIntervalDays']:.0f} days between order days; export markets ({pct(geography['exportRevenueShare'], 0)} of revenue) place larger orders. Strong autumn seasonality, weekday-only trading, and heavy concentration across customers and products (report 3).
 
 {figure('rev_monthly_trend', '../outputs/figures')}
 {figure('cust_cohort_retention', '../outputs/figures')}
@@ -118,7 +123,7 @@ All supervised tasks use **time-based snapshots**: features from data strictly b
 
 {figure('pred_roc_pr_curves', '../outputs/figures')}
 
-**Customer value.** {valueBest['label']} reduces value-weighted MAE from {pounds(valueBase['valueWeightedMae'])} (last-quarter spend) to {pounds(valueBest['valueWeightedMae'])} and raises top-decile revenue capture from {pct(valueBase['top10RevenueCapture'])} to {pct(valueBest['top10RevenueCapture'])}; plain MAE favours the baseline because most customers spend nothing in a quarter.
+**Customer value.** {valueBest['label']} reduces value-weighted MAE from {usd(valueBase['valueWeightedMae'])} (last-quarter spend) to {usd(valueBest['valueWeightedMae'])} and raises top-decile revenue capture from {pct(valueBase['top10RevenueCapture'])} to {pct(valueBest['top10RevenueCapture'])}; plain MAE favours the baseline because most customers spend nothing in a quarter.
 
 **Survival.** {pct(survival['kaplanMeier']['secondOrderWithin90Days'], 0)} of new customers order again within 90 days; median time to second order {survival['kaplanMeier']['overallMedianDays']:.0f} days; larger first orders return faster (log-rank p = {survival['kaplanMeier']['valueTercile']['pValue']:.1e}); Cox holdout concordance {survival['cox']['holdoutConcordance']:.3f}.
 
@@ -144,7 +149,11 @@ Retention flags: {pct(retention['flaggedNoOrderRate60d'], 0)} of flagged high-va
 
 ## 13. External-data contribution
 {figure('exp_feature_ablation', '../outputs/figures')}
-Behaviour carries the signal. National context, lagged one year and constant across most customers (the UK dominates), leaves repeat-purchase accuracy unchanged (mean ΔPR-AUC {h['gainC']:+.4f} for World Bank, {h['gainD']:+.4f} for Comtrade), raises customer-value error when World Bank features are added, and trade features only partly offset that; market-level differences are within noise (report 9). The engine therefore shows external indicators as labelled context and weights them at 10% of the market score.
+Behaviour carries the signal. Annual national context, lagged one year and constant across most customers (the UK dominates), leaves repeat-purchase accuracy unchanged (mean ΔPR-AUC {h['gainC']:+.4f} for World Bank, {h['gainD']:+.4f} for Comtrade), raises customer-value error when World Bank features are added, and trade features only partly offset that; market-level differences are within noise (report 9). The engine therefore shows external indicators as labelled context and weights them at 10% of the market score.
+
+Context that moves at the speed of ordering behaves differently (report 14). In a rolling-origin daily nowcast, holiday calendars and weather reduce UK order error from {ukC['mae']:.2f} to {ukW['mae']:.2f} orders per day ({ukW['diffVsCalendar']:+.2f}, 95% CI {ukW['diffCiLow']:+.2f} to {ukW['diffCiHigh']:+.2f}); exchange rates and consumer confidence add nothing on top. In US dollars, 2011 revenue grew {pct(fxBridge['growthUsd'])} but only {pct(fxBridge['growthConstantCurrency'])} at a constant exchange rate.
+
+{figure('nowcast_feature_ablation', '../outputs/figures')}
 
 ## 14. Limitations
 One B2B retailer over two years; country-level geography only; keyword product categories and approximate HS mapping; no margins; retrospective backtests at a single season; assumed uplift for value estimates (report 12).
@@ -165,6 +174,11 @@ Predictive models built on customer behaviour and product relationships produce 
 - World Bank. World Development Indicators. https://api.worldbank.org/v2/ (CC BY 4.0).
 - United Nations. UN Comtrade Database. https://comtradeplus.un.org/
 - Natural Earth. 1:110m Cultural Vectors, Admin 0 Countries (public domain).
+- Federal Reserve Bank of St. Louis. DEXUSUK, U.S. Dollars to U.K. Pound Sterling Spot Exchange Rate. FRED.
+- European Central Bank. Euro foreign exchange reference rates.
+- Nager.Date public holiday API. https://date.nager.at
+- Zippenfenig, P. Open-Meteo historical weather API (ERA5). https://open-meteo.com (CC BY 4.0).
+- OECD. Consumer confidence index (CCI). OECD Data Explorer.
 - Agrawal, R., & Srikant, R. (1994). Fast algorithms for mining association rules. *VLDB*.
 - Duan, N. (1983). Smearing estimate: a nonparametric retransformation method. *JASA*, 78(383).
 - Cox, D. R. (1972). Regression models and life-tables. *JRSS B*, 34(2).
@@ -232,17 +246,25 @@ def updateReadme(data: dict) -> None:
     value = data["valueTable"].set_index("model")
     valueBest, valueBase = value.loc[data["customerValue"]["bestModel"]], value.loc["historicalBaseline"]
     geo = data["geoTable"]
+    nowcast, fx = metrics("enrichmentNowcast"), metrics("enrichmentFx")
+    ukRows = {row["key"]: row for row in nowcast["uk"]["evaluation"]["rows"]}
+    ukCalendar, ukWeather = ukRows["calendar"], ukRows["weather"]
+    bridge = fx["bridge"]
+    steps = {step["key"]: step["value"] for step in bridge["steps"]}
+    launched, discontinued = steps["launched"], steps["discontinued"]
     block = f"""## Key results (generated from the latest run)
 
 | Question | Traditional baseline | Opportunity Engine component | Evidence |
 |---|---|---|---|
 | Who will order in the next 60 days? | RFM rule: ROC-AUC {h['rfmRepeat']['rocAuc']:.3f}, precision@100 {h['rfmRepeat']['precisionAt100']:.2f} | {h['bestRepeat']['label']}: ROC-AUC {h['bestRepeat']['rocAuc']:.3f}, precision@100 {h['bestRepeat']['precisionAt100']:.2f} | [report 5](reports/05_repeat_purchase.md) |
-| Who will spend most next quarter? | Last-quarter spend: value-weighted MAE {pounds(valueBase['valueWeightedMae'])}, top-decile capture {pct(valueBase['top10RevenueCapture'])} | {valueBest['label']}: {pounds(valueBest['valueWeightedMae'])}, {pct(valueBest['top10RevenueCapture'])} | [report 6](reports/06_customer_value_survival.md) |
+| Who will spend most next quarter? | Last-quarter spend: value-weighted MAE {usd(valueBase['valueWeightedMae'])}, top-decile capture {pct(valueBase['top10RevenueCapture'])} | {valueBest['label']}: {usd(valueBest['valueWeightedMae'])}, {pct(valueBest['top10RevenueCapture'])} | [report 6](reports/06_customer_value_survival.md) |
 | What should we offer? | Bestsellers: hit rate@10 {pct(h['popularity']['hitRateAt10'])} | Learned reranker: {pct(h['reranker']['hitRateAt10'])} | [report 7](reports/07_product_intelligence.md) |
 | Whom to contact first? (top {k}) | RFM score: {pct(h['rfm'][f'revenueCaptureAt{k}'])} of next-90-day revenue | Combined score: {pct(h['engine'][f'revenueCaptureAt{k}'])} ({h['test']['difference'] * 100:+.1f} pts, 95% CI {h['test']['ciLow'] * 100:+.1f} to {h['test']['ciHigh'] * 100:+.1f}) | [report 10](reports/10_opportunity_engine.md) |
 | Does external context help? | Behaviour-only models | +World Bank ΔPR-AUC {h['gainC']:+.4f}; +Comtrade {h['gainD']:+.4f}; no reliable market-level gain (best: {geo.iloc[0]['label']}) | [report 9](reports/09_external_data_ablation.md) |
+| Does high-frequency context help? (daily UK orders) | Calendar-only model: MAE {ukCalendar['mae']:.2f} orders/day | + holidays + weather: {ukWeather['mae']:.2f} ({ukWeather['diffVsCalendar']:+.2f}, 95% CI {ukWeather['diffCiLow']:+.2f} to {ukWeather['diffCiHigh']:+.2f}) | [report 14](reports/14_enrichment.md) |
+| How much of 2011 growth was real? | Reported USD growth {pct(bridge['growthUsd'])} | Constant-currency growth {pct(bridge['growthConstantCurrency'])}; new products {usd(launched)} vs discontinued {usd(-discontinued)} | [report 14](reports/14_enrichment.md) |
 
-Behaviour and product relationships beat descriptive baselines on every task; national economic and trade context did not improve predictions and is shown as labelled context. {len(data['opportunities'])} opportunities are exported. Full write-up: [final report](reports/final_report.md).
+Behaviour and product relationships beat descriptive baselines on every task; annual national context did not improve predictions and is shown as labelled context, while day-level holiday and weather context did. All money is in US dollars, converted at the invoice-day exchange rate. {len(data['opportunities'])} opportunities are exported. Full write-up: [final report](reports/final_report.md).
 """
     readme = REPO_ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")

@@ -46,7 +46,7 @@ def plotCountryComparison(profile: pd.DataFrame) -> None:
     left.barh(eligible["countryName"], eligible["revenuePerCustomer"], color=BLUE, height=0.6)
     left.axvline(profile.loc["GBR", "revenuePerCustomer"], color=ORANGE, linestyle="--", linewidth=1.5)
     left.text(profile.loc["GBR", "revenuePerCustomer"], len(eligible) - 0.5, " UK", color=INK_SECONDARY, fontsize=9, va="top")
-    left.set_xlabel("Revenue per customer (£)")
+    left.set_xlabel("Revenue per customer ($)")
     left.set_title("Revenue per customer (countries with 5+ customers)")
     ordered = eligible.sort_values("repeatRate")
     positions = np.arange(len(ordered))
@@ -57,7 +57,7 @@ def plotCountryComparison(profile: pd.DataFrame) -> None:
     right.set_xlabel("Customers with 2+ orders (%), 95% Wilson interval")
     right.set_title("Repeat-customer rate by country (dashed = UK)")
     saveFigure(figure, "geo_country_comparison", "Geography", "Country comparison: value and repeat buying",
-               f"Several export markets out-spend the UK per customer (UK £{profile.loc['GBR', 'revenuePerCustomer']:,.0f}); intervals for repeat rates are wide because most countries have under 30 customers.",
+               f"Several export markets out-spend the UK per customer (UK ${profile.loc['GBR', 'revenuePerCustomer']:,.0f}); intervals for repeat rates are wide because most countries have under 30 customers.",
                "Small-sample countries need interval-aware scoring: a 100% repeat rate from 5 customers is weaker evidence than 80% from 90.")
 
 

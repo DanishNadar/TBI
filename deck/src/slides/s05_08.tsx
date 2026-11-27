@@ -16,7 +16,7 @@ const LABEL: Record<string, string> = {
   sheet_overlap: 'Workbook sheet overlap', exact_duplicates: 'Exact duplicate lines', cancellations: 'Cancellations → returns table',
   bad_debt_adjustments: 'Bad-debt adjustments', non_products: 'Postage, fees, non-products', invalid_price: 'Zero / negative prices',
   reversed_orders: 'Order-entry reversals', canonical_description: 'Canonical descriptions', invoice_consistency: 'One date & country per invoice',
-  missing_customer_flag: 'Anonymous lines flagged',
+  missing_customer_flag: 'Anonymous lines flagged', currency_conversion: 'Prices restated in US$',
 }
 const WHY: Record<string, string> = {
   sheet_overlap: 'Both sheets contain 1–9 December 2010. Verified identical, then the second copy dropped. Keeping both would double-count nine days of peak-season orders.',
@@ -73,7 +73,7 @@ function S5({ step, n }: SlideProps) {
                   <h3 style={{ fontSize: '1.2em', marginTop: 6 }}>{LABEL[cur.step]}</h3>
                   <p className="small muted" style={{ margin: '6px 0 10px' }}>{cur.decision}</p>
                   <div className="callout small"><b>Why it matters downstream.</b> {WHY[cur.step]}</div>
-                  {cur.revenue !== null && <p className="xsmall muted" style={{ marginTop: 8 }}>Line revenue affected: {fmt.gbp(cur.revenue)}</p>}
+                  {cur.revenue !== null && <p className="xsmall muted" style={{ marginTop: 8 }}>Line revenue affected: {fmt.usd(cur.revenue)}</p>}
                 </>) : (<>
                   <div className="kicker">Raw workbook</div>
                   <h3 style={{ fontSize: '1.2em', marginTop: 6 }}>{fmt.int(K.rawRows)} lines in two sheets</h3>
@@ -116,7 +116,7 @@ function MonthlyChart() {
   const data = R.monthly as { month: string; revenue: number; medianOrder: number; orders: number; partial: boolean }[]
   const h = 240, m = { l: 48, r: 12, t: 12, b: 26 }
   const x = d3.scalePoint(data.map((d) => d.month), [m.l, w - m.r])
-  const y = d3.scaleLinear([0, 1.6e6], [h - m.b, m.t])
+  const y = d3.scaleLinear([0, d3.max(data, (d) => d.revenue)! * 1.08], [h - m.b, m.t]).nice()
   const line = d3.line<typeof data[0]>().x((d) => x(d.month)!).y((d) => y(d.revenue))
   const full = data.filter((d) => !d.partial)
   return (
@@ -126,18 +126,18 @@ function MonthlyChart() {
           const b = e.currentTarget.getBoundingClientRect(); const px = e.clientX - b.left
           const i = Math.max(0, Math.min(data.length - 1, Math.round((px - m.l) / x.step())))
           const d = data[i]
-          setTip({ x: x(d.month)!, y: y(d.revenue), html: <><b>{d.month}</b>{d.partial && ' (partial month)'}<br />Revenue {fmt.gbpK(d.revenue)}<br />Median order £{d.medianOrder.toFixed(0)} · {fmt.int(d.orders)} invoices</> })
+          setTip({ x: x(d.month)!, y: y(d.revenue), html: <><b>{d.month}</b>{d.partial && ' (partial month)'}<br />Revenue {fmt.usdK(d.revenue)}<br />Median order ${d.medianOrder.toFixed(0)} · {fmt.int(d.orders)} invoices</> })
         }}>
         <g className="grid">{y.ticks(4).map((t) => <line key={t} x1={m.l} x2={w - m.r} y1={y(t)} y2={y(t)} />)}</g>
         <g className="axis">
-          {y.ticks(4).map((t) => <text key={t} x={m.l - 6} y={y(t) + 4} textAnchor="end">{t === 0 ? '0' : `£${t / 1e6}M`}</text>)}
+          {y.ticks(4).map((t) => <text key={t} x={m.l - 6} y={y(t) + 4} textAnchor="end">{t === 0 ? '0' : `$${t / 1e6}M`}</text>)}
           {data.filter((_, i) => i % 3 === 0).map((d) => <text key={d.month} x={x(d.month)} y={h - 8} textAnchor="middle">{d.month.replace('-', '·')}</text>)}
         </g>
         <motion.path d={line(full) ?? ''} fill="none" stroke="var(--blue)" strokeWidth={2} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2 }} />
         <path d={line(data.slice(-2)) ?? ''} fill="none" stroke="var(--blue)" strokeWidth={2} strokeDasharray="3 3" />
         {['2010-11', '2011-11'].map((mm) => { const d = data.find((z) => z.month === mm)!; return (
           <g key={mm}><circle cx={x(mm)} cy={y(d.revenue)} r={4.5} fill="var(--orange)" stroke="#fff" strokeWidth={2} />
-            <text x={x(mm)! - 6} y={y(d.revenue) - 9} textAnchor="end" fontSize={11} fill="var(--ink)">{mm === '2011-11' ? 'Peak: ' : ''}{fmt.gbpK(d.revenue)}</text></g>) })}
+            <text x={x(mm)! - 6} y={y(d.revenue) - 9} textAnchor="end" fontSize={11} fill="var(--ink)">{mm === '2011-11' ? 'Peak: ' : ''}{fmt.usdK(d.revenue)}</text></g>) })}
         {tip && <line x1={tip.x} x2={tip.x} y1={m.t} y2={h - m.b} stroke="var(--rule-strong)" />}
       </svg>
       <Tip tip={tip} />
@@ -181,7 +181,7 @@ function S6({ n }: SlideProps) {
     rhythm: 'Most customers come back, and when they do, it’s usually within two months. That is exactly the window a repeat-purchase model should predict.',
     season: 'Every year ramps from September to November. Median order value barely moves, so the peak comes from more orders, not bigger ones: reach customers before the wave.',
     products: 'A median basket holds 15 different products, so there is plenty of co-purchase signal to recommend from.',
-    countries: 'Export markets are small one by one but place larger orders (median £419 vs £297 for the UK): that is where geographic analysis can matter.',
+    countries: `Export markets are small one by one but place larger orders (median ${fmt.usd(K.exportMedianOrderValue)} vs ${fmt.usd(K.ukMedianOrderValue)} for the UK): that is where geographic analysis can matter.`,
   }
   return (
     <>
@@ -213,7 +213,7 @@ function S6({ n }: SlideProps) {
                   </div>
                   <h3>Days between consecutive orders</h3>
                   <IntervalRuler />
-                  <p className="small muted">Median {fmt.int(K.medianOrders)} orders and {fmt.gbp(K.medianSpend)} spend per customer (mean {fmt.gbp(K.meanSpend)}: heavily right-skewed). A median {fmt.pct(K.medianMonth1Retention, 0)} of each monthly cohort orders again the following month.</p>
+                  <p className="small muted">Median spend per customer {fmt.usd(K.medianSpend)}, mean {fmt.usd(K.meanSpend)}: heavily right-skewed.</p>
                 </>)}
                 {tab === 'season' && (<>
                   <h3>Monthly net revenue, Dec 2009 – Dec 2011</h3>
@@ -224,10 +224,10 @@ function S6({ n }: SlideProps) {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14, marginBottom: 12 }}>
                     <Stat value={fmt.int(K.productsFor80Pct)} label={`of ${fmt.int(K.products)} products make 80% of revenue (${fmt.pct(K.shareProductsFor80Pct)})`} accent />
                     <Stat value={K.medianBasketItems} label="distinct products in the median invoice" />
-                    <Stat value="435%" label="Christmas goods in November vs their average month" />
+                    <Stat value={`${Math.round(K.seasonalPeakIndex)}%`} label="Christmas goods in November vs their average month" />
                   </div>
                   <h3>Top products by revenue</h3>
-                  <HBars domain={[0, 350000]} format={fmt.gbpK} height={26}
+                  <HBars domain={[0, R.topProducts[0].revenue * 1.15]} format={fmt.usdK} height={26}
                     rows={(R.topProducts as { description: string; revenue: number; customers: number }[]).slice(0, 7).map((p) => ({ label: titleCase(p.description).slice(0, 30), value: p.revenue, note: `${fmt.int(p.customers)} customers` }))} />
                 </>)}
                 {tab === 'countries' && (<>
@@ -235,7 +235,7 @@ function S6({ n }: SlideProps) {
                     <h3>Revenue by country</h3>
                     <Seg value={exUk ? 'ex' : 'all'} onChange={(v) => setExUk(v === 'ex')} options={[{ v: 'all', l: 'Include UK' }, { v: 'ex', l: 'Exports only' }]} />
                   </div>
-                  <HBars domain={[0, exUk ? 700000 : 17000000]} format={fmt.gbpK} height={25}
+                  <HBars domain={[0, Math.max(...countries.map((d) => d.revenue)) * 1.15]} format={fmt.usdK} height={25}
                     rows={countries.map((d) => ({ label: d.country, value: d.revenue, tone: d.country === 'United Kingdom' ? 'base' : undefined, note: `${fmt.pct(d.share)} of revenue` }))} />
                   <p className="small muted">UK: {fmt.pct(K.ukRevenueShare)} of revenue. Exports: {fmt.pct(K.exportRevenueShare)}.</p>
                 </>)}
@@ -246,12 +246,9 @@ function S6({ n }: SlideProps) {
             <motion.div key={tab} className="callout" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }}>
               <b>So what?</b> {lesson[tab]}
             </motion.div>
-            <div className="card sunk small">
-              <b>EDA in one line:</b> look at distributions, relationships, and time patterns before modelling. Here it decided the 60-day target window, the log transforms for skewed spend, and the need for seasonal features.
-            </div>
             <Expander label="Statistical tests behind these patterns">
-              <p>Six pre-specified tests with Holm and Benjamini–Hochberg corrections. Export vs UK order value: Mann–Whitney, rank-biserial r = 0.27, medians £419 vs £297. GDP per capita vs median order value across 25 countries: Spearman ρ = 0.35, not significant after correction.</p>
-              <p>With a million lines, tiny effects become “significant”, so effect sizes are reported alongside p-values.</p>
+              <p>Six pre-specified tests with Holm and Benjamini–Hochberg corrections; effect sizes reported alongside p-values because a million lines make tiny effects “significant”.</p>
+              {(R.tests as { id: string; question: string; effect: string; rejectAt05Holm: boolean }[]).slice(0, 4).map((x) => <p key={x.id}><b>{x.rejectAt05Holm ? '✓' : '✕'}</b> {x.question} <span className="muted">{x.effect.replace(/£/g, '$')}</span></p>)}
             </Expander>
           </div>
         </div>
@@ -286,7 +283,7 @@ function PcaScatter({ sel, setSel }: { sel: number | null; setSel: (c: number | 
               initial={{ opacity: 0, x: x(0), y: y(0) }} animate={{ opacity: dim ? 0.1 : 0.85, x: x(p.pc1), y: y(p.pc2) }}
               transition={{ duration: 0.9, delay: (i % 60) * 0.008 }}
               style={{ cursor: 'pointer' }} onClick={() => setSel(sel === p.cluster ? null : p.cluster)}
-              onMouseMove={(e) => { const b = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: e.clientX - b.left, y: e.clientY - b.top, html: <><b>{SHORT[p.cluster]}</b><br />RFM: {p.rfm}<br />{fmt.gbp(p.monetary)} spent · {p.frequency} orders · last order {Math.round(p.recency)} days ago<br />{p.country}</> }) }} />
+              onMouseMove={(e) => { const b = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: e.clientX - b.left, y: e.clientY - b.top, html: <><b>{SHORT[p.cluster]}</b><br />RFM: {p.rfm}<br />{fmt.usd(p.monetary)} spent · {p.frequency} orders · last order {Math.round(p.recency)} days ago<br />{p.country}</> }) }} />
           )
         })}
       </svg>
@@ -302,10 +299,10 @@ function S7({ step, n }: SlideProps) {
   const comp = R.segComparison[0]
   const p = profiles.find((q) => q.cluster === sel)
   const METHOD = [
-    ['RFM', 'Score Recency, Frequency, Monetary value 1–5 by quintile; label with rules (“Champions: R≥4, F≥4, M≥4”). Transparent, but only three numbers.'],
-    ['16 behavioural features', 'Order value, items per order, product range, gap mean and variability, return rate, spend trend, tenure, category shares. Skewed ones log-transformed, all standardized.'],
-    ['PCA', 'Rotates the 16 features into uncorrelated components ordered by variance. PC1 is an engagement axis (spend, range, orders); PC2 is tenure and recent trend.'],
-    ['K-Means & GMM', 'K-Means assigns each customer to the nearest of k centroids; GMM fits soft, elliptical clusters. k = 4 chosen as the finest solution that stays stable under resampling.'],
+    ['RFM', '3 numbers, scored 1–5 by quintile'],
+    ['16 behavioural features', 'rhythm, basket, range, returns, mix'],
+    ['PCA', 'PC1 = engagement · PC2 = tenure & trend'],
+    ['K-Means & GMM', 'k = 4, the finest stable solution'],
   ]
   return (
     <>
@@ -321,7 +318,7 @@ function S7({ step, n }: SlideProps) {
           ))}
           {step >= 3 && (
             <motion.div className="callout" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <b>Verdict.</b> Silhouette {comp.silhouette.toFixed(3)} (clusters overlap; customers form a continuum). Agreement with RFM: ARI {comp.ariWithRfm.toFixed(2)}. Segments are useful for messaging tone, but they say who <i>was</i> valuable, not who <i>will</i> buy. That motivates prediction.
+              <b>Verdict.</b> Silhouette {comp.silhouette.toFixed(2)}, ARI with RFM {comp.ariWithRfm.toFixed(2)}: a continuum, not clusters. Segments say who <i>was</i> valuable, not who <i>will</i> buy.
             </motion.div>
           )}
         </div>
@@ -330,7 +327,7 @@ function S7({ step, n }: SlideProps) {
             <div className="row" style={{ justifyContent: 'space-between' }}><h3>RFM baseline segments: share of identified revenue</h3><Tag kind="historical" /></div>
             <HBars domain={[0, 0.8]} format={(v) => fmt.pct(v, 0)} height={30}
               rows={rfm.map((r) => ({ label: r.segment, value: r.revenue / rfmTot, tone: r.segment === 'Champions' ? 'hl' : undefined, note: `${fmt.int(r.customers)} customers` }))} />
-            <p className="small muted">Champions are 22% of customers but 69% of revenue. “At risk (high value)” holds 9% of historical revenue.</p>
+            <p className="small muted">Champions are {fmt.pct(rfm.find((r) => r.segment === 'Champions')!.customers / rfm.reduce((a, b) => a + b.customers, 0), 0)} of customers but {fmt.pct(rfm.find((r) => r.segment === 'Champions')!.revenue / rfmTot, 0)} of revenue.</p>
           </>) : (<>
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <h3>K-Means segments in PCA space</h3>
@@ -350,7 +347,7 @@ function S7({ step, n }: SlideProps) {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: 10 }}>
                     <Stat value={fmt.pct(p.revenueShare)} label="of revenue" accent />
                     <Stat value={fmt.int(p.customers)} label={`customers (${fmt.pct(p.customerShare, 0)})`} />
-                    <Stat value={fmt.gbp(p.medianSpend)} label="median spend" />
+                    <Stat value={fmt.usd(p.medianSpend)} label="median spend" />
                     <Stat value={p.medianOrders} label="median orders" />
                     <Stat value={`${Math.round(p.medianRecencyDays)}d`} label="since last order" />
                   </div>
@@ -443,9 +440,8 @@ function S8({ step, n }: SlideProps) {
           </div>
           <div className="card" style={{ opacity: step >= 2 ? 1 : 0.25, transition: 'opacity .4s' }}>
             <div className="row" style={{ justifyContent: 'space-between' }}><h3>What drives the prediction</h3><Tag kind="test" label="permutation importance, test set" /></div>
-            {step >= 2 && <HBars rows={fi.slice(0, 7).map((f, i) => ({ label: FNAME[f.feature] ?? f.feature, value: f.importance, tone: i < 3 ? 'hl' : undefined }))} domain={[0, 0.022]} format={(v) => v.toFixed(4)} height={24} />}
-            <p className="small">Ordering <b>rhythm</b> matters more than lifetime spend: a customer who usually orders every 15 days and is now at 40 is a different signal from one who orders every 120 days.</p>
-            <p className="small muted" style={{ marginTop: 6 }}>A low probability means “no order expected soon”, not churn.</p>
+            {step >= 2 && <HBars rows={fi.slice(0, 7).map((f, i) => ({ label: FNAME[f.feature] ?? f.feature, value: f.importance, tone: i < 3 ? 'hl' : undefined }))} domain={[0, Math.max(...fi.map((f) => f.importance)) * 1.15]} format={(v) => v.toFixed(4)} height={24} />}
+            <p className="small">Ordering <b>rhythm</b> beats lifetime spend. A low probability means “no order soon”, not churn.</p>
           </div>
         </div>
       </div>
@@ -453,6 +449,12 @@ function S8({ step, n }: SlideProps) {
     </>
   )
 }
+
+const RFM_ROWS = R.rfmSegments as { segment: string; customers: number; revenue: number }[]
+const CHAMP = RFM_ROWS.find((r) => r.segment === 'Champions')!
+const RFM_CUSTOMERS = RFM_ROWS.reduce((a, b) => a + b.customers, 0), RFM_REVENUE = RFM_ROWS.reduce((a, b) => a + b.revenue, 0)
+const repeatModel = (m: string) => (R.repeat.models as { model: string; rocAuc: number; prAuc: number; precisionAt100: number }[]).find((x) => x.model === m)!
+const GB = repeatModel('gradientBoosting'), RFMR = repeatModel('rfmRule'), LOGIT = repeatModel('logistic')
 
 export const slides5to8: SlideDef[] = [
   {
@@ -472,21 +474,21 @@ export const slides5to8: SlideDef[] = [
     sources: ['outputs/metrics/edaRevenue.json', 'outputs/metrics/edaCustomers.json', 'outputs/metrics/edaProducts.json', 'outputs/tables/eda_monthly_revenue.csv'],
     notes: [
       'This slide is interactive, so I\'ll click through the tabs.',
-      'Concentration: the top 10% of customers bring 63% of identified revenue and the top 20% bring about 77%. Products are similar. That makes customer retention a ranking problem: you want to know which few accounts matter.',
-      'Repeat rhythm: 72.3% of customers ordered more than once, and the median gap between orders is about 32 days. Around 71% of repeat orders come within 60 days. That\'s why I picked 60 days as the prediction window; it wasn\'t arbitrary.',
+      `Concentration: the top 10% of customers bring ${fmt.pct(K.concentration.customerTop10Share, 0)} of identified revenue and the top 20% bring about ${fmt.pct(K.concentration.customerTop20Share, 0)}. Products are similar. That makes customer retention a ranking problem: you want to know which few accounts matter.`,
+      `Repeat rhythm: ${fmt.pct(K.repeatCustomerShare)} of customers ordered more than once, and the median gap between orders is about ${K.medianIntervalDays} days. Around ${fmt.pct(K.shareWithin60Days, 0)} of repeat orders come within 60 days. That's why I picked 60 days as the prediction window; it wasn't arbitrary.`,
       'Seasonality: every year ramps up from September into November. The median order value barely changes, so the peak is more orders, not bigger ones. Practically, you want to reach customers in late summer, before the wave.',
-      'Products: about a fifth of products make 80% of revenue, and a typical invoice has 15 different items. That much basket variety is what makes cross-selling feasible. Countries: the UK is 85% of revenue, but export customers place larger orders, which is where the geography part comes in.',
+      `Products: about a fifth of products make 80% of revenue, and a typical invoice has ${K.medianBasketItems} different items. That much basket variety is what makes cross-selling feasible. Countries: the UK is ${fmt.pct(K.ukRevenueShare, 0)} of revenue, but export customers place larger orders, which is where the geography part comes in.`,
     ],
   },
   {
     id: 'segmentation', title: 'Customer segmentation', section: 'Diagnostic', theme: 'light', steps: 4, Component: S7,
     sources: ['outputs/metrics/segmentation.json', 'data_samples/customer_segments_sample.csv', 'outputs/tables/seg_rfm_summary.csv', 'outputs/tables/seg_kmeans_selection.csv'],
     notes: [
-      'Segmentation is the traditional answer to "who are my customers?" RFM is the textbook version: score recency, frequency, and money from 1 to 5 and apply rules. Champions are 22% of customers and about 69% of revenue.',
+      `Segmentation is the traditional answer to "who are my customers?" RFM is the textbook version: score recency, frequency, and money from 1 to 5 and apply rules. Champions are ${fmt.pct(CHAMP.customers / RFM_CUSTOMERS, 0)} of customers and about ${fmt.pct(CHAMP.revenue / RFM_REVENUE, 0)} of revenue.`,
       '(Advance) Then I gave the data more to work with: sixteen behavioural features, like order rhythm, basket size, product range, and return rate, log-transformed and standardized.',
       '(Advance) PCA compresses those. The first component is basically "how engaged is this customer": spend, range, and orders move together. The second is tenure and recent trend.',
-      '(Advance) K-Means and Gaussian mixtures cluster in that space. I chose k equals 4 because it was the most detailed solution that stayed stable when I refit on subsamples. You can click a segment: the high-value active group is 41% of customers and 87% of revenue.',
-      'The honest result: silhouette is 0.15, so the clusters overlap heavily and customers form a continuum. The adjusted Rand index with RFM is 0.30. Clustering re-describes engagement tiers that RFM already captured. It tells us who was valuable, not who will buy, and that\'s the reason to move to prediction.',
+      `(Advance) K-Means and Gaussian mixtures cluster in that space. I chose k equals 4 because it was the most detailed solution that stayed stable when I refit on subsamples. You can click a segment to see its share of customers and revenue.`,
+      `The honest result: silhouette is ${R.segComparison[0].silhouette.toFixed(2)}, so the clusters overlap heavily and customers form a continuum. The adjusted Rand index with RFM is ${R.segComparison[0].ariWithRfm.toFixed(2)}. Clustering re-describes engagement tiers that RFM already captured. It tells us who was valuable, not who will buy, and that's the reason to move to prediction.`,
     ],
   },
   {
@@ -496,8 +498,8 @@ export const slides5to8: SlideDef[] = [
       'The first predictive question: will a customer order in the next 60 days? The setup matters more than the algorithm. At a cutoff date, features can only use orders before the cutoff, and the label is whether they order in the 60 days after.',
       'If I toggle "show leakage": imagine a feature like "orders in the last 90 days" accidentally computed through September. The model would literally see the answer and the test score would look amazing. Tests in the repo change future rows and check that no feature moves.',
       'Splits are chronological: train on 2010 cutoffs, tune on spring 2011, score once on August to October 2011, which includes the autumn peak.',
-      '(Advance) Results. Gradient boosting reaches ROC-AUC 0.810 against 0.784 for the RFM rule. ROC-AUC is the chance a real buyer gets ranked above a non-buyer. PR-AUC is stricter here because only a third of snapshots are positive: 0.704 versus 0.630. The biggest practical difference is at the top of the list: 99 of the top 100 really ordered, versus 77 for RFM.',
-      'Notice logistic regression is only about 0.01 behind. The signal is mostly a few monotone features, which is why I use the ridge logistic model for the plain-language explanations.',
+      `(Advance) Results. Gradient boosting reaches ROC-AUC ${GB.rocAuc.toFixed(3)} against ${RFMR.rocAuc.toFixed(3)} for the RFM rule. ROC-AUC is the chance a real buyer gets ranked above a non-buyer. PR-AUC is stricter here because only a third of snapshots are positive: ${GB.prAuc.toFixed(3)} versus ${RFMR.prAuc.toFixed(3)}. The biggest practical difference is at the top of the list: ${Math.round(GB.precisionAt100 * 100)} of the top 100 really ordered, versus ${Math.round(RFMR.precisionAt100 * 100)} for RFM.`,
+      `Notice plain logistic regression is close behind (ROC-AUC ${LOGIT.rocAuc.toFixed(3)}). The signal is mostly a few monotone features, which is why I use the ridge logistic model for the plain-language explanations.`,
       '(Advance) Feature importance: the usual gap between orders, days since the last order, and frequency. It\'s rhythm, not lifetime value. One caveat: the probabilities are less well calibrated than the RFM rule\'s, so I use them for ranking first.',
     ],
   },

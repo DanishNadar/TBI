@@ -1,11 +1,11 @@
 {
   "countries": 40,
   "countriesWith10PlusCustomers": 18,
-  "exportRevenueShare": 0.14586401395633072,
+  "exportRevenueShare": 0.14603755829580573,
   "ukRepeatRate": 0.7245261775192344,
   "exportRepeatRate": 0.7007722007722008,
-  "ukMedianOrderValue": 296.52,
-  "exportMedianOrderValue": 418.815,
+  "ukMedianOrderValue": 463.43311,
+  "exportMedianOrderValue": 663.361105,
   "topExportMarkets": [
     "Ireland",
     "Netherlands",

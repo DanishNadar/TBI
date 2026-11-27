@@ -69,3 +69,25 @@ Speculative country-category opportunities use only high- or medium-confidence l
 ## 5. Distance from the UK
 
 Great-circle distance between country label points (`data/countries.py`), floored at 50 km. Not an external dataset; included with the World Bank block as a gravity-model trade-cost proxy.
+
+## 6. Exchange rates (currency conversion and FX analysis)
+
+- **FRED DEXUSUK**: US dollars per pound, daily noon buying rate (public domain), cached at `data/external/fredDexusuk.csv`. `data/fxRates.py` converts every unit price to USD at its invoice date during cleaning; weekends and holidays carry the last published rate forward. The original price is kept as `priceGbp`, so every amount in every output is USD.
+- **ECB euro foreign exchange reference rates** (free reuse with attribution), trimmed to 2008-2012 at `data/external/ecbEurofxref.csv`. Cross rates give units of each market's currency per pound; Gulf and Bermudian currencies are derived from their US-dollar pegs. FRED and the ECB-derived USD rate agree to within 0.3% on average (`enrichmentFx.json`, `crossCheck`).
+- Join key: invoice day (conversion) and (country currency, day or month) for the elasticity panel.
+
+## 7. Public holidays (Nager.Date)
+
+National public holidays for 2009-2012 from `https://date.nager.at/api/v3/PublicHolidays/{year}/{country}` (MIT), cached at `data/external/publicHolidays.json`. Only nationwide public holidays are used. Jersey stands in for the Channel Islands. Not covered: United Arab Emirates, Israel, Lebanon, Saudi Arabia, Thailand (recorded as missing, never guessed). Join key: (country, day).
+
+## 8. Daily weather (Open-Meteo ERA5)
+
+Daily mean temperature, precipitation, sunshine duration, and snowfall from the Open-Meteo historical API (ERA5 reanalysis, CC BY 4.0), November 2009 to December 2011, at each market's label point (UK: central England), cached at `data/external/weatherDaily.json`. Temperature enters analyses as an anomaly against that market's smoothed day-of-year mean. Join key: (country, day).
+
+## 9. Consumer confidence (OECD)
+
+Monthly consumer confidence index (amplitude adjusted, long-run average = 100) for the OECD members among the study markets, from the OECD SDMX API, cached at `data/external/oecdConsumerConfidence.csv`. Used with a one-month publication lag. Join key: (country, month).
+
+## 10. Product names (derived, not external)
+
+Stock-code descriptions are embedded with TF-IDF (colour, size, and pack words removed) and combined with a basket SVD to form product families (`enrichment/productSemantics.py`). Join key: stock code.

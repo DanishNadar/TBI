@@ -1,22 +1,24 @@
 # Terrata Opportunity Engine: interactive presentation
 
-CSP 571 (Data Preparation & Analysis) final presentation, 18 slides, built with React, TypeScript, Vite, Framer Motion, and D3.
-Every number comes from the project outputs: `scripts/extract.py` reads the research archive and writes `src/data/research.json`, and `scripts/validate-data.mjs` checks 36 headline results against it.
+Final presentation, 26 slides, built with React, TypeScript, Vite, Framer Motion, and D3.
+Every number comes from the project outputs: `scripts/extract.py` reads `../terrata-opportunity-engine` and writes `src/data/research.json`, and `scripts/validate-data.mjs` checks the deck's claims against it. All money is in US dollars, converted from sterling at each invoice's daily FRED rate inside the pipeline.
+
+Slides 14-21 are the enrichment section: a USD revenue bridge, exchange-rate elasticity, holiday calendars, weather, a daily demand nowcast ablation, product semantics, market taste profiles, and a dated market playbook.
 
 ## Run
 
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm run validate     # 36 result checks against research.json
+npm run validate     # claim checks against research.json
 npm run build        # static site in dist/
 npm run preview      # serve dist/ locally
 ```
 
-Rebuild the data module after re-running the pipeline (unzip the archive next to this folder first):
+Rebuild the data module after re-running the pipeline (needs pandas; the engine's `.venv` works):
 
 ```bash
-python3 -I scripts/extract.py ../terrata-opportunity-engine-context src/data/research.json
+npm run extract      # python -I scripts/extract.py ../terrata-opportunity-engine src/data/research.json
 npm run validate
 ```
 
@@ -50,7 +52,7 @@ The build is a static site with relative paths, so it works from any folder.
 ```
 src/deck/        Deck engine: navigation, builds, overview, notes, presenter sync
 src/components/  Reusable pieces: SlideHead, Sources, Stat, Tag (evidence type), HBars (bars + CI), Expander
-src/slides/      18 slides in four files; each SlideDef has its notes and evidence files
+src/slides/      26 slides in five files (sEnrich.tsx = enrichment section); each SlideDef has its notes and evidence files
 src/data/        research.json (generated) + typed access and formatters
 scripts/         extract.py (archive → JSON), validate-data.mjs
 public/figures/  Selected pipeline figures (outputs/figures/*.png)

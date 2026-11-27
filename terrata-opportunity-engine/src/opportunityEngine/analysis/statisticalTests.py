@@ -47,7 +47,7 @@ def runTests() -> tuple[pd.DataFrame, dict]:
     rankBiserial = 2 * statistic / (len(export) * len(uk)) - 1
     results.append({"id": "H1", "question": "Do export and UK order values differ?", "test": "Mann-Whitney U (two-sided)", "unit": "order",
                     "n": f"{len(export)} export / {len(uk)} UK", "statistic": float(statistic), "pValue": float(pValue),
-                    "effect": f"rank-biserial r = {rankBiserial:.3f}; medians £{np.median(export):.0f} vs £{np.median(uk):.0f}"})
+                    "effect": f"rank-biserial r = {rankBiserial:.3f}; medians ${np.median(export):.0f} vs ${np.median(uk):.0f}"})
     extras["medianOrderValueCi"] = {"export": bootstrapInterval(export, seed=randomSeed()), "uk": bootstrapInterval(uk, seed=randomSeed())}
 
     # H2: order value differs across weekdays (Mon-Fri and Sun; Saturday is too sparse)
@@ -87,7 +87,7 @@ def runTests() -> tuple[pd.DataFrame, dict]:
     cohenD = (second.mean() - first.mean()) / np.sqrt((first.var() + second.var()) / 2)
     results.append({"id": "H5", "question": "Did order value change from 2010 to 2011 (Jan-Nov)?", "test": "Welch t-test on log order value", "unit": "order",
                     "n": f"{len(first)} / {len(second)}", "statistic": float(statistic), "pValue": float(pValue),
-                    "effect": f"Cohen's d = {cohenD:.3f}; geometric means £{np.exp(first.mean()):.0f} vs £{np.exp(second.mean()):.0f}"})
+                    "effect": f"Cohen's d = {cohenD:.3f}; geometric means ${np.exp(first.mean()):.0f} vs ${np.exp(second.mean()):.0f}"})
 
     # H6: category mix differs between UK and export revenue (unit: sales line, category counts)
     lines = sales.dropna(subset=["iso3"]).assign(market=lambda frame: np.where(frame["iso3"] == "GBR", "UK", "Export"))
@@ -114,7 +114,7 @@ def plotGdpRelationship(extras: dict) -> None:
     axis.set_xscale("log")
     axis.set_yscale("log")
     axis.set_xlabel("GDP per capita, 2010 (current US$, log)")
-    axis.set_ylabel("Median order value (£, log)")
+    axis.set_ylabel("Median order value ($, log)")
     axis.set_title("Country wealth vs order size (dot size = customers)")
     rho = stats.spearmanr(frame["logGdpPerCapita"], frame["medianOrder"])[0]
     saveFigure(figure, "geo_gdp_vs_order_value", "Geography", "GDP per capita against median order value",

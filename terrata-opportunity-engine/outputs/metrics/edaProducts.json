@@ -1,21 +1,21 @@
 {
   "products": 4716,
-  "productsFor80PctRevenue": 1043,
-  "shareOfProductsFor80PctRevenue": 0.22116200169635283,
+  "productsFor80PctRevenue": 1041,
+  "shareOfProductsFor80PctRevenue": 0.22073791348600508,
   "topProduct": "REGENCY CAKESTAND 3 TIER",
   "medianBasketItems": 15.0,
   "meanBasketItems": 25.137995978722863,
   "categoryShare": {
     "jewellery": 0.0089,
-    "garden_outdoor": 0.0122,
+    "garden_outdoor": 0.0121,
     "toys_games": 0.0453,
-    "seasonal": 0.0487,
+    "seasonal": 0.0489,
     "textiles": 0.0591,
-    "stationery_party": 0.0766,
+    "stationery_party": 0.0765,
     "lighting_candles": 0.0841,
     "bags": 0.0984,
-    "other": 0.1014,
-    "home_decor": 0.2298,
+    "other": 0.1012,
+    "home_decor": 0.23,
     "kitchen_dining": 0.2356
   },
   "topLiftPairs": [
@@ -84,16 +84,16 @@
     "bags": 11
   },
   "categoryPeakIndex": {
-    "seasonal": 435.3,
-    "textiles": 296.4,
-    "garden_outdoor": 225.2,
-    "toys_games": 211.4,
-    "lighting_candles": 197.5,
-    "home_decor": 168.3,
-    "jewellery": 161.3,
-    "other": 159.6,
-    "stationery_party": 153.9,
-    "kitchen_dining": 146.8,
-    "bags": 143.0
+    "seasonal": 436.7,
+    "textiles": 297.9,
+    "garden_outdoor": 220.0,
+    "toys_games": 213.1,
+    "lighting_candles": 198.4,
+    "home_decor": 169.2,
+    "jewellery": 164.5,
+    "other": 160.9,
+    "stationery_party": 155.0,
+    "kitchen_dining": 147.6,
+    "bags": 143.7
   }
 }

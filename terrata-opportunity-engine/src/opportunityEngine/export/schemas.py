@@ -83,7 +83,7 @@ class Confidence(BaseModel):
 
 class EstimatedValue(BaseModel):
     value: float
-    unit: str = "GBP"
+    unit: str = "USD"
     description: str
     assumptions: list[str]
 

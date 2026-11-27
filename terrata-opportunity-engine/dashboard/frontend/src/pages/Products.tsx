@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Card, FigureGallery, Loading, Plot, SERIES, MUTED, useApi } from '../components/ui';
-import { formatPercent, formatPounds, humanize, type Opportunity } from '../api';
+import { formatPercent, formatUsd, humanize, type Opportunity } from '../api';
 
 interface Product { productId: string; description: string; category: string; revenue: number; units: number; invoices: number; customers: number; medianPrice: number;
   frequentlyBoughtWith: { productId: string; description: string; confidence: number; lift: number; baskets: number }[]; opportunityIds: string[] }
@@ -51,7 +51,7 @@ export function ProductsPage() {
               <tbody>{products.data.data.map((item) => (
                 <tr key={item.productId} className={`clickable ${item.productId === product?.productId ? 'selected' : ''}`} onClick={() => setSelected(item.productId)}>
                   <td>{item.description}<div className="muted mono">{item.productId}</div></td><td className="muted">{humanize(item.category)}</td>
-                  <td className="num">{formatPounds(item.revenue)}</td><td className="num">{item.customers.toLocaleString()}</td>
+                  <td className="num">{formatUsd(item.revenue)}</td><td className="num">{item.customers.toLocaleString()}</td>
                 </tr>
               ))}</tbody>
             </table></div>
@@ -59,7 +59,7 @@ export function ProductsPage() {
         </Card>
         {product && (
           <Card title={product.description} note="Rules from invoice baskets before Sep 2011 with at least 30 co-occurrences.">
-            <p className="muted">{humanize(product.category)} · median price £{product.medianPrice.toFixed(2)} · {product.invoices.toLocaleString()} invoices · {product.units.toLocaleString()} units</p>
+            <p className="muted">{humanize(product.category)} · median price ${product.medianPrice.toFixed(2)} · {product.invoices.toLocaleString()} invoices · {product.units.toLocaleString()} units</p>
             <div className="detail-section">
               <h3>Frequently bought with</h3>
               {product.frequentlyBoughtWith.length ? (

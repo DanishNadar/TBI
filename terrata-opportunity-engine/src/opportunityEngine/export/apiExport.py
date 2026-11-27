@@ -13,7 +13,7 @@ from opportunityEngine.explainability.evidence import pseudonymize
 from opportunityEngine.export.schemas import SCHEMA_VERSION, MarketSummary
 from opportunityEngine.models.opportunityRanking.opportunityEngine import DATA_FROM, DATA_TO, GENERATED_AT, SCORED_AS_OF
 
-SPEND_BANDS = [(0, 250, "under £250"), (250, 1000, "£250-1k"), (1000, 5000, "£1k-5k"), (5000, 20000, "£5k-20k"), (20000, np.inf, "over £20k")]
+SPEND_BANDS = [(0, 250, "under $250"), (250, 1000, "$250-1k"), (1000, 5000, "$1k-5k"), (5000, 20000, "$5k-20k"), (20000, np.inf, "over $20k")]
 
 
 def spendBand(value: float) -> str:
@@ -207,7 +207,7 @@ def performanceDocument() -> dict:
                           "models": clean(value["testMetrics"], ["model", "label", "mae", "maeCiLow", "maeCiHigh", "rmse", "valueWeightedMae", "top10RevenueCapture", "totalBias", "spearman", "params"])},
         "recommendations": {key: recommendations[key] for key in ("k", "testCutoff", "dataEnd", "catalogItems", "customersWithNewPurchases", "candidateRecall", "coldStart")}
                            | {"models": recommendations["comparison"]},
-        "geographic": {"ablation": clean(geographic["ablation"], ["key", "featureSet", "family", "label", "maeLog", "maeLogCiLow", "maeLogCiHigh", "maePounds",
+        "geographic": {"ablation": clean(geographic["ablation"], ["key", "featureSet", "family", "label", "maeLog", "maeLogCiLow", "maeLogCiHigh", "maeUsd",
                                                                   "diffVsTransactionOnly", "diffCiLow", "diffCiHigh", "wilcoxonPVsTransactionOnly", "params"]),
                        "gravity": geographic["gravity"], "clusters": geographic["clusters"], "forecastModel": geographic["forecastModel"], "testPeriods": geographic["testPeriods"]},
         "segmentation": {key: segmentation[key] for key in ("chosenK", "chosenGmmByBic", "pcaExplainedVariance", "comparison", "profiles", "rfmSegmentCounts")},

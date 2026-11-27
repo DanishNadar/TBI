@@ -33,10 +33,10 @@ def table(frame: pd.DataFrame, formats: dict | None = None, index: bool = False)
     return "\n".join([header, divider, *rows]) + "\n"
 
 
-def pounds(value: float, digits: int = 0) -> str:
+def usd(value: float, digits: int = 0) -> str:
     if abs(value) >= 1e6:
-        return f"£{value / 1e6:.2f}M"
-    return f"£{value:,.{digits}f}"
+        return f"${value / 1e6:.2f}M"
+    return f"${value:,.{digits}f}"
 
 
 def pct(value: float, digits: int = 1) -> str:

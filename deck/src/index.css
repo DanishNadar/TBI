@@ -253,3 +253,14 @@ svg text { font-family: var(--font-sans); }
   .theme-dark .chrome { background: rgba(13,21,36,0.94); border-color: var(--night-rule); }
   .chrome .brand .bt { display: none; }
 }
+
+/* extended categorical slots 5-7 (dataviz reference palette, validated with s1-s3 on white) */
+:root { --s5: #f2a600; --s6: #ee7fac; --s7: #008a17; --s8: #6a4ce2; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.78em; color: var(--ink-soft); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.bignum { font-family: var(--font-display); font-weight: 450; font-size: clamp(34px, 3vw + 10px, 64px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 0.78em; font-weight: 600; border: 1px solid; white-space: nowrap; }
+.pill.ok { color: var(--green); border-color: #b5d6c3; background: var(--green-soft); }
+.pill.no { color: var(--red); border-color: #f1c0bb; background: var(--red-soft); }
+.pill.mid { color: var(--amber); border-color: #ecd3a5; background: var(--amber-soft); }
+.dark .pill { background: transparent; }

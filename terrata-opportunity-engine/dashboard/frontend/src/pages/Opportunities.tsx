@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, Loading, Plot, SERIES, useApi } from '../components/ui';
-import { formatPounds, humanize, type Opportunity } from '../api';
+import { formatUsd, humanize, type Opportunity } from '../api';
 
 const TYPES = ['customer_growth', 'customer_retention', 'cross_sell', 'segment_product_demand', 'product_bundle', 'market_growth', 'market_category', 'market_investigate'];
 
@@ -12,9 +12,9 @@ function selectedFromHash(): string | null {
 function valueText(value: number | string | null, unit: string | null): string {
   if (value === null || value === undefined) return '—';
   if (typeof value === 'string') return value;
-  if (unit === 'GBP') return formatPounds(value);
+  if (unit === 'USD') return formatUsd(value);
   if (unit === 'probability' || unit === 'share' || unit === 'confidence') return `${(value * 100).toFixed(1)}%`;
-  return `${value.toLocaleString('en-GB', { maximumFractionDigits: 2 })}${unit ? ` ${unit}` : ''}`;
+  return `${value.toLocaleString('en-US', { maximumFractionDigits: 2 })}${unit ? ` ${unit}` : ''}`;
 }
 
 export function OpportunityDetail({ item }: { item: Opportunity }) {
@@ -22,7 +22,7 @@ export function OpportunityDetail({ item }: { item: Opportunity }) {
     type: 'bar', orientation: 'h', name: humanize(component.name), x: [component.contribution], y: ['score'],
     marker: { color: SERIES[index % SERIES.length], line: { color: '#ffffff', width: 2 } },
     hovertemplate: `${humanize(component.name)}<br>normalized ${component.value.toFixed(2)} × weight ${component.weight}<br>= %{x:.1f} points` +
-      (component.rawValue !== null ? `<br>raw: ${component.rawValue.toLocaleString('en-GB', { maximumFractionDigits: 3 })} ${component.rawUnit ?? ''}` : '') + '<extra></extra>',
+      (component.rawValue !== null ? `<br>raw: ${component.rawValue.toLocaleString('en-US', { maximumFractionDigits: 3 })} ${component.rawUnit ?? ''}` : '') + '<extra></extra>',
   })), [item]);
   const outcome = item.predictedOutcome;
   return (
@@ -61,7 +61,7 @@ export function OpportunityDetail({ item }: { item: Opportunity }) {
       <div className="detail-section"><h3>Suggested action</h3><p>{item.suggestedAction}</p></div>
       {item.estimatedValue && (
         <div className="detail-section">
-          <h3>{item.estimatedValue.description}: {formatPounds(item.estimatedValue.value)}</h3>
+          <h3>{item.estimatedValue.description}: {formatUsd(item.estimatedValue.value)}</h3>
           <ul className="plain">{item.estimatedValue.assumptions.map((text) => <li key={text}>{text}</li>)}</ul>
         </div>
       )}
@@ -127,7 +127,7 @@ export function OpportunitiesPage() {
                 <div className="score-pill">{item.score.value.toFixed(0)}<small>score</small></div>
                 <div>
                   <div className="opp-title">{item.title}</div>
-                  <div className="opp-sub">{humanize(item.type)}{item.target.countryName ? ` · ${item.target.countryName}` : ''}{item.predictedOutcome ? ` · ${item.predictedOutcome.unit === 'GBP' ? formatPounds(item.predictedOutcome.value) : `${(item.predictedOutcome.value * 100).toFixed(0)}%`} predicted` : ''}</div>
+                  <div className="opp-sub">{humanize(item.type)}{item.target.countryName ? ` · ${item.target.countryName}` : ''}{item.predictedOutcome ? ` · ${item.predictedOutcome.unit === 'USD' ? formatUsd(item.predictedOutcome.value) : `${(item.predictedOutcome.value * 100).toFixed(0)}%`} predicted` : ''}</div>
                 </div>
                 <Badge kind={item.confidence.label} />
               </button>

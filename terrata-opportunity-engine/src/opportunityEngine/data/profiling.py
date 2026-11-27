@@ -6,8 +6,9 @@ import numpy as np
 import pandas as pd
 
 from opportunityEngine.config import PATHS, loadFrame, saveJson, saveTable
+from opportunityEngine.data.fxRates import convertToUsd
 from opportunityEngine.data.ingest import loadRaw
-from opportunityEngine.visualization.style import BLUE, INK_SECONDARY, MUTED, ORANGE, formatPounds, newFigure, saveFigure
+from opportunityEngine.visualization.style import BLUE, INK_SECONDARY, MUTED, ORANGE, formatUsd, newFigure, saveFigure
 
 KEY_COLUMNS = ["invoice", "stockCode", "description", "quantity", "invoiceDate", "price", "customerId", "country"]
 
@@ -127,7 +128,7 @@ def plotReturnsAndOutliers(raw: pd.DataFrame) -> None:
 
 
 def run() -> dict:
-    raw = loadRaw()
+    raw = convertToUsd(loadRaw())
     profile = profileRaw(raw)
     saveJson(profile, "metrics", "rawProfile")
     countryCounts = raw.groupby("country").agg(rows=("invoice", "size"), invoices=("invoice", "nunique"), customers=("customerId", "nunique"))
@@ -135,7 +136,7 @@ def run() -> dict:
     plotMissingAndIssues(raw, profile)
     plotCleaningImpact(pd.read_csv(PATHS["tables"] / "cleaning_log.csv"))
     plotReturnsAndOutliers(raw)
-    print(f"Profiled {profile['rows']:,} raw rows; revenue p99 line {formatPounds(profile['lineRevenue']['p99'])}")
+    print(f"Profiled {profile['rows']:,} raw rows; revenue p99 line {formatUsd(profile['lineRevenue']['p99'])}")
     return profile
 
 

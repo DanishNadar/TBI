@@ -39,5 +39,31 @@
         "seconds": 0.1
       }
     ]
+  },
+  {
+    "startedAt": "2026-11-27T02:28:48.448009+00:00",
+    "finishedAt": "2026-11-27T02:31:28.980215+00:00",
+    "arguments": [
+      "--stage",
+      "clean"
+    ],
+    "fullRun": false,
+    "steps": [
+      {
+        "stage": "clean",
+        "module": "opportunityEngine.data.cleaning",
+        "seconds": 70.9
+      },
+      {
+        "stage": "clean",
+        "module": "opportunityEngine.data.validation",
+        "seconds": 19.0
+      },
+      {
+        "stage": "clean",
+        "module": "opportunityEngine.data.profiling",
+        "seconds": 70.6
+      }
+    ]
   }
 ]

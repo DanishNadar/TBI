@@ -45,3 +45,35 @@ geography:
   countriesGeoJsonUrl: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson
   countriesGeoJsonPath: data/external/ne_110m_admin_0_countries.geojson
   homeCountryIso3: GBR
+
+fx:
+  name: FRED DEXUSUK (USD per GBP, daily noon buying rate) and ECB euro foreign exchange reference rates
+  license: FRED (public domain US government data) · ECB (free reuse with attribution)
+  fredUrl: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSUK&cosd=2008-01-01&coed=2012-03-31
+  fredPath: data/external/fredDexusuk.csv
+  ecbUrl: https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip
+  ecbPath: data/external/ecbEurofxref.csv
+  start: "2008-01-01"
+  end: "2012-03-31"
+
+holidays:
+  name: Nager.Date public holidays
+  license: MIT (open API)
+  apiBase: https://date.nager.at/api/v3/PublicHolidays
+  years: [2009, 2010, 2011, 2012]
+  rawPath: data/external/publicHolidays.json
+
+weather:
+  name: Open-Meteo historical weather (ERA5 reanalysis)
+  license: CC BY 4.0
+  apiBase: https://archive-api.open-meteo.com/v1/archive
+  start: "2009-11-01"
+  end: "2011-12-31"
+  daily: [temperature_2m_mean, precipitation_sum, sunshine_duration, snowfall_sum]
+  rawPath: data/external/weatherDaily.json
+
+consumerConfidence:
+  name: OECD Consumer Confidence Index (monthly, amplitude adjusted, long-term average = 100)
+  license: OECD terms (free reuse with attribution)
+  url: https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/{countries}.M.CCICP...AA...H?startPeriod=2009-01&endPeriod=2011-12&format=csvfilewithlabels
+  rawPath: data/external/oecdConsumerConfidence.csv

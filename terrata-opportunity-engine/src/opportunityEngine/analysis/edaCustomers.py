@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from opportunityEngine.config import loadConfig, loadFrame, saveJson, saveTable
-from opportunityEngine.visualization.style import BLUE, MUTED, ORANGE, blueRamp, formatPounds, newFigure, saveFigure
+from opportunityEngine.visualization.style import BLUE, MUTED, ORANGE, blueRamp, formatUsd, newFigure, saveFigure
 
 
 def customerSummary(orders: pd.DataFrame, asOf: pd.Timestamp) -> pd.DataFrame:
@@ -30,7 +30,7 @@ def plotDistributions(summary: pd.DataFrame) -> None:
     axes[1].set_xlabel("Orders (log scale)")
     axes[1].set_title("Frequency")
     axes[2].hist(np.log10(summary["revenue"].clip(lower=1)), bins=40, color=BLUE)
-    axes[2].set_xticks([1, 2, 3, 4, 5], ["£10", "£100", "£1k", "£10k", "£100k"])
+    axes[2].set_xticks([1, 2, 3, 4, 5], ["$10", "$100", "$1k", "$10k", "$100k"])
     axes[2].set_xlabel("Total spend (log scale)")
     axes[2].set_title("Monetary value")
     for axis in axes:
@@ -38,7 +38,7 @@ def plotDistributions(summary: pd.DataFrame) -> None:
     oneTime = 1 - summary["isRepeat"].mean()
     saveFigure(figure, "cust_rfm_distributions", "Customers", "Recency, frequency, and monetary distributions",
                f"{oneTime:.0%} of customers ordered only once; frequency and spend are right-skewed (median {summary['orders'].median():.0f} orders, "
-               f"median spend {formatPounds(summary['revenue'].median())}, mean {formatPounds(summary['revenue'].mean())}).",
+               f"median spend {formatUsd(summary['revenue'].median())}, mean {formatUsd(summary['revenue'].mean())}).",
                "Skewed distributions call for log transforms or rank scores (RFM quintiles) in models and segments.")
 
 

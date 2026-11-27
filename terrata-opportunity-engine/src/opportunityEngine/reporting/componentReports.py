@@ -6,7 +6,7 @@ import pandas as pd
 
 from opportunityEngine.config import loadConfig, loadJson
 from opportunityEngine.data.productCategories import categoryHsTable
-from opportunityEngine.reporting.common import checklist, figure, metrics, pct, pounds, readTable, table, write
+from opportunityEngine.reporting.common import checklist, figure, metrics, pct, readTable, usd, table, write
 
 
 def datasetProfile() -> None:
@@ -38,7 +38,7 @@ The two sheets overlap: both contain 1-9 December 2010. In total there are **{ra
 | Non-standard stock codes (postage, fees, samples, gift vouchers, dog-collar sets `DCGS…`) | {raw['nonStandardStockCodeLines']:,} |
 | Quantity above 3x IQR fence ({raw['quantityIqr3UpperFence']:.0f} units) | {raw['quantityOutlierLinesIqr3']:,} |
 
-Line revenue (quantity x price) is heavily skewed: median {pounds(raw['lineRevenue']['median'], 2)}, 99th percentile {pounds(raw['lineRevenue']['p99'])}, maximum {pounds(raw['lineRevenue']['max'])}. Quantity quantiles: {', '.join(f"{float(key):.1%}: {value:,.0f}" for key, value in raw['quantityQuantiles'].items())}.
+Line revenue (quantity x price) is heavily skewed: median {usd(raw['lineRevenue']['median'], 2)}, 99th percentile {usd(raw['lineRevenue']['p99'])}, maximum {usd(raw['lineRevenue']['max'])}. Quantity quantiles: {', '.join(f"{float(key):.1%}: {value:,.0f}" for key, value in raw['quantityQuantiles'].items())}.
 
 ### Rows by country label (raw)
 {table(countries, {"rows": "{:,}", "invoices": "{:,}", "customers": "{:,}"})}
@@ -46,7 +46,7 @@ Line revenue (quantity x price) is heavily skewed: median {pounds(raw['lineReven
 {figure('dq_returns_and_outliers')}
 
 ## Interpretation
-The data describe a UK-based online wholesaler of giftware selling mostly to businesses (median order around £300, no Saturday trading). About a fifth of rows have no customer ID; they can count toward revenue and product analysis but not toward customer models. Country is the only location attribute.
+The data describe a UK-based online wholesaler of giftware selling mostly to businesses (median order around $300, no Saturday trading). About a fifth of rows have no customer ID; they can count toward revenue and product analysis but not toward customer models. Country is the only location attribute.
 
 ## Limitations
 One retailer, two years, no product hierarchy, no prices before discounts, no margins, and no customer attributes beyond country. Missing customer IDs are not random (they concentrate in some invoices), so customer-level totals understate revenue.
@@ -80,7 +80,7 @@ Lines without a customer ID are **kept** in the sales table (flag `hasCustomer`)
 
 ## Results
 {table(log[['step', 'rowsAffected', 'rowsRemaining', 'lineRevenueAffected']], {'rowsAffected': '{:,}', 'rowsRemaining': '{:,}', 'lineRevenueAffected': '{:,.0f}'})}
-Outputs: **{summary['salesLines']:,} sales lines**, {summary['returnLines']:,} return lines, {summary['orders']:,} customer orders, {summary['customers']:,} customers, {summary['products']:,} products, {summary['countries']} ISO countries; net merchandise revenue {pounds(summary['netSalesRevenue'])}, of which {pct(summary['identifiedCustomerRevenueShare'])} is attributable to identified customers. {summary['quantityOutlierLines']} lines above {settings['outlierQuantityFlag']:,} units remain, flagged (`isQuantityOutlier`) rather than removed, because they are genuine wholesale orders.
+Outputs: **{summary['salesLines']:,} sales lines**, {summary['returnLines']:,} return lines, {summary['orders']:,} customer orders, {summary['customers']:,} customers, {summary['products']:,} products, {summary['countries']} ISO countries; net merchandise revenue {usd(summary['netSalesRevenue'])}, of which {pct(summary['identifiedCustomerRevenueShare'])} is attributable to identified customers. {summary['quantityOutlierLines']} lines above {settings['outlierQuantityFlag']:,} units remain, flagged (`isQuantityOutlier`) rather than removed, because they are genuine wholesale orders.
 
 Processed datasets: `salesLines` (transaction analysis), `customerOrders` (invoice-level, customer analysis), `returnLines`, `feeLines`; customer, product, and market tables are derived in the feature modules.
 
@@ -106,7 +106,7 @@ def eda() -> None:
 Each analysis has its own module in `src/opportunityEngine/analysis/` and writes its own figures, tables, and metrics JSON.
 
 ## Revenue (`edaRevenue.py`)
-Net merchandise revenue is {pounds(revenue['totalRevenue'])} ({pounds(revenue['revenue2010Full'])} in 2010; {pounds(revenue['revenue2011ToDec9'])} in 2011 up to 9 December). The median customer order is {pounds(revenue['medianOrderValue'])} and the mean {pounds(revenue['meanOrderValue'])}. The peak month is {revenue['peakMonth'][:7]}. The UK supplies {pct(revenue['ukRevenueShare'])} of revenue. Revenue is concentrated: the top 10% of customers produce {pct(concentration['customerTop10Share'])} of identified revenue (Gini {concentration['customerGini']:.2f}) and the top 20% of products {pct(concentration['productTop20Share'])}.
+Net merchandise revenue is {usd(revenue['totalRevenue'])} ({usd(revenue['revenue2010Full'])} in 2010; {usd(revenue['revenue2011ToDec9'])} in 2011 up to 9 December). The median customer order is {usd(revenue['medianOrderValue'])} and the mean {usd(revenue['meanOrderValue'])}. The peak month is {revenue['peakMonth'][:7]}. The UK supplies {pct(revenue['ukRevenueShare'])} of revenue. Revenue is concentrated: the top 10% of customers produce {pct(concentration['customerTop10Share'])} of identified revenue (Gini {concentration['customerGini']:.2f}) and the top 20% of products {pct(concentration['productTop20Share'])}.
 
 {figure('rev_monthly_trend')}
 {figure('rev_seasonality_yoy')}
@@ -115,7 +115,7 @@ Net merchandise revenue is {pounds(revenue['totalRevenue'])} ({pounds(revenue['r
 {figure('rev_returns_by_category')}
 
 ## Customers (`edaCustomers.py`)
-{customers['customers']:,} identified customers; {pct(customers['repeatCustomerShare'])} ordered more than once. Median orders per customer {customers['medianOrders']:.0f}, median spend {pounds(customers['medianSpend'])} (mean {pounds(customers['meanSpend'])}). Median days since last order at the end of the data: {customers['medianRecencyDays']:.0f}. Median gap between order days {customers['medianIntervalDays']:.0f} days; {pct(customers['shareWithin60Days'])} of repeat orders arrive within 60 days. A median {pct(customers['medianMonth1Retention'])} of a monthly cohort orders again the next month.
+{customers['customers']:,} identified customers; {pct(customers['repeatCustomerShare'])} ordered more than once. Median orders per customer {customers['medianOrders']:.0f}, median spend {usd(customers['medianSpend'])} (mean {usd(customers['meanSpend'])}). Median days since last order at the end of the data: {customers['medianRecencyDays']:.0f}. Median gap between order days {customers['medianIntervalDays']:.0f} days; {pct(customers['shareWithin60Days'])} of repeat orders arrive within 60 days. A median {pct(customers['medianMonth1Retention'])} of a monthly cohort orders again the next month.
 
 {figure('cust_rfm_distributions')}
 {figure('cust_cohort_retention')}
@@ -130,7 +130,7 @@ Net merchandise revenue is {pounds(revenue['totalRevenue'])} ({pounds(revenue['r
 {figure('prod_category_seasonality')}
 
 ## Geography (`edaGeography.py`)
-{geography['countries']} countries, {geography['countriesWith10PlusCustomers']} with 10+ customers. Export markets provide {pct(geography['exportRevenueShare'])} of revenue; their median order ({pounds(geography['exportMedianOrderValue'])}) is larger than the UK's ({pounds(geography['ukMedianOrderValue'])}), while repeat rates are similar ({pct(geography['exportRepeatRate'])} vs {pct(geography['ukRepeatRate'])}). Largest export markets: {', '.join(geography['topExportMarkets'])}.
+{geography['countries']} countries, {geography['countriesWith10PlusCustomers']} with 10+ customers. Export markets provide {pct(geography['exportRevenueShare'])} of revenue; their median order ({usd(geography['exportMedianOrderValue'])}) is larger than the UK's ({usd(geography['ukMedianOrderValue'])}), while repeat rates are similar ({pct(geography['exportRepeatRate'])} vs {pct(geography['ukRepeatRate'])}). Largest export markets: {', '.join(geography['topExportMarkets'])}.
 
 {figure('geo_choropleth_revenue')}
 {figure('geo_country_comparison')}
@@ -186,10 +186,10 @@ Chosen **k = {seg['chosenK']}**. PCA: the first two components explain {pct(seg[
 {table(comparison, {'silhouette': '{:.3f}', 'daviesBouldin': '{:.2f}', 'calinskiHarabasz': '{:.0f}', 'ariWithRfm': '{:.3f}', 'ariKMeansVsGmm': '{:.3f}'})}
 ### Segment profiles (names generated from measured medians after clustering)
 {table(profiles[['cluster', 'name', 'customers', 'revenueShare', 'medianSpend', 'medianOrders', 'medianRecencyDays', 'medianOrderValue', 'topCategories', 'topCountries']],
-       {'revenueShare': '{:.1%}', 'medianSpend': '£{:,.0f}', 'medianOrders': '{:.0f}', 'medianRecencyDays': '{:.0f}', 'medianOrderValue': '£{:,.0f}'})}
+       {'revenueShare': '{:.1%}', 'medianSpend': '${:,.0f}', 'medianOrders': '{:.0f}', 'medianRecencyDays': '{:.0f}', 'medianOrderValue': '${:,.0f}'})}
 {table(profiles[['name', 'interpretation', 'strategy']])}
 ### RFM baseline segments
-{table(rfm, {'revenue': '£{:,.0f}', 'medianRecency': '{:.0f}', 'medianFrequency': '{:.0f}'})}
+{table(rfm, {'revenue': '${:,.0f}', 'medianRecency': '{:.0f}', 'medianFrequency': '{:.0f}'})}
 {figure('seg_rfm_segments')}
 {figure('seg_model_selection')}
 {figure('seg_pca_variance')}
@@ -284,17 +284,17 @@ def valueSurvivalReport() -> None:
 # 6. Customer value and survival analysis
 
 ## Customer value: spend in the next {value['horizonDays']} days
-**Methods.** Same leakage-safe snapshots as report 5, with a {value['horizonDays']}-day horizon (target = pounds spent, zero if no order). Observed historical value (spend to date, last-90-day spend) is a *feature*; predicted future spend is the *target*. Models: last-90-day spend persistence baseline; linear, ridge, and lasso regression on log1p(spend) back-transformed with a ratio-of-means calibration factor (Duan's smearing factor exploded on this zero-inflated target) and capped at the training maximum; random forest on pounds; gradient boosting with Poisson loss on pounds. Hyperparameters by validation MAE; the production model is chosen by **value-weighted MAE** (absolute errors weighted by each customer's share of actual future revenue), because plain MAE rewards predicting about zero for everyone.
+**Methods.** Same leakage-safe snapshots as report 5, with a {value['horizonDays']}-day horizon (target = US dollars spent, zero if no order). Observed historical value (spend to date, last-90-day spend) is a *feature*; predicted future spend is the *target*. Models: last-90-day spend persistence baseline; linear, ridge, and lasso regression on log1p(spend) back-transformed with a ratio-of-means calibration factor (Duan's smearing factor exploded on this zero-inflated target) and capped at the training maximum; random forest on dollars; gradient boosting with Poisson loss on dollars. Hyperparameters by validation MAE; the production model is chosen by **value-weighted MAE** (absolute errors weighted by each customer's share of actual future revenue), because plain MAE rewards predicting about zero for everyone.
 
 Zero-spend share by split: {', '.join(f"{split} {pct(share)}" for split, share in value['zeroSpendShare'].items())}.
 
 {table(table_[['label', 'mae', 'maeCiLow', 'maeCiHigh', 'rmse', 'valueWeightedMae', 'top10RevenueCapture', 'totalBias', 'spearman', 'params']],
-       {'mae': '£{:,.0f}', 'maeCiLow': '£{:,.0f}', 'maeCiHigh': '£{:,.0f}', 'rmse': '£{:,.0f}', 'valueWeightedMae': '£{:,.0f}', 'top10RevenueCapture': '{:.1%}', 'totalBias': '{:+.1%}', 'spearman': '{:.3f}'})}
+       {'mae': '${:,.0f}', 'maeCiLow': '${:,.0f}', 'maeCiHigh': '${:,.0f}', 'rmse': '${:,.0f}', 'valueWeightedMae': '${:,.0f}', 'top10RevenueCapture': '{:.1%}', 'totalBias': '{:+.1%}', 'spearman': '{:.3f}'})}
 {figure('value_model_comparison')}
 {figure('value_decile_calibration')}
 {figure('value_lasso_path')}
 
-**Interpretation.** {best['label']} is selected: value-weighted MAE {pounds(best['valueWeightedMae'])} and {pct(best['top10RevenueCapture'])} top-decile revenue capture. Log-linear models rank customers about as well (Spearman ~{table_.set_index('model').loc['ridge', 'spearman']:.2f}) but over-predict totals badly after back-transformation, a known weakness of log-scale regression with many zeros. All models over-predict total spend in the test window (bias {best['totalBias']:+.0%} for the selected model), so predicted spend is used for **ranking and relative value**, with empirical 80% ranges attached (report 10).
+**Interpretation.** {best['label']} is selected: value-weighted MAE {usd(best['valueWeightedMae'])} and {pct(best['top10RevenueCapture'])} top-decile revenue capture. Log-linear models rank customers about as well (Spearman ~{table_.set_index('model').loc['ridge', 'spearman']:.2f}) but over-predict totals badly after back-transformation, a known weakness of log-scale regression with many zeros. All models over-predict total spend in the test window (bias {best['totalBias']:+.0%} for the selected model), so predicted spend is used for **ranking and relative value**, with empirical 80% ranges attached (report 10).
 
 {checklist({
     'Purpose': 'Estimate each customer\'s spend in the next 90 days.',
@@ -303,7 +303,7 @@ Zero-spend share by split: {', '.join(f"{split} {pct(share)}" for split, share i
     'Methodology': 'Monthly snapshots, chronological splits, validation tuning, refit on train + validation.',
     'Training': f'{value["splitSizes"]["train"] + value["splitSizes"]["validation"]:,} customer-snapshots.',
     'Evaluation': 'MAE (customer-clustered bootstrap CI), RMSE, value-weighted MAE, top-decile revenue capture, total bias, Spearman.',
-    'Results': f'{best["label"]}: value-weighted MAE {pounds(best["valueWeightedMae"])}, capture {pct(best["top10RevenueCapture"])}.',
+    'Results': f'{best["label"]}: value-weighted MAE {usd(best["valueWeightedMae"])}, capture {pct(best["top10RevenueCapture"])}.',
     'Interpretation': 'Recent spend and order rhythm predict next-quarter value; the level is harder than the ranking.',
     'Business implications': 'Rank accounts by predicted spend for account management; do not treat predictions as revenue forecasts.',
     'Limitations': 'Over-prediction of totals; heavy-tailed errors for the largest wholesale accounts.'})}
@@ -410,8 +410,8 @@ Online Retail II records each customer's **country only**, so all geographic ana
 - **Country-category screen:** demonstrated demand (2011 revenue, growth vs 2010, buyers, preference index) against UK-sourced imports in mapped HS chapters (speculative potential).
 
 ## Results: forecasting and external data
-{table(ablation[['label', 'maeLog', 'maeLogCiLow', 'maeLogCiHigh', 'maePounds', 'diffVsTransactionOnly', 'diffCiLow', 'diffCiHigh', 'wilcoxonPVsTransactionOnly']],
-       {'maeLog': '{:.3f}', 'maeLogCiLow': '{:.3f}', 'maeLogCiHigh': '{:.3f}', 'maePounds': '£{:,.0f}', 'diffVsTransactionOnly': '{:+.3f}', 'diffCiLow': '{:+.3f}', 'diffCiHigh': '{:+.3f}', 'wilcoxonPVsTransactionOnly': '{:.3f}'})}
+{table(ablation[['label', 'maeLog', 'maeLogCiLow', 'maeLogCiHigh', 'maeUsd', 'diffVsTransactionOnly', 'diffCiLow', 'diffCiHigh', 'wilcoxonPVsTransactionOnly']],
+       {'maeLog': '{:.3f}', 'maeLogCiLow': '{:.3f}', 'maeLogCiHigh': '{:.3f}', 'maeUsd': '${:,.0f}', 'diffVsTransactionOnly': '{:+.3f}', 'diffCiLow': '{:+.3f}', 'diffCiHigh': '{:+.3f}', 'wilcoxonPVsTransactionOnly': '{:.3f}'})}
 {figure('geo_external_ablation')}
 {figure('geo_demand_trends')}
 
@@ -428,7 +428,7 @@ Adding UK-sourced imports in mapped chapters (adjusted R² {geo['gravity']['with
 
 Next-quarter (Dec 2011 - Feb 2012) forecasts, model: {geo['forecastModel']}:
 
-{table(forecast, {'forecastRevenue': '£{:,.0f}', 'forecastLow80': '£{:,.0f}', 'forecastHigh80': '£{:,.0f}', 'sameSeasonLastYearRevenue': '£{:,.0f}'})}
+{table(forecast, {'forecastRevenue': '${:,.0f}', 'forecastLow80': '${:,.0f}', 'forecastHigh80': '${:,.0f}', 'sameSeasonLastYearRevenue': '${:,.0f}'})}
 {figure('geo_forecast_next_quarter')}
 
 ## Country-category opportunities
@@ -446,7 +446,7 @@ Quarterly country revenue is volatile (test MAE about {ablation['maeLog'].min():
     'Statistical concept': 'Multiple regression with inference, ridge/lasso, random forest, GAM smoothing splines, PCA, K-Means.',
     'Methodology': 'Nested feature sets on one task; expanding-window CV; country-clustered bootstrap and Wilcoxon tests.',
     'Training': f'{geo["trainRows"]} country-quarters.',
-    'Evaluation': 'MAE on log revenue and in pounds versus a seasonal-naive baseline.',
+    'Evaluation': 'MAE on log revenue and in US dollars versus a seasonal-naive baseline.',
     'Results': f'Best: {ablation.iloc[0]["label"]} (MAE {ablation.iloc[0]["maeLog"]:.3f}).',
     'Interpretation': 'Own transaction history dominates; national context adds little predictive value.',
     'Business implications': 'Prioritize markets by observed demand and repeat behaviour; treat macro context as background.',
@@ -514,7 +514,7 @@ def ablationReport() -> None:
 Same customers, cutoffs, splits, and model families; only the feature set changes. Δ compares each experiment with the previous one (PR-AUC: higher is better; MAE: lower is better) with customer-clustered bootstrap 95% CIs.
 
 {table(customer[['experiment', 'task', 'model', 'features', 'rocAuc', 'prAuc', 'mae', 'deltaPrimary', 'deltaCiLow', 'deltaCiHigh', 'pValue']],
-       {'rocAuc': '{:.4f}', 'prAuc': '{:.4f}', 'mae': '£{:,.1f}', 'deltaPrimary': '{:+.4f}', 'deltaCiLow': '{:+.4f}', 'deltaCiHigh': '{:+.4f}', 'pValue': '{:.3f}'})}
+       {'rocAuc': '{:.4f}', 'prAuc': '{:.4f}', 'mae': '${:,.1f}', 'deltaPrimary': '{:+.4f}', 'deltaCiLow': '{:+.4f}', 'deltaCiHigh': '{:+.4f}', 'pValue': '{:.3f}'})}
 {figure('exp_feature_ablation')}
 
 ## Market-level experiment
@@ -612,7 +612,7 @@ Every comparison below holds the task, data split, and metric fixed; models from
 ## Repeat purchase (60 days; test cutoffs Aug-Oct 2011)
 {table(repeat[['label', 'rocAuc', 'prAuc', 'f1', 'brier', 'precisionAt100', 'precisionAt500']], {c: '{:.3f}' for c in ['rocAuc', 'prAuc', 'f1', 'brier', 'precisionAt100', 'precisionAt500']})}
 ## Customer value (90 days; test cutoffs Jul-Sep 2011)
-{table(value[['label', 'mae', 'rmse', 'valueWeightedMae', 'top10RevenueCapture', 'spearman']], {'mae': '£{:,.0f}', 'rmse': '£{:,.0f}', 'valueWeightedMae': '£{:,.0f}', 'top10RevenueCapture': '{:.1%}', 'spearman': '{:.3f}'})}
+{table(value[['label', 'mae', 'rmse', 'valueWeightedMae', 'top10RevenueCapture', 'spearman']], {'mae': '${:,.0f}', 'rmse': '${:,.0f}', 'valueWeightedMae': '${:,.0f}', 'top10RevenueCapture': '{:.1%}', 'spearman': '{:.3f}'})}
 ## Recommendations (new products bought Sep-Dec 2011)
 {table(recs[['label', 'precisionAt10', 'recallAt10', 'hitRateAt10', 'ndcgAt10', 'catalogCoverage']], {c: '{:.3f}' for c in ['precisionAt10', 'recallAt10', 'hitRateAt10', 'ndcgAt10', 'catalogCoverage']})}
 ## Segmentation (unsupervised; 2011-12-10)

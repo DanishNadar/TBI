@@ -77,5 +77,5 @@ def scoreComponents(weights: dict[str, float], normalized: dict[str, float], raw
     return round(total, 2), components
 
 
-def pounds(value: float) -> str:
-    return f"£{value:,.0f}"
+def usd(value: float) -> str:
+    return f"${value:,.0f}"

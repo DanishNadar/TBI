@@ -74,12 +74,12 @@ export async function getJson<T>(path: string): Promise<Envelope<T>> {
   return cache.get(path) as Promise<Envelope<T>>;
 }
 
-export const formatPounds = (value: number | null | undefined, digits = 0): string => {
+export const formatUsd = (value: number | null | undefined, digits = 0): string => {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
   const absolute = Math.abs(value);
-  if (absolute >= 1e6) return `£${(value / 1e6).toFixed(2)}M`;
-  if (absolute >= 1e4) return `£${(value / 1e3).toFixed(1)}k`;
-  return `£${value.toLocaleString('en-GB', { maximumFractionDigits: digits })}`;
+  if (absolute >= 1e6) return `$${(value / 1e6).toFixed(2)}M`;
+  if (absolute >= 1e4) return `$${(value / 1e3).toFixed(1)}k`;
+  return `$${value.toLocaleString('en-US', { maximumFractionDigits: digits })}`;
 };
 
 export const formatPercent = (value: number | null | undefined, digits = 0): string =>

@@ -2,8 +2,8 @@
   "customers": 5843,
   "repeatCustomerShare": 0.723258600034229,
   "medianOrders": 3.0,
-  "medianSpend": 851.01,
-  "meanSpend": 2831.3504672257404,
+  "medianSpend": 1345.473195,
+  "meanSpend": 4468.3532354932395,
   "medianRecencyDays": 95.0,
   "customersByCountryTop": {
     "United Kingdom": 5329,

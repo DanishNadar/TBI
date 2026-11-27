@@ -31,13 +31,21 @@ export type Market = {
 
 export const markets: Market[] = R.markets
 
+// All money is US dollars, converted from sterling at each invoice's daily FRED rate in the pipeline
+const sign = (v: number) => (v < 0 ? '−' : '')
 export const fmt = {
-  int: (v: number) => Math.round(v).toLocaleString('en-GB'),
+  int: (v: number) => Math.round(v).toLocaleString('en-US'),
   pct: (v: number, d = 1) => `${(v * 100).toFixed(d)}%`,
-  gbp: (v: number) => `£${Math.round(v).toLocaleString('en-GB')}`,
-  gbpK: (v: number) => (Math.abs(v) >= 1e6 ? `£${(v / 1e6).toFixed(2)}M` : Math.abs(v) >= 1e3 ? `£${(v / 1e3).toFixed(1)}k` : `£${Math.round(v)}`),
+  signedPct: (v: number, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(d)}%`,
+  usd: (v: number) => `${sign(v)}$${Math.abs(Math.round(v)).toLocaleString('en-US')}`,
+  usdK: (v: number) => {
+    const a = Math.abs(v)
+    return `${sign(v)}$${a >= 1e6 ? `${(a / 1e6).toFixed(2)}M` : a >= 1e3 ? `${(a / 1e3).toFixed(1)}k` : Math.round(a)}`
+  },
   dec: (v: number, d = 3) => v.toFixed(d),
 }
+
+export const countryName = (iso3: string) => markets.find((m) => m.countryCode === iso3)?.countryName ?? iso3
 
 export const categoryLabel = (c: string) => c.replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())
 

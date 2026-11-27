@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Card, Kpi, Loading, Plot, SERIES, MUTED, useApi } from '../components/ui';
-import { formatPercent, formatPounds, humanize, type Opportunity } from '../api';
+import { formatPercent, formatUsd, humanize, type Opportunity } from '../api';
 
 interface Overview {
   kpis: Record<string, number | string>;
@@ -23,9 +23,9 @@ export function OverviewPage() {
     const partial = monthly.filter((row) => row.isPartial);
     return [
       { type: 'scatter', mode: 'lines+markers', name: 'Net revenue', x: full.map((row) => row.month), y: full.map((row) => row.revenue),
-        line: { color: SERIES[0], width: 2 }, marker: { size: 6 }, hovertemplate: '%{x}<br>£%{y:,.0f}<extra></extra>' },
+        line: { color: SERIES[0], width: 2 }, marker: { size: 6 }, hovertemplate: '%{x}<br>$%{y:,.0f}<extra></extra>' },
       { type: 'scatter', mode: 'markers', name: 'Dec 2011 (9 days)', x: partial.map((row) => row.month), y: partial.map((row) => row.revenue),
-        marker: { size: 8, color: MUTED }, hovertemplate: '%{x} (partial month)<br>£%{y:,.0f}<extra></extra>' },
+        marker: { size: 8, color: MUTED }, hovertemplate: '%{x} (partial month)<br>$%{y:,.0f}<extra></extra>' },
     ];
   }, [monthly]);
   const categoryTrace = useMemo(() => {
@@ -45,9 +45,9 @@ export function OverviewPage() {
         </div>
       </div>
       <div className="grid grid-4">
-        <Kpi label="Net merchandise revenue" value={formatPounds(Number(kpis.netRevenue))} detail={`${String(kpis.dateFrom).slice(0, 10)} to ${String(kpis.dateTo).slice(0, 10)}`} />
+        <Kpi label="Net merchandise revenue" value={formatUsd(Number(kpis.netRevenue))} detail={`${String(kpis.dateFrom).slice(0, 10)} to ${String(kpis.dateTo).slice(0, 10)}`} />
         <Kpi label="Identified customers" value={Number(kpis.customers).toLocaleString()} detail={`${formatPercent(Number(kpis.repeatCustomerShare))} ordered more than once`} />
-        <Kpi label="Products" value={Number(kpis.products).toLocaleString()} detail={`Median order ${formatPounds(Number(kpis.medianOrderValue))}`} />
+        <Kpi label="Products" value={Number(kpis.products).toLocaleString()} detail={`Median order ${formatUsd(Number(kpis.medianOrderValue))}`} />
         <Kpi label="Countries" value={String(kpis.countries)} detail={`${formatPercent(Number(kpis.exportRevenueShare), 1)} of revenue from outside the UK`} />
       </div>
       <div className="grid grid-4" style={{ marginTop: 16 }}>
@@ -61,7 +61,7 @@ export function OverviewPage() {
       </div>
       <div className="grid grid-3" style={{ marginTop: 16 }}>
         <Card title="Monthly revenue" className="span-2" note="Revenue builds from September and peaks in November each year; December 2011 contains only nine days.">
-          <Plot data={revenueTraces} layout={{ yaxis: { tickprefix: '£', tickformat: ',.2s' }, showlegend: true }} height={300} />
+          <Plot data={revenueTraces} layout={{ yaxis: { tickprefix: '$', tickformat: ',.2s' }, showlegend: true }} height={300} />
         </Card>
         <Card title="Revenue by category" note="Keyword taxonomy over product descriptions; 'other' holds unmatched items.">
           <Plot data={categoryTrace} layout={{ margin: { l: 110 }, xaxis: { ticksuffix: '%' } }} height={300} />

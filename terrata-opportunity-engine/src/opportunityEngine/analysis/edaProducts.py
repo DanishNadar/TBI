@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from opportunityEngine.config import loadFrame, saveJson, saveTable
-from opportunityEngine.visualization.style import BLUE, ORANGE, blueRamp, diverging, newFigure, poundsAxis, saveFigure
+from opportunityEngine.visualization.style import BLUE, ORANGE, blueRamp, diverging, newFigure, usdAxis, saveFigure
 
 
 def shorten(text: str, limit: int = 30) -> str:
@@ -28,7 +28,7 @@ def plotTopProducts(summary: pd.DataFrame) -> None:
     byReach = summary.sort_values("customers", ascending=False).head(15)
     figure, (left, right) = newFigure(13, 5.5, ncols=2)
     left.barh([shorten(text) for text in byRevenue["description"][::-1]], byRevenue["revenue"][::-1], color=BLUE, height=0.6)
-    poundsAxis(left, "x")
+    usdAxis(left, "x")
     left.set_title("Top 15 products by revenue")
     right.barh([shorten(text) for text in byReach["description"][::-1]], byReach["customers"][::-1], color=ORANGE, height=0.6)
     right.set_xlabel("Distinct customers")

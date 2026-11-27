@@ -11,7 +11,7 @@ import pandas as pd
 
 from opportunityEngine.config import ENGINE_VERSION, PATHS, loadConfig, loadFrame, loadJson, randomSeed, saveFrame, saveJson, saveTable
 from opportunityEngine.data.countries import countryReference
-from opportunityEngine.explainability.evidence import confidenceFrom, percentileRank, pounds, pseudonymize, scoreComponents
+from opportunityEngine.explainability.evidence import confidenceFrom, percentileRank, pseudonymize, usd, scoreComponents
 from opportunityEngine.export.schemas import Opportunity
 from opportunityEngine.models.baselines.rfm import quintileScore
 from opportunityEngine.models.modelFactory import frameFor
@@ -242,8 +242,8 @@ def customerOpportunities(settings: dict, reference: pd.DataFrame, intervalTable
     for rank, row in enumerate(growth.itertuples(index=False), start=1):
         row = pd.Series(row._asdict())
         total, components = scoreComponents(weights, {"predictedSpend": row["pctSpend"], "purchaseProbability": row["purchaseProbability"], "historicalValue": row["pctHistorical"]},
-                                            {"predictedSpend": (row["predictedSpend"], "GBP per 90 days"), "purchaseProbability": (row["purchaseProbability"], "probability (60 days)"),
-                                             "historicalValue": (row["monetary"], "GBP to date")})
+                                            {"predictedSpend": (row["predictedSpend"], "USD per 90 days"), "purchaseProbability": (row["purchaseProbability"], "probability (60 days)"),
+                                             "historicalValue": (row["monetary"], "USD to date")})
         reference_ = row["customerId"]
         opportunities.append({
             "id": opportunityId("customer_growth", reference_), "type": "customer_growth", "category": "customer", "rank": rank,
@@ -252,19 +252,19 @@ def customerOpportunities(settings: dict, reference: pd.DataFrame, intervalTable
                        "countryName": row["country"], "geometry": geometryFor(row["iso3"], reference)},
             "score": {"value": total, "definition": "100 x (0.45 x percentile of predicted 90-day spend + 0.35 x 60-day purchase probability + 0.20 x percentile of spend to date)",
                       "components": components},
-            "predictedOutcome": {"metric": "predicted spend in the next 90 days", "value": round(float(row["predictedSpend"]), 2), "unit": "GBP", "horizonDays": 90,
+            "predictedOutcome": {"metric": "predicted spend in the next 90 days", "value": round(float(row["predictedSpend"]), 2), "unit": "USD", "horizonDays": 90,
                                  "intervalLow": round(float(row["spendLow80"]), 2), "intervalHigh": round(float(row["spendHigh80"]), 2), "intervalLevel": 0.8},
             "evidence": [
                 {"evidenceType": "model", "label": "Probability of an order within 60 days", "value": round(float(row["purchaseProbability"]), 3), "unit": "probability", "source": "repeat-purchase model"},
-                {"evidenceType": "observed", "label": "Spend in the last 12 months", "value": round(float(row["spendLast12m"]), 2), "unit": "GBP", "source": "Online Retail II"},
+                {"evidenceType": "observed", "label": "Spend in the last 12 months", "value": round(float(row["spendLast12m"]), 2), "unit": "USD", "source": "Online Retail II"},
                 {"evidenceType": "observed", "label": "Orders to date", "value": int(row["frequency"]), "unit": "orders", "source": "Online Retail II"},
                 {"evidenceType": "observed", "label": "Days since last order", "value": int(row["recencyDays"]), "unit": "days", "source": "Online Retail II"},
                 {"evidenceType": "observed", "label": "RFM baseline segment", "value": row["rfmSegment"], "source": "RFM rules"},
             ],
-            "explanation": f"Predicted to spend about {pounds(row['predictedSpend'])} in the next 90 days with a {row['purchaseProbability']:.0%} chance of ordering within 60 days. "
+            "explanation": f"Predicted to spend about {usd(row['predictedSpend'])} in the next 90 days with a {row['purchaseProbability']:.0%} chance of ordering within 60 days. "
                            f"Main reasons: {row['explanation']}.",
             "confidence": confidenceFor(row),
-            "uncertainty": f"In the 2011-09-01 backtest, 80% of customers with similar predictions spent between {pounds(row['spendLow80'])} and {pounds(row['spendHigh80'])} "
+            "uncertainty": f"In the 2011-09-01 backtest, 80% of customers with similar predictions spent between {usd(row['spendLow80'])} and {usd(row['spendHigh80'])} "
                            "when scaled to this prediction; individual spend is far less certain than the ranking.",
             "limitations": CUSTOMER_LIMITATIONS,
             "suggestedAction": "Assign to account management: share new seasonal ranges early and attach the top cross-sell suggestions for this customer.",
@@ -282,7 +282,7 @@ def customerOpportunities(settings: dict, reference: pd.DataFrame, intervalTable
     retention = retention.sort_values("valueAtRisk", ascending=False).head(settings["maxCustomerOpportunities"] // 2)
     for rank, row in enumerate(retention.itertuples(index=False), start=1):
         row = pd.Series(row._asdict())
-        total, components = scoreComponents({"valueAtRisk": 1.0}, {"valueAtRisk": row["pctRisk"]}, {"valueAtRisk": (row["valueAtRisk"], "GBP (12-month spend x P(no order in 60 days))")})
+        total, components = scoreComponents({"valueAtRisk": 1.0}, {"valueAtRisk": row["pctRisk"]}, {"valueAtRisk": (row["valueAtRisk"], "USD (12-month spend x P(no order in 60 days))")})
         opportunities.append({
             "id": opportunityId("customer_retention", row["customerId"]), "type": "customer_retention", "category": "customer", "rank": rank,
             "title": f"Re-engage a high-value customer in {row['country']} who has gone quiet",
@@ -292,12 +292,12 @@ def customerOpportunities(settings: dict, reference: pd.DataFrame, intervalTable
                       "components": components},
             "predictedOutcome": {"metric": "probability of ordering within 60 days", "value": round(float(row["purchaseProbability"]), 3), "unit": "probability", "horizonDays": 60},
             "evidence": [
-                {"evidenceType": "observed", "label": "Spend in the last 12 months", "value": round(float(row["spendLast12m"]), 2), "unit": "GBP", "source": "Online Retail II"},
+                {"evidenceType": "observed", "label": "Spend in the last 12 months", "value": round(float(row["spendLast12m"]), 2), "unit": "USD", "source": "Online Retail II"},
                 {"evidenceType": "observed", "label": "Days since last order", "value": int(row["recencyDays"]), "unit": "days", "source": "Online Retail II"},
                 {"evidenceType": "model", "label": "Probability of an order within 60 days", "value": round(float(row["purchaseProbability"]), 3), "unit": "probability", "source": "repeat-purchase model"},
-                {"evidenceType": "observed", "label": "Spend to date (top 20% of customers)", "value": round(float(row["monetary"]), 2), "unit": "GBP", "source": "Online Retail II"},
+                {"evidenceType": "observed", "label": "Spend to date (top 20% of customers)", "value": round(float(row["monetary"]), 2), "unit": "USD", "source": "Online Retail II"},
             ],
-            "explanation": f"In the top 20% of customers by spend ({pounds(row['monetary'])} to date) but only a {row['purchaseProbability']:.0%} chance of ordering in the next 60 days. "
+            "explanation": f"In the top 20% of customers by spend ({usd(row['monetary'])} to date) but only a {row['purchaseProbability']:.0%} chance of ordering in the next 60 days. "
                            f"Main reasons: {row['explanation']}.",
             "confidence": confidenceFor(row),
             "uncertainty": "A low probability means an order is unlikely soon, not that the customer has left; seasonal buyers often return in autumn.",
@@ -447,7 +447,7 @@ def marketOpportunities(settings: dict, reference: pd.DataFrame) -> tuple[list[d
     opportunities = []
     for rank, (iso3, row) in enumerate(markets.iterrows(), start=1):
         total, components = scoreComponents(weights, {name: normalized[name][iso3] for name in weights}, {
-            "forecastRevenue": (row["forecastRevenue"], "GBP next quarter"), "growth": (row["growthVsLastYear"], "log ratio vs same quarter last year"),
+            "forecastRevenue": (row["forecastRevenue"], "USD next quarter"), "growth": (row["growthVsLastYear"], "log ratio vs same quarter last year"),
             "repeatRate": (row["repeatRate"], "share of customers with 2+ orders"), "customerBase": (row["customers"], "customers"),
             "marketContext": (np.exp(row["logHouseholdConsumptionPc"]) if pd.notna(row["logHouseholdConsumptionPc"]) else None, "USD household consumption per capita (2010)")})
         isEstablished = row["customers"] >= 5
@@ -460,21 +460,21 @@ def marketOpportunities(settings: dict, reference: pd.DataFrame) -> tuple[list[d
                        "countryName": row["countryName"], "geometry": geometryFor(iso3, reference)},
             "score": {"value": total, "definition": "100 x weighted percentiles: 0.35 forecast revenue, 0.20 forecast growth vs last year, 0.20 shrunken repeat rate, "
                                                     "0.15 customer base, 0.10 household consumption per capita (context)", "components": components},
-            "predictedOutcome": {"metric": "forecast revenue Dec 2011 - Feb 2012", "value": round(float(row["forecastRevenue"]), 2), "unit": "GBP", "horizonDays": 90,
+            "predictedOutcome": {"metric": "forecast revenue Dec 2011 - Feb 2012", "value": round(float(row["forecastRevenue"]), 2), "unit": "USD", "horizonDays": 90,
                                  "intervalLow": round(float(row["forecastLow80"]), 2), "intervalHigh": round(float(row["forecastHigh80"]), 2), "intervalLevel": 0.8},
             "evidence": [
-                {"evidenceType": "observed", "label": "Revenue Dec 2009 - Dec 2011", "value": round(float(row["revenue"]), 2), "unit": "GBP", "source": "Online Retail II"},
+                {"evidenceType": "observed", "label": "Revenue Dec 2009 - Dec 2011", "value": round(float(row["revenue"]), 2), "unit": "USD", "source": "Online Retail II"},
                 {"evidenceType": "observed", "label": "Customers", "value": int(row["customers"]), "unit": "customers", "source": "Online Retail II"},
                 {"evidenceType": "observed", "label": "Repeat-customer rate", "value": round(float(row["repeatRate"]), 3), "unit": "share", "source": "Online Retail II"},
-                {"evidenceType": "observed", "label": "Same quarter last year", "value": round(float(row["sameSeasonLastYearRevenue"] or 0), 2), "unit": "GBP", "source": "Online Retail II"},
+                {"evidenceType": "observed", "label": "Same quarter last year", "value": round(float(row["sameSeasonLastYearRevenue"] or 0), 2), "unit": "USD", "source": "Online Retail II"},
                 {"evidenceType": "context", "label": "GDP per capita 2010", "value": round(float(np.exp(row["logGdpPerCapita"])), 0) if pd.notna(row["logGdpPerCapita"]) else None,
                  "unit": "USD", "source": "World Bank WDI"},
                 {"evidenceType": "context", "label": "Internet users 2010", "value": round(float(row["internetUsersPct"]), 1) if pd.notna(row["internetUsersPct"]) else None,
                  "unit": "% of population", "source": "World Bank WDI"},
             ],
             "explanation": f"{row['countryName']} has {int(row['customers'])} customers ({row['repeatRate']:.0%} ordered more than once) and is forecast at "
-                           f"{pounds(row['forecastRevenue'])} next quarter (80% range {pounds(row['forecastLow80'])}-{pounds(row['forecastHigh80'])}), "
-                           f"against {pounds(row['sameSeasonLastYearRevenue'] or 0)} in the same quarter last year. Market cluster: {row['cluster']}.",
+                           f"{usd(row['forecastRevenue'])} next quarter (80% range {usd(row['forecastLow80'])}-{usd(row['forecastHigh80'])}), "
+                           f"against {usd(row['sameSeasonLastYearRevenue'] or 0)} in the same quarter last year. Market cluster: {row['cluster']}.",
             "confidence": confidenceFrom({"customerBase": (row["customers"] / (row["customers"] + 10), 0.6), "forecastPrecision": (1 / max(widthRatio, 1) ** 0.5, 0.4)}),
             "uncertainty": f"The 80% forecast interval spans a factor of {widthRatio:.1f}; small markets swing with single accounts.",
             "limitations": MARKET_LIMITATIONS,
@@ -502,11 +502,11 @@ def marketOpportunities(settings: dict, reference: pd.DataFrame) -> tuple[list[d
             if evidenceKind == "demonstrated":
                 total, components = scoreComponents({"revenue2011": 0.4, "growth": 0.3, "preferenceIndex": 0.3},
                                                     {"revenue2011": row["pctRevenue"], "growth": row["pctGrowth"], "preferenceIndex": row["pctIndex"]},
-                                                    {"revenue2011": (row["revenue2011"], "GBP Jan-Nov 2011"), "growth": (row["growthLog"], "log ratio vs Jan-Nov 2010"),
+                                                    {"revenue2011": (row["revenue2011"], "USD Jan-Nov 2011"), "growth": (row["growthLog"], "log ratio vs Jan-Nov 2010"),
                                                      "preferenceIndex": (row["shareIndex"], "100 = average share")})
                 definition = "100 x (0.4 revenue + 0.3 growth + 0.3 preference index percentiles) among demonstrated country-category pairs"
-                explanation = (f"{int(row['buyers2011'])} customers in {name} bought {categoryName} in 2011 ({pounds(row['revenue2011'])}, "
-                               f"{'up' if row['growthLog'] > 0 else 'down'} from {pounds(row['revenue2010'])} in 2010); the category's share is {row['shareIndex']:.0f}% of its average share.")
+                explanation = (f"{int(row['buyers2011'])} customers in {name} bought {categoryName} in 2011 ({usd(row['revenue2011'])}, "
+                               f"{'up' if row['growthLog'] > 0 else 'down'} from {usd(row['revenue2010'])} in 2010); the category's share is {row['shareIndex']:.0f}% of its average share.")
                 action = f"Lead with {categoryName} in {name} catalogues and outreach."
             else:
                 total, components = scoreComponents({"ukImportMarket": 0.7, "existingCustomers": 0.3}, {"ukImportMarket": row["pctImports"], "existingCustomers": row["pctCustomers"]},
@@ -514,7 +514,7 @@ def marketOpportunities(settings: dict, reference: pd.DataFrame) -> tuple[list[d
                                                      "existingCustomers": (row["countryCustomers"], "retailer customers in the country")})
                 definition = "100 x (0.7 UK-import market size + 0.3 existing customer base percentiles) among categories with little or no retailer sales"
                 explanation = (f"{name} imported US${row['ukImportsMappedUsd2010'] / 1e6:,.1f}M of goods from the UK in HS chapters mapped to {categoryName} in 2010 "
-                               f"(mapping confidence: {row['hsMappingConfidence']}), but the retailer sold only {pounds(row['revenue2011'])} of {categoryName} there in 2011.")
+                               f"(mapping confidence: {row['hsMappingConfidence']}), but the retailer sold only {usd(row['revenue2011'])} of {categoryName} there in 2011.")
                 action = f"Speculative: ask existing {name} customers whether they source {categoryName} elsewhere before investing."
             opportunities.append({
                 "id": opportunityId("market_category", row["iso3"], row["category"], evidenceKind), "type": "market_category", "category": "market", "rank": rank,
@@ -523,7 +523,7 @@ def marketOpportunities(settings: dict, reference: pd.DataFrame) -> tuple[list[d
                 "score": {"value": total, "definition": definition, "components": components},
                 "predictedOutcome": None,
                 "evidence": [
-                    {"evidenceType": "observed", "label": "Retailer revenue Jan-Nov 2011", "value": round(float(row["revenue2011"]), 2), "unit": "GBP", "source": "Online Retail II"},
+                    {"evidenceType": "observed", "label": "Retailer revenue Jan-Nov 2011", "value": round(float(row["revenue2011"]), 2), "unit": "USD", "source": "Online Retail II"},
                     {"evidenceType": "observed", "label": "Customers buying the category in 2011", "value": int(row["buyers2011"]), "unit": "customers", "source": "Online Retail II"},
                     {"evidenceType": "context", "label": "Imports from UK in mapped HS chapters (2010)",
                      "value": None if pd.isna(row["ukImportsMappedUsd2010"]) else round(float(row["ukImportsMappedUsd2010"]), 0), "unit": "USD", "source": "UN Comtrade"},

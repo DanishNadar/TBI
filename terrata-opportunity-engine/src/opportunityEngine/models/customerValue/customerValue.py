@@ -1,4 +1,4 @@
-# Future customer value: spend in the 90 days after a cutoff (zero for customers who do not order). Observed historical value (what a customer has spent) is a feature; predicted future spend is the target. Linear models are fit on log1p(spend) and back-transformed with a ratio-of-means calibration factor (see LogTargetModel); tree models are fit on pounds directly (random forest with squared error, gradient boosting with Poisson loss for the zero-inflated, skewed target).
+# Future customer value: spend in the 90 days after a cutoff (zero for customers who do not order). Observed historical value (what a customer has spent) is a feature; predicted future spend is the target. Linear models are fit on log1p(spend) and back-transformed with a ratio-of-means calibration factor (see LogTargetModel); tree models are fit on dollars directly (random forest with squared error, gradient boosting with Poisson loss for the zero-inflated, skewed target).
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from opportunityEngine.evaluation.metrics import clusteredBootstrapIndices, regr
 from opportunityEngine.features.customerFeatures import featureColumns
 from opportunityEngine.features.snapshots import loadOrBuildSnapshots
 from opportunityEngine.models.modelFactory import frameFor, linearPreprocessor, transformedFeatureNames, withPreprocessing
-from opportunityEngine.visualization.style import BLUE, CATEGORICAL, INK_SECONDARY, MUTED, ORANGE, formatPounds, newFigure, poundsAxis, saveFigure
+from opportunityEngine.visualization.style import BLUE, CATEGORICAL, INK_SECONDARY, MUTED, ORANGE, formatUsd, newFigure, usdAxis, saveFigure
 
 TARGET = "futureRevenue"
 MODEL_LABELS = {"historicalBaseline": "Historical spend baseline", "linear": "Linear regression (log target)", "ridge": "Ridge regression (log target)",
@@ -104,7 +104,7 @@ def plotComparison(table: pd.DataFrame, bestName: str) -> None:
     figure, (left, right) = newFigure(12, 4.2, ncols=2)
     colors = [MUTED if name == "historicalBaseline" else BLUE for name in ordered["model"]]
     left.barh(ordered["label"], ordered["mae"], xerr=[ordered["mae"] - ordered["maeCiLow"], ordered["maeCiHigh"] - ordered["mae"]], color=colors, height=0.6, ecolor=INK_SECONDARY)
-    poundsAxis(left, "x")
+    usdAxis(left, "x")
     left.set_title("Mean absolute error per customer-snapshot (95% CI)")
     right.barh(ordered["label"], ordered["top10RevenueCapture"] * 100, color=colors, height=0.6)
     right.set_xlabel("Share of achievable top-decile revenue captured (%)")
@@ -113,8 +113,8 @@ def plotComparison(table: pd.DataFrame, bestName: str) -> None:
     best = table.set_index("model").loc[bestName]
     baseline = table.set_index("model").loc["historicalBaseline"]
     saveFigure(figure, "value_model_comparison", "Customers", "Future 90-day spend: model comparison",
-               f"The last-90-day spend baseline has the lowest plain MAE ({formatPounds(baseline['mae'])}) because most customers spend nothing in a given quarter. "
-               f"{best['label']} is better where revenue is: value-weighted MAE {formatPounds(best['valueWeightedMae'])} vs {formatPounds(baseline['valueWeightedMae'])}, "
+               f"The last-90-day spend baseline has the lowest plain MAE ({formatUsd(baseline['mae'])}) because most customers spend nothing in a given quarter. "
+               f"{best['label']} is better where revenue is: value-weighted MAE {formatUsd(best['valueWeightedMae'])} vs {formatUsd(baseline['valueWeightedMae'])}, "
                f"and its predicted top 10% hold {best['top10RevenueCapture']:.0%} of the revenue an oracle top 10% would hold (baseline {baseline['top10RevenueCapture']:.0%}).",
                "Ranking customers by predicted future spend, not past spend, focuses account management on where the next quarter's revenue will come from.")
 
@@ -128,11 +128,11 @@ def plotDeciles(actual: np.ndarray, predicted: np.ndarray, label: str) -> None:
     axis.plot(summary.index, summary["predicted"], color=ORANGE, marker="D", markersize=5, linestyle="--", label="Predicted mean spend")
     axis.set_xticks(range(1, 11))
     axis.set_xlabel("Predicted-spend decile (1 = lowest)")
-    poundsAxis(axis)
+    usdAxis(axis)
     axis.legend()
     axis.set_title(f"Predicted vs actual 90-day spend by decile: {label}")
     saveFigure(figure, "value_decile_calibration", "Customers", "Decile calibration of predicted spend",
-               f"The top predicted decile spends {formatPounds(summary['actual'].iloc[-1])} on average in the next 90 days versus {formatPounds(summary['actual'].iloc[0])} "
+               f"The top predicted decile spends {formatUsd(summary['actual'].iloc[-1])} on average in the next 90 days versus {formatUsd(summary['actual'].iloc[0])} "
                "in the bottom decile; predicted and actual means track each other across deciles.",
                "Predicted spend is usable as an expected-value input to opportunity scoring, with the caveat that individual predictions are noisy.")
 

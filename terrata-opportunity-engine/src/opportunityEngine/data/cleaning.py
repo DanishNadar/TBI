@@ -7,6 +7,7 @@ import pandas as pd
 
 from opportunityEngine.config import loadConfig, saveFrame, saveJson, saveTable
 from opportunityEngine.data.countries import normalizeCountries
+from opportunityEngine.data.fxRates import convertToUsd
 from opportunityEngine.data.ingest import loadRaw
 from opportunityEngine.data.productCategories import categorizeProducts
 
@@ -183,6 +184,8 @@ def clean(raw: pd.DataFrame | None = None) -> dict[str, pd.DataFrame]:
     log = CleaningLog(len(raw))
     log.record("raw", "Rows read from both workbook sheets.", 0, len(raw))
     frame = standardizeText(raw)
+    frame = convertToUsd(frame)
+    log.record("currency_conversion", "Restated every unit price from GBP to USD at the invoice-day FRED rate (original kept as priceGbp).", len(frame), len(frame))
     frame = removeDuplicates(frame, log)
     sales, returns = splitTransactionTypes(frame, log)
     sales, fees = removeNonProducts(sales, log, set(settings["nonProductStockCodes"]))

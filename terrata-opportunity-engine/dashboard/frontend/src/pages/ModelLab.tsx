@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Card, FigureGallery, Loading, Plot, SERIES, MUTED, Segmented, useApi } from '../components/ui';
-import { formatPounds } from '../api';
+import { formatUsd } from '../api';
 
 type Row = Record<string, number | string | null>;
 interface Performance {
@@ -80,12 +80,12 @@ export function ModelLabPage() {
       )}
       {task === 'value' && (
         <>
-          <Card title="Spend in the next 90 days: test metrics" note="Linear models use a log target with smearing back-transformation; gradient boosting uses a Poisson loss on pounds.">
+          <Card title="Spend in the next 90 days: test metrics" note="Linear models use a log target with smearing back-transformation; gradient boosting uses a Poisson loss on dollars.">
             <div className="table-scroll"><table>
               <thead><tr><th>Model</th><th className="num">MAE (95% CI)</th><th className="num">RMSE</th><th className="num">Value-weighted MAE</th><th className="num">Top-10% revenue capture</th><th className="num">Total bias</th><th className="num">Spearman</th><th>Hyperparameters</th></tr></thead>
               <tbody>{performance.customerValue.models.map((row) => (
-                <tr key={String(row.model)}><td>{row.label}</td><td className="num">{formatPounds(Number(row.mae))} ({formatPounds(Number(row.maeCiLow))}–{formatPounds(Number(row.maeCiHigh))})</td>
-                  <td className="num">{formatPounds(Number(row.rmse))}</td><td className="num">{formatPounds(Number(row.valueWeightedMae))}</td><td className="num">{(Number(row.top10RevenueCapture) * 100).toFixed(1)}%</td>
+                <tr key={String(row.model)}><td>{row.label}</td><td className="num">{formatUsd(Number(row.mae))} ({formatUsd(Number(row.maeCiLow))}–{formatUsd(Number(row.maeCiHigh))})</td>
+                  <td className="num">{formatUsd(Number(row.rmse))}</td><td className="num">{formatUsd(Number(row.valueWeightedMae))}</td><td className="num">{(Number(row.top10RevenueCapture) * 100).toFixed(1)}%</td>
                   <td className="num">{(Number(row.totalBias) * 100).toFixed(1)}%</td><td className="num">{num(row.spearman)}</td><td className="mono">{row.params}</td></tr>
               ))}</tbody>
             </table></div>
@@ -102,11 +102,11 @@ export function ModelLabPage() {
           </Card>
           <Card title="Paired comparison against transactions-only" className="">
             <div className="table-scroll"><table>
-              <thead><tr><th>Configuration</th><th className="num">MAE (log)</th><th className="num">Δ vs transactions-only (95% CI)</th><th className="num">Wilcoxon p</th><th className="num">MAE £</th></tr></thead>
+              <thead><tr><th>Configuration</th><th className="num">MAE (log)</th><th className="num">Δ vs transactions-only (95% CI)</th><th className="num">Wilcoxon p</th><th className="num">MAE $</th></tr></thead>
               <tbody>{performance.geographic.ablation.map((row) => (
                 <tr key={String(row.key)}><td>{row.label}</td><td className="num">{num(row.maeLog)}</td>
                   <td className="num">{row.diffVsTransactionOnly === null ? '—' : `${num(row.diffVsTransactionOnly)} (${num(row.diffCiLow)} to ${num(row.diffCiHigh)})`}</td>
-                  <td className="num">{num(row.wilcoxonPVsTransactionOnly)}</td><td className="num">{formatPounds(Number(row.maePounds))}</td></tr>
+                  <td className="num">{num(row.wilcoxonPVsTransactionOnly)}</td><td className="num">{formatUsd(Number(row.maeUsd))}</td></tr>
               ))}</tbody>
             </table></div>
           </Card>
@@ -114,13 +114,13 @@ export function ModelLabPage() {
       )}
       {task === 'experiments' && (
         <>
-          <Card title="Experiments A–D: nested feature sets on identical tasks" note="Δ is the change from the previous experiment (B vs A, C vs B, D vs C): PR-AUC for repeat purchase (higher is better), MAE in £ for customer value (lower is better).">
+          <Card title="Experiments A–D: nested feature sets on identical tasks" note="Δ is the change from the previous experiment (B vs A, C vs B, D vs C): PR-AUC for repeat purchase (higher is better), MAE in $ for customer value (lower is better).">
             {performance.experiments ? (
               <div className="table-scroll"><table>
-                <thead><tr><th>Exp.</th><th>Task</th><th>Model</th><th className="num">Features</th><th className="num">PR-AUC</th><th className="num">MAE £</th><th className="num">Δ (95% CI)</th><th className="num">p</th></tr></thead>
+                <thead><tr><th>Exp.</th><th>Task</th><th>Model</th><th className="num">Features</th><th className="num">PR-AUC</th><th className="num">MAE $</th><th className="num">Δ (95% CI)</th><th className="num">p</th></tr></thead>
                 <tbody>{performance.experiments.customerAblation.map((row, index) => (
                   <tr key={index}><td>{row.experiment}</td><td>{row.task}</td><td>{row.model}</td><td className="num">{row.features}</td><td className="num">{num(row.prAuc)}</td>
-                    <td className="num">{row.mae === null ? '—' : formatPounds(Number(row.mae))}</td>
+                    <td className="num">{row.mae === null ? '—' : formatUsd(Number(row.mae))}</td>
                     <td className="num">{row.deltaPrimary === null ? '—' : `${num(row.deltaPrimary, 4)} (${num(row.deltaCiLow, 4)} to ${num(row.deltaCiHigh, 4)})`}</td><td className="num">{num(row.pValue)}</td></tr>
                 ))}</tbody>
               </table></div>

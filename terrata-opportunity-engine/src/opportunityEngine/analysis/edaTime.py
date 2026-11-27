@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from opportunityEngine.config import loadFrame, saveJson, saveTable
-from opportunityEngine.visualization.style import BLUE, MUTED, ORANGE, blueRamp, newFigure, poundsAxis, saveFigure
+from opportunityEngine.visualization.style import BLUE, MUTED, ORANGE, blueRamp, newFigure, usdAxis, saveFigure
 
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
@@ -30,7 +30,7 @@ def plotWeekly(weekly: pd.DataFrame) -> list[dict]:
     axis.plot(weekly.index, weekly["baseline"], color=MUTED, linewidth=1.2, linestyle="--", label="Rolling 9-week median")
     anomalies = weekly.loc[weekly["isAnomaly"]]
     axis.scatter(anomalies.index, anomalies["revenue"], color=ORANGE, s=50, zorder=3, label="|robust z| > 3")
-    poundsAxis(axis)
+    usdAxis(axis)
     axis.legend(loc="upper left")
     axis.set_title("Weekly revenue with anomaly flags")
     events = [{"week": str(index.date()), "revenue": float(row["revenue"]), "robustZ": float(row["robustZ"])} for index, row in anomalies.iterrows()]
@@ -54,7 +54,7 @@ def plotWeekdayHour(orders: pd.DataFrame) -> dict:
     left.set_title("Orders by weekday and hour")
     byWeekday = frame.groupby("weekday")["revenue"].median().reindex(range(7))
     right.bar([WEEKDAYS[day] for day in range(7)], byWeekday.fillna(0).to_numpy(), color=BLUE, width=0.6)
-    poundsAxis(right)
+    usdAxis(right)
     right.set_title("Median order value by weekday")
     busiest = grid.stack().idxmax()
     saveFigure(figure, "time_weekday_hour", "Time", "Weekday and hour patterns",

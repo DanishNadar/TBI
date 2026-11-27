@@ -58,10 +58,10 @@
   "quantityOutlierLinesIqr3": 41406,
   "quantityIqr3UpperFence": 37.0,
   "lineRevenue": {
-    "grossPositive": 20972968.138,
-    "negative": -1685717.57,
-    "median": 9.899999999999999,
-    "p99": 180.0,
-    "max": 168469.6
+    "grossPositive": 33102904.5109417,
+    "negative": -2651421.234619,
+    "median": 15.31233,
+    "p99": 290.3603760000004,
+    "max": 263520.14832
   }
 }

@@ -81,7 +81,7 @@ def pairedBootstrapDifference(metric, labels: np.ndarray, first: np.ndarray, sec
 
 
 def regressionMetrics(actual: np.ndarray, predicted: np.ndarray, topShare: float = 0.1) -> dict:
-    # MAE/RMSE in pounds plus business-weighted measures of whether value lands in the right customers.
+    # MAE/RMSE in US dollars plus business-weighted measures of whether value lands in the right customers.
     actual, predicted = np.asarray(actual, dtype=float), np.asarray(predicted, dtype=float)
     count = max(1, int(round(len(actual) * topShare)))
     topPredicted = np.argsort(-predicted, kind="stable")[:count]

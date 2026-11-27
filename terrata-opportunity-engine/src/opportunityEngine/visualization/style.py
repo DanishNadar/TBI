@@ -60,6 +60,8 @@ def applyTheme() -> None:
         "lines.linewidth": 2,
         "axes.prop_cycle": plt.cycler(color=CATEGORICAL),
         "svg.fonttype": "none",
+        # Dollar amounts appear in titles and captions, so mathtext parsing is off
+        "text.parse_math": False,
     })
 
 
@@ -90,14 +92,14 @@ def saveFigure(figure, name: str, group: str, title: str, interpretation: str, b
         json.dump(dict(sorted(catalog.items())), handle, indent=2)
 
 
-def formatPounds(value: float) -> str:
+def formatUsd(value: float) -> str:
     if abs(value) >= 1e6:
-        return f"£{value / 1e6:.2f}M"
+        return f"${value / 1e6:.2f}M"
     if abs(value) >= 1e3:
-        return f"£{value / 1e3:.1f}k"
-    return f"£{value:,.0f}"
+        return f"${value / 1e3:.1f}k"
+    return f"${value:,.0f}"
 
 
-def poundsAxis(axis, which: str = "y") -> None:
-    formatter = matplotlib.ticker.FuncFormatter(lambda value, _: formatPounds(value))
+def usdAxis(axis, which: str = "y") -> None:
+    formatter = matplotlib.ticker.FuncFormatter(lambda value, _: formatUsd(value))
     (axis.yaxis if which == "y" else axis.xaxis).set_major_formatter(formatter)

@@ -94,3 +94,14 @@ def test_processed_data_passes_validation():
     results = validateSales(sales) + validateOrders(loadFrame("processed", "customerOrders"), sales)
     failed = [result["check"] for result in results if not result["passed"]]
     assert failed == []
+
+
+def test_usd_conversion_uses_invoice_day_rate():
+    from opportunityEngine.data.fxRates import convertToUsd, usdPerGbpDaily
+    frame = pd.DataFrame({"invoiceDate": pd.to_datetime(["2010-03-05 10:00", "2010-03-06 11:00"]), "price": [2.0, 2.0]})
+    converted = convertToUsd(frame)
+    friday = usdPerGbpDaily().loc["2010-03-05"]
+    assert converted["priceGbp"].tolist() == [2.0, 2.0]
+    assert converted["price"].iloc[0] == pytest.approx(2.0 * friday)
+    # Saturday has no published rate, so Friday's carries forward
+    assert converted["price"].iloc[1] == pytest.approx(2.0 * friday)

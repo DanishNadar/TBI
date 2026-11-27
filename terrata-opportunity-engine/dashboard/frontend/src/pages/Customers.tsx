@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Card, FigureGallery, Loading, Plot, SERIES, MUTED, useApi } from '../components/ui';
-import { formatPercent, formatPounds } from '../api';
+import { formatPercent, formatUsd } from '../api';
 
 interface SegmentProfile { cluster: number; name: string; customers: number; customerShare: number; revenueShare: number; medianSpend: number; medianOrders: number;
   medianRecencyDays: number; medianOrderValue: number; topCategories: string; topCountries: string; interpretation: string; strategy: string }
@@ -18,8 +18,8 @@ function CustomerInsight({ reference }: { reference: string }) {
     <Card title={insight.customerRef} note="Pseudonymous reference; spend shown in bands to avoid exposing exact account values.">
       <div className="grid grid-2">
         <div><div className="eyebrow">P(order within 60 days)</div><div className="kpi-value" style={{ fontSize: 20 }}>{formatPercent(insight.purchaseProbability60d)}</div></div>
-        <div><div className="eyebrow">Predicted spend, 90 days</div><div className="kpi-value" style={{ fontSize: 20 }}>{formatPounds(insight.predictedSpend90d)}</div>
-          <div className="kpi-detail">80% of similar customers: {formatPounds(insight.predictedSpend90dInterval80[0])}–{formatPounds(insight.predictedSpend90dInterval80[1])}</div></div>
+        <div><div className="eyebrow">Predicted spend, 90 days</div><div className="kpi-value" style={{ fontSize: 20 }}>{formatUsd(insight.predictedSpend90d)}</div>
+          <div className="kpi-detail">80% of similar customers: {formatUsd(insight.predictedSpend90dInterval80[0])}–{formatUsd(insight.predictedSpend90dInterval80[1])}</div></div>
       </div>
       <p className="detail-section">{insight.countryName} · {insight.segment} · RFM: {insight.rfmSegment} · {insight.ordersBand} orders · spend to date {insight.spendToDateBand} · last order {insight.daysSinceLastOrder} days ago</p>
       <div className="detail-section callout"><strong>Model reasons:</strong> {insight.explanation}</div>
@@ -50,7 +50,7 @@ export function CustomersPage() {
   const rfmChart = useMemo(() => {
     const rows = [...(segments.data?.data.rfm ?? [])].sort((a, b) => a.revenue - b.revenue);
     return [{ type: 'bar', orientation: 'h', y: rows.map((row) => row.rfmSegment), x: rows.map((row) => row.revenue), marker: { color: SERIES[0] },
-      customdata: rows.map((row) => row.customers), hovertemplate: '%{y}<br>£%{x:,.0f} from %{customdata} customers<extra></extra>' }];
+      customdata: rows.map((row) => row.customers), hovertemplate: '%{y}<br>$%{x:,.0f} from %{customdata} customers<extra></extra>' }];
   }, [segments.data]);
   if (!segments.data) return <Loading error={segments.error} />;
   return (
@@ -67,7 +67,7 @@ export function CustomersPage() {
           <Plot data={segmentChart} layout={{ barmode: 'group', margin: { l: 240 }, xaxis: { ticksuffix: '%' } }} height={260} />
         </Card>
         <Card title="RFM baseline segments by revenue">
-          <Plot data={rfmChart} layout={{ margin: { l: 150 }, xaxis: { tickprefix: '£', tickformat: ',.2s' } }} height={260} />
+          <Plot data={rfmChart} layout={{ margin: { l: 150 }, xaxis: { tickprefix: '$', tickformat: ',.2s' } }} height={260} />
         </Card>
       </div>
       <Card title="Segment profiles and strategies" className="">
@@ -75,7 +75,7 @@ export function CustomersPage() {
           <thead><tr><th>Segment</th><th className="num">Customers</th><th className="num">Revenue share</th><th className="num">Median spend</th><th className="num">Median orders</th><th className="num">Days since order</th><th>Top categories</th><th>Strategy</th></tr></thead>
           <tbody>{segments.data.data.kmeans.map((row) => (
             <tr key={row.cluster}><td><strong>{row.name}</strong><div className="muted" style={{ fontSize: 12 }}>{row.interpretation}</div></td><td className="num">{row.customers.toLocaleString()}</td>
-              <td className="num">{formatPercent(row.revenueShare, 1)}</td><td className="num">{formatPounds(row.medianSpend)}</td><td className="num">{row.medianOrders}</td>
+              <td className="num">{formatPercent(row.revenueShare, 1)}</td><td className="num">{formatUsd(row.medianSpend)}</td><td className="num">{row.medianOrders}</td>
               <td className="num">{Math.round(row.medianRecencyDays)}</td><td className="muted">{row.topCategories}</td><td>{row.strategy}</td></tr>
           ))}</tbody>
         </table></div>
@@ -88,7 +88,7 @@ export function CustomersPage() {
               <tbody>{customers.data.data.map((row) => (
                 <tr key={row.customerRef} className={`clickable ${row.customerRef === selected ? 'selected' : ''}`} onClick={() => setSelected(row.customerRef)}>
                   <td className="mono">{row.customerRef}</td><td>{row.countryName}</td><td className="num">{formatPercent(row.purchaseProbability60d)}</td>
-                  <td className="num">{formatPounds(row.predictedSpend90d)}</td><td className="num">{row.priorityScore.toFixed(1)}</td>
+                  <td className="num">{formatUsd(row.predictedSpend90d)}</td><td className="num">{row.priorityScore.toFixed(1)}</td>
                 </tr>
               ))}</tbody>
             </table></div>

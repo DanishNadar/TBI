@@ -1,0 +1,627 @@
+{
+  "bridge": {
+    "steps": [
+      {
+        "key": "start",
+        "label": "Jan-Nov 2010",
+        "value": 13125837.964572
+      },
+      {
+        "key": "discontinued",
+        "label": "Products not sold in 2011",
+        "value": -1021705.7700044038
+      },
+      {
+        "key": "launched",
+        "label": "Products new in 2011",
+        "value": 3042296.1611320763
+      },
+      {
+        "key": "volumeMix",
+        "label": "Volume & mix (continuing)",
+        "value": -1459835.5902161314
+      },
+      {
+        "key": "price",
+        "label": "Realised unit price",
+        "value": -269622.6051584511
+      },
+      {
+        "key": "fxTranslation",
+        "label": "GBP\u2192USD translation",
+        "value": 442742.52672190964
+      },
+      {
+        "key": "end",
+        "label": "Jan-Nov 2011",
+        "value": 13859712.687047001
+      }
+    ],
+    "reconciliationGap": -0.0,
+    "usdPerGbp2010": 1.5511,
+    "usdPerGbp2011": 1.6023,
+    "productsContinuing": 3056,
+    "productsDiscontinued": 875,
+    "productsLaunched": 655,
+    "growthUsd": 0.05591069495569023,
+    "growthConstantCurrency": 0.02218008454308884
+  },
+  "elasticity": {
+    "markets": [
+      "AUS",
+      "AUT",
+      "BEL",
+      "CHE",
+      "CYP",
+      "DEU",
+      "DNK",
+      "ESP",
+      "FIN",
+      "FRA",
+      "GRC",
+      "HKG",
+      "IRL",
+      "ITA",
+      "JPN",
+      "NLD",
+      "NOR",
+      "PRT",
+      "SGP",
+      "SWE"
+    ],
+    "marketMonths": 440,
+    "coefficients": [
+      {
+        "lagMonths": 0,
+        "estimate": 8.714987309082385,
+        "ciLow": -10.663090855805748,
+        "ciHigh": 19.205570479771414
+      },
+      {
+        "lagMonths": 1,
+        "estimate": -19.275041208748252,
+        "ciLow": -39.297397961215964,
+        "ciHigh": 17.23967572087211
+      },
+      {
+        "lagMonths": 2,
+        "estimate": 7.6546350930987925,
+        "ciLow": -17.528646096353093,
+        "ciHigh": 25.274426828108414
+      }
+    ],
+    "longRun": {
+      "estimate": -2.9054188065670745,
+      "ciLow": -15.724764573775294,
+      "ciHigh": 8.897475876198799,
+      "pNonNegative": 0.278
+    },
+    "placeboLead": {
+      "estimate": -9.239996720039812,
+      "ciLow": -25.450579625996085,
+      "ciHigh": 5.743974132361936
+    },
+    "interpretation": "Elasticity of monthly export revenue (GBP list-price terms) to the pound's value in the buyer's currency; negative = a cheaper pound sells more."
+  },
+  "binnedScatter": [
+    {
+      "fxDeviationPct": -4.548652489708931,
+      "revenueDeviationPct": 33.09700719297568,
+      "n": 37
+    },
+    {
+      "fxDeviationPct": -2.1977485236519123,
+      "revenueDeviationPct": 16.3703185626278,
+      "n": 47
+    },
+    {
+      "fxDeviationPct": -1.2433723625207596,
+      "revenueDeviationPct": 57.74776967972064,
+      "n": 26
+    },
+    {
+      "fxDeviationPct": -0.6236230897076854,
+      "revenueDeviationPct": 15.90879365600232,
+      "n": 37
+    },
+    {
+      "fxDeviationPct": -0.04251862310360252,
+      "revenueDeviationPct": -8.925307150727264,
+      "n": 36
+    },
+    {
+      "fxDeviationPct": 0.15668742657089602,
+      "revenueDeviationPct": -3.6927295763131385,
+      "n": 37
+    },
+    {
+      "fxDeviationPct": 0.2464297214529723,
+      "revenueDeviationPct": -14.602815129507954,
+      "n": 42
+    },
+    {
+      "fxDeviationPct": 0.49369208915570606,
+      "revenueDeviationPct": -31.787770148721183,
+      "n": 41
+    },
+    {
+      "fxDeviationPct": 0.7639353200617883,
+      "revenueDeviationPct": -7.121461875629849,
+      "n": 30
+    },
+    {
+      "fxDeviationPct": 1.0545421142878326,
+      "revenueDeviationPct": -24.20643546890679,
+      "n": 33
+    },
+    {
+      "fxDeviationPct": 1.4113148363996424,
+      "revenueDeviationPct": -21.111156568457552,
+      "n": 37
+    },
+    {
+      "fxDeviationPct": 5.220281968459819,
+      "revenueDeviationPct": 39.02336792432076,
+      "n": 37
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2009-12",
+      "revenueUsd": 1296877.760024,
+      "revenueConstantRate": 1252381.3351735412,
+      "usdPerGbp": 1.6348643930841615
+    },
+    {
+      "month": "2010-01",
+      "revenueUsd": 983128.5404609999,
+      "revenueConstantRate": 961883.9999032437,
+      "usdPerGbp": 1.6136408594059828
+    },
+    {
+      "month": "2010-02",
+      "revenueUsd": 826330.7323309999,
+      "revenueConstantRate": 837257.4193156018,
+      "usdPerGbp": 1.5581676349731606
+    },
+    {
+      "month": "2010-03",
+      "revenueUsd": 1141076.076693,
+      "revenueConstantRate": 1196633.76087115,
+      "usdPerGbp": 1.5054718097204698
+    },
+    {
+      "month": "2010-04",
+      "revenueUsd": 980767.1355,
+      "revenueConstantRate": 1009661.1620564135,
+      "usdPerGbp": 1.5335909348416232
+    },
+    {
+      "month": "2010-05",
+      "revenueUsd": 918443.083418,
+      "revenueConstantRate": 989098.578906885,
+      "usdPerGbp": 1.4659931769040033
+    },
+    {
+      "month": "2010-06",
+      "revenueUsd": 1000294.4254409999,
+      "revenueConstantRate": 1070909.539395491,
+      "usdPerGbp": 1.474668285416642
+    },
+    {
+      "month": "2010-07",
+      "revenueUsd": 951456.50436,
+      "revenueConstantRate": 981887.2243089756,
+      "usdPerGbp": 1.529842103044263
+    },
+    {
+      "month": "2010-08",
+      "revenueUsd": 1044995.654859,
+      "revenueConstantRate": 1053786.1363021266,
+      "usdPerGbp": 1.5656016953079828
+    },
+    {
+      "month": "2010-09",
+      "revenueUsd": 1341737.9760029998,
+      "revenueConstantRate": 1355691.927062326,
+      "usdPerGbp": 1.5625214252552049
+    },
+    {
+      "month": "2010-10",
+      "revenueUsd": 1700595.517603,
+      "revenueConstantRate": 1690368.8620723677,
+      "usdPerGbp": 1.5883230003366067
+    },
+    {
+      "month": "2010-11",
+      "revenueUsd": 2237012.317903,
+      "revenueConstantRate": 2212505.0522131925,
+      "usdPerGbp": 1.5962590899500888
+    },
+    {
+      "month": "2010-12",
+      "revenueUsd": 1205386.023902,
+      "revenueConstantRate": 1213479.0317886902,
+      "usdPerGbp": 1.5682422652253674
+    },
+    {
+      "month": "2011-01",
+      "revenueUsd": 928185.234743,
+      "revenueConstantRate": 928721.6518624751,
+      "usdPerGbp": 1.577859626640379
+    },
+    {
+      "month": "2011-02",
+      "revenueUsd": 816697.058262,
+      "revenueConstantRate": 799342.3059643623,
+      "usdPerGbp": 1.6130486691382129
+    },
+    {
+      "month": "2011-03",
+      "revenueUsd": 1103844.2852149997,
+      "revenueConstantRate": 1079267.8872786262,
+      "usdPerGbp": 1.614722278566685
+    },
+    {
+      "month": "2011-04",
+      "revenueUsd": 836986.86033,
+      "revenueConstantRate": 808693.3222182272,
+      "usdPerGbp": 1.6340075623720924
+    },
+    {
+      "month": "2011-05",
+      "revenueUsd": 1198068.0776259997,
+      "revenueConstantRate": 1159904.4470087,
+      "usdPerGbp": 1.6307168624509139
+    },
+    {
+      "month": "2011-06",
+      "revenueUsd": 1126320.2448270002,
+      "revenueConstantRate": 1095439.9858146606,
+      "usdPerGbp": 1.623276792624994
+    },
+    {
+      "month": "2011-07",
+      "revenueUsd": 1106392.570345,
+      "revenueConstantRate": 1080109.404065582,
+      "usdPerGbp": 1.6171890139113538
+    },
+    {
+      "month": "2011-08",
+      "revenueUsd": 1171633.2469869999,
+      "revenueConstantRate": 1130650.158373009,
+      "usdPerGbp": 1.6359978102422061
+    },
+    {
+      "month": "2011-09",
+      "revenueUsd": 1605810.1497109998,
+      "revenueConstantRate": 1607654.2443504164,
+      "usdPerGbp": 1.5769605397344602
+    },
+    {
+      "month": "2011-10",
+      "revenueUsd": 1690602.175625,
+      "revenueConstantRate": 1694126.717156574,
+      "usdPerGbp": 1.5754869527230762
+    },
+    {
+      "month": "2011-11",
+      "revenueUsd": 2275172.783376,
+      "revenueConstantRate": 2272092.4514162666,
+      "usdPerGbp": 1.580911883395125
+    },
+    {
+      "month": "2011-12",
+      "revenueUsd": 696496.412398,
+      "revenueConstantRate": 702764.243064099,
+      "usdPerGbp": 1.5646907184674446
+    }
+  ],
+  "fixedRate": 1.5787715038004297,
+  "tailwinds": [
+    {
+      "iso3": "NLD",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 439793.701252,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "IRL",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 409790.89016,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "DEU",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 305601.235588,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "FRA",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 279631.027458,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "AUS",
+      "currency": "AUD",
+      "poundChangePct": -1.3715223116621322,
+      "revenue2011": 219921.191967,
+      "impliedDemandPct": 4.094011032671376,
+      "impliedDemandLowPct": -11.562618520732313,
+      "impliedDemandHighPct": 24.254449603231436
+    },
+    {
+      "iso3": "CHE",
+      "currency": "CHF",
+      "poundChangePct": -3.9454507243058647,
+      "revenue2011": 82598.775793,
+      "impliedDemandPct": 12.406832577668977,
+      "impliedDemandLowPct": -30.10376557845621,
+      "impliedDemandHighPct": 88.32210582901749
+    },
+    {
+      "iso3": "ESP",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 80412.555107,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "BEL",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 56596.61216,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "SWE",
+      "currency": "SEK",
+      "poundChangePct": 0.5634833251663584,
+      "revenue2011": 52549.829332,
+      "impliedDemandPct": -1.619305724549696,
+      "impliedDemandLowPct": -8.456664968556545,
+      "impliedDemandHighPct": 5.126591141507367
+    },
+    {
+      "iso3": "JPN",
+      "currency": "JPY",
+      "poundChangePct": -7.196540986607703,
+      "revenue2011": 47688.318284,
+      "impliedDemandPct": 24.23377690327915,
+      "impliedDemandLowPct": -48.54792080910852,
+      "impliedDemandHighPct": 223.62785061590014
+    },
+    {
+      "iso3": "NOR",
+      "currency": "NOK",
+      "poundChangePct": -1.7931764943420858,
+      "revenue2011": 45371.983643,
+      "impliedDemandPct": 5.397851274805339,
+      "impliedDemandLowPct": -14.870389692255717,
+      "impliedDemandHighPct": 32.913924956448035
+    },
+    {
+      "iso3": "PRT",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 39595.32563,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "FIN",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 28427.008550000002,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "DNK",
+      "currency": "DKK",
+      "poundChangePct": -0.28157645062497627,
+      "revenue2011": 27200.745819000003,
+      "impliedDemandPct": 0.822616514738481,
+      "impliedDemandLowPct": -2.4776433280983645,
+      "impliedDemandHighPct": 4.533738351997911
+    },
+    {
+      "iso3": "ITA",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 23948.636342,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "CYP",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 18159.582094,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "HKG",
+      "currency": "HKD",
+      "poundChangePct": -1.4396424532902905,
+      "revenue2011": 15797.863715,
+      "impliedDemandPct": 4.303178285561449,
+      "impliedDemandLowPct": -12.104609084104421,
+      "impliedDemandHighPct": 25.611764622547994
+    },
+    {
+      "iso3": "SGP",
+      "currency": "SGD",
+      "poundChangePct": -1.2340510161685028,
+      "revenue2011": 14605.29917,
+      "impliedDemandPct": 3.673610528692143,
+      "impliedDemandLowPct": -10.459800715947784,
+      "impliedDemandHighPct": 21.562568054869192
+    },
+    {
+      "iso3": "AUT",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 13836.766703000001,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "ISR",
+      "currency": "ILS",
+      "poundChangePct": 3.503591995868738,
+      "revenue2011": 13240.39105,
+      "impliedDemandPct": -9.52090747215579,
+      "impliedDemandLowPct": -41.81252490285706,
+      "impliedDemandHighPct": 35.851833772850874
+    },
+    {
+      "iso3": "POL",
+      "currency": "PLN",
+      "poundChangePct": 9.955734288593131,
+      "revenue2011": 10751.279476,
+      "impliedDemandPct": -24.099473725100342,
+      "impliedDemandLowPct": -77.51678095878674,
+      "impliedDemandHighPct": 132.66717716650817
+    },
+    {
+      "iso3": "GRC",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 7081.450252,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "ISL",
+      "currency": "ISK",
+      "poundChangePct": -0.14066090120121721,
+      "revenue2011": 5813.760709,
+      "impliedDemandPct": 0.40980393244548663,
+      "impliedDemandLowPct": -1.2445980152462839,
+      "impliedDemandHighPct": 2.238094430913329
+    },
+    {
+      "iso3": "CAN",
+      "currency": "CAD",
+      "poundChangePct": 1.0921702115093799,
+      "revenue2011": 5032.584158,
+      "impliedDemandPct": -3.1067264405744974,
+      "impliedDemandLowPct": -15.701837182533612,
+      "impliedDemandHighPct": 10.147341551084793
+    },
+    {
+      "iso3": "MLT",
+      "currency": "EUR",
+      "poundChangePct": -0.14066090120119498,
+      "revenue2011": 3344.685699,
+      "impliedDemandPct": 0.40980393244542157,
+      "impliedDemandLowPct": -1.244598015246088,
+      "impliedDemandHighPct": 2.2380944309129713
+    },
+    {
+      "iso3": "ARE",
+      "currency": "AED",
+      "poundChangePct": -1.5306946907593713,
+      "revenue2011": 3003.155418,
+      "impliedDemandPct": 4.583643215084825,
+      "impliedDemandLowPct": -12.82445156533,
+      "impliedDemandHighPct": 27.450686403485392
+    },
+    {
+      "iso3": "USA",
+      "currency": "USD",
+      "poundChangePct": -1.530694690759349,
+      "revenue2011": 2758.406922,
+      "impliedDemandPct": 4.583643215084756,
+      "impliedDemandLowPct": -12.824451565329825,
+      "impliedDemandHighPct": 27.45068640348494
+    },
+    {
+      "iso3": "LBN",
+      "currency": "LBP",
+      "poundChangePct": -1.530694690759349,
+      "revenue2011": 2694.11614,
+      "impliedDemandPct": 4.583643215084756,
+      "impliedDemandLowPct": -12.824451565329825,
+      "impliedDemandHighPct": 27.45068640348494
+    },
+    {
+      "iso3": "BRA",
+      "currency": "BRL",
+      "poundChangePct": 5.670511991035544,
+      "revenue2011": 1866.9270000000001,
+      "impliedDemandPct": -14.806954236052466,
+      "impliedDemandLowPct": -57.99200524516286,
+      "impliedDemandHighPct": 63.35350650212703
+    },
+    {
+      "iso3": "ZAF",
+      "currency": "ZAR",
+      "poundChangePct": 12.011429415885509,
+      "revenue2011": 1576.533399,
+      "impliedDemandPct": -28.076258327639696,
+      "impliedDemandLowPct": -83.19798725341931,
+      "impliedDemandHighPct": 174.35348222178376
+    },
+    {
+      "iso3": "CZE",
+      "currency": "CZK",
+      "poundChangePct": 1.8066701257842377,
+      "revenue2011": 1263.516466,
+      "impliedDemandPct": -5.069277367652448,
+      "impliedDemandLowPct": -24.539345251052517,
+      "impliedDemandHighPct": 17.270518194294485
+    },
+    {
+      "iso3": "BHR",
+      "currency": "BHD",
+      "poundChangePct": -1.530694690759349,
+      "revenue2011": 894.56082,
+      "impliedDemandPct": 4.583643215084756,
+      "impliedDemandLowPct": -12.824451565329825,
+      "impliedDemandHighPct": 27.45068640348494
+    },
+    {
+      "iso3": "SAU",
+      "currency": "SAR",
+      "poundChangePct": -1.5306946907593046,
+      "revenue2011": 235.018752,
+      "impliedDemandPct": 4.58364321508462,
+      "impliedDemandLowPct": -12.824451565329472,
+      "impliedDemandHighPct": 27.45068640348403
+    }
+  ],
+  "crossCheck": {
+    "meanAbsRelativeGap": 0.00309,
+    "maxAbsRelativeGap": 0.02238,
+    "usdPerGbpMin": 1.3658,
+    "usdPerGbpMax": 2.0311,
+    "usdPerGbpMean": 1.6381
+  }
+}

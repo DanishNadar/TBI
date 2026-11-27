@@ -62,7 +62,7 @@ def plotExperiments(table: pd.DataFrame) -> None:
     left.set_xticks(range(4), ["A: RFM", "B: + behaviour", "C: + World Bank", "D: + Comtrade"])
     right.set_xticks(range(4), ["A: RFM", "B: + behaviour", "C: + World Bank", "D: + Comtrade"])
     left.set_ylabel("Test PR-AUC (higher is better)")
-    right.set_ylabel("Test MAE, £ per customer (lower is better)")
+    right.set_ylabel("Test MAE, $ per customer (lower is better)")
     left.set_title("Repeat purchase within 60 days")
     right.set_title("Spend in the next 90 days")
     left.legend(fontsize=8)

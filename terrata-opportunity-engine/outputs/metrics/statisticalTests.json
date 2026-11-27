@@ -6,11 +6,11 @@
       "test": "Mann-Whitney U (two-sided)",
       "unit": "order",
       "n": "3178 export / 33171 UK",
-      "statistic": 66958364.5,
-      "pValue": 2.635373826748617e-140,
-      "effect": "rank-biserial r = 0.270; medians \u00a3419 vs \u00a3297",
-      "pHolm": 1.3176869133743085e-139,
-      "pBH": 7.906121480245851e-140,
+      "statistic": 66988801.0,
+      "pValue": 6.75201401024107e-141,
+      "effect": "rank-biserial r = 0.271; medians $664 vs $463",
+      "pHolm": 3.376007005120535e-140,
+      "pBH": 2.025604203072321e-140,
       "rejectAt05Holm": true
     },
     {
@@ -19,11 +19,11 @@
       "test": "Kruskal-Wallis",
       "unit": "order",
       "n": "36339",
-      "statistic": 47.785309144286366,
-      "pValue": 3.9290000136183624e-09,
+      "statistic": 48.01439327855026,
+      "pValue": 3.5279740407155484e-09,
       "effect": "epsilon^2 = 0.0012",
-      "pHolm": 1.571600005447345e-08,
-      "pBH": 7.858000027236725e-09,
+      "pHolm": 1.4111896162862194e-08,
+      "pBH": 7.055948081431097e-09,
       "rejectAt05Holm": true
     },
     {
@@ -35,8 +35,8 @@
       "statistic": 10.21881317609565,
       "pValue": 0.006039665870327314,
       "effect": "Cramer's V = 0.042; repeat rates {'Outside Europe': 0.547, 'Rest of Europe': 0.733, 'UK': 0.725}",
-      "pHolm": 0.018118997610981943,
-      "pBH": 0.009059498805490972,
+      "pHolm": 0.012079331740654628,
+      "pBH": 0.007247599044392777,
       "rejectAt05Holm": true
     },
     {
@@ -45,11 +45,11 @@
       "test": "Spearman rank correlation",
       "unit": "country",
       "n": "25",
-      "statistic": 0.3538461538461538,
-      "pValue": 0.08268751738668596,
-      "effect": "rho = 0.354",
-      "pHolm": 0.16537503477337193,
-      "pBH": 0.09922502086402316,
+      "statistic": 0.3561538461538461,
+      "pValue": 0.08056424160875286,
+      "effect": "rho = 0.356",
+      "pHolm": 0.08056424160875286,
+      "pBH": 0.08056424160875286,
       "rejectAt05Holm": false
     },
     {
@@ -58,12 +58,12 @@
       "test": "Welch t-test on log order value",
       "unit": "order",
       "n": "16583 / 16136",
-      "statistic": 0.5710347424461909,
-      "pValue": 0.5679800149890191,
-      "effect": "Cohen's d = 0.006; geometric means \u00a3265 vs \u00a3267",
-      "pHolm": 0.5679800149890191,
-      "pBH": 0.5679800149890191,
-      "rejectAt05Holm": false
+      "statistic": 3.638999029391658,
+      "pValue": 0.0002741209219919182,
+      "effect": "Cohen's d = 0.040; geometric means $410 vs $427",
+      "pHolm": 0.0008223627659757545,
+      "pBH": 0.00041118138298787724,
+      "rejectAt05Holm": true
     },
     {
       "id": "H6",
@@ -81,12 +81,12 @@
   ],
   "medianOrderValueCi": {
     "export": [
-      402.92924999999997,
-      440.32587500000005
+      636.041846,
+      693.31228
     ],
     "uk": [
-      293.5195,
-      299.52
+      459.5773002,
+      467.42500605
     ]
   }
 }
