@@ -1,0 +1,269 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import type { SlideDef } from './types'
+
+const CHANNEL = 'terrata-deck-sync'
+
+function parseHash(n: number) {
+  const m = window.location.hash.match(/#\/(\d+)(?:\.(\d+))?/)
+  if (!m) return { slide: 0, step: 0 }
+  return { slide: Math.min(n - 1, Math.max(0, parseInt(m[1], 10) - 1)), step: m[2] ? parseInt(m[2], 10) : 0 }
+}
+
+export function Deck({ slides }: { slides: SlideDef[] }) {
+  const initial = parseHash(slides.length)
+  const [idx, setIdx] = useState(initial.slide)
+  const [step, setStep] = useState(Math.min(initial.step, slides[initial.slide].steps - 1))
+  const [dir, setDir] = useState(1)
+  const [visit, setVisit] = useState(0)
+  const [notes, setNotes] = useState(false)
+  const [overview, setOverview] = useState(false)
+  const [help, setHelp] = useState(false)
+  const chan = useRef<BroadcastChannel | null>(null)
+  const slide = slides[idx]
+
+  const go = useCallback((i: number, s = 0, d?: number) => {
+    const ni = Math.max(0, Math.min(slides.length - 1, i))
+    setDir(d ?? (ni >= idx ? 1 : -1))
+    if (ni !== idx) setVisit((v) => v + 1)
+    setIdx(ni)
+    setStep(Math.max(0, Math.min(slides[ni].steps - 1, s)))
+  }, [idx, slides])
+
+  const next = useCallback(() => {
+    if (step < slide.steps - 1) setStep(step + 1)
+    else if (idx < slides.length - 1) go(idx + 1, 0, 1)
+  }, [step, slide.steps, idx, slides.length, go])
+  const prev = useCallback(() => {
+    if (step > 0) setStep(step - 1)
+    else if (idx > 0) go(idx - 1, slides[idx - 1].steps - 1, -1)
+  }, [step, idx, slides, go])
+
+  // hash sync
+  useEffect(() => {
+    const h = `#/${idx + 1}${step ? '.' + step : ''}`
+    try { if (window.location.hash !== h) window.history.replaceState(null, '', h) } catch { /* sandboxed host */ }
+    chan.current?.postMessage({ type: 'state', slide: idx, step })
+    document.title = `${idx + 1}. ${slide.title} — Terrata Opportunity Engine`
+  }, [idx, step, slide.title])
+  useEffect(() => {
+    const onHash = () => { const p = parseHash(slides.length); if (p.slide !== idx) go(p.slide, p.step) }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [idx, go, slides.length])
+
+  // presenter sync (one channel for the deck's lifetime; state read through a ref)
+  const live = useRef({ idx, step })
+  live.current = { idx, step }
+  useEffect(() => {
+    if (!('BroadcastChannel' in window)) return
+    const c = new BroadcastChannel(CHANNEL)
+    chan.current = c
+    c.onmessage = (e) => {
+      const m = e.data
+      if (m?.type === 'cmd') {
+        if (m.cmd === 'next') document.dispatchEvent(new CustomEvent('deck-next'))
+        if (m.cmd === 'prev') document.dispatchEvent(new CustomEvent('deck-prev'))
+        if (m.cmd === 'goto') document.dispatchEvent(new CustomEvent('deck-goto', { detail: m.slide }))
+        if (m.cmd === 'hello') c.postMessage({ type: 'state', slide: live.current.idx, step: live.current.step })
+      }
+    }
+    return () => { chan.current = null; c.close() }
+  }, [])
+  useEffect(() => {
+    const n = () => next(), p = () => prev()
+    const g = (e: Event) => go((e as CustomEvent).detail, 0)
+    document.addEventListener('deck-next', n); document.addEventListener('deck-prev', p); document.addEventListener('deck-goto', g)
+    return () => { document.removeEventListener('deck-next', n); document.removeEventListener('deck-prev', p); document.removeEventListener('deck-goto', g) }
+  }, [next, prev, go])
+
+  const toggleFs = () => {
+    if (document.fullscreenElement) document.exitFullscreen()
+    else document.documentElement.requestFullscreen?.().catch(() => {})
+  }
+  const openPresenter = () => { try { if (!window.open(`${window.location.pathname}#/presenter`, 'terrata-presenter', 'width=1100,height=760')) setNotes(true) } catch { setNotes(true) } }
+
+  // keyboard
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const k = e.key
+      if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); if (overview) return; next() }
+      else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); if (overview) return; prev() }
+      else if (k === 'ArrowDown') { e.preventDefault(); go(idx + 1, 0, 1) }
+      else if (k === 'ArrowUp') { e.preventDefault(); go(idx - 1, 0, -1) }
+      else if (k === 'Home') go(0, 0)
+      else if (k === 'End') go(slides.length - 1, 0)
+      else if (k === 'o' || k === 'O' || k === 'g' || k === 'G') setOverview((o) => !o)
+      else if (k === 'n' || k === 'N') setNotes((o) => !o)
+      else if (k === 'f' || k === 'F') toggleFs()
+      else if (k === 'p' || k === 'P') openPresenter()
+      else if (k === '?') setHelp((h) => !h)
+      else if (k === 'Escape') { setOverview(false); setHelp(false); setNotes(false) }
+      else if (/^[0-9]$/.test(k) && overview) go(parseInt(k, 10) - 1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [next, prev, go, idx, slides.length, overview])
+
+  // touch swipe
+  const touch = useRef<{ x: number; y: number; ok: boolean } | null>(null)
+  const onTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0]
+    const ok = !(e.target as HTMLElement).closest('.no-swipe')
+    touch.current = { x: t.clientX, y: t.clientY, ok }
+  }
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const s = touch.current; touch.current = null
+    if (!s || !s.ok) return
+    const t = e.changedTouches[0]
+    const dx = t.clientX - s.x, dy = t.clientY - s.y
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) { if (dx < 0) next(); else prev() }
+  }
+
+  const C = slide.Component
+  const progress = ((idx + (slide.steps > 1 ? step / slide.steps : 0)) / (slides.length - 1)) * 100
+
+  return (
+    <div className={`deck theme-${slide.theme}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div className="progress" aria-hidden><div style={{ width: `${Math.min(100, progress)}%` }} /></div>
+      <div className="stage">
+        <AnimatePresence initial={false} custom={dir} mode="popLayout">
+          <motion.section
+            key={`${slide.id}-${visit}`}
+            className={`slide ${slide.theme}`}
+            custom={dir}
+            initial={{ opacity: 0, x: dir * 36 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: dir * -36 }}
+            transition={{ duration: 0.42, ease: [0.2, 0.7, 0.2, 1] }}
+            aria-roledescription="slide"
+            aria-label={`${idx + 1} of ${slides.length}: ${slide.title}`}
+          >
+            <C step={step} setStep={setStep} n={idx + 1} />
+          </motion.section>
+        </AnimatePresence>
+      </div>
+
+      <nav className="chrome" aria-label="Presentation controls">
+        <span className="brand"><i /><span className="bt">Terrata Opportunity Engine</span><span className="hide-sm muted" style={{ fontWeight: 400 }}>· CSP 571</span></span>
+        <span className="spacer" />
+        {slide.steps > 1 && <span className="counter hide-sm">build {step + 1}/{slide.steps}</span>}
+        <button className="ctrl" onClick={prev} aria-label="Previous">←</button>
+        <span className="counter">{String(idx + 1).padStart(2, '0')} / {slides.length}</span>
+        <button className="ctrl" onClick={next} aria-label="Next">→</button>
+        <button className="ctrl hide-sm" onClick={() => setOverview((o) => !o)} title="Overview (O)">Overview</button>
+        <button className="ctrl" onClick={() => setNotes((o) => !o)} title="Speaker notes (N)">Notes</button>
+        <button className="ctrl hide-sm" onClick={openPresenter} title="Presenter view (P)">Presenter</button>
+        <button className="ctrl hide-sm" onClick={toggleFs} title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+        <button className="ctrl hide-sm" onClick={() => setHelp((h) => !h)} aria-label="Keyboard help">?</button>
+      </nav>
+
+      <AnimatePresence>
+        {notes && (
+          <motion.aside className="notes" initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 40, opacity: 0 }}>
+            <h4>Speaker notes · {idx + 1}. {slide.title}</h4>
+            {slide.notes.map((p, i) => <p key={i}>{p}</p>)}
+            <div className="src"><b>Evidence:</b> {slide.sources.map((s) => <div key={s}><code>{s}</code></div>)}</div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+
+      {help && (
+        <div className="help" onClick={() => setHelp(false)}>
+          <span><span className="kbd">→</span> <span className="kbd">Space</span></span><span>next build / slide</span>
+          <span><span className="kbd">←</span></span><span>previous</span>
+          <span><span className="kbd">↑</span> <span className="kbd">↓</span></span><span>skip builds</span>
+          <span><span className="kbd">O</span></span><span>slide overview</span>
+          <span><span className="kbd">N</span></span><span>speaker notes</span>
+          <span><span className="kbd">P</span></span><span>presenter window</span>
+          <span><span className="kbd">F</span></span><span>fullscreen</span>
+          <span>swipe</span><span>next / previous on touch</span>
+        </div>
+      )}
+
+      {overview && (
+        <div className="overview" role="dialog" aria-label="Slide overview">
+          <div className="row" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
+            <h3>All slides</h3>
+            <button className="chip" onClick={() => setOverview(false)}>Close · Esc</button>
+          </div>
+          <div className="ov-grid">
+            {slides.map((s, i) => (
+              <button key={s.id} className={`ov-card ${s.theme === 'dark' ? 'dark' : ''} ${i === idx ? 'current' : ''}`}
+                onClick={() => { go(i, 0); setOverview(false) }}>
+                <span className="n">{String(i + 1).padStart(2, '0')} · {s.section}</span>
+                <span className="t">{s.title}</span>
+                <span className="s">{s.steps > 1 ? `${s.steps} builds` : 'single view'}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Separate presenter window: notes, next slide, timer, remote controls. Synced over BroadcastChannel. */
+export function Presenter({ slides }: { slides: SlideDef[] }) {
+  const [state, setState] = useState({ slide: 0, step: 0 })
+  const [t0] = useState(() => Date.now())
+  const [now, setNow] = useState(Date.now())
+  const chan = useRef<BroadcastChannel | null>(null)
+  useEffect(() => {
+    const c = new BroadcastChannel(CHANNEL)
+    chan.current = c
+    c.onmessage = (e) => { if (e.data?.type === 'state') setState({ slide: e.data.slide, step: e.data.step }) }
+    c.postMessage({ type: 'cmd', cmd: 'hello' })
+    const t = setInterval(() => setNow(Date.now()), 1000)
+    const onKey = (e: KeyboardEvent) => {
+      if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); c.postMessage({ type: 'cmd', cmd: 'next' }) }
+      if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); c.postMessage({ type: 'cmd', cmd: 'prev' }) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => { c.close(); clearInterval(t); window.removeEventListener('keydown', onKey) }
+  }, [])
+  const s = slides[state.slide]
+  const nx = slides[state.slide + 1]
+  const el = Math.floor((now - t0) / 1000)
+  const send = (cmd: string, slide?: number) => chan.current?.postMessage({ type: 'cmd', cmd, slide })
+  return (
+    <div style={{ position: 'fixed', inset: 0, display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: 24, padding: 28, background: 'var(--paper)', overflow: 'auto' }}>
+      <div className="stack">
+        <div className="kicker">Presenter view · slide {state.slide + 1}/{slides.length}{s.steps > 1 && ` · build ${state.step + 1}/${s.steps}`}</div>
+        <h2 className="title" style={{ fontSize: 36 }}>{s.title}</h2>
+        <div className="card" style={{ fontSize: 18, lineHeight: 1.6 }}>
+          {s.notes.map((p, i) => <p key={i} style={{ marginBottom: '0.8em' }}>{p}</p>)}
+        </div>
+      </div>
+      <div className="stack">
+        <div className="card">
+          <div className="sub">Elapsed</div>
+          <div className="num" style={{ fontSize: 44 }}>{String(Math.floor(el / 60)).padStart(2, '0')}:{String(el % 60).padStart(2, '0')}</div>
+        </div>
+        <div className="row">
+          <button className="chip" onClick={() => send('prev')}>← Prev</button>
+          <button className="chip on" onClick={() => send('next')}>Next →</button>
+        </div>
+        <div className="card">
+          <div className="sub">Up next</div>
+          <div style={{ fontWeight: 600, fontSize: 18 }}>{nx ? `${state.slide + 2}. ${nx.title}` : 'End of deck'}</div>
+        </div>
+        <div className="card">
+          <div className="sub" style={{ marginBottom: 6 }}>Jump to</div>
+          <div className="stack" style={{ gap: 4 }}>
+            {slides.map((x, i) => (
+              <button key={x.id} onClick={() => send('goto', i)} className="small"
+                style={{ textAlign: 'left', border: 0, background: i === state.slide ? 'var(--orange-soft)' : 'transparent', padding: '3px 6px', borderRadius: 6 }}>
+                {i + 1}. {x.title}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="card small muted">Evidence: {s.sources.join(', ')}</div>
+      </div>
+    </div>
+  )
+}
