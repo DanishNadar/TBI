@@ -13,7 +13,7 @@ function parseHash(n: number) {
   return { slide: Math.min(n - 1, Math.max(0, parseInt(m[1], 10) - 1)), step: m[2] ? parseInt(m[2], 10) : 0 }
 }
 
-export function Deck({ slides }: { slides: SlideDef[] }) {
+export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode?: 'talk' | 'full'; core: number }) {
   const initial = parseHash(slides.length)
   const [idx, setIdx] = useState(initial.slide)
   const [step, setStep] = useState(Math.min(initial.step, slides[initial.slide].steps - 1))
@@ -31,11 +31,11 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
     setDir(d ?? (ni >= idx ? 1 : -1))
     // Moving forward into a new act plays a short globe transition (skipped for reduced motion)
     const entering = ni === idx + 1 && slides[ni].act !== undefined && slides[ni].act !== slides[idx].act && ni > 0
-    if (entering && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setActIntro(slides[ni].act!)
+    if (mode === 'full' && entering && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setActIntro(slides[ni].act!)
     if (ni !== idx) setVisit((v) => v + 1)
     setIdx(ni)
     setStep(Math.max(0, Math.min(slides[ni].steps - 1, s)))
-  }, [idx, slides])
+  }, [idx, slides, mode])
 
   const next = useCallback(() => {
     if (step < slide.steps - 1) setStep(step + 1)
@@ -94,7 +94,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
     if (document.fullscreenElement) document.exitFullscreen()
     else document.documentElement.requestFullscreen?.().catch(() => {})
   }
-  const openPresenter = () => { try { if (!window.open(`${window.location.pathname}#/presenter`, 'terrata-presenter', 'width=1100,height=760')) setNotes(true) } catch { setNotes(true) } }
+  const openPresenter = () => { try { if (!window.open(`${window.location.pathname}${window.location.search}#/presenter`, 'terrata-presenter', 'width=1100,height=760')) setNotes(true) } catch { setNotes(true) } }
 
   // keyboard
   useEffect(() => {
@@ -137,13 +137,13 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
   }
 
   const C = slide.Component
-  const actStart = slide.act !== undefined && (idx === 0 || slides[idx - 1].act !== slide.act)
-  const actEnd = slide.act !== undefined && idx < slides.length - 1 && slides[idx + 1].act !== slide.act
+  const actStart = mode === 'full' && slide.act !== undefined && (idx === 0 || slides[idx - 1].act !== slide.act)
+  const actEnd = mode === 'full' && slide.act !== undefined && idx < slides.length - 1 && slides[idx + 1].act !== slide.act
 
   return (
     <div className={`deck theme-${slide.theme}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <Journey slides={slides} idx={idx} />
-      <Route slides={slides} idx={idx} step={step} />
+      <Route slides={slides} idx={idx} step={step} mode={mode} core={core} />
       <div className="stage">
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.section
@@ -189,13 +189,17 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
 
       <nav className="chrome" aria-label="Presentation controls">
         <span className="brand"><i /><span className="bt">Terrata Opportunity Engine</span><span className="hide-sm muted" style={{ fontWeight: 400 }}>· CSP 571 / DS 451</span></span>
-        {slide.act !== undefined && <span className="hide-sm actchip">Act {ACTS[slide.act].n} · {ACTS[slide.act].title}</span>}
+        {mode === 'full' && slide.act !== undefined && <span className="hide-sm actchip">Act {ACTS[slide.act].n} · {ACTS[slide.act].title}</span>}
+        {mode === 'talk' && <span className="hide-sm actchip">{idx < core ? `10-minute talk${slide.budget ? ` · ${clock(slide.budget)} slot` : ''}` : 'Appendix · for questions'}</span>}
         <span className="spacer" />
         {slide.steps > 1 && <span className="counter hide-sm">build {step + 1}/{slide.steps}</span>}
         <button className="ctrl" onClick={prev} aria-label="Previous">←</button>
-        <span className="counter">{String(idx + 1).padStart(2, '0')} / {slides.length}</span>
+        <span className="counter">{idx < core ? `${String(idx + 1).padStart(2, '0')} / ${core}` : idx === core ? 'Appendix' : `A${idx - core} / ${slides.length - core - 1}`}</span>
         <button className="ctrl" onClick={next} aria-label="Next">→</button>
         <button className="ctrl hide-sm" onClick={() => setOverview((o) => !o)} title="Overview (O)">Overview</button>
+        {mode === 'talk' && idx < core && <button className="ctrl hide-sm" onClick={() => go(core, 0)} title="Appendix: the full research">Appendix</button>}
+        <a className="ctrl hide-sm" style={{ textDecoration: 'none' }} href={mode === 'talk' ? `${window.location.pathname}?full#/1` : `${window.location.pathname}#/1`}
+          title={mode === 'talk' ? 'Open the original 31-slide research deck' : 'Back to the 10-minute talk'}>{mode === 'talk' ? 'Full research' : '10-min talk'}</a>
         <button className="ctrl" onClick={() => setNotes((o) => !o)} title="Speaker notes (N)">Notes</button>
         <button className="ctrl hide-sm" onClick={openPresenter} title="Presenter view (P)">Presenter</button>
         <button className="ctrl hide-sm" onClick={toggleFs} title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
@@ -233,12 +237,15 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
           </div>
           <div className="ov-grid">
             {slides.map((s, i) => (<Fragment key={s.id}>
-              {s.act !== undefined && (i === 0 || slides[i - 1].act !== s.act) && (
+              {mode === 'talk' && (i === 0 || slides[i - 1].group !== s.group) && (
+                <div key={`grp-${s.group}`} className="ov-act"><b>{s.group}</b>{s.group === 'Appendix' && <div className="muted small">The research behind each talk slide, for questions</div>}</div>
+              )}
+              {mode === 'full' && s.act !== undefined && (i === 0 || slides[i - 1].act !== s.act) && (
                 <div key={`act-${s.act}`} className="ov-act"><b>Act {ACTS[s.act].n}</b> · {ACTS[s.act].title}<div className="muted small">{ACTS[s.act].question}</div></div>
               )}
               <button key={s.id} className={`ov-card ${s.theme === 'dark' ? 'dark' : ''} ${i === idx ? 'current' : ''}`}
                 onClick={() => { go(i, 0); setOverview(false) }}>
-                <span className="n">{String(i + 1).padStart(2, '0')} · {s.section}</span>
+                <span className="n">{i < core ? String(i + 1).padStart(2, '0') : i === core ? '—' : `A${i - core}`} · {s.section}{s.budget ? ` · ${clock(s.budget)}` : ''}</span>
                 <span className="t">{s.title}</span>
                 <span className="s">{s.steps > 1 ? `${s.steps} builds` : 'single view'}</span>
               </button>
@@ -250,15 +257,17 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
   )
 }
 
+const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
+
 // Speaker-note paragraphs start with a label ("Technical:", "Transition:") that is set in bold
-const NOTE_LABEL = /^(Say|Technical|Why it matters|Limitation|Limitations|Transition|Evidence|Delivery):\s*/
+const NOTE_LABEL = /^(Time|Say|Numbers|Concepts|Technical|Why it matters|Limitation|Limitations|Transition|Evidence|Delivery):\s*/
 function NoteLine({ text }: { text: string }) {
   const m = text.match(NOTE_LABEL)
   return <p style={{ marginBottom: '0.8em' }}>{m ? <><b>{m[1]}.</b> {text.slice(m[0].length)}</> : text}</p>
 }
 
 /** Separate presenter window: notes, next slide, timer, remote controls. Synced over BroadcastChannel. */
-export function Presenter({ slides }: { slides: SlideDef[] }) {
+export function Presenter({ slides, core }: { slides: SlideDef[]; core: number }) {
   const [state, setState] = useState({ slide: 0, step: 0 })
   const [t0] = useState(() => Date.now())
   const [now, setNow] = useState(Date.now())
@@ -279,11 +288,12 @@ export function Presenter({ slides }: { slides: SlideDef[] }) {
   const s = slides[state.slide]
   const nx = slides[state.slide + 1]
   const el = Math.floor((now - t0) / 1000)
+  const due = s.budget ? slides.slice(0, state.slide + 1).reduce((a, x) => a + (x.budget ?? 0), 0) : null
   const send = (cmd: string, slide?: number) => chan.current?.postMessage({ type: 'cmd', cmd, slide })
   return (
     <div style={{ position: 'fixed', inset: 0, display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: 24, padding: 28, background: 'var(--paper)', overflow: 'auto' }}>
       <div className="stack">
-        <div className="kicker">Presenter view · slide {state.slide + 1}/{slides.length}{s.steps > 1 && ` · build ${state.step + 1}/${s.steps}`}</div>
+        <div className="kicker">Presenter view · slide {state.slide + 1}/{core}{s.steps > 1 && ` · build ${state.step + 1}/${s.steps}`}</div>
         <h2 className="title" style={{ fontSize: 36 }}>{s.title}</h2>
         <div className="card" style={{ fontSize: 18, lineHeight: 1.6 }}>
           {s.notes.map((p, i) => <NoteLine key={i} text={p} />)}
@@ -292,7 +302,8 @@ export function Presenter({ slides }: { slides: SlideDef[] }) {
       <div className="stack">
         <div className="card">
           <div className="sub">Elapsed</div>
-          <div className="num" style={{ fontSize: 44 }}>{String(Math.floor(el / 60)).padStart(2, '0')}:{String(el % 60).padStart(2, '0')}</div>
+          <div className="num" style={{ fontSize: 44, color: due !== null && el > due ? 'var(--red)' : undefined }}>{String(Math.floor(el / 60)).padStart(2, '0')}:{String(el % 60).padStart(2, '0')}</div>
+          {due !== null && <div className="small muted">This slide: {clock(s.budget!)} · finish it by {clock(due)} · talk total {clock(slides.slice(0, core).reduce((a, x) => a + (x.budget ?? 0), 0))}</div>}
         </div>
         <div className="row">
           <button className="chip" onClick={() => send('prev')}>← Prev</button>

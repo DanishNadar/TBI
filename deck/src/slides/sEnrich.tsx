@@ -324,7 +324,7 @@ function EventStudy() {
   )
 }
 type Win = { iso3: string; season: number; orders: number; p25Date: string; p50Date: string; p75Date: string; p25DaysBefore: number; p50DaysBefore: number; p75DaysBefore: number }
-function ChristmasClock() {
+export function ChristmasClock() {
   const [ref, w] = useWidth<HTMLDivElement>()
   const [tip, setTip] = useState<TipState>(null)
   const latest = new Map<string, Win>()
@@ -473,7 +473,7 @@ function E4({ n }: SlideProps) {
 /* ------------------------------------------------------------------ E5 nowcast */
 type NRow = { key: string; label: string; mae: number; wape: number; maeHolidayDays: number | null; diffVsCalendar: number; diffCiLow: number; diffCiHigh: number }
 type NSample = { date: string; actual: number; calendar: number; full: number; holidays: number }
-function NowcastLine({ scope }: { scope: 'uk' | 'exports' }) {
+export function NowcastLine({ scope }: { scope: 'uk' | 'exports' }) {
   const [ref, w] = useWidth<HTMLDivElement>()
   const [tip, setTip] = useState<TipState>(null)
   const data = NC[scope].sample as NSample[]
@@ -514,7 +514,7 @@ function NowcastLine({ scope }: { scope: 'uk' | 'exports' }) {
   )
 }
 /* ------------------------------------------------------------------ resolution zoom: years → days */
-function ResolutionZoom() {
+export function ResolutionZoom() {
   const uk = NC.uk.rows as NRow[]
   const cal = uk.find((r) => r.key === 'calendar')!, wx = uk.find((r) => r.key === 'weather')!, mk = uk.find((r) => r.key === 'markets')!
   const lanes: { l: string; n: number; res: string; tone: 'no' | 'mid' | 'ok' }[] = [

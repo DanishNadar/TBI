@@ -39,7 +39,7 @@ const TABLES: LNode[] = [
   { id: 'cq', label: 'Country-quarter panel', sub: `${G.countryQuarters} rows · ${G.panelCountries} countries × ${G.panelPeriods} quarters`, col: 2, detail: 'One row per export country per quarter; the target is the next quarter’s revenue.' },
   { id: 'cd', label: 'Daily demand series', sub: `${G.nowcastDays} test days · one per day`, col: 2, detail: 'Orders per day (UK and exports) with holiday, weather, FX, and confidence features joined by date.' },
 ]
-function Lineage() {
+export function Lineage() {
   const [sel, setSel] = useState<string | null>(null)
   const W = 1000, rowH = (n: number) => 470 / n
   const pos = useMemo(() => {
@@ -436,7 +436,7 @@ function EventCompare() {
 
 /* ------------------------------------------------------------------ could it help a business anywhere (conceptual) */
 type Scenario = { id: string; city: string; lnglat: [number, number]; who: string; data: string; precision: string; signals: string[]; question: string; caveat: string }
-const SCENARIOS: Scenario[] = [
+export const SCENARIOS: Scenario[] = [
   { id: 'chi', city: 'Chicago', lnglat: [-87.63, 41.88], who: 'A downtown retailer', data: 'POS transactions by store and hour, loyalty IDs', precision: 'store coordinates → a walking-distance radius',
     signals: ['a major convention nearby', 'a transit line disruption', 'lake-effect weather'], question: 'Does a convention week raise foot-traffic categories, and does a transit outage lower them?', caveat: 'Needs several comparable events in the store’s own history before any estimate is credible.' },
   { id: 'tok', city: 'Tokyo', lnglat: [139.69, 35.69], who: 'A neighbourhood restaurant', data: 'daily covers and dishes sold', precision: 'a single point; events matter within a few blocks',

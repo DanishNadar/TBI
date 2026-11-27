@@ -102,7 +102,7 @@ function S9({ step, n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 10 product network */
-type Edge = { a: string; b: string; aName: string; bName: string; count: number; support: number; confidence: number; reverseConfidence: number | null; lift: number }
+export type Edge = { a: string; b: string; aName: string; bName: string; count: number; support: number; confidence: number; reverseConfidence: number | null; lift: number }
 type Node = { id: string; name: string; family: number; x?: number; y?: number }
 function useNetworkLayout(w: number, h: number) {
   return useMemo(() => {
@@ -122,18 +122,50 @@ function useNetworkLayout(w: number, h: number) {
     return { pos, edges: R.network.edges as Edge[] }
   }, [w, h])
 }
-function S10({ n }: SlideProps) {
+// Force-directed co-purchase network: one dot per product, one line per strong rule
+export function ProductNetwork({ selEdge, setSelEdge, maxH = 540, vh = 0.5 }: { selEdge: Edge; setSelEdge: (e: Edge) => void; maxH?: number; vh?: number }) {
   const [ref, w] = useWidth<HTMLDivElement>(700)
-  const h = Math.min(540, Math.max(300, window.innerHeight * 0.5), Math.max(300, w * 0.66))
+  const h = Math.min(maxH, Math.max(240, window.innerHeight * vh), Math.max(240, w * 0.66))
   const { pos, edges } = useNetworkLayout(w, h)
-  const [selEdge, setSelEdge] = useState<Edge>(() => (R.network.edges as Edge[]).find((e) => e.aName.includes('EGG COSY')) ?? R.network.edges[0])
   const [hover, setHover] = useState<string | null>(null)
   const [tip, setTip] = useState<TipState>(null)
   const maxLift = d3.max(edges, (e) => e.lift)!
   const lw = d3.scaleSqrt([0, maxLift], [0.6, 3.4])
+  const nodeEdges = hover ? edges.filter((e) => e.a === hover || e.b === hover) : []
+  return (
+    <div ref={ref} className="no-swipe" style={{ position: 'relative' }} onMouseLeave={() => { setHover(null); setTip(null) }}>
+      <svg width={w} height={h} style={{ display: 'block' }}>
+        {edges.map((e, i) => {
+          const s = pos.get(e.a)!, t = pos.get(e.b)!
+          const on = selEdge === e
+          const touched = hover && (e.a === hover || e.b === hover)
+          return (
+            <g key={i} style={{ cursor: 'pointer' }} onClick={() => setSelEdge(e)}>
+              <line x1={s.x} y1={s.y} x2={t.x} y2={t.y} stroke="transparent" strokeWidth={9} />
+              <motion.line x1={s.x} y1={s.y} x2={t.x} y2={t.y} stroke={on ? 'var(--orange)' : touched ? 'var(--blue)' : 'var(--muted-mark)'} strokeWidth={on ? 3.4 : lw(e.lift)}
+                initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: on || touched ? 1 : 0.6 }} transition={{ duration: 0.6, delay: 0.2 + (i % 40) * 0.01 }} />
+            </g>
+          )
+        })}
+        {[...pos.values()].map((p, i) => {
+          const on = selEdge.a === p.id || selEdge.b === p.id
+          return (
+            <motion.circle key={p.id} cx={p.x} cy={p.y} r={on ? 7 : 5} fill={on ? 'var(--orange)' : hover === p.id ? 'var(--blue)' : '#3e6e98'} stroke="var(--gap)" strokeWidth={1.5}
+              initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.1 + (i % 50) * 0.008 }} style={{ cursor: 'pointer' }}
+              onMouseMove={(ev) => { setHover(p.id); const b = (ev.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: ev.clientX - b.left, y: ev.clientY - b.top, html: <><b>{titleCase(p.name)}</b><br />{nodeEdges.length || edges.filter((e) => e.a === p.id || e.b === p.id).length} strong pairs</> }) }} />
+          )
+        })}
+        {[selEdge.a, selEdge.b].map((id, k) => { const p = pos.get(id)!; const other = pos.get(k ? selEdge.a : selEdge.b)!; const below = k === 1 ? p.y >= other.y : p.y > other.y; return (
+          <text key={id} x={Math.min(p.x + 10, w - 200)} y={below ? p.y + 18 : p.y - 10} fontSize={11.5} fontWeight={600} fill="var(--ink)" style={{ paintOrder: 'stroke', stroke: 'var(--gap)', strokeWidth: 3 }}>{titleCase(p.name).slice(0, 34)}</text>) })}
+      </svg>
+      <Tip tip={tip} />
+    </div>
+  )
+}
+function S10({ n }: SlideProps) {
+  const [selEdge, setSelEdge] = useState<Edge>(() => (R.network.edges as Edge[]).find((e) => e.aName.includes('EGG COSY')) ?? R.network.edges[0])
   const pB = selEdge.confidence / selEdge.lift
   const baskets = R.network.basketCount
-  const nodeEdges = hover ? edges.filter((e) => e.a === hover || e.b === hover) : []
   return (
     <>
       <SlideHead n={n} section="Product intelligence" title="Which products are bought together?"
@@ -141,32 +173,8 @@ function S10({ n }: SlideProps) {
       <ResearchStrip logic={{ q: 'Which products travel together?', m: 'association rules: support, confidence, lift', e: '≥ 30 shared baskets; top 500 rules by lift',
         r: 'tight families of design and colour variants', i: 'association, not causation', n: 'test personal recommendations on future purchases' }} />
       <div className="body cols-73">
-        <div className="card no-swipe" ref={ref} style={{ padding: 8, position: 'relative' }} onMouseLeave={() => { setHover(null); setTip(null) }}>
-          <svg width={w - 18} height={h} style={{ display: 'block' }}>
-            {edges.map((e, i) => {
-              const s = pos.get(e.a)!, t = pos.get(e.b)!
-              const on = selEdge === e
-              const touched = hover && (e.a === hover || e.b === hover)
-              return (
-                <g key={i} style={{ cursor: 'pointer' }} onClick={() => setSelEdge(e)}>
-                  <line x1={s.x} y1={s.y} x2={t.x} y2={t.y} stroke="transparent" strokeWidth={9} />
-                  <motion.line x1={s.x} y1={s.y} x2={t.x} y2={t.y} stroke={on ? 'var(--orange)' : touched ? 'var(--blue)' : 'var(--muted-mark)'} strokeWidth={on ? 3.4 : lw(e.lift)}
-                    initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: on || touched ? 1 : 0.6 }} transition={{ duration: 0.6, delay: 0.2 + (i % 40) * 0.01 }} />
-                </g>
-              )
-            })}
-            {[...pos.values()].map((p, i) => {
-              const on = selEdge.a === p.id || selEdge.b === p.id
-              return (
-                <motion.circle key={p.id} cx={p.x} cy={p.y} r={on ? 7 : 5} fill={on ? 'var(--orange)' : hover === p.id ? 'var(--blue)' : '#3e6e98'} stroke="var(--gap)" strokeWidth={1.5}
-                  initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.1 + (i % 50) * 0.008 }} style={{ cursor: 'pointer' }}
-                  onMouseMove={(ev) => { setHover(p.id); const b = (ev.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: ev.clientX - b.left, y: ev.clientY - b.top, html: <><b>{titleCase(p.name)}</b><br />{nodeEdges.length || edges.filter((e) => e.a === p.id || e.b === p.id).length} strong pairs</> }) }} />
-              )
-            })}
-            {[selEdge.a, selEdge.b].map((id, k) => { const p = pos.get(id)!; const other = pos.get(k ? selEdge.a : selEdge.b)!; const below = k === 1 ? p.y >= other.y : p.y > other.y; return (
-              <text key={id} x={p.x + 10} y={below ? p.y + 18 : p.y - 10} fontSize={11.5} fontWeight={600} fill="var(--ink)" style={{ paintOrder: 'stroke', stroke: 'var(--gap)', strokeWidth: 3 }}>{titleCase(p.name).slice(0, 34)}</text>) })}
-          </svg>
-          <Tip tip={tip} />
+        <div className="card" style={{ padding: 8 }}>
+          <ProductNetwork selEdge={selEdge} setSelEdge={setSelEdge} />
           <div className="xsmall muted" style={{ padding: '0 8px 4px' }}>{R.network.note} Clusters are mostly the same design in different colours or sizes (herb markers, children’s tableware, storage boxes). Line width = lift.</div>
         </div>
         <div className="stack">
@@ -199,7 +207,7 @@ function S10({ n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 11 recommendation jump */
-function RecArchitecture({ step }: { step: number }) {
+export function RecArchitecture({ step }: { step: number }) {
   const gens = ['Popularity', 'Association rules', 'Item-item CF', 'SVD factors']
   return (
     <svg viewBox="0 0 560 210" style={{ width: '100%', height: 'auto' }} role="img" aria-label="Four candidate generators feed a candidate pool, which a gradient-boosted reranker scores into a top 10">
@@ -220,7 +228,7 @@ function RecArchitecture({ step }: { step: number }) {
       <text x={434} y={117} textAnchor="middle" fontSize={10.5} fill={step >= 5 ? '#fff' : 'var(--ink-muted)'}>scores each pair</text>
       {step >= 6 && <circle r={3.5} fill="var(--orange)"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#rpx" /></animateMotion></circle>}
       <path d="M484 105 L 512 105" stroke="var(--rule-strong)" />
-      <rect x={512} y={86} width={44} height={38} rx={8} fill="var(--ink)" />
+      <rect x={512} y={86} width={44} height={38} rx={8} fill="#04101c" stroke="var(--orange)" />
       <text x={534} y={110} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#fff">Top 10</text>
       <text x={281} y={160} textAnchor="middle" fontSize={10.5} fill="var(--ink-muted)">pool contains {fmt.pct(R.recs.candidateRecall)} of future new purchases</text>
       <text x={281} y={174} textAnchor="middle" fontSize={10.5} fill="var(--ink-muted)">(the reranker’s ceiling)</text>
@@ -289,7 +297,7 @@ function S11({ step, n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 12 map */
-type MapMetric = 'revenue' | 'customers' | 'repeatRate' | 'marketScore' | 'forecastNextQuarter' | 'gdp'
+export type MapMetric = 'revenue' | 'customers' | 'repeatRate' | 'marketScore' | 'forecastNextQuarter' | 'gdp'
 const METRIC_KIND: Record<MapMetric, { tag: 'historical' | 'prediction' | 'scenario'; label: string }> = {
   revenue: { tag: 'historical', label: 'Observed 2009–2011' }, customers: { tag: 'historical', label: 'Observed 2009–2011' }, repeatRate: { tag: 'historical', label: 'Observed 2009–2011' },
   forecastNextQuarter: { tag: 'prediction', label: 'Model prediction' }, marketScore: { tag: 'scenario', label: 'Opportunity score (ranking index)' }, gdp: { tag: 'historical', label: 'External indicator (World Bank 2010)' },
@@ -320,7 +328,7 @@ function useTweenedProjection(w: number, h: number, target: d3.GeoPermissibleObj
   }, [goal, reduce]) // eslint-disable-line react-hooks/exhaustive-deps
   return useMemo(() => d3.geoNaturalEarth1().scale(cur.k).translate(cur.t), [cur])
 }
-function WorldMap({ metric, sel, setSel, scope }: { metric: MapMetric; sel: string; setSel: (c: string) => void; scope: 'europe' | 'world' | 'focus' }) {
+export function WorldMap({ metric, sel, setSel, scope }: { metric: MapMetric; sel: string; setSel: (c: string) => void; scope: 'europe' | 'world' | 'focus' }) {
   const [ref, w] = useWidth<HTMLDivElement>(700)
   const [tip, setTip] = useState<TipState>(null)
   const h = Math.min(470, Math.max(300, window.innerHeight * 0.46), Math.max(300, w * 0.66))
@@ -408,10 +416,8 @@ function ForecastBar({ m }: { m: Market }) {
     </div>
   )
 }
-function S12({ n }: SlideProps) {
-  const [sel, setSel] = useState('CHE')
-  const [metric, setMetric] = useState<MapMetric>('marketScore')
-  const [scope, setScope] = useState<'europe' | 'world' | 'focus'>('focus')
+// Country chips plus the selected market's profile: observed history, model forecast, and labelled outside context
+export function MarketPanel({ sel, setSel }: { sel: string; setSel: (c: string) => void }) {
   const m = markets.find((x) => x.countryCode === sel)!
   const tail = (R.fx.tailwinds as { iso3: string; currency: string; poundChangePct: number }[]).find((x) => x.iso3 === sel)
   const lifts = (R.semantics.marketLift as Record<string, Record<string, number>>)[sel]
@@ -419,6 +425,42 @@ function S12({ n }: SlideProps) {
   const shares = new Map((R.semantics.momentum as { theme: number; share: number }[]).map((x) => [x.theme, x.share]))
   const favTheme = lifts ? Object.entries(lifts).filter(([k]) => (shares.get(Number(k)) ?? 0) >= 0.02).sort((a, b) => b[1] - a[1])[0] : undefined
   const fav = favTheme ? { label: themes.find((x) => x.theme === Number(favTheme[0]))!.label, lift: favTheme[1] } : null
+  return (
+    <>
+    <div className="row" style={{ gap: 6 }}>
+      {['DEU', 'FRA', 'NLD', 'CHE'].map((c) => <button key={c} className={`chip ${sel === c ? 'on' : ''}`} onClick={() => setSel(c)}>{markets.find((x) => x.countryCode === c)!.countryName}</button>)}
+    </div>
+    <AnimatePresence mode="wait">
+      <motion.div key={sel} className="card" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+        <div className="row" style={{ justifyContent: 'space-between' }}>
+          <h3 style={{ fontSize: '1.3em', fontFamily: 'var(--font-display)', fontWeight: 500 }}>{m.countryName}</h3>
+          {m.marketScore !== null && <span className="num" style={{ fontWeight: 700, color: 'var(--orange)' }}>score {m.marketScore.toFixed(1)}</span>}
+        </div>
+        <div className="xsmall muted">{m.marketCluster ?? 'not clustered'} · data quality: {m.dataQuality}</div>
+        <div className="row" style={{ marginTop: 6 }}><Tag kind="historical" label="Historical 2009–2011" /></div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 10 }}>
+          <Stat value={fmt.usdK(m.revenue)} label="revenue" />
+          <Stat value={fmt.int(m.customers)} label="customers" />
+          <Stat value={fmt.usd(m.avgOrderValue)} label="avg order" />
+        </div>
+        <div className="small" style={{ marginTop: 10 }}>Repeat rate <b>{fmt.pct(m.repeatRate, 0)}</b>{m.repeatRateInterval && <span className="muted"> (95% interval {fmt.pct(m.repeatRateInterval[0], 0)}–{fmt.pct(m.repeatRateInterval[1], 0)})</span>}</div>
+        <div className="small muted">Leads with: {m.topCategories.slice(0, 3).map((c) => categoryLabel(c.category)).join(', ')}{fav && <> · over-buys <b style={{ color: 'var(--cyan)' }}>{fav.label}</b> ({fav.lift.toFixed(1)}×)</>}</div>
+        {m.forecastNextQuarter && (<>
+          <div className="hr" style={{ margin: '8px 0' }} />
+          <div className="row" style={{ justifyContent: 'space-between' }}><span className="small" style={{ fontWeight: 600 }}>Forecast, Dec 2011 – Feb 2012</span><Tag kind="prediction" /></div>
+          <div className="small"><b style={{ color: 'var(--orange)' }}>{fmt.usd(m.forecastNextQuarter)}</b> <span className="muted">80% range {fmt.usd(m.forecastInterval![0])}–{fmt.usd(m.forecastInterval![1])} · <span style={{ color: 'var(--blue)' }}>●</span> same season last year {fmt.usd(m.sameSeasonLastYear ?? 0)}</span></div>
+          <ForecastBar m={m} />
+        </>)}
+        <div className="xsmall muted">Context (2010): GDP per capita ${fmt.int(m.context.gdpPerCapitaUsd2010 ?? 0)} · {fmt.int(m.context.distanceFromUkKm ?? 0)} km from UK{tail && <> · <b style={{ color: tail.poundChangePct < 0 ? 'var(--blue)' : 'var(--orange)' }}>£ {tail.poundChangePct > 0 ? '+' : ''}{tail.poundChangePct.toFixed(1)}% in {tail.currency}</b> (Sep–Nov 2011)</>}</div>
+      </motion.div>
+    </AnimatePresence>
+    </>
+  )
+}
+function S12({ n }: SlideProps) {
+  const [sel, setSel] = useState('CHE')
+  const [metric, setMetric] = useState<MapMetric>('marketScore')
+  const [scope, setScope] = useState<'europe' | 'world' | 'focus'>('focus')
   return (
     <>
       <SlideHead n={n} section="Geographic intelligence" title="Where could the business grow?"
@@ -434,33 +476,7 @@ function S12({ n }: SlideProps) {
           <WorldMap metric={metric} sel={sel} setSel={setSel} scope={scope} />
         </div>
         <div className="stack">
-          <div className="row" style={{ gap: 6 }}>
-            {['DEU', 'FRA', 'NLD', 'CHE'].map((c) => <button key={c} className={`chip ${sel === c ? 'on' : ''}`} onClick={() => setSel(c)}>{markets.find((x) => x.countryCode === c)!.countryName}</button>)}
-          </div>
-          <AnimatePresence mode="wait">
-            <motion.div key={sel} className="card" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <div className="row" style={{ justifyContent: 'space-between' }}>
-                <h3 style={{ fontSize: '1.3em', fontFamily: 'var(--font-display)', fontWeight: 500 }}>{m.countryName}</h3>
-                {m.marketScore !== null && <span className="num" style={{ fontWeight: 700, color: 'var(--orange)' }}>score {m.marketScore.toFixed(1)}</span>}
-              </div>
-              <div className="xsmall muted">{m.marketCluster ?? 'not clustered'} · data quality: {m.dataQuality}</div>
-              <div className="row" style={{ marginTop: 6 }}><Tag kind="historical" label="Historical 2009–2011" /></div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 10 }}>
-                <Stat value={fmt.usdK(m.revenue)} label="revenue" />
-                <Stat value={fmt.int(m.customers)} label="customers" />
-                <Stat value={fmt.usd(m.avgOrderValue)} label="avg order" />
-              </div>
-              <div className="small" style={{ marginTop: 10 }}>Repeat rate <b>{fmt.pct(m.repeatRate, 0)}</b>{m.repeatRateInterval && <span className="muted"> (95% interval {fmt.pct(m.repeatRateInterval[0], 0)}–{fmt.pct(m.repeatRateInterval[1], 0)})</span>}</div>
-              <div className="small muted">Leads with: {m.topCategories.slice(0, 3).map((c) => categoryLabel(c.category)).join(', ')}{fav && <> · over-buys <b style={{ color: 'var(--cyan)' }}>{fav.label}</b> ({fav.lift.toFixed(1)}×)</>}</div>
-              {m.forecastNextQuarter && (<>
-                <div className="hr" style={{ margin: '8px 0' }} />
-                <div className="row" style={{ justifyContent: 'space-between' }}><span className="small" style={{ fontWeight: 600 }}>Forecast, Dec 2011 – Feb 2012</span><Tag kind="prediction" /></div>
-                <div className="small"><b style={{ color: 'var(--orange)' }}>{fmt.usd(m.forecastNextQuarter)}</b> <span className="muted">80% range {fmt.usd(m.forecastInterval![0])}–{fmt.usd(m.forecastInterval![1])} · <span style={{ color: 'var(--blue)' }}>●</span> same season last year {fmt.usd(m.sameSeasonLastYear ?? 0)}</span></div>
-                <ForecastBar m={m} />
-              </>)}
-              <div className="xsmall muted">Context (2010): GDP per capita ${fmt.int(m.context.gdpPerCapitaUsd2010 ?? 0)} · {fmt.int(m.context.distanceFromUkKm ?? 0)} km from UK{tail && <> · <b style={{ color: tail.poundChangePct < 0 ? 'var(--blue)' : 'var(--orange)' }}>£ {tail.poundChangePct > 0 ? '+' : ''}{tail.poundChangePct.toFixed(1)}% in {tail.currency}</b> (Sep–Nov 2011)</>}</div>
-            </motion.div>
-          </AnimatePresence>
+          <MarketPanel sel={sel} setSel={setSel} />
           <TechPanel label="Why country-quarters, and what is predicted">
             <p>Country is the only location, and most export countries have a handful of customers, so months are too sparse. One row = one country in one quarter; the target is <span className="eq">log(1 + revenue in the next quarter)</span> with features known at the end of the current quarter (revenue, orders, customers, repeat rate to date, same quarter last year).</p>
           </TechPanel>

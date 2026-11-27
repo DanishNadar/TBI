@@ -10,9 +10,9 @@ const K = R.kpis
 /* ------------------------------------------------------------------ 5 cleaning */
 type CleanRow = { step: string; decision: string; rowsAffected: number; rowsRemaining: number; revenue: number | null }
 const LOG: CleanRow[] = R.cleaning
-const REMOVALS = LOG.filter((r, i) => i > 0 && r.rowsAffected > 0 && r.rowsRemaining < LOG[i - 1].rowsRemaining)
+export const REMOVALS = LOG.filter((r, i) => i > 0 && r.rowsAffected > 0 && r.rowsRemaining < LOG[i - 1].rowsRemaining)
 const INPLACE = LOG.filter((r, i) => i > 0 && r.rowsAffected > 0 && r.rowsRemaining === LOG[i - 1].rowsRemaining)
-const LABEL: Record<string, string> = {
+export const LABEL: Record<string, string> = {
   sheet_overlap: 'Workbook sheet overlap', exact_duplicates: 'Exact duplicate lines', cancellations: 'Cancellations → returns table',
   bad_debt_adjustments: 'Bad-debt adjustments', non_products: 'Postage, fees, non-products', invalid_price: 'Zero / negative prices',
   reversed_orders: 'Order-entry reversals', canonical_description: 'Canonical descriptions', invoice_consistency: 'One date & country per invoice',
@@ -110,7 +110,7 @@ function S5({ step, n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 6 EDA */
-function MonthlyChart() {
+export function MonthlyChart() {
   const [ref, w] = useWidth<HTMLDivElement>()
   const [tip, setTip] = useState<TipState>(null)
   const data = R.monthly as { month: string; revenue: number; medianOrder: number; orders: number; partial: boolean }[]
@@ -144,7 +144,7 @@ function MonthlyChart() {
     </div>
   )
 }
-function IntervalRuler() {
+export function IntervalRuler() {
   const [ref, w] = useWidth<HTMLDivElement>()
   const max = 160
   const x = (d: number) => 20 + (d / max) * (w - 40)
@@ -384,7 +384,7 @@ function S7({ step, n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 8 repeat purchase */
-function Timeline({ leak }: { leak: boolean }) {
+export function Timeline({ leak }: { leak: boolean }) {
   const [ref, w] = useWidth<HTMLDivElement>()
   const t0 = new Date('2010-01-01').getTime(), t1 = new Date('2011-12-10').getTime()
   const x = (d: string) => 20 + ((new Date(d).getTime() - t0) / (t1 - t0)) * (w - 40)

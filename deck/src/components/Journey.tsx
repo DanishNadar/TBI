@@ -37,24 +37,25 @@ export function Journey({ slides, idx }: { slides: SlideDef[]; idx: number }) {
       </div>
       <div className="veil" />
       <div className={`grid ${slide.bg === 'grid' ? 'on' : ''}`} />
-      {!hidden && <div className="coords">{coordLabel(center)} · ACT {ACTS[act].n}</div>}
+      {!hidden && <div className="coords">{coordLabel(center)}</div>}
     </div>
   )
 }
 
-// Progress as a route through the six acts, with the presenter as the traveller
-export function Route({ slides, idx, step }: { slides: SlideDef[]; idx: number; step: number }) {
-  const total = slides.length - 1
+// Progress as a route: the six acts in the research deck, the twelve talk slides in the 10-minute mode
+export function Route({ slides, idx, step, mode, core }: { slides: SlideDef[]; idx: number; step: number; mode: 'talk' | 'full'; core: number }) {
+  const total = Math.max(1, core - 1)
   const pos = Math.min(1, (idx + (slides[idx].steps > 1 ? step / slides[idx].steps : 0)) / total)
-  const starts = ACTS.map((_, a) => slides.findIndex((s) => s.act === a))
-  const act = slides[idx].act ?? 0
+  const stops = mode === 'talk'
+    ? slides.slice(0, core).map((_, i) => ({ at: i, label: String(i + 1), cur: i === idx }))
+    : ACTS.map((a, i) => ({ at: slides.findIndex((s) => s.act === i), label: a.n, cur: (slides[idx].act ?? 0) === i })).filter((s) => s.at >= 0)
   return (
     <div className="route" aria-hidden>
       <div className="line" />
       <div className="done" style={{ width: `${pos * 100}%` }} />
-      {starts.map((s, a) => s >= 0 && (
-        <div key={a} className={`stop ${s <= idx ? 'past' : ''} ${a === act ? 'cur' : ''}`} style={{ left: `${(s / total) * 100}%` }}>
-          <span>{ACTS[a].n}</span>
+      {stops.map((s) => (
+        <div key={s.at} className={`stop ${s.at <= idx ? 'past' : ''} ${s.cur ? 'cur' : ''}`} style={{ left: `${(s.at / total) * 100}%` }}>
+          {(mode === 'full' || s.cur) && <span>{s.label}</span>}
         </div>
       ))}
       <div className="me" style={{ left: `${pos * 100}%` }} />

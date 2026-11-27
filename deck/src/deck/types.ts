@@ -16,4 +16,7 @@ export type SlideDef = {
   /** background treatment: 'grid' = coordinate grid for model slides; default light = topographic, dark = atmosphere */
   bg?: 'grid'
   sources: string[]
+  // talk mode: target speaking time in seconds, and the overview group (10-minute talk or appendix)
+  budget?: number
+  group?: string
 }

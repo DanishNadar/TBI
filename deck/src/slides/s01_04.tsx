@@ -11,18 +11,18 @@ const K = R.kpis
 /* ------------------------------------------------------------------ 1: cinematic opening */
 // Arcs only to markets that actually ordered in Online Retail II, width by their historical revenue
 const UK: LngLat = [-2, 53]
-const EXPORTS = markets.filter((m) => m.geometry && m.countryCode !== 'GBR')
+export const EXPORTS = markets.filter((m) => m.geometry && m.countryCode !== 'GBR')
 const MAX_REV = Math.max(...EXPORTS.map((m) => m.revenue))
 export const DATASET_ARCS: GlobeArc[] = EXPORTS.map((m) => ({ from: UK, to: m.geometry as LngLat, weight: Math.sqrt(m.revenue / MAX_REV) }))
+// Short enough for a timed talk: the Earth, the UK, then the real export arcs, title at about 2.3 s
 const PHASES = [
   { at: 0, layers: { graticule: 0, land: 0.35, borders: 0, arcs: 0, particles: 0, markers: 0 }, center: [-30, 20] as LngLat, scale: 0.55 },
-  { at: 700, layers: { graticule: 1, land: 0.6, borders: 0, arcs: 0, particles: 0, markers: 0 }, center: [-15, 35] as LngLat, scale: 0.8 },
-  { at: 1500, layers: { graticule: 1, land: 1, borders: 1, arcs: 0, particles: 0, markers: 0 }, center: [5, 42] as LngLat, scale: 1.05 },
-  { at: 2200, layers: { graticule: 1, land: 1, borders: 1, arcs: 0, particles: 0, markers: 1 }, center: [5, 42] as LngLat, scale: 1.12 },
-  { at: 2800, layers: { graticule: 1, land: 1, borders: 1, arcs: 1, particles: 0, markers: 1 }, center: [12, 38] as LngLat, scale: 1.05 },
-  { at: 3700, layers: { graticule: 1, land: 1, borders: 1, arcs: 1, particles: 1, markers: 1 }, center: [12, 38] as LngLat, scale: 1.05 },
+  { at: 350, layers: { graticule: 1, land: 0.6, borders: 0, arcs: 0, particles: 0, markers: 0 }, center: [-15, 35] as LngLat, scale: 0.8 },
+  { at: 800, layers: { graticule: 1, land: 1, borders: 1, arcs: 0, particles: 0, markers: 1 }, center: [5, 42] as LngLat, scale: 1.08 },
+  { at: 1300, layers: { graticule: 1, land: 1, borders: 1, arcs: 1, particles: 0, markers: 1 }, center: [12, 38] as LngLat, scale: 1.05 },
+  { at: 1900, layers: { graticule: 1, land: 1, borders: 1, arcs: 1, particles: 1, markers: 1 }, center: [12, 38] as LngLat, scale: 1.05 },
 ]
-const TITLE_AT = 4300
+const TITLE_AT = 2300
 function S1() {
   const reduce = useReducedMotion()
   const [t, setT] = useState(reduce ? 99999 : 0)
@@ -45,6 +45,10 @@ function S1() {
         <div className="kicker">CSP 571 / DS 451 · Data Preparation &amp; Analysis · Illinois Tech</div>
         <div className="title-xl">Terrata<br />Opportunity<br />Engine</div>
         <div className="sub-xl">From Transactions to Global Business Intelligence</div>
+        <div style={{ borderLeft: '2px solid var(--orange-n)', paddingLeft: 12, maxWidth: '48ch' }}>
+          <div className="kicker" style={{ fontSize: 11 }}>Research question</div>
+          <div style={{ color: 'var(--night-ink)', fontSize: '1.05em', marginTop: 4 }}>Can historical customer transactions and geographic context reveal actionable business opportunities?</div>
+        </div>
         <div className="small" style={{ color: 'var(--night-muted)', maxWidth: '46ch' }}>
           {fmt.int(K.rawRows)} invoice lines from one UK wholesaler, Dec 2009 – Dec 2011. Arcs: the {EXPORTS.length} other markets that actually ordered, width by historical revenue. Historical, not live.
         </div>
@@ -142,7 +146,7 @@ const SRC: Src[] = [
   { id: 'ne', name: 'Natural Earth', what: 'country shapes', key: 'ISO-3', grain: 'shape', angle: 170 },
 ]
 const GRAIN_COLOR: Record<Src['grain'], string> = { year: 'var(--baseline)', month: 'var(--s5)', day: 'var(--orange)', item: 'var(--s3)', shape: 'var(--muted-mark)' }
-function Constellation({ hover, setHover }: { hover: string | null; setHover: (s: string | null) => void }) {
+export function Constellation({ hover, setHover }: { hover: string | null; setHover: (s: string | null) => void }) {
   const W = 560, H = 380, cx = W / 2, cy = H / 2 + 6, rx = 212, ry = 150
   return (
     <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', maxHeight: '58vh' }} role="img" aria-label="Online Retail II at the centre, joined to nine sources by their join keys">
@@ -162,7 +166,7 @@ function Constellation({ hover, setHover }: { hover: string | null; setHover: (s
           </g>
         )
       })}
-      <circle cx={cx} cy={cy} r={58} fill="var(--ink)" />
+      <circle cx={cx} cy={cy} r={58} fill="#04101c" stroke="var(--orange)" strokeWidth={2} />
       <text x={cx} y={cy - 8} textAnchor="middle" fontSize={13} fontWeight={700} fill="#fff">Online Retail II</text>
       <text x={cx} y={cy + 8} textAnchor="middle" fontSize={10} fill="#c9cfdb">{fmt.int(K.rawRows)} lines</text>
       <text x={cx} y={cy + 22} textAnchor="middle" fontSize={10} fill="#c9cfdb">the outcomes</text>
@@ -170,7 +174,7 @@ function Constellation({ hover, setHover }: { hover: string | null; setHover: (s
   )
 }
 // Every source drawn at its true time resolution on one shared axis: annual values are flat blocks, monthly values steps, daily values daily marks
-function ResolutionTimeline({ setHover }: { setHover: (s: string | null) => void }) {
+export function ResolutionTimeline({ setHover }: { setHover: (s: string | null) => void }) {
   const [ref, w] = useWidth<HTMLDivElement>(520)
   const t0 = Date.UTC(2009, 11, 1), t1 = Date.UTC(2011, 11, 10)
   const lab = 112, rh = 46

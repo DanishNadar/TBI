@@ -120,7 +120,7 @@ function S13({ step, n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 14 architecture */
-const OPP_TOTAL = Object.values(R.engine.opportunityCounts as Record<string, number>).reduce((a, b) => a + b, 0)
+export const OPP_TOTAL = Object.values(R.engine.opportunityCounts as Record<string, number>).reduce((a, b) => a + b, 0)
 const STAGES = [
   { t: 'Raw transactions', d: `${fmt.int(R.kpis.rawRows)} invoice lines, 8 columns, two workbook sheets (Dec 2009 – Dec 2011).` },
   { t: 'Data validation', d: `10 logged cleaning rules → ${fmt.int(R.kpis.salesLines)} sales lines in US$; 21 automated checks pass.` },
@@ -242,13 +242,13 @@ const COMPONENT_LABEL: Record<string, string> = { predictedSpend: 'Predicted spe
   valueAtRisk: 'Value at risk percentile', recommendationStrength: 'Reranker score percentile', customerPriority: 'Customer score percentile', forecastRevenue: 'Forecast revenue',
   growth: 'Growth vs last year', repeatRate: 'Repeat rate (shrunk)', customerBase: 'Customer base', marketContext: 'Economic context' }
 const usdText = (s: string) => s.replace(/£/g, '$')
-const OPPS = (R.examples as Example[]).map((o) => ({
+export const OPPS = (R.examples as Example[]).map((o) => ({
   id: o.type, typeLabel: o.typeLabel, title: o.title, score: o.score, confidence: o.confidence, evidenceType: o.evidenceType,
   rawModel: o.evidence.slice(0, 3).map((e) => ({ k: e.label, v: typeof e.value === 'number' ? (e.unit === 'USD' ? fmt.usd(e.value) : e.unit === 'probability' ? e.value.toFixed(2) : fmt.int(e.value)) : String(e.value) })),
   explanation: usdText(o.explanation), action: o.action, uncertainty: usdText(o.uncertainty),
   scoreDef: o.components.map((c) => ({ k: COMPONENT_LABEL[c.name] ?? c.name, w: c.weight.toFixed(2) })), limits: o.limits,
 }))
-const CONF_COLOR: Record<string, string> = { HIGH: 'var(--green)', MEDIUM: 'var(--amber)', LOW: 'var(--red)', EMERGING: 'var(--blue)' }
+export const CONF_COLOR: Record<string, string> = { HIGH: 'var(--green)', MEDIUM: 'var(--amber)', LOW: 'var(--red)', EMERGING: 'var(--blue)' }
 function S15({ n }: SlideProps) {
   const [sel, setSel] = useState(OPPS[0].id)
   const [view, setView] = useState<'opp' | 'raw'>('opp')
@@ -391,7 +391,7 @@ const VERDICTS: [string, 'ok' | 'no' | 'mid', string][] = [
   ['E', 'mid', 'combined ranking beats every baseline'], ['F', 'ok', 'daily holidays + weather improve demand forecasts'], ['G', 'no', 'exchange rates detectably move export demand'], ['H', 'ok', 'product names find a new product’s basket partners'],
 ]
 // Closing sequence: back to the Earth, the one analysed business, then the conceptual markets the architecture could serve
-function Finale() {
+export function Finale({ title = 'From one dataset to a world of business intelligence.', body = 'We transformed historical retail transactions into predictive customer, product, and geographic intelligence, learned which external signals actually improved analysis, and developed the foundation for Terrata’s globally applicable business opportunity engine.' }: { title?: string; body?: string }) {
   const [grow, setGrow] = useState(false)
   useEffect(() => { const timer = setTimeout(() => setGrow(true), 1300); return () => clearTimeout(timer) }, [])
   return (
@@ -403,9 +403,9 @@ function Finale() {
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.7 }}
         style={{ position: 'absolute', left: 'var(--pad-x)', top: '16%', maxWidth: 'min(600px, 46vw)', display: 'grid', gap: 18 }}>
         <div className="kicker">Conclusion</div>
-        <div className="title-xl" style={{ fontSize: 'clamp(32px, 3.4vw + 6px, 66px)', textTransform: 'none', letterSpacing: '-0.01em' }}>From one dataset to a world of business intelligence.</div>
+        <div className="title-xl" style={{ fontSize: 'clamp(32px, 3.4vw + 6px, 66px)', textTransform: 'none', letterSpacing: '-0.01em' }}>{title}</div>
         <p style={{ color: 'var(--night-soft)', fontSize: '1.08em', lineHeight: 1.55 }}>
-          We transformed historical retail transactions into predictive customer, product, and geographic intelligence, learned which external signals actually improved analysis, and developed the foundation for Terrata’s globally applicable business opportunity engine.
+          {body}
         </p>
         <div className="xsmall" style={{ color: 'var(--night-muted)' }}>● Solid: the one business analysed and validated (UK, 2009–2011). ○ Hollow: conceptual markets; no accuracy or event impact is claimed there.</div>
       </motion.div>
