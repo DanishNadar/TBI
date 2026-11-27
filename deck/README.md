@@ -2,7 +2,7 @@
 
 CSP 571 / DS 451 final presentation, built with React, TypeScript, Vite, Framer Motion, and D3. Two modes share the same data and components:
 
-- **10-minute talk (default, `/#/1`)**: 12 slides timed to exactly 10:00 (`TALK_PLAN` in `src/App.tsx`, slides in `src/slides/sTalk.tsx`, script with per-slide time budgets in `src/slides/notesTalk.ts`). Slide 13 is an appendix index; every research slide follows as A1–A30 for questions. The presenter window (P) shows each slide's time slot and the elapsed-time target.
+- **Final presentation (default, `/#/1`)**: the graded nine-slide version, timed to 9:15 (`finalSlides` in `src/slides/sTalk.tsx`, script with per-slide timings, pointing cues, and interactions in `src/slides/notesTalk.ts`). The presenter window (P) shows each slide's slot and the elapsed-time target.
 - **Full research deck (`/?full#/1`)**: the original 31 slides in six acts.
 
 Every number comes from the project outputs: `scripts/extract.py` reads `../terrata-opportunity-engine` and writes `src/data/research.json`, and `scripts/validate-data.mjs` checks the deck's claims against it. All money is in US dollars, converted from sterling at each invoice's daily FRED rate inside the pipeline.

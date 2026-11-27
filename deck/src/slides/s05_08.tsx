@@ -271,15 +271,16 @@ function S6({ n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 7 segmentation */
-const SEG_COLOR: Record<number, string> = { 0: 'var(--s1)', 1: 'var(--s2)', 3: 'var(--s3)', 2: 'var(--s4)' }
-const SEG_SHAPE: Record<number, d3.SymbolType> = { 0: d3.symbolCircle, 1: d3.symbolSquare, 3: d3.symbolTriangle, 2: d3.symbolDiamond }
-const SHORT: Record<number, string> = { 0: 'High-value active frequent', 1: 'Mid-value lapsed occasional', 3: 'Low-value active one-off', 2: 'Low-value lapsed one-off' }
+export const SEG_COLOR: Record<number, string> = { 0: 'var(--s1)', 1: 'var(--s2)', 3: 'var(--s3)', 2: 'var(--s4)' }
+export const SEG_SHAPE: Record<number, d3.SymbolType> = { 0: d3.symbolCircle, 1: d3.symbolSquare, 3: d3.symbolTriangle, 2: d3.symbolDiamond }
+// Segment names come from the saved profiles, so cluster numbers and labels always match
+export const SHORT: Record<number, string> = Object.fromEntries((R.segProfiles as { cluster: number; name: string }[]).map((p) => [p.cluster, p.name.replace(/ buyers.*$/, '')]))
 type Profile = { cluster: number; name: string; customers: number; customerShare: number; revenueShare: number; medianSpend: number; medianOrders: number; medianRecencyDays: number; medianOrderValue: number; topCategories: string; topCountries: string; interpretation: string; strategy: string }
-function PcaScatter({ sel, setSel }: { sel: number | null; setSel: (c: number | null) => void }) {
+export function PcaScatter({ sel, setSel, maxH = 340 }: { sel: number | null; setSel: (c: number | null) => void; maxH?: number }) {
   const [ref, w] = useWidth<HTMLDivElement>()
   const [tip, setTip] = useState<TipState>(null)
   const pts = R.pcaSample as { pc1: number; pc2: number; cluster: number; rfm: string; monetary: number; frequency: number; recency: number; country: string }[]
-  const h = Math.min(340, w * 0.62)
+  const h = Math.min(maxH, w * 0.62)
   const x = d3.scaleLinear(d3.extent(pts, (p) => p.pc1) as [number, number], [30, w - 10]).nice()
   const y = d3.scaleLinear(d3.extent(pts, (p) => p.pc2) as [number, number], [h - 26, 10]).nice()
   return (

@@ -244,7 +244,7 @@ const COMPONENT_LABEL: Record<string, string> = { predictedSpend: 'Predicted spe
 const usdText = (s: string) => s.replace(/£/g, '$')
 export const OPPS = (R.examples as Example[]).map((o) => ({
   id: o.type, typeLabel: o.typeLabel, title: o.title, score: o.score, confidence: o.confidence, evidenceType: o.evidenceType,
-  rawModel: o.evidence.slice(0, 3).map((e) => ({ k: e.label, v: typeof e.value === 'number' ? (e.unit === 'USD' ? fmt.usd(e.value) : e.unit === 'probability' ? e.value.toFixed(2) : fmt.int(e.value)) : String(e.value) })),
+  rawModel: o.evidence.slice(0, 3).map((e) => ({ k: e.label, v: typeof e.value === 'number' ? (e.unit === 'USD' ? fmt.usd(e.value) : e.unit === 'probability' || (e.value < 1 && !Number.isInteger(e.value)) ? e.value.toFixed(2) : fmt.int(e.value)) : String(e.value) })),
   explanation: usdText(o.explanation), action: o.action, uncertainty: usdText(o.uncertainty),
   scoreDef: o.components.map((c) => ({ k: COMPONENT_LABEL[c.name] ?? c.name, w: c.weight.toFixed(2) })), limits: o.limits,
 }))

@@ -1,495 +1,555 @@
-import { useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { R, fmt, titleCase } from '../data'
-import { SlideHead, Sources, Stat, CountUp, Tag, Seg, HBars } from '../components/ui'
+import { SlideHead, Sources, Tag, Seg, HBars } from '../components/ui'
 import { Globe } from '../components/Globe'
 import type { SlideDef, SlideProps } from '../deck/types'
-import { DATASET_ARCS, EXPORTS, Constellation, ResolutionTimeline } from './s01_04'
-import { REMOVALS, LABEL, MonthlyChart, IntervalRuler, Timeline } from './s05_08'
-import { ProductNetwork, RecArchitecture, WorldMap, MarketPanel, type Edge, type MapMetric } from './s09_12'
+import { DATASET_ARCS, Constellation, ResolutionTimeline } from './s01_04'
+import { MonthlyChart, IntervalRuler, Timeline, PcaScatter, SEG_COLOR, SHORT } from './s05_08'
+import { WorldMap, MarketPanel, type MapMetric } from './s09_12'
 import { OPPS, CONF_COLOR, OPP_TOTAL, Finale } from './s13_18'
 import { ResolutionZoom, NowcastLine, ChristmasClock } from './sEnrich'
-import { Lineage, SCENARIOS, VALIDATED } from './sStory'
+import { CONCEPT, VALIDATED } from './sStory'
 
-// The 10-minute talk: twelve slides built from the research deck's own components and data
+// The graded final presentation: nine slides, 9:15, built from the research deck's own components and saved results
 const K = R.kpis
 const G = R.grains
-const repeatModel = (m: string) => (R.repeat.models as { model: string; label: string; rocAuc: number; rocAucCiLow: number; rocAucCiHigh: number; precisionAt100: number }[]).find((x) => x.model === m)!
-const valueModel = (m: string) => (R.value.models as { model: string; label: string; valueWeightedMae: number; top10RevenueCapture: number }[]).find((x) => x.model === m)!
-const recModel = (m: string) => (R.recs.models as { method: string; label: string; hitRateAt10: number; hitRateAt10CiLow: number; hitRateAt10CiHigh: number }[]).find((x) => x.method === m)!
-const ncRow = (key: string) => (R.nowcast.uk.rows as { key: string; mae: number; maeHolidayDays: number | null; diffCiLow: number; diffCiHigh: number }[]).find((r) => r.key === key)!
-const rfAblation = (R.marketAblation as { label: string; maeLog: number; ciLow: number; ciHigh: number; diff: number | null; diffLow: number | null; diffHigh: number | null }[])
-const rfRow = (set: string) => rfAblation.find((a) => a.label === `${set} · Random forest`)!
-const naiveRow = rfAblation.find((a) => a.label.startsWith('Historical baseline'))!
+type RepeatModel = { model: string; label: string; rocAuc: number; rocAucCiLow: number; rocAucCiHigh: number; prAuc: number; precisionAt100: number }
+type ValueModel = { model: string; label: string; mae: number; maeCiLow: number; maeCiHigh: number; valueWeightedMae: number; top10RevenueCapture: number }
+type RecModel = { method: string; label: string; hitRateAt10: number; hitRateAt10CiLow: number; hitRateAt10CiHigh: number }
+const repeatModel = (m: string) => (R.repeat.models as RepeatModel[]).find((x) => x.model === m)!
+const valueModel = (m: string) => (R.value.models as ValueModel[]).find((x) => x.model === m)!
+const recModel = (m: string) => (R.recs.models as RecModel[]).find((x) => x.method === m)!
+const ncRow = (key: string) => (R.nowcast.uk.rows as { key: string; mae: number; maeHolidayDays: number | null }[]).find((r) => r.key === key)!
+const ablation = R.marketAblation as { label: string; maeLog: number; ciLow: number; ciHigh: number; diff: number | null; diffLow: number | null; diffHigh: number | null }[]
+const rfRow = (set: string) => ablation.find((a) => a.label === `${set} · Random forest`)!
+const naiveRow = ablation.find((a) => a.label.startsWith('Historical baseline'))!
+const cleanCount = (step: string) => (R.cleaning as { step: string; rowsAffected: number }[]).find((c) => c.step === step)!.rowsAffected
+const strategy = (s: string) => (R.engine.rankingComparison as Record<string, number | string>[]).find((x) => String(x.strategy).startsWith(s))!
+const GB = repeatModel('gradientBoosting'), RFM = repeatModel('rfmRule')
+const POP = recModel('popularity'), RERANK = recModel('reranker')
+const CAL = ncRow('calendar'), WX = ncRow('weather')
+const COMTRADE = rfRow('+ UN Comtrade')
 
-/* ------------------------------------------------------------------ 2: the original dataset */
-const COLUMN_NAMES = ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Price', 'Customer ID', 'Country']
-function TDataset({ n }: SlideProps) {
-  const s = R.sampleLines[3] as { invoice: string; date: string; description: string; quantity: number; price: number; country: string }
-  const values = [s.invoice, '…', titleCase(s.description), String(s.quantity), s.date, `$${s.price.toFixed(2)}`, '…', s.country]
-  const facts: [string, string][] = [
-    [fmt.int(K.rawRows), 'raw transaction lines'], ['Dec 2009 – Dec 2011', 'two years, two workbook sheets'], ['8', 'original variables'],
-    [String(K.countries), 'customer countries'], [fmt.int(K.customers), 'identified customers'], [fmt.int(K.products), 'products'],
+/* ------------------------------------------------------------------ 1: executive summary */
+const PROGRESSION = ['Online Retail II', 'Behavioural & geographic features', 'Statistical & ML models', 'External market context', 'Evidence-backed opportunities']
+function FExec({ n }: SlideProps) {
+  const [zoom, setZoom] = useState(false)
+  useEffect(() => { const timer = setTimeout(() => setZoom(true), 250); return () => clearTimeout(timer) }, [])
+  const headlines: { k: string; v: ReactNode; d: string; tone: 'ok' | 'mid' }[] = [
+    { k: 'Repeat purchase vs RFM', v: <>{GB.rocAuc.toFixed(3)} <span className="muted small">vs {RFM.rocAuc.toFixed(3)}</span></>, d: 'test ROC-AUC, gradient boosting vs the RFM rule', tone: 'ok' },
+    { k: 'Recommendations vs popularity', v: <>{fmt.pct(RERANK.hitRateAt10)} <span className="muted small">vs {fmt.pct(POP.hitRateAt10)}</span></>, d: 'Hit Rate@10, learned reranker vs bestsellers', tone: 'ok' },
+    { k: 'Adding external context', v: <>annual ✕ · daily {fmt.signedPct(WX.mae / CAL.mae - 1, 0)}</>, d: 'annual World Bank / Comtrade: no reliable gain; daily holidays + weather cut order error', tone: 'mid' },
   ]
   return (
     <>
-      <SlideHead n={n} section="The original dataset" title="Online Retail II: one UK retailer, a million lines, forty countries"
-        lede="The dataset from the course: every invoice line of a UK-based online giftware wholesaler that sells mostly to business customers." />
-      <div className="body cols-2" style={{ alignItems: 'stretch' }}>
-        <div className="stack">
-          <div className="card">
-            <div className="row" style={{ justifyContent: 'space-between' }}><h3>What is in it</h3><Tag kind="historical" label="original data" /></div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14, marginTop: 8 }}>
-              {facts.map(([v, l], i) => (
-                <motion.div key={l} className="stat sm" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }}>
-                  <div className="v" style={{ color: i === 0 ? 'var(--orange)' : undefined }}>{v}</div><div className="l">{l}</div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-          <div className="card">
-            <h3>The eight variables, with one real line</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, marginTop: 8 }}>
-              {COLUMN_NAMES.map((c, i) => (
-                <motion.div key={c} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 + i * 0.05 }}
-                  style={{ border: '1px solid var(--rule)', borderRadius: 8, padding: '6px 8px', background: c === 'Country' || c === 'InvoiceDate' ? 'var(--orange-soft)' : 'transparent' }}>
-                  <div className="mono xsmall" style={{ color: c === 'Country' || c === 'InvoiceDate' ? 'var(--orange)' : 'var(--blue)' }}>{c}</div>
-                  <div className="xsmall" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{values[i]}</div>
-                </motion.div>
-              ))}
-            </div>
-            <p className="xsmall muted" style={{ marginTop: 6 }}>Price shown in US$ at that day’s rate (the original is sterling). Country and InvoiceDate are highlighted: they become the bridge to outside data.</p>
-          </div>
-          <div className="callout"><b>Raw transactions, not business intelligence.</b> Nothing in these lines says who will order next, what to recommend, or which market to pursue. That is what the project builds.</div>
-        </div>
-        <div className="card" style={{ padding: 0, overflow: 'hidden', position: 'relative', minHeight: 320 }}>
-          <Globe center={[10, 40]} scale={1.05} spin={1.5} arcs={DATASET_ARCS} highlight={['United Kingdom']} layers={{ arcs: 1, particles: 1 }}
-            markers={[{ at: [-2, 53], r: 6, color: '#e2703a', pulse: true, label: 'UK retailer' }]} ariaLabel="Arcs from the UK to every country that ordered" />
-          <div className="xsmall" style={{ position: 'absolute', left: 14, bottom: 10, color: 'var(--night-soft)' }}>
-            UK origin → the {EXPORTS.length} other countries that actually ordered · arc width = historical revenue · UK = {fmt.pct(K.ukRevenueShare, 0)} of revenue
-          </div>
+      <div className="cine" style={{ zIndex: 0, pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', inset: 0, left: '52%' }}>
+          <Globe center={zoom ? [8, 44] : [-40, 15]} scale={zoom ? 1.05 : 0.5} spin={zoom ? 1.2 : 0} arcs={DATASET_ARCS} highlight={['United Kingdom']}
+            layers={{ arcs: zoom ? 1 : 0, particles: zoom ? 1 : 0, markers: 1 }} markers={[{ at: [-2, 53], r: 6, color: '#e2703a', pulse: true, label: 'UK retailer' }]}
+            ariaLabel="Earth turning to the UK retailer and the countries that ordered from it" />
         </div>
       </div>
-      <Sources files={['outputs/metrics/rawProfile.json', 'outputs/metrics/cleaningSummary.json', 'outputs/api/markets.json']} tags={['historical']} />
+      <div style={{ position: 'relative', zIndex: 1, maxWidth: '56%' }} className="stack">
+        <SlideHead n={n} section="Executive summary" title="From Transactions to Global Business Intelligence" lede="Terrata Opportunity Engine | CSP 571 Research Project" />
+        <div className="card" style={{ borderLeft: '3px solid var(--orange)', padding: '10px 14px' }}>
+          <div className="kicker" style={{ fontSize: 11 }}>Research question</div>
+          <div style={{ fontSize: '1.05em', marginTop: 4 }}>Can historical customer transactions be transformed into predictive and geographically informed intelligence that helps businesses identify future opportunities?</div>
+        </div>
+        <div className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
+          {PROGRESSION.map((p, i) => (
+            <motion.div key={p} className="row" style={{ gap: 6, flexWrap: 'nowrap', flex: 1 }} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.2 }}>
+              <div className="card" style={{ padding: '8px 10px', flex: 1, alignSelf: 'stretch', borderColor: i === 0 ? 'var(--orange)' : undefined }}>
+                <div className="num xsmall" style={{ color: 'var(--orange)' }}>{i + 1}</div>
+                <div className="xsmall" style={{ fontWeight: 600, lineHeight: 1.25 }}>{p}</div>
+              </div>
+              {i < PROGRESSION.length - 1 && <span style={{ color: 'var(--orange)' }}>→</span>}
+            </motion.div>
+          ))}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+          {headlines.map((h, i) => (
+            <motion.div key={h.k} className="card" style={{ padding: '10px 12px' }} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6 + i * 0.2 }}>
+              <div className="xsmall muted">{h.k}</div>
+              <div className="stat sm" style={{ marginTop: 4 }}><div className="v" style={{ color: 'var(--orange)' }}>{h.v}</div></div>
+              <div className="xsmall muted" style={{ marginTop: 4 }}>{h.d}</div>
+              <span className={`pill ${h.tone}`} style={{ marginTop: 6 }}>{h.tone === 'ok' ? 'beats baseline' : 'depends on resolution'}</span>
+            </motion.div>
+          ))}
+        </div>
+        <div className="small muted"><b style={{ color: 'var(--ink-soft)' }}>Future work:</b> validate on contemporary data from more businesses and countries · controlled outreach experiments to measure real uplift · live local context through Terrata.</div>
+      </div>
+      <Sources files={['reports/final_report.md (abstract, §3)', 'outputs/api/performance.json', 'outputs/metrics/enrichmentNowcast.json']} tags={['test']} />
     </>
   )
 }
 
-/* ------------------------------------------------------------------ 3: cleaning and feature engineering */
-function CleaningFunnel() {
-  const maxRem = Math.max(...REMOVALS.map((r) => r.rowsAffected))
-  return (
-    <div className="card stack" style={{ gap: 8 }}>
-      <div className="row" style={{ alignItems: 'baseline', gap: 10 }}>
-        <span className="num muted">{fmt.int(K.rawRows)} →</span>
-        <div className="stat accent"><div className="v"><CountUp to={K.salesLines} format={fmt.int} duration={1.6} delay={0.2} /></div></div>
-      </div>
-      <div className="xsmall muted">valid merchandise sales lines, plus {fmt.int(K.returnLines)} return lines kept in their own table</div>
-      <div className="stack" style={{ gap: 4 }}>
-        {REMOVALS.map((r, i) => (
-          <div key={r.step} style={{ display: 'grid', gridTemplateColumns: 'minmax(120px, 170px) 1fr 62px', gap: 8, alignItems: 'center' }}>
-            <span className="xsmall">{LABEL[r.step]}</span>
-            <div style={{ height: 10, background: 'var(--sunken)', borderRadius: 3, overflow: 'hidden' }}>
-              <motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(1.5, (r.rowsAffected / maxRem) * 100)}%` }} transition={{ delay: 0.25 + i * 0.12, duration: 0.5 }}
-                style={{ height: '100%', background: r.step === 'cancellations' ? 'var(--blue)' : 'var(--orange)', borderRadius: 3 }} />
-            </div>
-            <span className="num xsmall" style={{ textAlign: 'right' }}>−{fmt.int(r.rowsAffected)}</span>
-          </div>
-        ))}
-      </div>
-      <div className="callout neutral xsmall">
-        <b>{fmt.pct(K.rawCustomerMissingPct / 100)} of lines have no customer ID.</b> They stay in revenue, product, and country totals and are left out only of customer models. Cancellations (blue) move to a returns table rather than being deleted.
-      </div>
-    </div>
-  )
-}
-function TTransform({ step, n }: SlideProps) {
+/* ------------------------------------------------------------------ 2: plan, team, timeline, methodology */
+const PHASES: { t: string; d: string; ext?: boolean }[] = [
+  { t: 'Dataset selection & inspection', d: '2 sheets, 1,067,371 rows profiled' },
+  { t: 'Cleaning & EDA', d: '10 logged rules · 21 checks · 6 tests' },
+  { t: 'Feature engineering', d: 'leakage-safe monthly snapshots' },
+  { t: 'Customer segmentation', d: 'RFM, PCA, K-Means, GMM' },
+  { t: 'Predictive models', d: 'repeat purchase, value, recommendations' },
+  { t: 'Geographic & external data', d: 'country-quarter panel + World Bank, Comtrade' },
+  { t: 'Experimental evaluation', d: 'hypotheses A–E, ablations, backtest' },
+  { t: 'Opportunity Engine & API', d: '674 opportunities, Terrata contracts' },
+  { t: 'Extension: daily context', d: 'US$, holidays, weather, FX, product names', ext: true },
+]
+const CHANGES = [
+  { what: 'Annual World Bank / Comtrade features did not help (hypotheses C and D not supported)', then: 'tested daily holidays and weather instead' },
+  { what: 'Plain MAE favoured the “same as last quarter” baseline', then: 'chose the value model by value-weighted error' },
+  { what: 'Validation labels overlapped the first test cutoff (caught by a unit test)', then: 'moved validation cutoffs earlier' },
+  { what: 'Planned R replications could not run (R not installed)', then: 'scripts kept; reported as open' },
+]
+const METHOD = ['EDA', 'Hypothesis', 'Features', 'Model', 'Baseline', 'Evaluate', 'Revise']
+function FPlan({ n }: SlideProps) {
   return (
     <>
-      <SlideHead n={n} section="Data transformation" title="From raw lines to analytical tables"
-        lede="First make the data trustworthy with ten logged cleaning rules, then turn eight columns into the features every model uses." />
-      <div className="body" style={{ gridTemplateColumns: 'minmax(300px, 1fr) 1.9fr', alignItems: 'start' }}>
-        <div className="stack">
-          <div className="kicker">1 · Cleaning</div>
-          <CleaningFunnel />
+      <SlideHead n={n} section="Project plan" title="Research plan: how the project evolved"
+        lede="Individual project: one person carried out every phase, from data engineering to the engine and this presentation. Phases follow the project’s implementation log." />
+      <div className="body" style={{ gridTemplateRows: 'auto auto 1fr' }}>
+        <div className="card" style={{ padding: '12px 14px' }}>
+          <div className="row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
+            <h3>Research phases, in order</h3>
+            <span className="legend"><span><i style={{ background: 'var(--blue)' }} />original plan (status report, 10 Nov 2026)</span><span><i style={{ background: 'var(--orange)' }} />extension (committed 26 Nov 2026)</span></span>
+          </div>
+          <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: `repeat(${PHASES.length}, minmax(0, 1fr))`, gap: 6 }}>
+            <motion.div style={{ position: 'absolute', left: 0, top: 9, height: 2, background: 'linear-gradient(90deg, var(--blue) 85%, var(--orange))' }} initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 1.4 }} />
+            {PHASES.map((p, i) => (
+              <motion.div key={p.t} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 * i }} style={{ position: 'relative', paddingTop: 22 }}>
+                <span style={{ position: 'absolute', top: 3, left: 0, width: 14, height: 14, borderRadius: 7, background: p.ext ? 'var(--orange)' : 'var(--blue)', border: '2px solid var(--gap)' }} />
+                <div className="xsmall" style={{ fontWeight: 650, lineHeight: 1.25 }}>{p.t}</div>
+                <div className="xsmall muted" style={{ lineHeight: 1.3, marginTop: 2 }}>{p.d}</div>
+              </motion.div>
+            ))}
+          </div>
         </div>
-        <div className="stack">
-          <div className="kicker">2 · Feature engineering</div>
-          {step >= 1 ? (
-            <div className="card" style={{ padding: 10 }}><Lineage /></div>
-          ) : (
-            <div className="card" style={{ minHeight: 320, display: 'grid', placeItems: 'center' }}>
-              <div className="muted small" style={{ textAlign: 'center', maxWidth: '40ch' }}>
-                Advance to trace the eight original columns into revenue, RFM, purchase intervals, product associations, country-level market profiles, and demand histories.
-              </div>
-            </div>
-          )}
+        <div className="card" style={{ padding: '10px 14px' }}>
+          <div className="row" style={{ gap: 6 }}>
+            <span className="kicker" style={{ fontSize: 11, marginRight: 6 }}>Method for every experiment</span>
+            {METHOD.map((m, i) => (
+              <motion.span key={m} className="row" style={{ gap: 6 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 + i * 0.1 }}>
+                <span className={`chip ${m === 'Baseline' ? 'on' : ''}`}>{m}</span>{i < METHOD.length - 1 && <span style={{ color: 'var(--orange)' }}>→</span>}
+              </motion.span>
+            ))}
+            <span className="xsmall muted">↺ revise when a result does not beat its baseline</span>
+          </div>
+        </div>
+        <div>
+          <div className="kicker" style={{ fontSize: 11, marginBottom: 6 }}>What changed, and why</div>
+          <div className="cols-2" style={{ display: 'grid', gap: 10 }}>
+            {CHANGES.map((c, i) => (
+              <motion.div key={c.what} className="card" style={{ padding: '10px 14px', display: 'grid', gridTemplateColumns: '1fr auto 0.8fr', gap: 10, alignItems: 'center' }}
+                initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6 + i * 0.12 }}>
+                <span className="small">{c.what}</span><span style={{ color: 'var(--orange)' }}>→</span><span className="small" style={{ fontWeight: 600 }}>{c.then}</span>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
-      <Sources files={['outputs/tables/cleaning_log.csv', 'outputs/metrics/dataValidation.json', 'data/features/*.pkl (grain counts)', 'reports/02_data_cleaning.md']} tags={['historical']} />
+      <Sources files={['IMPLEMENTATION_STATUS.md (phases, issues fixed, open issues)', 'reports/final_report.md §3 (hypotheses A–E)', 'git history (enrichment commit)']} />
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ 3: dataset and processing pipeline */
+function FProcessing({ n }: SlideProps) {
+  const s = R.sampleLines[3] as { invoice: string; date: string; description: string; quantity: number; price: number; country: string }
+  const stages: { t: string; d: string; delta?: number }[] = [
+    { t: 'Raw workbook', d: `${fmt.int(K.rawRows)} lines · 2 sheets` },
+    { t: 'Schema validation', d: '8 typed columns; 21 automated checks' },
+    { t: 'Duplicate removal', d: '9-day sheet overlap + exact duplicates', delta: cleanCount('sheet_overlap') + cleanCount('exact_duplicates') },
+    { t: 'Cancellations & returns', d: `“C” invoices moved to a returns table`, delta: cleanCount('cancellations') },
+    { t: 'Missing values', d: `${fmt.pct(K.rawCustomerMissingPct / 100)} lack a customer ID: kept, flagged` },
+    { t: 'Products & countries', d: 'fees, postage, bad debt, zero prices out; ISO-3', delta: cleanCount('non_products') + cleanCount('invalid_price') + cleanCount('bad_debt_adjustments') },
+    { t: 'Revenue construction', d: 'reversed orders removed in pairs; US$ per line', delta: cleanCount('reversed_orders') },
+    { t: 'Cleaned data', d: `${fmt.int(K.salesLines)} sales lines` },
+  ]
+  const record: [string, string, string][] = [
+    ['Invoice', s.invoice, 'not a cancellation; one date and country per invoice'],
+    ['StockCode', 'product code', 'upper-cased; fee and postage codes separated'],
+    ['Description', titleCase(s.description), 'one canonical spelling per StockCode'],
+    ['Quantity', String(s.quantity), 'positive and not part of a reversed pair'],
+    ['InvoiceDate', s.date, 'datetime; key for every time-based join'],
+    ['Price', 'unit price in £', `US$ ${s.price.toFixed(2)} at that day’s FRED rate (£ kept)`],
+    ['Customer ID', 'present or blank', 'blank → in totals, excluded from customer models'],
+    ['Country', s.country, 'GBR (ISO-3) for external joins'],
+  ]
+  return (
+    <>
+      <SlideHead n={n} section="Data processing" title="What we started with: 1.07 million raw transactions"
+        lede="Online Retail II: every invoice line of a UK-based online giftware wholesaler and its international customers, December 2009 to December 2011." />
+      <div className="body" style={{ gridTemplateRows: 'auto 1fr' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))`, gap: 8 }}>
+          {stages.map((st, i) => (
+            <motion.div key={st.t} className="card" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.16 }}
+              style={{ padding: '9px 10px', position: 'relative', borderColor: i === 0 || i === stages.length - 1 ? 'var(--orange)' : undefined }}>
+              <div className="num xsmall" style={{ color: 'var(--orange)' }}>{String(i + 1).padStart(2, '0')}</div>
+              <div style={{ fontWeight: 650, fontSize: '0.86em', lineHeight: 1.2 }}>{st.t}</div>
+              {st.delta !== undefined && <div className="num small" style={{ color: 'var(--orange)', marginTop: 2 }}>−{fmt.int(st.delta)}</div>}
+              <div className="xsmall muted" style={{ lineHeight: 1.3, marginTop: 2 }}>{st.d}</div>
+              {i < stages.length - 1 && <span style={{ position: 'absolute', right: -9, top: '40%', color: 'var(--orange)', zIndex: 2 }}>›</span>}
+            </motion.div>
+          ))}
+        </div>
+        <div className="cols-73" style={{ display: 'grid', gap: 14, alignItems: 'start' }}>
+          <motion.div className="card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>
+            <h3>The eight original fields: one raw line becomes a validated record</h3>
+            <table className="t" style={{ marginTop: 6 }}>
+              <thead><tr><th>Field</th><th>Raw</th><th>After processing</th></tr></thead>
+              <tbody>{record.map(([f, a, b]) => <tr key={f}><td className="mono xsmall">{f}</td><td className="xsmall muted">{a}</td><td className="xsmall">{b}</td></tr>)}</tbody>
+            </table>
+          </motion.div>
+          <div className="stack">
+            <motion.div className="card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}>
+              <div className="kicker" style={{ fontSize: 11 }}>Revenue construction</div>
+              <div className="eq" style={{ fontSize: '1em', marginTop: 6 }}>Revenue = Quantity × Unit Price</div>
+              <div className="num" style={{ marginTop: 6 }}>{s.quantity} × ${s.price.toFixed(2)} = <b style={{ color: 'var(--orange)' }}>${(s.quantity * s.price).toFixed(2)}</b></div>
+              <div className="xsmall muted" style={{ marginTop: 4 }}>{fmt.int(K.rawRows)} → {fmt.int(K.salesLines)} lines ({fmt.pct(K.salesLines / K.rawRows)} kept) · {fmt.int(K.returnLines)} return lines</div>
+            </motion.div>
+            <motion.div className="callout small" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1 }}>
+              <b>Why it mattered for model validity:</b> duplicates inflate co-purchase support, cancellations distort customer value, and one reversed 80,995-unit order would have made a single customer look like a giant account.
+            </motion.div>
+          </div>
+        </div>
+      </div>
+      <Sources files={['outputs/tables/cleaning_log.csv', 'outputs/metrics/rawSchema.json', 'outputs/metrics/dataValidation.json', 'reports/02_data_cleaning.md']} tags={['historical']} />
     </>
   )
 }
 
 /* ------------------------------------------------------------------ 4: EDA */
-function TEda({ n }: SlideProps) {
+function FEda({ n }: SlideProps) {
   const c = K.concentration
-  const [season, setSeason] = useState<'all' | 'market'>('all')
+  const [view, setView] = useState<'map' | 'season' | 'market'>('map')
+  const [sel, setSel] = useState('CHE')
   return (
     <>
-      <SlideHead n={n} section="Exploratory analysis" title="What the data revealed, and what each pattern led to"
-        lede="Three findings from the cleaned data. Each one set up a specific model later in the project." />
-      <div className="body cols-3" style={{ alignItems: 'start' }}>
+      <SlideHead n={n} section="Exploratory analysis" title="What the original transactions revealed"
+        lede="Each pattern suggested a question for the modelling stage." />
+      <div className="body" style={{ gridTemplateColumns: '1fr 1fr 1.35fr', alignItems: 'start' }}>
         <div className="card stack">
-          <div className="kicker">Concentrated</div>
+          <div className="kicker">A · Concentrated</div>
           <div className="bignum" style={{ color: 'var(--orange)' }}>{fmt.pct(c.customerTop10Share, 0)}</div>
-          <div className="small">of identified revenue comes from the top 10% of customers</div>
-          <HBars domain={[0, 1]} format={(v) => fmt.pct(v, 0)} height={28} rows={[
+          <div className="small">of identified-customer revenue from the top 10% of customers (Gini {c.customerGini.toFixed(2)})</div>
+          <HBars domain={[0, 1]} format={(v) => fmt.pct(v, 0)} height={26} rows={[
             { label: 'Top 10% customers', value: c.customerTop10Share, tone: 'hl' },
             { label: 'Top 20% customers', value: c.customerTop20Share, tone: 'hl' },
             { label: 'Top 20% products', value: c.productTop20Share },
           ]} />
-          <div className="callout blue xsmall"><b>Led to:</b> ranking customers by predicted value</div>
+          <div className="callout blue xsmall"><b>Suggests:</b> segment customers, then predict who is worth prioritising</div>
         </div>
         <div className="card stack">
-          <div className="kicker">Rhythmic</div>
+          <div className="kicker">B · Rhythmic</div>
           <div className="bignum">{K.medianIntervalDays} days</div>
-          <div className="small">median gap between a customer’s orders; {fmt.pct(K.shareWithin60Days, 0)} of repeat orders arrive within 60 days</div>
+          <div className="small">median gap between orders · {fmt.pct(K.repeatCustomerShare, 0)} of customers return · {fmt.pct(K.shareWithin60Days, 0)} of repeats within 60 days</div>
           <IntervalRuler />
-          <div className="callout blue xsmall"><b>Led to:</b> a 60-day repeat-purchase model</div>
+          <div className="callout blue xsmall"><b>Suggests:</b> predict a purchase within 60 days</div>
         </div>
         <div className="card stack">
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <div className="kicker">Seasonal, by market</div>
-            <Seg value={season} onChange={setSeason} options={[{ v: 'all', l: 'Monthly' }, { v: 'market', l: 'By market' }]} />
+            <div className="kicker">C · Geographic & seasonal</div>
+            <Seg value={view} onChange={setView} options={[{ v: 'map', l: 'Map' }, { v: 'season', l: 'Monthly' }, { v: 'market', l: 'By market' }]} />
           </div>
-          {season === 'all' ? (<>
-            <div className="small">Every year ramps from September to a November peak.</div>
-            <MonthlyChart />
-          </>) : (<>
-            <div className="small">When each market buys its Christmas ranges (latest season).</div>
-            <ChristmasClock />
+          {view === 'map' && (<>
+            <div className="small">Revenue by country (US$, log colour scale); export orders are larger: median {fmt.usd(K.exportMedianOrderValue)} vs {fmt.usd(K.ukMedianOrderValue)} in the UK.</div>
+            <WorldMap metric="revenue" sel={sel} setSel={setSel} scope="europe" />
           </>)}
-          <div className="callout blue xsmall"><b>Led to:</b> seasonal features, recommendations, and market-specific timing</div>
+          {view === 'season' && (<><div className="small">Monthly net revenue: every year climbs to a November peak.</div><MonthlyChart /></>)}
+          {view === 'market' && (<><div className="small">When each market buys its Christmas ranges (days before Christmas).</div><ChristmasClock /></>)}
+          <div className="callout blue xsmall"><b>Suggests:</b> recommendations, and country-level demand models with market-specific timing</div>
         </div>
       </div>
-      <Sources files={['outputs/metrics/edaRevenue.json', 'outputs/metrics/edaCustomers.json', 'outputs/metrics/enrichmentCalendar.json', 'reports/03_eda.md']} tags={['historical']} />
+      <Sources files={['outputs/metrics/edaRevenue.json', 'outputs/metrics/edaCustomers.json', 'outputs/api/markets.json', 'reports/03_eda.md']} tags={['historical']} />
     </>
   )
 }
 
-/* ------------------------------------------------------------------ 6: predicting customer behaviour */
-function TPredict({ step, n }: SlideProps) {
-  const [leak, setLeak] = useState(false)
-  const gb = repeatModel('gradientBoosting'), rfm = repeatModel('rfmRule'), lr = repeatModel('logistic'), rf = repeatModel('randomForest')
-  const vBase = valueModel('historicalBaseline'), vGb = valueModel('gradientBoosting')
+/* ------------------------------------------------------------------ 5: features and unsupervised learning */
+const FEATURE_GROUPS: { g: string; items: string[]; eq: string }[] = [
+  { g: 'Customer', items: ['recency', 'frequency', 'monetary', 'order intervals (mean, CV)', 'average order value', 'tenure', 'basket diversity', 'product variety'], eq: 'recency = cutoff − last order date' },
+  { g: 'Product', items: ['co-purchase count', 'support', 'confidence', 'lift', 'item similarity'], eq: 'lift(A,B) = P(B | A) ÷ P(B)' },
+  { g: 'Geographic', items: ['country revenue', 'unique customers', 'orders per quarter', 'repeat rate', 'product mix', 'growth vs last year'], eq: `${G.countryQuarters} rows = ${G.panelCountries} countries × ${G.panelPeriods} quarters` },
+]
+function FFeatures({ step, n }: SlideProps) {
+  const [sel, setSel] = useState<number | null>(null)
+  const km = R.segComparison[0], gmm = R.segComparison[1]
+  const profiles = R.segProfiles as { cluster: number; customerShare: number; revenueShare: number }[]
+  const pipe = ['RFM baseline', '16 behavioural features', 'log1p + standardize', `PCA (PC1 ${fmt.pct(R.pcaVariance[0], 1)}, PC2 ${fmt.pct(R.pcaVariance[1], 1)})`, 'K-Means vs GMM, k = 4', '4 segments']
   return (
     <>
-      <SlideHead n={n} section="Predictive modelling" title="Predicting who will buy next, and how much"
-        lede="Every customer is snapshotted at monthly cutoffs: features look only backward, the outcome only forward. Train on 2010, tune on spring 2011, test once on late 2011." />
+      <SlideHead n={n} section="Features & unsupervised learning" title="Creating intelligence from eight original columns"
+        lede="The same eight fields become customer, product, and geographic features; the customer features then go through scaling, PCA, and clustering." />
+      <div className="body" style={{ gridTemplateColumns: '1fr 1.15fr', alignItems: 'start' }}>
+        <div className="stack">
+          {FEATURE_GROUPS.map((f, i) => (
+            <motion.div key={f.g} className="card" style={{ padding: '10px 14px' }} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.15 }}>
+              <div className="row" style={{ justifyContent: 'space-between' }}><b>{f.g} features</b><span className="mono xsmall muted">{f.eq}</span></div>
+              <div className="row" style={{ gap: 4, marginTop: 6 }}>{f.items.map((x) => <span key={x} className="chip xsmall" style={{ padding: '2px 8px' }}>{x}</span>)}</div>
+            </motion.div>
+          ))}
+          <div className="card" style={{ padding: '10px 14px' }}>
+            <b>Unsupervised pipeline (customers)</b>
+            <div className="row" style={{ gap: 4, marginTop: 6 }}>
+              {pipe.map((p, i) => (
+                <motion.span key={p} className="row" style={{ gap: 4 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 + i * 0.12 }}>
+                  <span className={`chip xsmall ${i === pipe.length - 1 ? 'on' : ''}`} style={{ padding: '2px 8px' }}>{p}</span>{i < pipe.length - 1 && <span style={{ color: 'var(--orange)' }}>→</span>}
+                </motion.span>
+              ))}
+            </div>
+            <p className="xsmall muted" style={{ marginTop: 6 }}><b>Why scale:</b> K-Means uses Euclidean distance, so raw dollars would swamp order counts. <b>PCA</b> compresses 16 correlated features into an engagement axis and a tenure axis. <b>K-Means vs GMM:</b> hard, spherical clusters vs soft, elliptical ones.</p>
+          </div>
+        </div>
+        <motion.div className="card stack" style={{ gap: 6 }} animate={{ opacity: step >= 1 ? 1 : 0.25 }}>
+          <div className="row" style={{ justifyContent: 'space-between' }}><h3>Customers in PCA space, by K-Means segment</h3><Tag kind="historical" /></div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
+            {profiles.map((p) => (
+              <button key={p.cluster} className={`chip xsmall ${sel === p.cluster ? 'on' : ''}`} style={{ padding: '2px 8px' }} onClick={() => setSel(sel === p.cluster ? null : p.cluster)}>
+                <i style={{ width: 8, height: 8, borderRadius: 4, background: SEG_COLOR[p.cluster], display: 'inline-block' }} />{SHORT[p.cluster]} · {fmt.pct(p.customerShare, 0)} of customers, {fmt.pct(p.revenueShare, 0)} of revenue
+              </button>
+            ))}
+          </div>
+          {step >= 1 && <PcaScatter sel={sel} setSel={setSel} maxH={250} />}
+          <table className="t">
+            <thead><tr><th>k = 4</th><th className="r">Silhouette ↑</th><th className="r">Davies–Bouldin ↓</th><th className="r">Agreement with RFM (ARI)</th></tr></thead>
+            <tbody>{[km, gmm].map((m) => <tr key={m.method}><td>{m.method.replace(' (k=4)', '')}</td><td className="r num">{m.silhouette.toFixed(3)}</td><td className="r num">{m.daviesBouldin.toFixed(2)}</td><td className="r num">{m.ariWithRfm.toFixed(2)}</td></tr>)}</tbody>
+          </table>
+          <div className="callout small"><b>Limitation:</b> silhouette {km.silhouette.toFixed(2)} means overlapping groups, a continuum of engagement. More complex clustering mostly re-described RFM, so the next step was prediction.</div>
+        </motion.div>
+      </div>
+      <Sources files={['outputs/metrics/segmentation.json', 'outputs/tables/seg_kmeans_selection.csv', 'src/opportunityEngine/features/customerFeatures.py', 'reports/04_customer_segmentation.md']} tags={['historical']} />
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ 6: supervised modelling */
+const FEATURE_NAME: Record<string, string> = { meanIntervalDays: 'Usual gap between orders', recencyDays: 'Days since last order', frequency: 'Number of orders', ordersLast90: 'Orders, last 90 days', revenueLast90: 'Spend, last 90 days', recencyToIntervalRatio: 'Recency ÷ usual gap' }
+function FPredict({ step, n }: SlideProps) {
+  const [leak, setLeak] = useState(false)
+  const cls = ['gradientBoosting', 'randomForest', 'logistic', 'svm', 'decisionTree', 'rfmRule'].map(repeatModel)
+  const vBase = valueModel('historicalBaseline'), vGb = valueModel('gradientBoosting')
+  const fi = (R.repeat.featureImportance as { feature: string; importance: number }[]).slice(0, 5)
+  return (
+    <>
+      <SlideHead n={n} section="Supervised modelling" title="Can we predict future customer behaviour?"
+        lede="Features are computed at a cutoff date from earlier orders only; the target comes from orders after it. Train on 2010 cutoffs, tune on spring 2011, test once on late 2011." />
       <div className="body" style={{ gridTemplateRows: 'auto 1fr' }}>
-        <div className="card" style={{ paddingBottom: 4 }}>
+        <div className="card" style={{ padding: '8px 14px 2px' }}>
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <h3>Chronological validation, one customer <span className="xsmall muted" style={{ fontWeight: 400 }}>(illustrative order dates)</span></h3>
+            <h3>Chronological split, one customer <span className="xsmall muted" style={{ fontWeight: 400 }}>(illustrative dates)</span></h3>
             <Seg value={leak ? 'leak' : 'ok'} onChange={(v) => setLeak(v === 'leak')} options={[{ v: 'ok', l: 'Leakage-safe' }, { v: 'leak', l: 'Show leakage' }]} />
           </div>
           <Timeline leak={leak} />
         </div>
-        <div className="cols-2" style={{ display: 'grid', gap: 16 }}>
-          <motion.div className="card stack" animate={{ opacity: step >= 1 ? 1 : 0.25 }}>
-            <div className="row" style={{ justifyContent: 'space-between' }}><h3>Will they order in the next 60 days?</h3><Tag kind="test" /></div>
-            <HBars domain={[0.5, 0.85]} format={(v) => v.toFixed(3)} height={26} refLine={0.5} rows={[gb, rf, lr, rfm].map((m) => ({
-              label: m.label, value: m.rocAuc, lo: m.rocAucCiLow, hi: m.rocAucCiHigh, tone: (m === gb ? 'hl' : m === rfm ? 'base' : undefined) as 'hl' | 'base' | undefined }))} />
-            <div className="small">ROC-AUC <b style={{ color: 'var(--orange)' }}>{gb.rocAuc.toFixed(3)}</b> vs {rfm.rocAuc.toFixed(3)} for the RFM rule. Of the 100 highest-scored, {Math.round(gb.precisionAt100 * 100)} really ordered.</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1.1fr 0.85fr', gap: 12 }}>
+          <motion.div className="card stack" style={{ gap: 6 }} animate={{ opacity: step >= 1 ? 1 : 0.25 }}>
+            <div className="row" style={{ justifyContent: 'space-between' }}><h3>A · Order within 60 days?</h3><Tag kind="test" /></div>
+            <div className="xsmall muted">Test ROC-AUC with 95% bootstrap interval (0.5 = coin flip)</div>
+            <HBars domain={[0.5, 0.85]} format={(v) => v.toFixed(3)} height={22} rows={cls.map((m) => ({
+              label: m.label, value: m.rocAuc, lo: m.rocAucCiLow, hi: m.rocAucCiHigh, tone: (m === GB ? 'hl' : m === RFM ? 'base' : undefined) as 'hl' | 'base' | undefined }))} />
+            <div className="xsmall">Gradient boosting: PR-AUC <b>{GB.prAuc.toFixed(3)}</b> vs {RFM.prAuc.toFixed(3)} for RFM (chance {fmt.pct(R.repeat.positiveRates.test, 0)}) · precision@100 <b>{GB.precisionAt100.toFixed(2)}</b> vs {RFM.precisionAt100.toFixed(2)}</div>
           </motion.div>
-          <motion.div className="card stack" animate={{ opacity: step >= 2 ? 1 : 0.25 }}>
-            <div className="row" style={{ justifyContent: 'space-between' }}><h3>How much will they spend in 90 days?</h3><Tag kind="test" /></div>
-            <div className="small" style={{ fontWeight: 600 }}>Share of next-quarter revenue held by the predicted top 10%</div>
-            <HBars domain={[0.7, 0.9]} format={(v) => fmt.pct(v)} height={30} rows={[
-              { label: 'Poisson gradient boosting', value: vGb.top10RevenueCapture, tone: 'hl' },
-              { label: 'Last quarter’s spend', value: vBase.top10RevenueCapture, tone: 'base' },
+          <motion.div className="card stack" style={{ gap: 6 }} animate={{ opacity: step >= 2 ? 1 : 0.25 }}>
+            <div className="row" style={{ justifyContent: 'space-between' }}><h3>B · Spend in the next 90 days</h3><Tag kind="test" /></div>
+            <div className="xsmall muted">Plain MAE, US$ per customer (lower is better)</div>
+            <HBars domain={[0, 480]} format={fmt.usd} height={22} rows={[
+              { label: 'Last quarter’s spend', value: vBase.mae, lo: vBase.maeCiLow, hi: vBase.maeCiHigh, tone: 'base' },
+              { label: 'Poisson GBM', value: vGb.mae, lo: vGb.maeCiLow, hi: vGb.maeCiHigh, tone: 'hl' },
             ]} />
-            <div className="small">Errors weighted by real spend fall from {fmt.usdK(vBase.valueWeightedMae)} to <b style={{ color: 'var(--orange)' }}>{fmt.usdK(vGb.valueWeightedMae)}</b> per customer: better exactly where the money is.</div>
+            <div className="xsmall muted">Share of next-quarter revenue held by the predicted top 10% (higher is better)</div>
+            <HBars domain={[0.7, 0.9]} format={(v) => fmt.pct(v)} height={22} rows={[
+              { label: 'Last quarter’s spend', value: vBase.top10RevenueCapture, tone: 'base' },
+              { label: 'Poisson GBM', value: vGb.top10RevenueCapture, tone: 'hl' },
+            ]} />
+            <div className="xsmall">The baseline wins plain MAE because most customers spend $0. Weighted by real spend, error falls {fmt.usdK(vBase.valueWeightedMae)} → <b>{fmt.usdK(vGb.valueWeightedMae)}</b>.</div>
+          </motion.div>
+          <motion.div className="card stack" style={{ gap: 6 }} animate={{ opacity: step >= 2 ? 1 : 0.25 }}>
+            <h3>What drives model A</h3>
+            <div className="xsmall muted">Permutation importance (drop in test score)</div>
+            <HBars domain={[0, fi[0].importance * 1.2]} format={(v) => v.toFixed(3)} height={22} rows={fi.map((f, i) => ({ label: FEATURE_NAME[f.feature] ?? f.feature, value: f.importance, tone: i < 2 ? 'hl' : undefined }))} />
+            <div className="xsmall">Rhythm beats lifetime spend. Logistic regression is close ({repeatModel('logistic').rocAuc.toFixed(3)}); the single decision tree is worst.</div>
           </motion.div>
         </div>
       </div>
-      <Sources files={['outputs/api/performance.json (repeatPurchase, customerValue)', 'reports/05_repeat_purchase.md', 'reports/06_customer_value_survival.md']} tags={['test']} />
+      <Sources files={['outputs/api/performance.json (repeatPurchase, customerValue)', 'outputs/tables/pred_feature_importance.csv', 'reports/05_repeat_purchase.md', 'reports/06_customer_value_survival.md']} tags={['test']} />
     </>
   )
 }
 
-/* ------------------------------------------------------------------ 7: recommendations, the jump */
-const REC_ORDER = ['popularity', 'associationRules', 'itemCF', 'matrixFactorization', 'rankFusion', 'reranker']
-const REC_REVEAL = [1, 4, 6]
-function TRecs({ step, n }: SlideProps) {
-  const [selEdge, setSelEdge] = useState<Edge>(() => (R.network.edges as Edge[]).find((e) => e.aName.includes('EGG COSY')) ?? R.network.edges[0])
-  const pop = recModel('popularity'), rr = recModel('reranker')
-  const lift = rr.hitRateAt10 / pop.hitRateAt10 - 1
-  const rows = REC_ORDER.map((k) => recModel(k)).map((m) => ({
-    label: m.label.replace(' (untrained hybrid)', '').replace('Matrix factorization (SVD)', 'SVD (matrix factorization)').replace('Learned reranker (GBM)', 'Learned reranker'),
-    value: m.hitRateAt10, lo: m.hitRateAt10CiLow, hi: m.hitRateAt10CiHigh, tone: (m.method === 'reranker' ? 'hl' : m.method === 'popularity' ? 'base' : undefined) as 'hl' | 'base' | undefined }))
-  return (
-    <>
-      <SlideHead n={n} section="Recommendations" title="The jump: personal recommendations beat the bestseller list"
-        lede="Recommend 10 products each customer has never bought, using history before 1 Sep 2011, and check them against what they actually bought from September to December." />
-      <div className="body cols-2">
-        <div className="card stack">
-          <div className="row" style={{ justifyContent: 'space-between' }}><h3>Hit Rate@10 on future new-product purchases</h3><Tag kind="test" /></div>
-          <HBars rows={rows} reveal={REC_REVEAL[Math.min(step, 2)]} domain={[0, 0.55]} format={(v) => fmt.pct(v)} height={32} />
-          <div className="row" style={{ alignItems: 'flex-end', gap: 22 }}>
-            <div className="stat"><div className="v" style={{ color: 'var(--baseline)' }}>{fmt.pct(pop.hitRateAt10)}</div><div className="l">popularity</div></div>
-            <div style={{ fontSize: 28, color: 'var(--orange)' }}>→</div>
-            <motion.div className="stat accent" animate={{ opacity: step >= 2 ? 1 : 0.2 }}><div className="v">{fmt.pct(rr.hitRateAt10)}</div><div className="l">learned reranker</div></motion.div>
-            <motion.div className="stat" animate={{ opacity: step >= 2 ? 1 : 0.2 }}><div className="v" style={{ color: 'var(--orange)' }}>+{Math.round(lift * 100)}%</div><div className="l">relative improvement</div></motion.div>
-          </div>
-          <div className="callout blue small"><b>Hit Rate@10</b> = share of customers for whom at least one of the ten suggested new products appeared among their later purchases.</div>
-        </div>
-        <div className="stack">
-          <div className="card" style={{ padding: 8 }}>
-            <div className="row" style={{ justifyContent: 'space-between', padding: '2px 6px' }}><h3>Products bought together</h3><span className="xsmall muted">line width = lift · click a line</span></div>
-            <ProductNetwork selEdge={selEdge} setSelEdge={setSelEdge} maxH={200} vh={0.22} />
-            <div className="xsmall muted" style={{ padding: '0 6px' }}>{titleCase(selEdge.aName)} → {titleCase(selEdge.bName)}: confidence {fmt.pct(selEdge.confidence, 0)}, lift {selEdge.lift.toFixed(0)}×</div>
-          </div>
-          <div className="card" style={{ padding: '10px 14px' }}>
-            <h3>Candidate generators, then a learned reranker</h3>
-            <RecArchitecture step={step >= 2 ? 6 : step >= 1 ? 4 : 0} />
-          </div>
-        </div>
-      </div>
-      <Sources files={['outputs/api/performance.json (recommendations)', 'outputs/tables/rec_model_comparison.csv', 'outputs/tables/rec_association_rules_top500.csv', 'reports/07_product_intelligence.md']} tags={['test']} />
-    </>
-  )
-}
-
-/* ------------------------------------------------------------------ 8: geography and external joins */
-function TGlobal({ step, n }: SlideProps) {
+/* ------------------------------------------------------------------ 7: the geographic intelligence jump */
+const JOIN_KEYS = [['Country + Year', 'World Bank WDI, UN Comtrade (lagged one year)'], ['Country + Month', 'OECD consumer confidence'], ['Date', 'FRED US$ per £'], ['Currency + Date', 'ECB buyer-currency rates'], ['Country + Date', 'public holidays, ERA5 weather'], ['Product → category', 'Comtrade HS chapters; product names']]
+function FGeo({ step, n }: SlideProps) {
   const [hover, setHover] = useState<string | null>(null)
   const [sel, setSel] = useState('CHE')
   const [metric, setMetric] = useState<MapMetric>('revenue')
+  const sets = ['Transactions only', '+ World Bank', '+ UN Comtrade', 'Combined'].map(rfRow)
   return (
     <>
       <SlideHead n={n} section="Geographic intelligence" title="From UK transactions to global market intelligence"
-        lede="The dataset has no addresses, only Country and InvoiceDate. Those two columns let me aggregate sales into country-level market profiles and join outside data at each source’s own resolution." />
+        lede="Two original fields, Country and InvoiceDate, turned transactions into country-level market profiles and made outside data joinable." />
+      <div className="row" style={{ gap: 6, marginBottom: 10 }}>
+        {['1 · Aggregate by Country + InvoiceDate', '2 · Join external data', '3 · Test whether it helps'].map((s, i) => <span key={s} className={`chip ${step === i ? 'on' : ''}`}>{s}</span>)}
+      </div>
       <AnimatePresence mode="wait">
-        {step === 0 ? (
-          <motion.div key="joins" className="body cols-2" style={{ alignItems: 'center' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="card no-swipe" style={{ padding: 8 }}><Constellation hover={hover} setHover={setHover} /></div>
-            <div className="stack">
-              <h3 style={{ fontSize: '1.05em' }}>Joined by country and date, each at its own resolution</h3>
-              <div className="card" style={{ padding: 8 }}><ResolutionTimeline setHover={setHover} /></div>
-              <div className="callout blue small">World Bank and Comtrade are lagged a year, to what a planner would have known. National data describes a market, never an individual customer.</div>
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div key="map" className="body cols-73" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        {step === 0 && (
+          <motion.div key="profiles" className="body cols-73" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="card stack" style={{ padding: 12 }}>
-              <Seg value={metric} onChange={setMetric} options={[{ v: 'revenue', l: 'Revenue' }, { v: 'repeatRate', l: 'Repeat rate' }, { v: 'forecastNextQuarter', l: 'Forecast' }, { v: 'gdp', l: 'GDP (ext.)' }, { v: 'marketScore', l: 'Opportunity score' }]} />
+              <div className="row" style={{ justifyContent: 'space-between' }}>
+                <Seg value={metric} onChange={setMetric} options={[{ v: 'revenue', l: 'Revenue' }, { v: 'customers', l: 'Customers' }, { v: 'repeatRate', l: 'Repeat rate' }, { v: 'forecastNextQuarter', l: 'Forecast' }]} />
+                <span className="xsmall muted">{G.countryQuarters} country-quarters · {G.panelCountries} export countries</span>
+              </div>
               <WorldMap metric={metric} sel={sel} setSel={setSel} scope="europe" />
             </div>
             <div className="stack"><MarketPanel sel={sel} setSel={setSel} /></div>
           </motion.div>
         )}
-      </AnimatePresence>
-      <Sources files={['docs/data_sources.md', 'config/datasets.yaml', 'outputs/api/markets.json', 'reports/08_geographic_market_analysis.md']} />
-    </>
-  )
-}
-
-/* ------------------------------------------------------------------ 9: what external data taught us */
-function TExternal({ step, n }: SlideProps) {
-  const sets = ['Transactions only', '+ World Bank', '+ UN Comtrade', 'Combined'].map(rfRow)
-  const best = sets.reduce((a, b) => (a.maeLog < b.maeLog ? a : b))
-  const cal = ncRow('calendar'), wx = ncRow('weather')
-  const cs = R.semantics.coldStart
-  return (
-    <>
-      <SlideHead n={n} section="External data experiments" title="More data isn’t automatically better: resolution matters"
-        lede="Two experiments, same rule: add one block of outside data, hold everything else fixed, and keep it only if held-out error falls by more than noise." />
-      <ResolutionZoom />
-      <div className="body cols-2">
-        <div className="card stack">
-          <div className="row" style={{ justifyContent: 'space-between' }}><h3>1 · Annual economics → next-quarter country revenue</h3><Tag kind="test" /></div>
-          <HBars domain={[0, 1.6]} format={(v) => v.toFixed(3)} height={28} refLine={naiveRow.maeLog} refLabel={`seasonal naive ${naiveRow.maeLog.toFixed(3)}`}
-            rows={sets.map((r) => ({ label: r.label.split(' · ')[0], value: r.maeLog, lo: r.ciLow, hi: r.ciHigh, tone: r === best ? 'hl' : r === sets[0] ? 'base' : undefined }))} />
-          <div className="small">Random forest, log-revenue error (lower is better). Best: {best.label.split(' · ')[0]}, {best.diff!.toFixed(3)} vs transactions only, 95% CI {best.diffLow!.toFixed(3)} to {best.diffHigh!.toFixed(3)}: <b>includes zero, inconclusive.</b></div>
-          <AnimatePresence>{step >= 2 && (
-            <motion.div className="stack" style={{ gap: 8 }} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-              <div className="callout"><b>The finding:</b> annual values barely move, so they cannot explain quarterly swings; daily signals match the speed of ordering. The tasks differ, so their errors are never compared directly.</div>
-              <div className="xsmall muted"><b>Product semantics helped too:</b> for {cs.newProducts} products launched after March 2011, similar names found real basket partners {fmt.pct(cs.names.precisionAtK, 1)} of the time vs {fmt.pct(cs.random.precisionAtK, 1)} at random.</div>
-            </motion.div>
-          )}</AnimatePresence>
-        </div>
-        <motion.div className="card stack" animate={{ opacity: step >= 1 ? 1 : 0.25 }}>
-          <div className="row" style={{ justifyContent: 'space-between' }}><h3>2 · Daily holidays + weather → daily UK orders</h3><Tag kind="test" /></div>
-          {step >= 1 && <NowcastLine scope="uk" />}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-            <Stat sm accent value={`${cal.mae.toFixed(1)} → ${wx.mae.toFixed(1)}`} label={`orders/day error vs calendar-only (${fmt.signedPct(wx.mae / cal.mae - 1, 0)}), ${R.nowcast.uk.testDays} test days`} />
-            <Stat sm value={`${cal.maeHolidayDays!.toFixed(1)} → ${wx.maeHolidayDays!.toFixed(1)}`} label="error on holiday days" />
-          </div>
-        </motion.div>
-      </div>
-      <Sources files={['outputs/tables/geo_external_ablation.csv', 'outputs/metrics/enrichmentNowcast.json', 'outputs/metrics/enrichmentSemantics.json', 'reports/09_external_data_ablation.md', 'reports/14_enrichment.md']} />
-    </>
-  )
-}
-
-/* ------------------------------------------------------------------ 10: opportunity engine */
-function TEngine({ step, n }: SlideProps) {
-  const [sel, setSel] = useState(OPPS[0].id)
-  const o = OPPS.find((x) => x.id === sel)!
-  const snapshots = G.snapshotSplits.train + G.snapshotSplits.validation + G.snapshotSplits.test
-  const chain = [
-    { t: 'Raw transactions', d: `${fmt.int(K.rawRows)} lines` },
-    { t: 'Features', d: `${fmt.int(snapshots)} customer snapshots · ${G.countryQuarters} country-quarters` },
-    { t: 'Models', d: 'purchase · value · reranker · market demand' },
-    { t: 'Predictions', d: `${fmt.int(R.repeat.splitSizes.scoring)} customers scored at the data’s end` },
-    { t: 'Opportunity ranking', d: '0–100 priority index per type' },
-    { t: 'Business actions', d: `${OPP_TOTAL} opportunities with evidence` },
-  ]
-  return (
-    <>
-      <SlideHead n={n} section="Opportunity Engine" title="The Opportunity Engine: from predictions to business decisions"
-        lede="The models answer separate questions. The engine combines them into ranked opportunities, each with its evidence, confidence, an action, and its limitations." />
-      <div className="body" style={{ gridTemplateRows: 'auto 1fr' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: 8 }}>
-          {chain.map((c, i) => (
-            <motion.div key={c.t} className="card" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.14 }}
-              style={{ padding: '10px 12px', position: 'relative', borderColor: i === chain.length - 1 ? 'var(--orange)' : undefined }}>
-              <div className="num xsmall" style={{ color: 'var(--orange)' }}>{String(i + 1).padStart(2, '0')}</div>
-              <div style={{ fontWeight: 650, fontSize: '0.92em' }}>{c.t}</div>
-              <div className="xsmall muted">{c.d}</div>
-              {i < chain.length - 1 && <span style={{ position: 'absolute', right: -9, top: '42%', color: 'var(--orange)', zIndex: 2 }}>›</span>}
-            </motion.div>
-          ))}
-        </div>
-        <motion.div className="cols-37" style={{ display: 'grid', gap: 16, alignItems: 'start' }} animate={{ opacity: step >= 1 ? 1 : 0.25 }}>
-          <div className="stack" style={{ gap: 8 }}>
-            {OPPS.map((x) => (
-              <button key={x.id} onClick={() => setSel(x.id)} className="card" style={{ textAlign: 'left', padding: '8px 12px', borderColor: sel === x.id ? 'var(--orange)' : undefined }}>
-                <div className="row" style={{ justifyContent: 'space-between' }}>
-                  <span className="mono xsmall" style={{ color: 'var(--orange)', textTransform: 'uppercase' }}>{x.typeLabel}</span>
-                  <span className="num" style={{ fontWeight: 700 }}>{x.score.toFixed(1)}</span>
-                </div>
-                <div style={{ fontWeight: 600, fontSize: '0.88em' }}>{x.title}</div>
-              </button>
-            ))}
-          </div>
-          <AnimatePresence mode="wait">
-            <motion.div key={sel} className="card stack" style={{ gap: 8 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <h3 style={{ fontSize: '1.1em', maxWidth: '40ch' }}>{o.title}</h3>
-                <div style={{ textAlign: 'right' }}>
-                  <div className="num" style={{ fontSize: '1.7em', fontWeight: 700, color: 'var(--orange)', lineHeight: 1 }}>{o.score.toFixed(1)}</div>
-                  <div className="xsmall muted">relative priority, not a probability</div>
-                </div>
+        {step === 1 && (
+          <motion.div key="joins" className="body" style={{ gridTemplateColumns: '1fr 1.1fr', alignItems: 'start' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <div className="card no-swipe" style={{ padding: 8 }}><Constellation hover={hover} setHover={setHover} /></div>
+            <div className="stack">
+              <div className="card" style={{ padding: 8 }}><ResolutionTimeline setHover={setHover} /></div>
+              <div className="card" style={{ padding: '8px 12px' }}>
+                <table className="t"><thead><tr><th>Join key</th><th>Sources</th></tr></thead>
+                  <tbody>{JOIN_KEYS.map(([k, v]) => <tr key={k}><td className="mono xsmall" style={{ color: 'var(--orange)' }}>{k}</td><td className="xsmall">{v}</td></tr>)}</tbody></table>
               </div>
-              <div className="row xsmall"><span style={{ color: CONF_COLOR[o.confidence], fontWeight: 700 }}>● {o.confidence} confidence</span><Tag kind="prediction" label="engine output · as of 2011-12-10" /></div>
-              <p className="small">{o.explanation}</p>
-              <div className="callout small"><b>Suggested action.</b> {o.action}</div>
+            </div>
+          </motion.div>
+        )}
+        {step === 2 && (
+          <motion.div key="tests" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <ResolutionZoom />
+            <div className="cols-2" style={{ display: 'grid', gap: 14 }}>
+              <div className="card stack" style={{ gap: 6 }}>
+                <div className="row" style={{ justifyContent: 'space-between' }}><h3>Annual context → next-quarter country revenue</h3><Tag kind="test" /></div>
+                <HBars domain={[0, 1.6]} format={(v) => v.toFixed(3)} height={24} refLine={naiveRow.maeLog} refLabel={`seasonal naive ${naiveRow.maeLog.toFixed(3)}`}
+                  rows={sets.map((r) => ({ label: r.label.split(' · ')[0], value: r.maeLog, lo: r.ciLow, hi: r.ciHigh, tone: r === COMTRADE ? 'hl' : r === sets[0] ? 'base' : undefined }))} />
+                <div className="xsmall">Random forest, MAE of log revenue. Best change {COMTRADE.diff!.toFixed(3)}, 95% CI {COMTRADE.diffLow!.toFixed(3)} to {COMTRADE.diffHigh!.toFixed(3)}: <b>includes zero.</b></div>
+              </div>
+              <div className="card stack" style={{ gap: 6 }}>
+                <div className="row" style={{ justifyContent: 'space-between' }}><h3>Daily holidays + weather → daily UK orders</h3><Tag kind="test" /></div>
+                <NowcastLine scope="uk" />
+                <div className="xsmall">Error {CAL.mae.toFixed(1)} → <b>{WX.mae.toFixed(1)}</b> orders/day ({fmt.signedPct(WX.mae / CAL.mae - 1, 0)}) vs a calendar-only model over {R.nowcast.uk.testDays} test days; holiday days {CAL.maeHolidayDays!.toFixed(1)} → {WX.maeHolidayDays!.toFixed(1)}.</div>
+              </div>
+            </div>
+            <div className="callout" style={{ marginTop: 10, fontSize: '1.05em' }}><b>More data is not inherently better. The right data must match the geography, time scale, and decision.</b> <span className="small muted">Different targets, so the two errors are never compared directly.</span></div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <Sources files={['docs/data_sources.md', 'outputs/api/markets.json', 'outputs/tables/geo_external_ablation.csv', 'outputs/metrics/enrichmentNowcast.json', 'reports/09_external_data_ablation.md']} />
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ 8: recommendations and opportunities */
+const REC_ORDER = ['popularity', 'associationRules', 'itemCF', 'matrixFactorization', 'rankFusion', 'reranker']
+function FOpportunities({ step, n }: SlideProps) {
+  const [sel, setSel] = useState(OPPS[OPPS.length - 1].id)
+  const o = OPPS.find((x) => x.id === sel)!
+  const lift = RERANK.hitRateAt10 / POP.hitRateAt10 - 1
+  const eng = strategy('Opportunity'), rfm = strategy('RFM'), hist = strategy('Historical spend')
+  const ev = R.engine.engineVsRfm
+  return (
+    <>
+      <SlideHead n={n} section="Business intelligence" title="From predictions to actionable opportunities"
+        lede="Hit Rate@10 = share of customers for whom at least one of ten recommended new products appeared in their real purchases after 1 Sep 2011." />
+      <div className="body" style={{ gridTemplateColumns: '1fr 1.15fr', alignItems: 'start' }}>
+        <div className="stack">
+          <div className="card stack" style={{ gap: 6 }}>
+            <div className="row" style={{ justifyContent: 'space-between' }}><h3>Recommendation Hit Rate@10</h3><Tag kind="test" /></div>
+            <HBars rows={REC_ORDER.map(recModel).map((m) => ({ label: m.label.replace(' (untrained hybrid)', '').replace('Matrix factorization (SVD)', 'SVD').replace('Learned reranker (GBM)', 'Learned reranker'),
+              value: m.hitRateAt10, lo: m.hitRateAt10CiLow, hi: m.hitRateAt10CiHigh, tone: (m === RERANK ? 'hl' : m === POP ? 'base' : undefined) as 'hl' | 'base' | undefined }))} domain={[0, 0.55]} format={(v) => fmt.pct(v)} height={24} />
+            <div className="small"><b style={{ color: 'var(--orange)' }}>{fmt.pct(RERANK.hitRateAt10)}</b> vs {fmt.pct(POP.hitRateAt10)} for popularity: <b>+{Math.round(lift * 100)}%</b> relative. The reranker learns how to weigh rules, collaborative filtering, and SVD for each customer.</div>
+          </div>
+          <motion.div className="card stack" style={{ gap: 6 }} animate={{ opacity: step >= 2 ? 1 : 0.25 }}>
+            <div className="row" style={{ justifyContent: 'space-between' }}><h3>Backtest: next-quarter revenue held by the top 500</h3><Tag kind="test" /></div>
+            <HBars domain={[0.4, 0.65]} format={(v) => fmt.pct(v)} height={22} rows={[
+              { label: 'Opportunity engine', value: eng.revenueCaptureAt500 as number, tone: 'hl' },
+              { label: 'RFM score', value: rfm.revenueCaptureAt500 as number, tone: 'base' },
+              { label: 'Historical spend', value: hist.revenueCaptureAt500 as number },
+            ]} />
+            <div className="xsmall">Beats RFM by {fmt.signedPct(ev.difference)} (95% CI {fmt.signedPct(ev.ciLow)} to {fmt.signedPct(ev.ciHigh)}), but ranking by historical spend alone captures slightly more: it does not beat every baseline.</div>
+          </motion.div>
+        </div>
+        <motion.div className="stack" animate={{ opacity: step >= 1 ? 1 : 0.25 }}>
+          <div className="card" style={{ padding: '10px 14px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 0.8fr auto 0.9fr', gap: 8, alignItems: 'center' }}>
+              <div className="stack" style={{ gap: 4 }}>{['Customer predictions', 'Product recommendations', 'Geographic demand forecasts'].map((c) => <span key={c} className="chip xsmall" style={{ padding: '3px 8px' }}>{c}</span>)}</div>
+              <span style={{ color: 'var(--orange)' }}>→</span>
+              <div className="card" style={{ padding: '8px 10px', borderColor: 'var(--orange)' }}><b className="small">Opportunity ranking</b><div className="xsmall muted">0–100 priority index per type</div></div>
+              <span style={{ color: 'var(--orange)' }}>→</span>
+              <div className="card" style={{ padding: '8px 10px' }}><b className="small">{OPP_TOTAL} explainable opportunities</b><div className="xsmall muted">evidence, confidence, action, limits</div></div>
+            </div>
+          </div>
+          <div className="row" style={{ gap: 4 }}>{OPPS.map((x) => <button key={x.id} className={`chip xsmall ${sel === x.id ? 'on' : ''}`} onClick={() => setSel(x.id)}>{x.typeLabel}</button>)}</div>
+          <AnimatePresence mode="wait">
+            <motion.div key={sel} className="card stack" style={{ gap: 6 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <h3 style={{ maxWidth: '34ch' }}>{o.title}</h3>
+                <div style={{ textAlign: 'right' }}><div className="num" style={{ fontSize: '1.6em', fontWeight: 700, color: 'var(--orange)', lineHeight: 1 }}>{o.score.toFixed(1)}</div><div className="xsmall muted">relative priority, not a probability</div></div>
+              </div>
+              <div className="row xsmall"><span style={{ color: CONF_COLOR[o.confidence], fontWeight: 700 }}>● {o.confidence} confidence</span><span className="muted">model output: {o.rawModel.map((r) => `${r.k} ${r.v}`).join(' · ')}</span></div>
+              <p className="xsmall">{o.explanation}</p>
+              <div className="callout xsmall"><b>Action.</b> {o.action}</div>
               <div className="xsmall muted"><b>Uncertainty.</b> {o.uncertainty}</div>
             </motion.div>
           </AnimatePresence>
         </motion.div>
       </div>
-      <Sources files={['outputs/api/opportunities.json', 'outputs/metrics/opportunityEngine.json', 'reports/10_opportunity_engine.md']} />
+      <Sources files={['outputs/api/performance.json (recommendations)', 'outputs/api/opportunities.json', 'outputs/metrics/opportunityEngine.json', 'reports/07_product_intelligence.md', 'reports/10_opportunity_engine.md']} />
     </>
   )
 }
 
-/* ------------------------------------------------------------------ 11: Terrata */
-const TALK_SCENARIOS = SCENARIOS.filter((s) => ['chi', 'lon', 'tok'].includes(s.id))
-function TTerrata({ step, n }: SlideProps) {
-  const [sel, setSel] = useState('chi')
-  const s = TALK_SCENARIOS.find((x) => x.id === sel)!
-  const flow: { t: string; d: string; tag: 'test' | 'historical' | 'concept'; label: string }[] = [
-    { t: 'Opportunity Engine research', d: 'Online Retail II pipeline, models, and backtests', tag: 'test', label: 'validated' },
-    { t: 'Python analytics service', d: 'FastAPI: /api/opportunities, /markets/geojson, versioned JSON', tag: 'historical', label: 'built' },
-    { t: 'Terrata map layers and briefs', d: 'markets on Terrata’s map, opportunities in location briefs', tag: 'concept', label: 'proposed' },
-  ]
+/* ------------------------------------------------------------------ 9: conclusions, Terrata, future work */
+const CONTRIBUTIONS = [
+  'Transaction behaviour supported meaningful customer, product, and demand predictions.',
+  'Data preparation and feature engineering were essential to extracting that signal.',
+  'Model comparisons showed where advanced methods beat baselines, and where they did not.',
+  'Geographic enrichment works only when context is aligned to the right place and time scale.',
+]
+const NEXT_STEPS = ['Validate on contemporary data from more businesses and countries', 'Retrain or adapt models to each market', 'Integrate real-time geographic and event features', 'Evaluate uncertainty, causal claims, and operational outcomes', 'Run controlled outreach experiments to measure revenue uplift']
+function FConclusion({ step, n }: SlideProps) {
+  const markers = [{ ...VALIDATED, label: 'UK (validated)' }, ...CONCEPT.filter((c) => c.label?.startsWith('Chicago') || c.label?.startsWith('Tokyo'))]
   return (
     <>
-      <SlideHead n={n} section="Terrata" title="Terrata: taking the research global"
-        lede="Terrata is my existing location-intelligence application: map layers, world events, area briefs. The engine would connect to it as a separate Python service through an API." />
-      <div className="body cols-37">
-        <div className="card no-swipe" style={{ padding: 8 }}>
-          <div style={{ height: 'min(50vh, 430px)' }}>
-            <Globe center={step >= 1 ? [s.lnglat[0] * 0.6, Math.min(45, s.lnglat[1])] : [-2, 48]} scale={step >= 1 ? 1.0 : 1.3} spin={step >= 1 ? 0 : 1.5}
-              markers={[{ ...VALIDATED, label: step >= 1 ? 'UK (validated)' : VALIDATED.label }, ...(step >= 1 ? TALK_SCENARIOS.map((x) => ({ at: x.lnglat, r: x.id === sel ? 7 : 5, hollow: x.id !== sel, color: x.id === sel ? '#e2703a' : undefined, pulse: x.id === sel, label: x.id === sel ? `${x.city} (concept)` : undefined })) : [])]}
-              highlight={['United Kingdom']} ariaLabel="The validated UK business, then conceptual businesses elsewhere" />
+      <SlideHead n={n} section="Conclusions & future work" title="From one dataset to a world of business intelligence" />
+      <div className="body" style={{ gridTemplateColumns: '1.1fr 1fr', alignItems: 'start' }}>
+        <div className="stack">
+          {CONTRIBUTIONS.map((c, i) => (
+            <motion.div key={c} className="card" style={{ display: 'grid', gridTemplateColumns: '30px 1fr', gap: 10, alignItems: 'center', padding: '8px 14px' }}
+              initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.12 }}>
+              <span className="bignum" style={{ fontSize: 26, color: 'var(--orange)' }}>{i + 1}</span><span className="small" style={{ fontWeight: 600 }}>{c}</span>
+            </motion.div>
+          ))}
+          <div className="card" style={{ padding: '10px 14px' }}>
+            <div className="row" style={{ justifyContent: 'space-between' }}><b>Next steps</b><span className="xsmall muted">validated so far: one UK retailer, 2009–2011</span></div>
+            <ul className="small" style={{ margin: '6px 0 0', paddingLeft: 18, color: 'var(--night-soft)' }}>{NEXT_STEPS.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
-          <div className="xsmall muted" style={{ padding: '4px 8px' }}>● solid: the one business analysed and validated · ○ hollow: conceptual, no data or accuracy claimed</div>
         </div>
-        <div className="stack">
-          {flow.map((f, i) => (
-            <motion.div key={f.t} className="card" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.15 }}
-              style={{ padding: '10px 14px', borderStyle: f.tag === 'concept' ? 'dashed' : 'solid' }}>
-              <div className="row" style={{ justifyContent: 'space-between' }}><b>{i + 1}. {f.t}</b><Tag kind={f.tag} label={f.label} /></div>
-              <div className="small muted">{f.d}</div>
-            </motion.div>
-          ))}
-          <AnimatePresence>{step >= 1 && (
-            <motion.div className="card stack" style={{ gap: 6 }} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-              <div className="row" style={{ justifyContent: 'space-between' }}><h3>Future vision: any business, its own local context</h3><Tag kind="concept" label="conceptual" /></div>
-              <div className="small muted">A business uploads its own sales; Terrata adds local economic conditions, weather, holidays, and eventually news and real-world events. Each signal is kept only if it lowers that business’s own held-out error.</div>
-              <div className="row" style={{ gap: 6 }}>{TALK_SCENARIOS.map((x) => <button key={x.id} className={`chip ${sel === x.id ? 'on' : ''}`} onClick={() => setSel(x.id)}>{x.city}</button>)}</div>
-              <div className="callout blue small"><b>{s.who}, {s.city}:</b> {s.question}</div>
-            </motion.div>
-          )}</AnimatePresence>
+        <div className="card stack" style={{ padding: 8 }}>
+          <div style={{ height: 'min(40vh, 340px)' }}>
+            <Globe center={[-50, 38]} scale={1.05} spin={1.5} arcs={DATASET_ARCS} layers={{ arcs: 0.7, particles: 0.7 }} markers={markers} highlight={['United Kingdom']}
+              ariaLabel="The validated UK retailer and conceptual Terrata markets" />
+          </div>
+          <div className="row" style={{ justifyContent: 'space-between', padding: '0 8px' }}><b>Terrata: the future application</b><Tag kind="concept" label="proposed" /></div>
+          <div className="small muted" style={{ padding: '0 8px 6px' }}>The engine already runs as a separate Python service with an API. Inside Terrata’s location-intelligence platform, a business in Chicago, London, or Tokyo could join its own sales with local weather, economy, holidays, news, and events. Worldwide accuracy and live event-impact forecasting are not yet validated.</div>
         </div>
       </div>
-      <Sources files={['docs/terrata_integration.md', 'reports/13_terrata_integration.md', 'illustrative scenarios; no data from these businesses exists in this project']} tags={['concept']} />
+      <AnimatePresence>{step >= 1 && <Finale title="From one dataset to a world of business intelligence." body="We started with raw retail transactions and developed a reusable analytical foundation for globally informed business decisions." />}</AnimatePresence>
+      <Sources files={['reports/final_report.md', 'reports/12_limitations_ethics.md', 'docs/terrata_integration.md']} />
     </>
   )
 }
 
-/* ------------------------------------------------------------------ 12: conclusion */
-function TConclusion({ step, n }: SlideProps) {
-  const gb = repeatModel('gradientBoosting'), rfm = repeatModel('rfmRule')
-  const pop = recModel('popularity'), rr = recModel('reranker')
-  const cal = ncRow('calendar'), wx = ncRow('weather')
-  const findings = [
-    { t: 'The original transactions held substantial predictive information.', e: `60-day purchase ROC-AUC ${gb.rocAuc.toFixed(3)}; top-decile value capture ${fmt.pct(valueModel('gradientBoosting').top10RevenueCapture)}` },
-    { t: 'Personalized models beat the traditional baselines.', e: `ROC-AUC ${gb.rocAuc.toFixed(3)} vs ${rfm.rocAuc.toFixed(3)} (RFM) · Hit Rate@10 ${fmt.pct(rr.hitRateAt10)} vs ${fmt.pct(pop.hitRateAt10)} (popularity)` },
-    { t: 'Geographic context helps when its resolution matches the decision.', e: `Annual: inconclusive · daily UK order error ${cal.mae.toFixed(1)} → ${wx.mae.toFixed(1)} (${fmt.signedPct(wx.mae / cal.mae - 1, 0)})` },
-  ]
-  return (
-    <>
-      <SlideHead n={n} section="Conclusion" title="What I found" />
-      <div className="body cols-73">
-        <div className="stack">
-          {findings.map((f, i) => (
-            <motion.div key={f.t} className="card" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.15 }}
-              style={{ display: 'grid', gridTemplateColumns: '40px 1fr', gap: 12, alignItems: 'center' }}>
-              <span className="bignum" style={{ fontSize: 34, color: 'var(--orange)' }}>{i + 1}</span>
-              <div><div style={{ fontWeight: 650, fontSize: '1.08em' }}>{f.t}</div><div className="small muted num">{f.e}</div></div>
-            </motion.div>
-          ))}
-        </div>
-        <div className="card">
-          <h3>Limitations</h3>
-          <ul className="small" style={{ margin: '6px 0 0', paddingLeft: 18, color: 'var(--night-soft)' }}>
-            <li>One UK wholesaler, 2009–2011; country-level geography only</li>
-            <li>Priority scores rank; they are not probabilities</li>
-            <li>Predicted revenue is not proven incremental revenue</li>
-            <li>Local event effects on modern businesses are a proposal, not a result</li>
-          </ul>
-        </div>
-      </div>
-      <AnimatePresence>{step >= 1 && <Finale title="From one historical dataset to a world of business intelligence." body="Online Retail II became predictive customer, product, and geographic intelligence, an honest record of which outside data helped, and the foundation for Terrata’s opportunity engine." />}</AnimatePresence>
-      <Sources files={['reports/final_report.md', 'reports/12_limitations_ethics.md']} />
-    </>
-  )
-}
-
-export const talkSlides: Record<string, SlideDef> = {
-  dataset: { id: 't-dataset', title: 'The original dataset', section: 'Data', theme: 'dark', steps: 1, Component: TDataset, notes: [], sources: ['outputs/metrics/rawProfile.json', 'outputs/api/markets.json'] },
-  transform: { id: 't-transform', title: 'Cleaning and feature engineering', section: 'Data', theme: 'dark', steps: 2, Component: TTransform, notes: [], sources: ['outputs/tables/cleaning_log.csv', 'data/features/*.pkl'] },
-  eda: { id: 't-eda', title: 'EDA: what the data revealed', section: 'EDA', theme: 'dark', steps: 1, Component: TEda, notes: [], sources: ['outputs/metrics/edaRevenue.json', 'outputs/metrics/edaCustomers.json'] },
-  predict: { id: 't-predict', title: 'Predicting future customer behaviour', section: 'Predictive', theme: 'dark', steps: 3, Component: TPredict, notes: [], sources: ['outputs/api/performance.json'] },
-  recs: { id: 't-recs', title: 'Product recommendations: the jump', section: 'Products', theme: 'dark', steps: 3, Component: TRecs, notes: [], sources: ['outputs/tables/rec_model_comparison.csv'] },
-  global: { id: 't-global', title: 'From UK transactions to global market intelligence', section: 'Geography', theme: 'dark', steps: 2, Component: TGlobal, notes: [], sources: ['docs/data_sources.md', 'outputs/api/markets.json'] },
-  external: { id: 't-external', title: 'What external data actually taught us', section: 'External data', theme: 'dark', steps: 3, Component: TExternal, notes: [], sources: ['outputs/tables/geo_external_ablation.csv', 'outputs/metrics/enrichmentNowcast.json'] },
-  engine: { id: 't-engine', title: 'The Opportunity Engine', section: 'Decisions', theme: 'dark', steps: 2, Component: TEngine, notes: [], sources: ['outputs/api/opportunities.json'] },
-  terrata: { id: 't-terrata', title: 'Terrata: taking the research global', section: 'Terrata', theme: 'dark', steps: 2, Component: TTerrata, notes: [], sources: ['docs/terrata_integration.md'] },
-  conclusion: { id: 't-conclusion', title: 'Conclusion', section: 'Close', theme: 'dark', steps: 2, Component: TConclusion, notes: [], sources: ['reports/final_report.md'] },
-}
+export const finalSlides: SlideDef[] = [
+  { id: 'f-exec', title: 'Executive summary', section: 'Summary', theme: 'dark', steps: 1, Component: FExec, notes: [], sources: ['reports/final_report.md'], budget: 50 },
+  { id: 'f-plan', title: 'Research plan, team, and methodology', section: 'Plan', theme: 'dark', steps: 1, Component: FPlan, notes: [], sources: ['IMPLEMENTATION_STATUS.md'], budget: 45 },
+  { id: 'f-processing', title: 'Original dataset and data processing', section: 'Data', theme: 'dark', steps: 1, Component: FProcessing, notes: [], sources: ['outputs/tables/cleaning_log.csv'], budget: 65 },
+  { id: 'f-eda', title: 'EDA: what the data revealed', section: 'EDA', theme: 'dark', steps: 1, Component: FEda, notes: [], sources: ['outputs/metrics/edaRevenue.json'], budget: 65 },
+  { id: 'f-features', title: 'Feature engineering and unsupervised learning', section: 'Features', theme: 'dark', steps: 2, Component: FFeatures, notes: [], sources: ['outputs/metrics/segmentation.json'], budget: 70 },
+  { id: 'f-predict', title: 'Supervised modelling and baselines', section: 'Models', theme: 'dark', steps: 3, Component: FPredict, notes: [], sources: ['outputs/api/performance.json'], budget: 75 },
+  { id: 'f-geo', title: 'The geographic intelligence jump', section: 'Geography', theme: 'dark', steps: 3, Component: FGeo, notes: [], sources: ['outputs/tables/geo_external_ablation.csv'], budget: 80 },
+  { id: 'f-opps', title: 'Recommendations and opportunities', section: 'Decisions', theme: 'dark', steps: 3, Component: FOpportunities, notes: [], sources: ['outputs/api/opportunities.json'], budget: 65 },
+  { id: 'f-close', title: 'Conclusions, Terrata, and future work', section: 'Close', theme: 'dark', steps: 2, Component: FConclusion, notes: [], sources: ['reports/final_report.md'], budget: 40 },
+]

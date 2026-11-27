@@ -42,7 +42,7 @@ export function Journey({ slides, idx }: { slides: SlideDef[]; idx: number }) {
   )
 }
 
-// Progress as a route: the six acts in the research deck, the twelve talk slides in the 10-minute mode
+// Progress as a route: the six acts in the research deck, one stop per slide in the final presentation
 export function Route({ slides, idx, step, mode, core }: { slides: SlideDef[]; idx: number; step: number; mode: 'talk' | 'full'; core: number }) {
   const total = Math.max(1, core - 1)
   const pos = Math.min(1, (idx + (slides[idx].steps > 1 ? step / slides[idx].steps : 0)) / total)
