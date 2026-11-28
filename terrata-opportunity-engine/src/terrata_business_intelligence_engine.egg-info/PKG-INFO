@@ -1,7 +1,7 @@
 Metadata-Version: 2.4
-Name: terrata-opportunity-engine
+Name: terrata-business-intelligence-engine
 Version: 1.0.0
-Summary: Explainable business opportunity engine built on Online Retail II with World Bank and UN Comtrade context (CSP 571 final project).
+Summary: Explainable business opportunity engine built on Online Retail II with World Bank and UN Comtrade context (CSP 571 / DS 451 final project).
 Requires-Python: >=3.11
 Requires-Dist: pandas>=2.2
 Requires-Dist: numpy>=1.26

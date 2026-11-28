@@ -1,6 +1,6 @@
 # Terrata integration guide
 
-The Opportunity Engine is deliberately independent of Terrata: it shares no database, authentication, subscription logic, or frontend code, and no Terrata file was modified. Integration happens through **versioned JSON contracts** served by a small REST API. This document records what was learned from the Terrata snapshot (`C:\Users\Danis\Documents\Development\Terrata`) and how Terrata can consume the engine later.
+The Terrata Business Intelligence Engine is deliberately independent of Terrata: it shares no database, authentication, subscription logic, or frontend code, and no Terrata file was modified. Integration happens through **versioned JSON contracts** served by a small REST API. This document records what was learned from the Terrata snapshot (`C:\Users\Danis\Documents\Development\Terrata`) and how Terrata can consume the engine later.
 
 ## 1. What exists in the Terrata snapshot
 

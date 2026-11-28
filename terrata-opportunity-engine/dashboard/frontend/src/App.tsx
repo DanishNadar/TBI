@@ -40,7 +40,7 @@ export function App() {
     <div className="shell">
       <nav className="sidebar" aria-label="Pages">
         <div className="brand">
-          <div className="brand-mark"><span className="brand-dot" aria-hidden="true" />Opportunity Engine</div>
+          <div className="brand-mark"><span className="brand-dot" aria-hidden="true" />Terrata Business Intelligence</div>
           <div className="brand-sub">Terrata business intelligence · CSP 571 / DS 451</div>
         </div>
         {PAGES.map((entry, index) => (

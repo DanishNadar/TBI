@@ -1,9 +1,0 @@
-pyproject.toml
-src/opportunityEngine/config.py
-src/opportunityEngine/data/ingest.py
-src/terrata_opportunity_engine.egg-info/PKG-INFO
-src/terrata_opportunity_engine.egg-info/SOURCES.txt
-src/terrata_opportunity_engine.egg-info/dependency_links.txt
-src/terrata_opportunity_engine.egg-info/entry_points.txt
-src/terrata_opportunity_engine.egg-info/requires.txt
-src/terrata_opportunity_engine.egg-info/top_level.txt

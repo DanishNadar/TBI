@@ -1,4 +1,4 @@
-# Terrata Opportunity Engine
+# Terrata Business Intelligence Engine
 
 An explainable business-opportunity engine built on the **Online Retail II** dataset (UCI #502), restated in **US dollars** at invoice-day exchange rates, with **World Bank** and **UN Comtrade** context plus a high-frequency enrichment layer: **FRED** and **ECB** daily exchange rates, **Nager.Date** public holidays, **Open-Meteo** daily weather, **OECD** consumer confidence, and a semantic model of product names. CSP 571 / DS 451 (Data Preparation & Analysis, Illinois Institute of Technology) final project, and the analytical foundation for later integration into **Terrata**, a location-aware intelligence application.
 

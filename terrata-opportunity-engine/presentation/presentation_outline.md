@@ -4,7 +4,7 @@
 
 ## Slide 1: Title
 
-**Message:** Terrata Opportunity Engine: from transactions to explainable business opportunities
+**Message:** Terrata Business Intelligence Engine: from transactions to explainable business opportunities
 
 **Speaker notes:** Introduce the question: can behaviour, product relationships, and context beat descriptive analytics? Name the data (Online Retail II, World Bank, UN Comtrade) and say every number shown comes from the reproducible pipeline.
 

@@ -1,4 +1,4 @@
-# Terrata Opportunity Engine: from transactions to explainable business opportunities
+# Terrata Business Intelligence Engine: from transactions to explainable business opportunities
 
 *CSP 571 / DS 451 Data Preparation & Analysis, Illinois Institute of Technology, Fall 2026. Final project report. All numbers in this report are generated from the pipeline outputs (`python -m opportunityEngine.reporting.finalReport`).*
 

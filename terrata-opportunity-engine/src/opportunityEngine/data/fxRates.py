@@ -11,7 +11,7 @@ import requests
 
 from opportunityEngine.config import loadConfig, repoPath
 
-USER_AGENT = "terrata-opportunity-engine/1.0 (academic research)"
+USER_AGENT = "terrata-business-intelligence-engine/1.0 (academic research)"
 
 # Currency of each study market in 2009-2011 (Lithuania kept the litas, pegged to the euro, until 2015)
 COUNTRY_CURRENCY = {

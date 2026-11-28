@@ -28,7 +28,7 @@ const ex0 = (CAL.exportEventStudy as { offset: number; index: number; ciLow: num
 export const NOTES: Record<string, string[]> = {
   opening: [
     'Delivery: The opening plays a short Earth sequence (about four seconds); press Skip intro or simply advance if you need to move on.',
-    'Say: My project is the Terrata Opportunity Engine. I started with the CSP 571 / DS 451 dataset, Online Retail II, about 1.07 million invoice lines from a UK giftware wholesaler, and asked how far I could take it: from raw lines to a ranked list of things the business should actually do next.',
+    'Say: My project is the Terrata Business Intelligence Engine. I started with the CSP 571 / DS 451 dataset, Online Retail II, about 1.07 million invoice lines from a UK giftware wholesaler, and asked how far I could take it: from raw lines to a ranked list of things the business should actually do next.',
     `Technical: The globe is drawn from the data. The orange point is the retailer in the UK, and every arc goes to one of the ${R.markets.filter((m: { countryCode: string; geometry: unknown }) => m.geometry && m.countryCode !== 'GBR').length} other markets that actually placed orders, with width set by that market’s historical revenue. Nothing here is live; it is 2009 to 2011.`,
     'Why it matters: Most retail analytics stops at “what happened”. The research question is whether behaviour, product relationships, and external context can tell a business what to investigate next, better than descriptive reports.',
     'Limitation: Everything here is historical, one company, 2009 to 2011. I’ll keep separating what was validated from what is proposed.',

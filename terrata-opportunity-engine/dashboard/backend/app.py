@@ -1,4 +1,4 @@
-# REST API for the Opportunity Engine dashboard and future Terrata integration. Run: uvicorn app:app --app-dir dashboard/backend --port 8571 All responses use Terrata's envelope: {"data": ..., "meta": {...}} or {"error": {"code", "message"}}.
+# REST API for the Terrata Business Intelligence Engine dashboard and future Terrata integration. Run: uvicorn app:app --app-dir dashboard/backend --port 8571 All responses use Terrata's envelope: {"data": ..., "meta": {...}} or {"error": {"code", "message"}}.
 # Security: when OPPORTUNITY_API_KEY is set, every /api request must send it in X-Engine-Key, so the service is only reachable
 # through a trusted server (Terrata's server-side integration). CORS origins come from OPPORTUNITY_CORS_ORIGINS.
 
@@ -18,7 +18,7 @@ from dataStore import FIGURES_DIR, FRONTEND_DIST, MissingExport, document, meta,
 API_KEY = os.environ.get("OPPORTUNITY_API_KEY") or None
 CORS_ORIGINS = [origin.strip() for origin in os.environ.get("OPPORTUNITY_CORS_ORIGINS", "http://127.0.0.1:5571,http://localhost:5571").split(",") if origin.strip()]
 
-app = FastAPI(title="Terrata Opportunity Engine API", version="1.0.0",
+app = FastAPI(title="Terrata Business Intelligence Engine API", version="1.0.0",
               description="Ranked, explainable business opportunities from Online Retail II with World Bank and UN Comtrade context.")
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["GET"], allow_headers=["*"])
 

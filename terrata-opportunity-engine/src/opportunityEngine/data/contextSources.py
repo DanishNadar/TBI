@@ -12,7 +12,7 @@ import requests
 from opportunityEngine.config import loadConfig, repoPath
 from opportunityEngine.data.countries import countryReference
 
-USER_AGENT = "terrata-opportunity-engine/1.0 (academic research)"
+USER_AGENT = "terrata-business-intelligence-engine/1.0 (academic research)"
 # Jersey stands in for the Channel Islands calendar; Nager.Date has no joint entry
 HOLIDAY_CODE_OVERRIDES = {"XC": "JE"}
 

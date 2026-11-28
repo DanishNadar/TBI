@@ -1,4 +1,4 @@
-// Typed client for the Opportunity Engine REST API. Responses use the {data, meta} envelope.
+// Typed client for the Terrata Business Intelligence Engine REST API. Responses use the {data, meta} envelope.
 
 export interface ApiMeta {
   schemaVersion: string;

@@ -1,4 +1,4 @@
-# Build the presentation's data module from the Terrata Opportunity Engine outputs.
+# Build the presentation's data module from the Terrata Business Intelligence Engine outputs.
 # Usage: <engine>/.venv python -I extract.py <engine_dir> <out_json>. Every number in the deck comes from this file.
 
 import csv

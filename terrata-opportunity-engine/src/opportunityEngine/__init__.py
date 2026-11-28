@@ -1,1 +1,1 @@
-# Terrata Opportunity Engine: explainable business opportunities from transactions and context.
+# Terrata Business Intelligence Engine: explainable business opportunities from transactions and context.

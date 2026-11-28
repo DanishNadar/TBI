@@ -43,7 +43,7 @@ function S1() {
       <motion.div initial={false} animate={{ opacity: done ? 1 : 0, y: done ? 0 : 14 }} transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
         style={{ position: 'absolute', left: 'var(--pad-x)', top: '11%', maxWidth: 'min(640px, 52vw)', display: 'grid', gap: 16 }}>
         <div className="kicker">CSP 571 / DS 451 · Data Preparation &amp; Analysis · Illinois Tech</div>
-        <div className="title-xl">Terrata<br />Opportunity<br />Engine</div>
+        <div className="title-xl" style={{ fontSize: 'clamp(34px, 3.6vw + 6px, 74px)' }}>Terrata<br />Business Intelligence<br />Engine</div>
         <div className="sub-xl">From Transactions to Global Business Intelligence</div>
         <div style={{ borderLeft: '2px solid var(--orange-n)', paddingLeft: 12, maxWidth: '48ch' }}>
           <div className="kicker" style={{ fontSize: 11 }}>Research question</div>
@@ -253,7 +253,7 @@ function S4({ n }: SlideProps) {
 
 export const slides1to4: SlideDef[] = [
   {
-    id: 'opening', title: 'Terrata Opportunity Engine', section: 'Opening', theme: 'dark', steps: 1, Component: S1,
+    id: 'opening', title: 'Terrata Business Intelligence Engine', section: 'Opening', theme: 'dark', steps: 1, Component: S1,
     sources: ['reports/final_report.md (abstract)', 'data_samples/clean_sales_lines_sample.csv', 'outputs/api/markets.json'],
     notes: [],
   },

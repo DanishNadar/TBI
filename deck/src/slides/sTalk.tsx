@@ -51,7 +51,7 @@ function FExec({ n }: SlideProps) {
         </div>
       </div>
       <div style={{ position: 'relative', zIndex: 1, maxWidth: '56%' }} className="stack">
-        <SlideHead n={n} section="Executive summary" title="From Transactions to Global Business Intelligence" lede="Terrata Opportunity Engine | CSP 571 Research Project" />
+        <SlideHead n={n} section="Executive summary" title="From Transactions to Global Business Intelligence" lede="Terrata Business Intelligence Engine | CSP 571 Research Project" />
         <div className="card" style={{ borderLeft: '3px solid var(--orange)', padding: '10px 14px' }}>
           <div className="kicker" style={{ fontSize: 11 }}>Research question</div>
           <div style={{ fontSize: '1.05em', marginTop: 4 }}>Can historical customer transactions be transformed into predictive and geographically informed intelligence that helps businesses identify future opportunities?</div>

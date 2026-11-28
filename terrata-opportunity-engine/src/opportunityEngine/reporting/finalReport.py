@@ -56,7 +56,7 @@ def finalReport(data: dict) -> None:
     ukC, ukW = ukRows["calendar"], ukRows["weather"]
     fxBridge = metrics("enrichmentFx")["bridge"]
     text = f"""
-# Terrata Opportunity Engine: from transactions to explainable business opportunities
+# Terrata Business Intelligence Engine: from transactions to explainable business opportunities
 
 *CSP 571 / DS 451 Data Preparation & Analysis, Illinois Institute of Technology, Fall 2026. Final project report. All numbers in this report are generated from the pipeline outputs (`python -m opportunityEngine.reporting.finalReport`).*
 
@@ -195,7 +195,7 @@ def presentation(data: dict) -> None:
     h = headline(data)
     k = h["test"]["k"]
     slides = [
-        ("Title", "Terrata Opportunity Engine: from transactions to explainable business opportunities", [],
+        ("Title", "Terrata Business Intelligence Engine: from transactions to explainable business opportunities", [],
          "Introduce the question: can behaviour, product relationships, and context beat descriptive analytics? Name the data (Online Retail II, World Bank, UN Comtrade) and say every number shown comes from the reproducible pipeline."),
         ("The business problem", "A wholesaler with thousands of customers and limited account managers needs to know whom to call and what to offer.", ["rev_concentration_lorenz", "rev_monthly_trend"],
          f"Top 10% of customers produce {pct(data['edaRevenue']['concentration']['customerTop10Share'], 0)} of revenue; November is the peak. Descriptive charts show this but do not tell a manager what to do on Monday."),

@@ -59,7 +59,7 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
     const h = `#/${idx + 1}${step ? '.' + step : ''}`
     try { if (window.location.hash !== h) window.history.replaceState(null, '', h) } catch { /* sandboxed host */ }
     chan.current?.postMessage({ type: 'state', slide: idx, step })
-    document.title = `${idx + 1}. ${slide.title} — Terrata Opportunity Engine`
+    document.title = `${idx + 1}. ${slide.title} — Terrata Business Intelligence Engine`
   }, [idx, step, slide.title])
   useEffect(() => {
     const onHash = () => { const p = parseHash(slides.length); if (p.slide !== idx) go(p.slide, p.step) }
@@ -193,7 +193,7 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
       <PointerGlow on={pointer} />
 
       <nav className="chrome" aria-label="Presentation controls">
-        <span className="brand"><i /><span className="bt">Terrata Opportunity Engine</span><span className="hide-sm muted" style={{ fontWeight: 400 }}>· CSP 571 / DS 451</span></span>
+        <span className="brand"><i /><span className="bt">Terrata Business Intelligence Engine</span><span className="hide-sm muted" style={{ fontWeight: 400 }}>· CSP 571 / DS 451</span></span>
         {mode === 'full' && slide.act !== undefined && <span className="hide-sm actchip">Act {ACTS[slide.act].n} · {ACTS[slide.act].title}</span>}
         {mode === 'talk' && idx < core && <button className="ctrl hide-sm" onClick={() => go(core, 0)} title="Appendix: one slide per R Markdown figure">Appendix</button>}
         {mode === 'talk' && <span className="hide-sm actchip">{idx < core ? `Final presentation${slide.budget ? ` · ${clock(slide.budget)} slot` : ''}` : 'Appendix · for questions'}</span>}

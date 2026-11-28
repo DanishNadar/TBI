@@ -13,7 +13,7 @@ import requests
 from opportunityEngine.config import loadConfig, repoPath, saveFrame, saveJson
 from opportunityEngine.data.countries import countryReference
 
-USER_AGENT = "terrata-opportunity-engine/1.0 (academic research)"
+USER_AGENT = "terrata-business-intelligence-engine/1.0 (academic research)"
 
 
 def fetchJson(url: str, params: dict | None = None, attempts: int = 3, pause: float = 2.0) -> object:

@@ -1,4 +1,4 @@
-# Terrata Opportunity Engine: interactive presentation
+# Terrata Business Intelligence Engine: interactive presentation
 
 CSP 571 / DS 451 final presentation, built with React, TypeScript, Vite, Framer Motion, and D3. Two modes share the same data and components:
 

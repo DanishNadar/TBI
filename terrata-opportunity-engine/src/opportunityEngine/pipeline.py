@@ -44,7 +44,7 @@ def runStage(name: str, modules: list[str], log: list[dict]) -> None:
 def main(argv: list[str] | None = None) -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description="Terrata Opportunity Engine research pipeline")
+    parser = argparse.ArgumentParser(description="Terrata Business Intelligence Engine research pipeline")
     parser.add_argument("--stage", help="run a single stage")
     parser.add_argument("--from", dest="fromStage", help="run this stage and all later stages")
     parser.add_argument("--list", action="store_true", help="list stages")
