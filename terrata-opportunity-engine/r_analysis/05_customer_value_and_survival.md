@@ -54,7 +54,7 @@ lassoPath %>%
   ggplot(aes(entryAlpha, feature, colour = coefficientAtSmallestAlpha > 0)) +
   geom_point(size = 2.8) +
   scale_x_log10() +
-  scale_colour_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), labels = c("Negative", "Positive"), name = "Final sign") +
+  scale_colour_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), labels = c(`TRUE` = "Positive", `FALSE` = "Negative"), name = "Final sign") +
   labs(title = "Lasso path for log spend: the order in which features enter", subtitle = "Features entering at larger penalties carry the most signal", x = "Penalty at which the feature enters (log scale)", y = NULL)
 ```
 

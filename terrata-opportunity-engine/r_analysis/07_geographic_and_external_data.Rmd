@@ -130,7 +130,7 @@ ablation %>%
   geom_errorbarh(aes(xmin = diffCiLow, xmax = diffCiHigh), height = 0.25) +
   geom_point(size = 2.6) +
   facet_wrap(~family, ncol = 3) +
-  scale_colour_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), labels = c("Interval includes zero", "Interval excludes zero"), name = NULL) +
+  scale_colour_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), labels = c(`TRUE` = "Interval excludes zero", `FALSE` = "Interval includes zero"), name = NULL) +
   labs(title = "Change in test error versus transactions only, by model family", subtitle = "Mean absolute error of log revenue; left of zero = better", x = "Difference in MAE (log revenue)", y = NULL)
 ```
 

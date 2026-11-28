@@ -51,12 +51,27 @@ $$\log(\text{revenue}_{ct}) = \beta\,\log(\text{FX}_{ct}) + \alpha_c + \gamma_t 
 
 ```{r fx-elasticity}
 fxData <- fxPanel %>% filter(!is.na(logRevenue), is.finite(logRevenue), currency != "GBP")
-elasticity <- lm(logRevenue ~ logFx + factor(iso3) + factor(invoiceMonth), data = fxData)
-estimate <- coef(summary(elasticity))["logFx", ]
-interval <- confint(elasticity)["logFx", ]
+fitElasticity <- function(frame, term = "logFx") coef(lm(reformulate(c(term, "factor(iso3)", "factor(invoiceMonth)"), "logRevenue"), data = frame))[[term]]
+estimate <- fitElasticity(fxData)
+naiveInterval <- confint(lm(logRevenue ~ logFx + factor(iso3) + factor(invoiceMonth), data = fxData))["logFx", ]
+markets <- unique(fxData$iso3)
+bootstrap <- replicate(300, {
+  drawn <- sample(markets, replace = TRUE)
+  frame <- bind_rows(lapply(seq_along(drawn), function(i) mutate(filter(fxData, iso3 == drawn[i]), iso3 = paste0(drawn[i], "_", i))))
+  fitElasticity(frame)
+})
+clusterInterval <- quantile(bootstrap, c(0.025, 0.975), na.rm = TRUE)
+placebo <- fitElasticity(filter(fxData, !is.na(`logFxLag-1`)) %>% rename(logFxLead = `logFxLag-1`), "logFxLead")
+kable(tibble(measure = c("Elasticity (contemporaneous exchange rate)", "95% interval, ordinary standard errors", "95% interval, bootstrap over markets", "Placebo: next month's exchange rate"),
+             value = c(sprintf("%.2f", estimate), sprintf("%.2f to %.2f", naiveInterval[1], naiveInterval[2]), sprintf("%.2f to %.2f", clusterInterval[1], clusterInterval[2]), sprintf("%.2f", placebo))),
+      col.names = c(sprintf("%d country-months, %d markets", nrow(fxData), length(markets)), ""))
 ```
 
-The estimated elasticity is `r sprintf("%.2f", estimate["Estimate"])` with a 95% interval of `r sprintf("%.2f", interval[1])` to `r sprintf("%.2f", interval[2])` (`r fmtNum(nrow(fxData))` country-months, `r n_distinct(fxData$iso3)` markets). The interval is wide and includes zero: two years of data, with most currencies moving together against the pound, cannot separate an exchange-rate effect from noise. The Python analysis reaches the same conclusion with clustered bootstrap intervals and a placebo test. Currency is reported as context, not as a demand driver.
+```{r fx-verdict, include = FALSE}
+clusterIncludesZero <- clusterInterval[1] < 0 & clusterInterval[2] > 0
+```
+
+The ordinary interval treats every country-month as independent, but months within one market are strongly correlated, so it is far too narrow. Resampling whole markets gives `r sprintf("%.2f to %.2f", clusterInterval[1], clusterInterval[2])`, which `r ifelse(clusterIncludesZero, "includes zero", "excludes zero but remains very wide")`. The placebo uses *next* month's exchange rate, which cannot cause this month's orders, yet its coefficient (`r sprintf("%.2f", placebo)`) is of similar size to the real one. A future rate "predicting" demand is the signature of a shared trend rather than a causal effect. With two years of data and most currencies moving together against the pound, an exchange-rate effect on demand cannot be identified, which matches the Python analysis (distributed lags, clustered bootstrap, lead placebo). Currency is reported as context, not as a demand driver.
 
 ```{r fx-scatter, fig.height = 4}
 fxData %>%
@@ -114,7 +129,7 @@ weatherCategories %>%
   geom_vline(xintercept = 0, linetype = "dashed", colour = colours["grey"]) +
   geom_errorbarh(aes(xmin = ciLow, xmax = ciHigh), height = 0.25) +
   geom_point(size = 2.6) +
-  scale_colour_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), labels = c("Gains in cold weeks", "Gains in warm weeks"), name = NULL) +
+  scale_colour_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), labels = c(`TRUE` = "Gains in warm weeks", `FALSE` = "Gains in cold weeks"), name = NULL) +
   scale_alpha_manual(values = c(`TRUE` = 1, `FALSE` = 0.4), guide = "none") +
   labs(title = "Change in category revenue per +1 °C temperature anomaly", subtitle = "Faded: 95% block-bootstrap interval includes zero", x = "% change in share per degree", y = NULL)
 ```

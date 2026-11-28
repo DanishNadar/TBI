@@ -7,6 +7,7 @@ import { slides13to18 } from './slides/s13_18'
 import { enrichSlides } from './slides/sEnrich'
 import { storySlides } from './slides/sStory'
 import { finalSlides } from './slides/sTalk'
+import { appendixSlides } from './slides/sAppendix'
 import { NOTES } from './slides/notes'
 import { TALK_NOTES } from './slides/notesTalk'
 
@@ -41,8 +42,10 @@ const FINAL: SlideDef[] = finalSlides.map((s, i) => ({ ...finish(s, FINAL_PLAN[i
 
 // Default is the nine-slide final presentation; ?full opens the original six-act research deck
 const MODE: 'talk' | 'full' = new URLSearchParams(window.location.search).has('full') ? 'full' : 'talk'
-const SLIDES = MODE === 'full' ? FULL : FINAL
-const CORE_COUNT = SLIDES.length
+// The graded presentation ends at slide 9; the appendix follows for questions, one slide per R Markdown figure
+const APPENDIX: SlideDef[] = appendixSlides.map((s) => ({ ...finish(s, 5), group: 'Appendix: R Markdown figures' }))
+const SLIDES = MODE === 'full' ? FULL : [...FINAL, ...APPENDIX]
+const CORE_COUNT = MODE === 'full' ? FULL.length : FINAL.length
 
 export default function App() {
   if (window.location.hash.startsWith('#/presenter')) return <Presenter slides={SLIDES} core={CORE_COUNT} />

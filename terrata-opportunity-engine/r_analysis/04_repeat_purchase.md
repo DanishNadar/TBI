@@ -156,7 +156,7 @@ tibble(feature = rownames(coefficients), coefficient = coefficients[, 1]) %>%
   mutate(feature = reorder(feature, abs(coefficient))) %>%
   ggplot(aes(coefficient, feature, fill = coefficient > 0)) +
   geom_col(width = 0.65) +
-  scale_fill_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), labels = c("Lowers the probability", "Raises the probability"), name = NULL) +
+  scale_fill_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), labels = c(`TRUE` = "Raises the probability", `FALSE` = "Lowers the probability"), name = NULL) +
   labs(title = "Features kept by the lasso (standardised coefficients)", x = "Coefficient on the log-odds scale", y = NULL)
 ```
 

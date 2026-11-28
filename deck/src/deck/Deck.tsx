@@ -195,11 +195,12 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
       <nav className="chrome" aria-label="Presentation controls">
         <span className="brand"><i /><span className="bt">Terrata Opportunity Engine</span><span className="hide-sm muted" style={{ fontWeight: 400 }}>· CSP 571 / DS 451</span></span>
         {mode === 'full' && slide.act !== undefined && <span className="hide-sm actchip">Act {ACTS[slide.act].n} · {ACTS[slide.act].title}</span>}
-        {mode === 'talk' && <span className="hide-sm actchip">{`Final presentation${slide.budget ? ` · ${clock(slide.budget)} slot` : ''}`}</span>}
+        {mode === 'talk' && idx < core && <button className="ctrl hide-sm" onClick={() => go(core, 0)} title="Appendix: one slide per R Markdown figure">Appendix</button>}
+        {mode === 'talk' && <span className="hide-sm actchip">{idx < core ? `Final presentation${slide.budget ? ` · ${clock(slide.budget)} slot` : ''}` : 'Appendix · for questions'}</span>}
         <span className="spacer" />
         {slide.steps > 1 && <span className="counter hide-sm">build {step + 1}/{slide.steps}</span>}
         <button className="ctrl" onClick={prev} aria-label="Previous">←</button>
-        <span className="counter">{`${String(idx + 1).padStart(2, '0')} / ${core}`}</span>
+        <span className="counter">{idx < core ? `${String(idx + 1).padStart(2, '0')} / ${core}` : `A${idx - core + 1} / ${slides.length - core}`}</span>
         <button className="ctrl" onClick={next} aria-label="Next">→</button>
         <button className="ctrl hide-sm" onClick={() => setOverview((o) => !o)} title="Overview (O)">Overview</button>
         <a className="ctrl hide-sm" style={{ textDecoration: 'none' }} href={mode === 'talk' ? `${window.location.pathname}?full#/1` : `${window.location.pathname}#/1`}
@@ -250,7 +251,7 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
               )}
               <button key={s.id} className={`ov-card ${s.theme === 'dark' ? 'dark' : ''} ${i === idx ? 'current' : ''}`}
                 onClick={() => { go(i, 0); setOverview(false) }}>
-                <span className="n">{String(i + 1).padStart(2, '0')} · {s.section}{s.budget ? ` · ${clock(s.budget)}` : ''}</span>
+                <span className="n">{i < core ? String(i + 1).padStart(2, '0') : `A${i - core + 1}`} · {s.section}{s.budget ? ` · ${clock(s.budget)}` : ''}</span>
                 <span className="t">{s.title}</span>
                 <span className="s">{s.steps > 1 ? `${s.steps} builds` : 'single view'}</span>
               </button>

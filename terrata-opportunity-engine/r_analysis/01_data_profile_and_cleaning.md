@@ -120,9 +120,9 @@ ggplot(removals, aes(removed, step, fill = step == "cancellations")) +
   geom_col(width = 0.6) +
   geom_text(aes(label = fmtNum(removed)), hjust = -0.15, size = 3.3) +
   scale_x_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.15))) +
-  scale_fill_manual(values = c(`TRUE` = colours[["blue"]], `FALSE` = colours[["orange"]]), labels = c("Deleted", "Moved to the returns table"), name = NULL) +
+  scale_fill_manual(values = c(`TRUE` = colours[["blue"]], `FALSE` = colours[["orange"]]), labels = c(`TRUE` = "Moved to the returns table", `FALSE` = "Deleted"), name = NULL) +
   labs(title = "Rows removed from the sales table at each rule",
-       subtitle = sprintf("%s raw lines -> %s valid merchandise sales lines", fmtNum(profile$rows), fmtNum(summary$salesLines)),
+       subtitle = sprintf("%s raw lines become %s valid merchandise sales lines", fmtNum(profile$rows), fmtNum(summary$salesLines)),
        x = "Rows removed", y = NULL)
 ```
 
