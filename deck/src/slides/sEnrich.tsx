@@ -60,7 +60,7 @@ type ForestRow = { label: string; v: number; lo: number; hi: number; tone?: 'hl'
 function Forest({ rows, format, zeroLabel, better }: { rows: ForestRow[]; format: (v: number) => string; zeroLabel?: string; better?: 'left' | 'right' }) {
   const [ref, w] = useWidth<HTMLDivElement>()
   const [tip, setTip] = useState<TipState>(null)
-  const lab = Math.min(170, w * 0.36)
+  const lab = Math.max(Math.min(170, w * 0.36), Math.min(Math.max(...rows.map((r) => r.label.length)) * 7.2 + 18, w * 0.45))
   const ext = Math.max(...rows.map((r) => Math.max(Math.abs(r.lo), Math.abs(r.hi)))) * 1.12
   const x = d3.scaleLinear([-ext, ext], [lab, w - 70])
   const rh = 32
@@ -226,7 +226,8 @@ function PoundMoves() {
     .sort((a, b) => a.poundChangePct - b.poundChangePct)
   const lab = 150, rh = 27
   const ext = Math.max(...rows.map((r) => Math.abs(r.poundChangePct))) * 1.15
-  const x = d3.scaleLinear([-ext, ext], [lab, w - 50])
+  // leave room left of the longest negative bar for its value label
+  const x = d3.scaleLinear([-ext, ext], [lab + 46, w - 50])
   const H = rows.length * rh + 26
   return (
     <div className="chartbox" ref={ref} onMouseLeave={() => setTip(null)}>
@@ -699,7 +700,8 @@ function LiftHeatmap() {
   const cols = themeRank().slice(0, 10)
   const rows = Object.keys(lift).sort((a, b) => (a === 'GBR' ? -1 : b === 'GBR' ? 1 : countryName(a).localeCompare(countryName(b))))
   const lab = 104, top = 92
-  const cw = Math.max(26, (w - lab - 6) / cols.length), ch = 24
+  // right margin leaves room for the last rotated column label
+  const cw = Math.max(26, (w - lab - 58) / cols.length), ch = 24
   const color = d3.scaleDiverging([Math.log(0.25), 0, Math.log(4)], (t) => d3.interpolateRgbBasis(['#4a9be0', '#1f3448', '#ec7a40'])(t)).clamp(true)
   return (
     <div className="chartbox no-swipe" ref={ref} onMouseLeave={() => setTip(null)}>

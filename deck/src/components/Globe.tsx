@@ -155,7 +155,12 @@ export function Globe({ center, scale = 1, spin = 0, arcs = [], markers = [], hi
           else { ctx!.fillStyle = m.color ?? CYAN; ctx!.fill(); ctx!.strokeStyle = 'rgba(7,23,38,0.9)'; ctx!.lineWidth = 1; ctx!.stroke() }
           if (m.label) {
             ctx!.font = '600 12px "Inter Variable", system-ui, sans-serif'; ctx!.lineWidth = 3.5; ctx!.strokeStyle = 'rgba(7,23,38,0.85)'
-            ctx!.strokeText(m.label, xy[0] + r + 5, xy[1] + 4); ctx!.fillStyle = '#eef0f4'; ctx!.fillText(m.label, xy[0] + r + 5, xy[1] + 4)
+            const tw = ctx!.measureText(m.label).width
+            const lx = xy[0] + r + 5 + tw > w - 4 ? xy[0] - r - 5 - tw : xy[0] + r + 5
+            const box = wrap.current?.getBoundingClientRect()
+            // skip labels that would sit under the deck's bottom bar or be clipped by the canvas edge
+            const clear = xy[1] > 14 && xy[1] < h - 6 && lx > 2 && (!box || box.top + xy[1] < window.innerHeight - 72)
+            if (clear) { ctx!.strokeText(m.label, lx, xy[1] + 4); ctx!.fillStyle = '#eef0f4'; ctx!.fillText(m.label, lx, xy[1] + 4) }
           }
           ctx!.globalAlpha = 1
         }

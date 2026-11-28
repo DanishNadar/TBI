@@ -149,21 +149,24 @@ export function IntervalRuler() {
   const max = 160
   const x = (d: number) => 20 + (d / max) * (w - 40)
   const marks = [
-    { d: K.medianIntervalDays, l: `median ${K.medianIntervalDays} days`, c: 'var(--orange)', y: 0 },
+    { d: K.medianIntervalDays, l: w < 420 ? `median ${K.medianIntervalDays}d` : `median ${K.medianIntervalDays} days`, c: 'var(--orange)', y: 0 },
     { d: 60, l: '60-day prediction horizon', c: 'var(--blue)', y: 1 },
-    { d: K.p75IntervalDays, l: `75th pct ${K.p75IntervalDays}`, c: 'var(--ink-muted)', y: 0 },
-    { d: K.p90IntervalDays, l: `90th pct ${K.p90IntervalDays}`, c: 'var(--ink-muted)', y: 0 },
+    { d: K.p75IntervalDays, l: w < 420 ? `p75 ${K.p75IntervalDays}d` : `75th pct ${K.p75IntervalDays}`, c: 'var(--ink-muted)', y: 0 },
+    { d: K.p90IntervalDays, l: w < 420 ? `p90 ${K.p90IntervalDays}d` : `90th pct ${K.p90IntervalDays}`, c: 'var(--ink-muted)', y: 0 },
   ]
+  // a top label that would run into the next one moves up a row, above the next mark's line
+  const span = (i: number) => { const a = x(marks[i].d) + (i === 3 ? -4 : 4), len = marks[i].l.length * 6.6; return i === 3 ? [a - len, a] : [a, a + len] }
+  const lane = marks.map((mk, i) => (!mk.y && marks.some((o, j) => j > i && !o.y && span(i)[1] + 6 > Math.min(span(j)[0], x(o.d))) ? 1 : 0))
   return (
     <div ref={ref}>
       <svg width={w} height={104}>
         <motion.rect x={20} y={46} height={12} rx={3} fill="var(--blue-soft)" initial={{ width: 0 }} animate={{ width: x(60) - 20 }} transition={{ duration: 0.8 }} />
         <line x1={20} x2={w - 20} y1={52} y2={52} stroke="var(--rule-strong)" />
-        {[0, 30, 60, 90, 120, 150].map((t) => <text key={t} x={x(t)} y={78} fontSize={10.5} textAnchor="middle" fill="var(--ink-muted)">{t}d</text>)}
+        {[0, 30, 90, 120, 150].map((t) => <text key={t} x={x(t)} y={78} fontSize={10.5} textAnchor="middle" fill="var(--ink-muted)">{t}d</text>)}
         {marks.map((mk, i) => (
           <motion.g key={mk.l} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 + i * 0.15 }}>
-            <line x1={x(mk.d)} x2={x(mk.d)} y1={mk.y ? 60 : 28} y2={mk.y ? 92 : 52} stroke={mk.c} strokeWidth={2} />
-            <text x={x(mk.d) + (i === 3 ? -4 : 4)} y={mk.y ? 100 : 22} fontSize={11} textAnchor={i === 3 ? 'end' : 'start'} fill={mk.c === 'var(--ink-muted)' ? 'var(--ink-soft)' : mk.c} fontWeight={600}>{mk.l}</text>
+            <line x1={x(mk.d)} x2={x(mk.d)} y1={mk.y ? 60 : lane[i] ? 14 : 28} y2={mk.y ? 88 : 52} stroke={mk.c} strokeWidth={2} />
+            <text x={x(mk.d) + (i === 3 ? -4 : 4)} y={mk.y ? 100 : lane[i] ? 9 : 22} fontSize={11} textAnchor={i === 3 ? 'end' : 'start'} fill={mk.c === 'var(--ink-muted)' ? 'var(--ink-soft)' : mk.c} fontWeight={600}>{mk.l}</text>
           </motion.g>
         ))}
       </svg>

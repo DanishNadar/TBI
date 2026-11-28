@@ -277,6 +277,8 @@ svg text { font-family: var(--font-sans); }
 .actbridge.dark { color: var(--night-soft); border-color: var(--orange-n); }
 .actbridge .actnext { margin-left: auto; font-weight: 650; color: var(--orange); }
 .actchip { font-size: 12px; opacity: 0.85; }
+.chrome > * { white-space: nowrap; flex-shrink: 0; }
+.chrome .actchip { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ov-act { grid-column: 1 / -1; margin-top: 10px; font-size: 15px; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
 .strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: -6px 0 12px; }
 .strip > div { border-top: 3px solid var(--rule-strong); padding: 4px 6px 0; font-size: 0.74em; line-height: 1.3; color: var(--ink-soft); }

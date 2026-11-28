@@ -5,6 +5,7 @@ import { ACTS, ACT_VIEW } from './acts'
 import { Globe } from '../components/Globe'
 import { Journey, Route } from '../components/Journey'
 import { PointerGlow } from '../components/PointerGlow'
+import { useFitSlide } from './useFitSlide'
 
 const CHANNEL = 'terrata-deck-sync'
 
@@ -26,6 +27,7 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
   const [pointer, setPointer] = useState(true)
   const chan = useRef<BroadcastChannel | null>(null)
   const slide = slides[idx]
+  const fitRef = useFitSlide(`${slide.id}-${visit}`, step)
 
   const [actIntro, setActIntro] = useState<number | null>(null)
   const go = useCallback((i: number, s = 0, d?: number) => {
@@ -151,6 +153,7 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.section
             key={`${slide.id}-${visit}`}
+            ref={fitRef}
             className={`slide ${slide.theme}${slide.bg ? ` bg-${slide.bg}` : ''}`}
             custom={dir}
             initial={{ opacity: 0, x: dir * 48, scale: 0.985 }}

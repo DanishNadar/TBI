@@ -107,14 +107,19 @@ export function Tip({ tip }: { tip: TipState }) {
 
 /** Horizontal bar comparison with optional confidence intervals. One axis, labels in ink, highlight via color. */
 export type BarRow = { label: string; value: number; lo?: number; hi?: number; tone?: 'hl' | 'base' | 'mid' | 'muted'; note?: string }
-export function HBars({ rows, domain, format, height = 30, reveal = rows.length, dark, refLine, refLabel, tickFormat }: {
+export function HBars({ rows, domain: requested, format, height = 30, reveal = rows.length, dark, refLine, refLabel, tickFormat }: {
   rows: BarRow[]; domain: [number, number]; format: (v: number) => string; height?: number; reveal?: number; dark?: boolean
   refLine?: number; refLabel?: string; tickFormat?: (v: number) => string
 }) {
   const [ref, w] = useWidth<HTMLDivElement>()
   const [tip, setTip] = useState<TipState>(null)
+  // widen the axis so interval whiskers and their value labels stay inside the chart
+  const tickStep = (requested[1] - requested[0]) / 4
+  const ticks = Math.max(4, Math.ceil((Math.max(requested[1], ...rows.map((r) => r.hi ?? r.value)) - requested[0]) / tickStep - 1e-9))
+  const domain: [number, number] = [requested[0], requested[0] + ticks * tickStep]
   const compact = w < 520
-  const labelW = compact ? 12 : Math.min(210, w * 0.36)
+  const labelNeed = Math.max(...rows.map((r) => r.label.length)) * 7.2 + 14
+  const labelW = compact ? 12 : Math.max(Math.min(210, w * 0.36), Math.min(labelNeed, w * 0.45))
   const lh = compact ? 15 : 0
   const valW = compact ? 70 : 62
   const plotW = Math.max(60, w - labelW - valW - 8)
@@ -123,7 +128,6 @@ export function HBars({ rows, domain, format, height = 30, reveal = rows.length,
   const H = rows.length * (height + lh) + 26 + top
   const color = (t?: BarRow['tone']) =>
     t === 'hl' ? (dark ? 'var(--orange-n)' : 'var(--orange)') : t === 'base' ? 'var(--baseline)' : t === 'muted' ? (dark ? '#3a4865' : 'var(--muted-mark)') : (dark ? 'var(--blue-n)' : 'var(--blue)')
-  const ticks = 4
   return (
     <div className="chartbox" ref={ref} onMouseLeave={() => setTip(null)}>
       <svg width={w} height={H} role="img">
@@ -131,7 +135,7 @@ export function HBars({ rows, domain, format, height = 30, reveal = rows.length,
           {Array.from({ length: ticks + 1 }, (_, i) => domain[0] + ((domain[1] - domain[0]) * i) / ticks).map((t) => (
             <g key={t}>
               <line x1={x(t)} x2={x(t)} y1={0} y2={H - 20} />
-              <text x={x(t)} y={H - 6} textAnchor="middle" fontSize={10.5} fill={dark ? 'var(--night-muted)' : 'var(--ink-muted)'}>{(tickFormat ?? format)(t)}</text>
+              <text x={x(t)} y={H - 6} textAnchor={x(t) < 24 ? 'start' : x(t) > w - 24 ? 'end' : 'middle'} fontSize={10.5} fill={dark ? 'var(--night-muted)' : 'var(--ink-muted)'}>{(tickFormat ?? format)(t)}</text>
             </g>
           ))}
         </g>
