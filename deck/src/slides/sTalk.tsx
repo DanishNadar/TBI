@@ -178,7 +178,7 @@ function FProcessing({ n }: SlideProps) {
   ]
   return (
     <>
-      <SlideHead n={n} section="Data processing" title="What we started with: 1.07 million raw transactions"
+      <SlideHead n={n} section="Data processing" title="What we started with: 1.067 million raw transactions"
         lede="Online Retail II: every invoice line of a UK-based online giftware wholesaler and its international customers, December 2009 to December 2011." />
       <div className="body" style={{ gridTemplateRows: 'auto 1fr' }}>
         <div style={{ display: 'grid', gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))`, gap: 8 }}>

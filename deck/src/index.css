@@ -403,3 +403,12 @@ body, .deck { background: var(--night); color: var(--night-ink); }
 .slide { padding-top: max(var(--pad-y), 30px); }
 @media (prefers-reduced-motion: reduce) { .journey .aurora { animation: none; } }
 .theme-dark .chrome { background: linear-gradient(180deg, rgba(7,23,38,0) 0%, rgba(7,23,38,.92) 55%); }
+
+/* pointer glow: a soft spotlight under the mouse, visible in screen recordings */
+.pointer-glow {
+  position: fixed; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; z-index: 60; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 214, 190, 0.55) 0%, rgba(226, 112, 58, 0.28) 30%, rgba(226, 112, 58, 0) 70%);
+  box-shadow: 0 0 0 1.5px rgba(255, 214, 190, 0.35) inset;
+  mix-blend-mode: screen; transition: opacity 0.35s ease; will-change: transform;
+}
+@media (hover: none) { .pointer-glow { display: none; } }

@@ -2,7 +2,7 @@
 export type Act = { n: string; title: string; question: string; finding: string }
 
 export const ACTS: Act[] = [
-  { n: 'I', title: 'Understanding the original dataset', question: 'What do 1.07 million invoice lines actually contain, and what can eight columns support?',
+  { n: 'I', title: 'Understanding the original dataset', question: 'What do 1.067 million invoice lines actually contain, and what can eight columns support?',
     finding: 'Revenue is concentrated, rhythmic, seasonal, and basket-rich. Each pattern points to a specific model.' },
   { n: 'II', title: 'Discovering customer behaviour', question: 'Can past behaviour say who will buy next, and how much?',
     finding: 'Behaviour predicts customers well. The next questions: what do they buy together, and where?' },

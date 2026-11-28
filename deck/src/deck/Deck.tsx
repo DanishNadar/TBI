@@ -4,6 +4,7 @@ import type { SlideDef } from './types'
 import { ACTS, ACT_VIEW } from './acts'
 import { Globe } from '../components/Globe'
 import { Journey, Route } from '../components/Journey'
+import { PointerGlow } from '../components/PointerGlow'
 
 const CHANNEL = 'terrata-deck-sync'
 
@@ -22,6 +23,7 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
   const [notes, setNotes] = useState(false)
   const [overview, setOverview] = useState(false)
   const [help, setHelp] = useState(false)
+  const [pointer, setPointer] = useState(true)
   const chan = useRef<BroadcastChannel | null>(null)
   const slide = slides[idx]
 
@@ -113,6 +115,7 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
       else if (k === 'n' || k === 'N') setNotes((o) => !o)
       else if (k === 'f' || k === 'F') toggleFs()
       else if (k === 'p' || k === 'P') openPresenter()
+      else if (k === 'l' || k === 'L') setPointer((p) => !p)
       else if (k === '?') setHelp((h) => !h)
       else if (k === 'Escape') { setOverview(false); setHelp(false); setNotes(false) }
       else if (/^[0-9]$/.test(k) && overview) go(parseInt(k, 10) - 1)
@@ -187,6 +190,8 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
         )}
       </AnimatePresence>
 
+      <PointerGlow on={pointer} />
+
       <nav className="chrome" aria-label="Presentation controls">
         <span className="brand"><i /><span className="bt">Terrata Opportunity Engine</span><span className="hide-sm muted" style={{ fontWeight: 400 }}>· CSP 571 / DS 451</span></span>
         {mode === 'full' && slide.act !== undefined && <span className="hide-sm actchip">Act {ACTS[slide.act].n} · {ACTS[slide.act].title}</span>}
@@ -224,6 +229,7 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
           <span><span className="kbd">N</span></span><span>speaker notes</span>
           <span><span className="kbd">P</span></span><span>presenter window</span>
           <span><span className="kbd">F</span></span><span>fullscreen</span>
+          <span><span className="kbd">L</span></span><span>pointer glow on / off</span>
           <span>swipe</span><span>next / previous on touch</span>
         </div>
       )}
