@@ -207,7 +207,7 @@ export function Deck({ slides, mode = 'full', core }: { slides: SlideDef[]; mode
         <button className="ctrl" onClick={next} aria-label="Next">→</button>
         <button className="ctrl hide-sm" onClick={() => setOverview((o) => !o)} title="Overview (O)">Overview</button>
         <a className="ctrl hide-sm" style={{ textDecoration: 'none' }} href={mode === 'talk' ? `${window.location.pathname}?full#/1` : `${window.location.pathname}#/1`}
-          title={mode === 'talk' ? 'Open the original 31-slide research deck' : 'Back to the nine-slide final presentation'}>{mode === 'talk' ? 'Full research' : 'Final presentation'}</a>
+          title={mode === 'talk' ? 'Open the full 32-slide research deck' : 'Back to the nine-slide final presentation'}>{mode === 'talk' ? 'Full research' : 'Final presentation'}</a>
         <button className="ctrl" onClick={() => setNotes((o) => !o)} title="Speaker notes (N)">Notes</button>
         <button className="ctrl hide-sm" onClick={openPresenter} title="Presenter view (P)">Presenter</button>
         <button className="ctrl hide-sm" onClick={toggleFs} title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>

@@ -1,5 +1,6 @@
 // Speaker script for the nine-slide final presentation. Only "Say" and "Transition" lines are spoken; numbers are read from research.json.
 import { R, fmt } from '../data'
+import { GEN_HEAD } from './sGeneralize'
 
 const K = R.kpis
 const rp = (m: string) => (R.repeat.models as { model: string; rocAuc: number; prAuc: number; precisionAt100: number }[]).find((x) => x.model === m)!
@@ -12,73 +13,68 @@ const recLift = rec('reranker').hitRateAt10 / rec('popularity').hitRateAt10 - 1
 const cal = nc('calendar'), wx = nc('weather')
 const seg = R.segComparison[0]
 const pct1 = (v: number) => `${(v * 100).toFixed(1)}%`
+const gen = R.gen
+const bg = gen.brazilGravity
 
 export const TALK_NOTES: Record<string, string[]> = {
   exec: [
-    'Time: 0:50 · finish by 0:50. The globe turns to the UK by itself; just start talking.',
-    'Say: My project asks whether historical customer transactions can be turned into predictive, geographically informed intelligence that helps a business find its next opportunities. I started with one dataset, Online Retail II, from a UK online retailer.',
-    'Point: the five-step progression, then the three result cards.',
-    `Say: The path went from raw transactions to features, to models, to outside market context, and finally to evidence-backed opportunities. Three headline results: predicting repeat purchases reached ROC-AUC ${rp('gradientBoosting').rocAuc.toFixed(3)} against ${rp('rfmRule').rocAuc.toFixed(3)} for RFM. Personal recommendations hit ${pct1(rec('reranker').hitRateAt10)} against ${pct1(rec('popularity').hitRateAt10)} for a bestseller list. And outside data only helped at the right resolution: annual data didn’t, daily data did.`,
-    'Transition: Here is how the project got there.',
+    'Time: 0:45 · finish by 0:45. The globe turns to the UK by itself; just start talking.',
+    'Say: My project asks whether historical customer transactions can be turned into predictive, geographically informed intelligence that helps a business find its next opportunities. Honestly, my ambition was bigger: intelligence for any business, anywhere. That is what Terrata, my location-intelligence platform, is meant to become.',
+    `Say: What I could validate in one term starts with one dataset, Online Retail II. Predicting repeat purchases reached ROC-AUC ${rp('gradientBoosting').rocAuc.toFixed(3)} against ${rp('rfmRule').rocAuc.toFixed(3)} for RFM; recommendations hit ${pct1(rec('reranker').hitRateAt10)} against ${pct1(rec('popularity').hitRateAt10)}. Then I tested how far it reaches beyond that one business.`,
+    'Transition: Here is how the project grew.',
   ],
   plan: [
-    'Time: 0:45 · finish by 1:35.',
-    'Say: This was an individual project, so I did every phase myself. The timeline follows my implementation log: inspection, cleaning and EDA, features, segmentation, predictive models, geographic data, evaluation, and the business intelligence engine. Every experiment followed the same loop: start from what EDA showed, state a hypothesis, build features, and keep a model only if it beats a simple baseline.',
-    'Point: the orange extension at the end of the timeline, then the four change cards.',
-    'Say: The plan changed when results said so. Annual economic data didn’t help, so I tested daily holidays and weather. Plain error favoured a naive baseline, so I chose a business-weighted metric. And a test caught overlapping validation dates, which I fixed.',
+    'Time: 0:45 · finish by 1:30.',
+    'Say: This was an individual project. I followed the same loop for every experiment: start from what EDA showed, state a hypothesis, build features, and keep a model only if it beats a simple baseline.',
+    'Point: the two orange extensions at the end of the timeline.',
+    'Say: The plan changed when results said so. Annual economic data did not help, so I tested daily holidays and weather. And my global ambition outgrew one retailer, so near the end I tested it directly: on countries the retailer never sold to, and on two other businesses.',
     'Transition: It all starts with the raw data.',
   ],
   processing: [
-    'Time: 1:05 · finish by 2:40. One of the most important slides.',
-    `Say: Online Retail II has ${fmt.int(K.rawRows)} raw lines and eight fields: invoice, stock code, description, quantity, invoice date, price, customer ID, and country.`,
-    'Point: the pipeline cards, left to right, as they appear.',
-    `Say: The two workbook sheets overlap for nine days, so I removed that copy and exact duplicates. Cancellations went into a separate returns table instead of being deleted. About ${Math.round(K.rawCustomerMissingPct)}% of lines have no customer ID; I kept them for revenue and country totals but not for customer models. I removed postage, fees, zero prices, and orders that were entered and reversed, normalised countries to ISO codes, and built revenue as quantity times unit price in US dollars. That leaves ${fmt.int(K.salesLines)} valid sales lines.`,
-    'Point: the table, one raw line becoming a validated record.',
-    'Say: This mattered for validity: duplicates inflate co-purchase counts, and a single reversed eighty-thousand-unit order would have made one customer look enormous.',
+    'Time: 1:00 · finish by 2:30. One of the most important slides for this course.',
+    `Say: Online Retail II has ${fmt.int(K.rawRows)} raw lines and eight fields. The two workbook sheets overlap for nine days, so I removed that copy and exact duplicates. Cancellations went into a separate returns table. About ${Math.round(K.rawCustomerMissingPct)}% of lines have no customer ID; I kept them for revenue and country totals but not for customer models.`,
+    `Say: I removed postage, fees, zero prices, and orders that were entered and reversed, normalised countries to ISO codes, and built revenue in US dollars. That leaves ${fmt.int(K.salesLines)} valid sales lines. A single reversed eighty-thousand-unit order would otherwise have made one customer look enormous.`,
     'Transition: With clean data, I could look for patterns.',
   ],
   eda: [
-    'Time: 1:05 · finish by 3:45.',
-    `Say: Three patterns stood out. First, revenue is concentrated: the top 10% of identified customers produce ${fmt.pct(K.concentration.customerTop10Share, 0)} of it, so prioritising customers matters. Second, buying is rhythmic: the median gap between orders is ${K.medianIntervalDays} days, and ${fmt.pct(K.shareWithin60Days, 0)} of repeat orders arrive within 60 days, which is where my 60-day prediction window comes from. Customers are clearly not all alike, and they don’t all behave alike either.`,
-    'Do: in panel C, show the map, then click “Monthly” and “By market”.',
-    `Say: Third, geography and season. ${fmt.pct(K.ukRevenueShare, 0)} of revenue is from the UK, but export orders are larger. Every year peaks in November, and each market buys its Christmas range at a different time. These patterns motivated segmentation, repeat-purchase prediction, recommendations, and country-level demand models.`,
+    'Time: 0:55 · finish by 3:25.',
+    `Say: Three patterns stood out. Revenue is concentrated: the top 10% of customers produce ${fmt.pct(K.concentration.customerTop10Share, 0)} of it. Buying is rhythmic: the median gap is ${K.medianIntervalDays} days and ${fmt.pct(K.shareWithin60Days, 0)} of repeat orders arrive within 60 days, which is where my prediction window comes from.`,
+    'Do: in panel C, show the map, then click “By market”.',
+    `Say: And geography matters: ${fmt.pct(K.ukRevenueShare, 0)} of revenue is from the UK, export orders are larger, and each market buys Christmas stock at a different time. That last point is what first made me want to go global.`,
     'Transition: To model any of that, I first had to build features.',
   ],
   features: [
-    'Time: 1:10 · finish by 4:55. Important for the course: methods and their limits.',
-    'Say: From the same eight columns I built three families of features. Customer features like recency, frequency, monetary value, and order intervals. Product features like support, confidence, and lift for items bought together. And geographic features, aggregating each export country by quarter.',
-    'Point: the unsupervised pipeline row.',
-    `Say: For segmentation I started from RFM, extended it to sixteen behavioural features, log-transformed and standardised them, because K-Means uses distances and raw dollars would dominate. PCA compressed them into an engagement axis and a tenure axis. (Advance) Then I compared K-Means with Gaussian mixtures at four clusters.`,
-    `Say: The honest result: silhouette ${seg.silhouette.toFixed(2)}, so the clusters overlap, and agreement with RFM is only ${seg.ariWithRfm.toFixed(2)}. More complex clustering mostly re-described what RFM already showed. Segments describe who was valuable, but they can’t say who will buy next.`,
+    'Time: 1:00 · finish by 4:25.',
+    'Say: From the same eight columns I built customer features like recency, frequency, monetary value, and order intervals; product co-purchase features; and country features by quarter.',
+    `Say: For segmentation I extended RFM to sixteen behavioural features, log-transformed and standardised them, and compressed them with PCA. (Advance) K-Means and Gaussian mixtures gave silhouette ${seg.silhouette.toFixed(2)} and agreement with RFM of only ${seg.ariWithRfm.toFixed(2)}. The lesson I keep: RFM is a strong baseline, and segments describe customers but do not predict them.`,
     'Transition: So I moved from describing customers to predicting them.',
   ],
   predict: [
-    'Time: 1:15 · finish by 6:10.',
-    'Say: The key design choice is time. At each monthly cutoff, features only use earlier orders, and the target comes from orders after it. Toggle leakage to show how a window crossing the cutoff would contain the answer. I trained on 2010, tuned on spring 2011, and tested once on late 2011.',
+    'Time: 1:05 · finish by 5:30.',
+    'Say: The key design choice is time. Features only use orders before each cutoff; the target comes after it. I trained on 2010, tuned on spring 2011, and tested once on late 2011.',
     'Do: toggle “Show leakage”, then back.',
-    `Say: (Advance) Task A: will a customer order in the next 60 days? Gradient boosting reached ROC-AUC ${rp('gradientBoosting').rocAuc.toFixed(3)} against ${rp('rfmRule').rocAuc.toFixed(3)} for the RFM rule, and ${Math.round(rp('gradientBoosting').precisionAt100 * 100)} of its top 100 really ordered. Logistic regression was close, which tells me the signal is a few strong features.`,
-    `Say: (Advance) Task B: 90-day spend. Here the simple baseline actually wins plain error, because most customers spend nothing. But on the customers who matter, the model’s top 10% hold ${pct1(cv('gradientBoosting').top10RevenueCapture)} of next-quarter revenue versus ${pct1(cv('historicalBaseline').top10RevenueCapture)}. The most important features are the usual gap between orders and recency.`,
-    'Transition: All of this used customers. Next, geography.',
+    `Say: (Advance) Will a customer order in the next 60 days? Gradient boosting reached ${rp('gradientBoosting').rocAuc.toFixed(3)} against ${rp('rfmRule').rocAuc.toFixed(3)} for RFM. (Advance) For 90-day spend, the naive baseline wins plain error because most customers spend nothing, but the model’s top 10% hold ${pct1(cv('gradientBoosting').top10RevenueCapture)} of next-quarter revenue versus ${pct1(cv('historicalBaseline').top10RevenueCapture)}.`,
+    'Transition: All of this used one business. Next, the jump I was really after.',
   ],
   geo: [
-    'Time: 1:20 · finish by 7:30. The central slide: slow down for the lesson.',
-    'Say: The dataset has no addresses, only Country and InvoiceDate. I aggregated transactions into country-level market profiles: revenue, customers, repeat rates, and a quarterly demand history for each export market.',
-    'Do: click a country on the map, then advance.',
-    'Say: (Advance) Those two fields are also join keys. Country and year attach World Bank and UN Comtrade data. Dates attach exchange rates. Country and date attach public holidays and weather.',
-    `Say: (Advance) Then I tested whether it helped. Annual economic features did not reliably improve the country forecasts: the best change has a confidence interval that includes zero. So I tried daily context for daily orders, and holidays plus weather cut UK forecast error from ${cal.mae.toFixed(1)} to ${wx.mae.toFixed(1)} orders a day, about ${Math.round((1 - wx.mae / cal.mae) * 100)}%. These are different targets, so I don’t compare the errors. The lesson: more data isn’t automatically better; it has to match the geography, time scale, and decision.`,
-    'Transition: Now, turning predictions into decisions.',
+    'Time: 2:00 · finish by 7:30. The central slide: slow down.',
+    'Say: The dataset has only Country and InvoiceDate, so I built country-level market profiles. (Advance) Those two fields are join keys: World Bank and Comtrade by country and year, exchange rates by date, holidays and weather by country and date.',
+    `Say: (Advance) Annual economic data did not reliably help country forecasts. Daily holidays plus weather cut UK forecast error from ${cal.mae.toFixed(1)} to ${wx.mae.toFixed(1)} orders a day. More data is not automatically better.`,
+    `Say: (Advance) Then I tried to leave the dataset. Using World Bank data for ${GEN_HEAD.countries} countries, trade-theory models (gravity: market size, income, and distance) predict which countries ever bought from the retailer, at ROC-AUC ${GEN_HEAD.presenceAuc.toFixed(2)}, scored only on countries it never saw. Leaving one country out at a time, market size transfers, about ${Math.round(GEN_HEAD.revenueErrorCut * 100)}% less error, but repeat rate and order value do not. For the ${GEN_HEAD.unseen} countries the retailer never served, the scores agree with real UK gift exports at ${GEN_HEAD.exportRho.toFixed(2)}.`,
+    `Say: (Advance) I also tested two other businesses. On CDNOW, a US music retailer, my UK model works without retraining: ${GEN_HEAD.cdnowZero.toFixed(2)} against ${GEN_HEAD.cdnowOwn.toFixed(2)} for its own model. On Olist, a Brazilian marketplace, only ${fmt.pct(GEN_HEAD.olistRepeat, 0)} of customers ever return, so nothing predicts well. Gravity holds across Brazilian states, R squared ${bg.rSquared.toFixed(2)}. And my product semantics failed: matching the UK vocabulary to Olist’s catalogue was right only ${fmt.pct(GEN_HEAD.stemPrecision, 0)} of the time. I got ambitious here, and the honest result is: theories travel, fitted numbers and product meaning do not yet.`,
+    'Transition: Back to the decisions this supports for the business I did validate.',
   ],
   opps: [
-    'Time: 1:05 · finish by 8:35.',
-    `Say: For recommendations, Hit Rate at 10 asks whether at least one of ten suggested new products appeared in a customer’s real later purchases. Popularity gets ${pct1(rec('popularity').hitRateAt10)}. A learned reranker that weighs association rules, collaborative filtering, and SVD reaches ${pct1(rec('reranker').hitRateAt10)}, about ${Math.round(recLift * 100)}% better.`,
-    `Say: (Advance) The Business Intelligence Engine combines customer predictions, recommendations, and market forecasts into ${oppTotal} ranked opportunities. Each one shows its model output, evidence, confidence, an action, and uncertainty. The score is a relative priority, not a probability of success.`,
-    'Do: click one or two opportunity types.',
-    `Say: (Advance) In a backtest, the engine’s top 500 held ${pct1(strat('Opportunity').revenueCaptureAt500 as number)} of next-quarter revenue against ${pct1(strat('RFM').revenueCaptureAt500 as number)} for RFM, but ranking by historical spend alone did slightly better, so it doesn’t beat every baseline.`,
+    'Time: 0:50 · finish by 8:20.',
+    `Say: For recommendations, a learned reranker reaches ${pct1(rec('reranker').hitRateAt10)} Hit Rate at 10 against ${pct1(rec('popularity').hitRateAt10)} for bestsellers, about ${Math.round(recLift * 100)}% better.`,
+    `Say: (Advance) The Business Intelligence Engine combines these into ${oppTotal} ranked opportunities, each with evidence, confidence, an action, and uncertainty. (Advance) In a backtest, its top 500 held ${pct1(strat('Opportunity').revenueCaptureAt500 as number)} of next-quarter revenue against ${pct1(strat('RFM').revenueCaptureAt500 as number)} for RFM, but historical spend alone did slightly better.`,
     'Transition: To wrap up.',
   ],
   close: [
-    'Time: 0:40 · finish by 9:15.',
-    'Say: Four takeaways: transactions supported real predictions, preparation and features made that possible, baselines showed where advanced models helped and where they didn’t, and outside data has to be aligned carefully. The engine already runs as a separate service, so it could become part of Terrata, my location-intelligence platform, for businesses anywhere. But I’ve validated one UK retailer only. Next steps are new data, controlled experiments, and real-time context.',
-    'Say: (Advance) We started with raw retail transactions and developed a reusable analytical foundation for globally informed business decisions. Thank you.',
+    'Time: 0:55 · finish by 9:15.',
+    'Say: I set out to build intelligence for any business, anywhere. Reading the table: customer prediction, achieved. Global context, partly: daily yes, annual no. Unseen countries, partly: where demand is, yes; how buyers behave, no. Other businesses, partly. Shared product semantics, not yet.',
+    'Say: What held me back was data and time: one retailer, a few dozen export markets, 2009 to 2011, and one term. What I take into Terrata is a better understanding of the fundamentals: RFM as the baseline to beat, time-based splits, holding out exactly what I claim to generalize to, and matching context to the decision. Next comes more businesses’ data through APIs and scraping, live local context, and real experiments.',
+    'Say: (Advance) I started with raw retail transactions, built a reusable analytical foundation, and tested how far it reaches. There is much more to come. Thank you.',
   ],
 }
+

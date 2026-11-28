@@ -10,6 +10,7 @@ import { WorldMap, MarketPanel, type MapMetric } from './s09_12'
 import { OPPS, CONF_COLOR, OPP_TOTAL, Finale } from './s13_18'
 import { ResolutionZoom, NowcastLine, ChristmasClock } from './sEnrich'
 import { CONCEPT, VALIDATED } from './sStory'
+import { GenCountries, GenBusinesses, GEN_HEAD, AMBITIONS, LESSONS, TALLY } from './sGeneralize'
 
 // The graded final presentation: nine slides, 9:15, built from the research deck's own components and saved results
 const K = R.kpis
@@ -77,7 +78,7 @@ function FExec({ n }: SlideProps) {
             </motion.div>
           ))}
         </div>
-        <div className="small muted"><b style={{ color: 'var(--ink-soft)' }}>Future work:</b> validate on contemporary data from more businesses and countries · controlled outreach experiments to measure real uplift · live local context through Terrata.</div>
+        <div className="small muted"><b style={{ color: 'var(--ink-soft)' }}>Ambition:</b> intelligence for any business, anywhere. <b style={{ color: 'var(--ink-soft)' }}>Delivered:</b> one UK retailer in depth, then tested beyond it on {GEN_HEAD.countries} countries, a Brazilian marketplace, and a US music retailer: market presence predicted at ROC-AUC {GEN_HEAD.presenceAuc.toFixed(2)}; customer behaviour and product meaning did not transfer.</div>
       </div>
       <Sources files={['reports/final_report.md (abstract, §3)', 'outputs/api/performance.json', 'outputs/metrics/enrichmentNowcast.json']} tags={['test']} />
     </>
@@ -95,12 +96,13 @@ const PHASES: { t: string; d: string; ext?: boolean }[] = [
   { t: 'Experimental evaluation', d: 'hypotheses A–E, ablations, backtest' },
   { t: 'Business Intelligence Engine & API', d: '674 opportunities, Terrata contracts' },
   { t: 'Extension: daily context', d: 'US$, holidays, weather, FX, product names', ext: true },
+  { t: 'Extension: generalization', d: '208 countries, Olist (Brazil), CDNOW (US)', ext: true },
 ]
 const CHANGES = [
   { what: 'Annual World Bank / Comtrade features did not help (hypotheses C and D not supported)', then: 'tested daily holidays and weather instead' },
   { what: 'Plain MAE favoured the “same as last quarter” baseline', then: 'chose the value model by value-weighted error' },
   { what: 'Validation labels overlapped the first test cutoff (caught by a unit test)', then: 'moved validation cutoffs earlier' },
-  { what: 'Planned R replications were blocked at first (R not installed)', then: 'installed R; rewrote them as nine R Markdown reports' },
+  { what: 'The global ambition outgrew one retailer’s data and one term', then: 'tested it directly on unseen countries and two other businesses' },
 ]
 const METHOD = ['EDA', 'Hypothesis', 'Features', 'Model', 'Baseline', 'Evaluate', 'Revise']
 function FPlan({ n }: SlideProps) {
@@ -112,7 +114,7 @@ function FPlan({ n }: SlideProps) {
         <div className="card" style={{ padding: '12px 14px' }}>
           <div className="row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
             <h3>Research phases, in order</h3>
-            <span className="legend"><span><i style={{ background: 'var(--blue)' }} />original plan (status report, 10 Nov 2026)</span><span><i style={{ background: 'var(--orange)' }} />extension (committed 26 Nov 2026)</span></span>
+            <span className="legend"><span><i style={{ background: 'var(--blue)' }} />original plan (status report, 10 Nov 2026)</span><span><i style={{ background: 'var(--orange)' }} />extensions (26–28 Nov 2026)</span></span>
           </div>
           <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: `repeat(${PHASES.length}, minmax(0, 1fr))`, gap: 6 }}>
             <motion.div style={{ position: 'absolute', left: 0, top: 9, height: 2, background: 'linear-gradient(90deg, var(--blue) 85%, var(--orange))' }} initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 1.4 }} />
@@ -389,7 +391,7 @@ function FGeo({ step, n }: SlideProps) {
       <SlideHead n={n} section="Geographic intelligence" title="From UK transactions to global market intelligence"
         lede="Two original fields, Country and InvoiceDate, turned transactions into country-level market profiles and made outside data joinable." />
       <div className="row" style={{ gap: 6, marginBottom: 10 }}>
-        {['1 · Aggregate by Country + InvoiceDate', '2 · Join external data', '3 · Test whether it helps'].map((s, i) => <span key={s} className={`chip ${step === i ? 'on' : ''}`}>{s}</span>)}
+        {['1 · Aggregate by Country + InvoiceDate', '2 · Join external data', '3 · Test whether it helps', '4 · Countries never served', '5 · Other businesses'].map((s, i) => <span key={s} className={`chip ${step === i ? 'on' : ''}`}>{s}</span>)}
       </div>
       <AnimatePresence mode="wait">
         {step === 0 && (
@@ -435,8 +437,20 @@ function FGeo({ step, n }: SlideProps) {
             <div className="callout" style={{ marginTop: 10, fontSize: '1.05em' }}><b>More data is not inherently better. The right data must match the geography, time scale, and decision.</b> <span className="small muted">Different targets, so the two errors are never compared directly.</span></div>
           </motion.div>
         )}
+        {step === 3 && (
+          <motion.div key="unseen" className="stack" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <GenCountries />
+            <div className="callout" style={{ fontSize: '1.0em' }}><b>The jump I aimed for: intelligence for places the data never reached.</b> <span className="small muted">Public statistics predict where a UK wholesaler finds buyers; they cannot yet say how those buyers will behave.</span></div>
+          </motion.div>
+        )}
+        {step === 4 && (
+          <motion.div key="business" className="stack" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <GenBusinesses />
+            <div className="callout" style={{ fontSize: '1.0em' }}><b>Theories and buying rhythm travel; fitted numbers and product meaning do not, yet.</b> <span className="small muted">Two public datasets from other businesses and regions, tested without retraining where possible.</span></div>
+          </motion.div>
+        )}
       </AnimatePresence>
-      <Sources files={['docs/data_sources.md', 'outputs/api/markets.json', 'outputs/tables/geo_external_ablation.csv', 'outputs/metrics/enrichmentNowcast.json', 'reports/09_external_data_ablation.md']} />
+      <Sources files={step >= 3 ? ['reports/15_generalization.md', 'outputs/metrics/generalization.json', 'outputs/tables/gen_world_scores.csv', 'r_analysis/10_generalization.md'] : ['docs/data_sources.md', 'outputs/api/markets.json', 'outputs/tables/geo_external_ablation.csv', 'outputs/metrics/enrichmentNowcast.json', 'reports/09_external_data_ablation.md']} />
     </>
   )
 }
@@ -502,54 +516,62 @@ function FOpportunities({ step, n }: SlideProps) {
 }
 
 /* ------------------------------------------------------------------ 9: conclusions, Terrata, future work */
-const CONTRIBUTIONS = [
-  'Transaction behaviour supported meaningful customer, product, and demand predictions.',
-  'Data preparation and feature engineering were essential to extracting that signal.',
-  'Model comparisons showed where advanced methods beat baselines, and where they did not.',
-  'Geographic enrichment works only when context is aligned to the right place and time scale.',
-]
-const NEXT_STEPS = ['Validate on contemporary data from more businesses and countries', 'Retrain or adapt models to each market', 'Integrate real-time geographic and event features', 'Evaluate uncertainty, causal claims, and operational outcomes', 'Run controlled outreach experiments to measure revenue uplift']
+const STATUS_LABEL = { ok: 'achieved', mid: 'partly', no: 'not yet' } as const
 function FConclusion({ step, n }: SlideProps) {
   const markers = [{ ...VALIDATED, label: 'UK (validated)' }, ...CONCEPT.filter((c) => c.label?.startsWith('Chicago') || c.label?.startsWith('Tokyo'))]
   return (
     <>
-      <SlideHead n={n} section="Conclusions & future work" title="From one dataset to a world of business intelligence" />
-      <div className="body" style={{ gridTemplateColumns: '1.1fr 1fr', alignItems: 'start' }}>
+      <SlideHead n={n} section="Conclusions & future work" title="I aimed for the world; I validated a strong foundation" />
+      <div className="body" style={{ gridTemplateColumns: '1.35fr 1fr', alignItems: 'start' }}>
         <div className="stack">
-          {CONTRIBUTIONS.map((c, i) => (
-            <motion.div key={c} className="card" style={{ display: 'grid', gridTemplateColumns: '30px 1fr', gap: 10, alignItems: 'center', padding: '8px 14px' }}
-              initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.12 }}>
-              <span className="bignum" style={{ fontSize: 26, color: 'var(--orange)' }}>{i + 1}</span><span className="small" style={{ fontWeight: 600 }}>{c}</span>
-            </motion.div>
-          ))}
-          <div className="card" style={{ padding: '10px 14px' }}>
-            <div className="row" style={{ justifyContent: 'space-between' }}><b>Next steps</b><span className="xsmall muted">validated so far: one UK retailer, 2009–2011</span></div>
-            <ul className="small" style={{ margin: '6px 0 0', paddingLeft: 18, color: 'var(--night-soft)' }}>{NEXT_STEPS.map((s) => <li key={s}>{s}</li>)}</ul>
+          <div className="card" style={{ padding: '8px 12px' }}>
+            <table className="t"><thead><tr><th>What I set out to do</th><th>What the evidence shows</th><th /><th>Next, in Terrata</th></tr></thead>
+              <tbody>{AMBITIONS.map((a, i) => (
+                <motion.tr key={a.aim} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 + i * 0.1 }}>
+                  <td className="small" style={{ fontWeight: 600 }}>{a.aim}</td><td className="xsmall">{a.got}</td>
+                  <td><span className={`pill ${a.status}`}>{STATUS_LABEL[a.status]}</span></td><td className="xsmall muted">{a.next}</td>
+                </motion.tr>
+              ))}</tbody></table>
+          </div>
+          <div className="card" style={{ padding: '8px 12px' }}>
+            <div className="kicker" style={{ fontSize: 11, marginBottom: 4 }}>Lessons I carry into Terrata</div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 14px' }}>{LESSONS.map((l, i) => <div key={l} className="xsmall"><b style={{ color: 'var(--orange)' }}>{i + 1}</b> {l}</div>)}</div>
+          </div>
+          <div className="card" style={{ padding: '8px 12px' }}>
+            <div className="kicker" style={{ fontSize: 11, marginBottom: 6 }}>What one term produced</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 8 }}>
+              {TALLY.map(([v, l], i) => (
+                <motion.div key={l} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.08 }}>
+                  <div className="bignum" style={{ fontSize: 22, color: 'var(--orange)' }}>{v}</div><div className="xsmall muted">{l}</div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
         <div className="card stack" style={{ padding: 8 }}>
-          <div style={{ height: 'min(40vh, 340px)' }}>
+          <div style={{ height: 'min(32vh, 280px)' }}>
             <Globe center={[-50, 38]} scale={1.05} spin={1.5} arcs={DATASET_ARCS} layers={{ arcs: 0.7, particles: 0.7 }} markers={markers} highlight={['United Kingdom']}
               ariaLabel="The validated UK retailer and conceptual Terrata markets" />
           </div>
-          <div className="row" style={{ justifyContent: 'space-between', padding: '0 8px' }}><b>Terrata: the future application</b><Tag kind="concept" label="proposed" /></div>
-          <div className="small muted" style={{ padding: '0 8px 6px' }}>The engine already runs as a separate Python service with an API. Inside Terrata’s location-intelligence platform, a business in Chicago, London, or Tokyo could join its own sales with local weather, economy, holidays, news, and events. Worldwide accuracy and live event-impact forecasting are not yet validated.</div>
+          <div className="row" style={{ justifyContent: 'space-between', padding: '0 8px' }}><b>Terrata: where this goes</b><Tag kind="concept" label="proposed" /></div>
+          <div className="xsmall muted" style={{ padding: '0 8px' }}>The engine already runs as a separate service with an API. With more time and data, Terrata would pull each business’s own sales and live local context (weather, holidays, events, prices) through APIs and scraping, retrain per business, and test new markets with controlled experiments.</div>
+          <div className="xsmall" style={{ padding: '0 8px 6px' }}><b>Limits that held me back:</b> one retailer, {R.kpis.countries - 1} export countries, 2009–2011 data, and one term. Worldwide accuracy is not validated.</div>
         </div>
       </div>
-      <AnimatePresence>{step >= 1 && <Finale title="From one dataset to a world of business intelligence." body="We started with raw retail transactions and developed a reusable analytical foundation for globally informed business decisions." />}</AnimatePresence>
-      <Sources files={['reports/final_report.md', 'reports/12_limitations_ethics.md', 'docs/terrata_integration.md']} />
+      <AnimatePresence>{step >= 1 && <Finale title="From one dataset to a world of business intelligence, one tested step at a time." body="I started with raw retail transactions, built a reusable analytical foundation, and tested how far it reaches beyond one business. The rest is Terrata." />}</AnimatePresence>
+      <Sources files={['reports/final_report.md', 'reports/15_generalization.md', 'reports/12_limitations_ethics.md', 'docs/terrata_integration.md']} />
     </>
   )
 }
 
 export const finalSlides: SlideDef[] = [
-  { id: 'f-exec', title: 'Executive summary', section: 'Summary', theme: 'dark', steps: 1, Component: FExec, notes: [], sources: ['reports/final_report.md'], budget: 50 },
+  { id: 'f-exec', title: 'Executive summary', section: 'Summary', theme: 'dark', steps: 1, Component: FExec, notes: [], sources: ['reports/final_report.md'], budget: 45 },
   { id: 'f-plan', title: 'Research plan, team, and methodology', section: 'Plan', theme: 'dark', steps: 1, Component: FPlan, notes: [], sources: ['IMPLEMENTATION_STATUS.md'], budget: 45 },
-  { id: 'f-processing', title: 'Original dataset and data processing', section: 'Data', theme: 'dark', steps: 1, Component: FProcessing, notes: [], sources: ['outputs/tables/cleaning_log.csv'], budget: 65 },
-  { id: 'f-eda', title: 'EDA: what the data revealed', section: 'EDA', theme: 'dark', steps: 1, Component: FEda, notes: [], sources: ['outputs/metrics/edaRevenue.json'], budget: 65 },
-  { id: 'f-features', title: 'Feature engineering and unsupervised learning', section: 'Features', theme: 'dark', steps: 2, Component: FFeatures, notes: [], sources: ['outputs/metrics/segmentation.json'], budget: 70 },
-  { id: 'f-predict', title: 'Supervised modelling and baselines', section: 'Models', theme: 'dark', steps: 3, Component: FPredict, notes: [], sources: ['outputs/api/performance.json'], budget: 75 },
-  { id: 'f-geo', title: 'The geographic intelligence jump', section: 'Geography', theme: 'dark', steps: 3, Component: FGeo, notes: [], sources: ['outputs/tables/geo_external_ablation.csv'], budget: 80 },
-  { id: 'f-opps', title: 'Recommendations and opportunities', section: 'Decisions', theme: 'dark', steps: 3, Component: FOpportunities, notes: [], sources: ['outputs/api/opportunities.json'], budget: 65 },
-  { id: 'f-close', title: 'Conclusions, Terrata, and future work', section: 'Close', theme: 'dark', steps: 2, Component: FConclusion, notes: [], sources: ['reports/final_report.md'], budget: 40 },
+  { id: 'f-processing', title: 'Original dataset and data processing', section: 'Data', theme: 'dark', steps: 1, Component: FProcessing, notes: [], sources: ['outputs/tables/cleaning_log.csv'], budget: 60 },
+  { id: 'f-eda', title: 'EDA: what the data revealed', section: 'EDA', theme: 'dark', steps: 1, Component: FEda, notes: [], sources: ['outputs/metrics/edaRevenue.json'], budget: 55 },
+  { id: 'f-features', title: 'Feature engineering and unsupervised learning', section: 'Features', theme: 'dark', steps: 2, Component: FFeatures, notes: [], sources: ['outputs/metrics/segmentation.json'], budget: 60 },
+  { id: 'f-predict', title: 'Supervised modelling and baselines', section: 'Models', theme: 'dark', steps: 3, Component: FPredict, notes: [], sources: ['outputs/api/performance.json'], budget: 65 },
+  { id: 'f-geo', title: 'The geographic intelligence jump', section: 'Geography', theme: 'dark', steps: 5, Component: FGeo, notes: [], sources: ['outputs/tables/geo_external_ablation.csv', 'reports/15_generalization.md'], budget: 120 },
+  { id: 'f-opps', title: 'Recommendations and opportunities', section: 'Decisions', theme: 'dark', steps: 3, Component: FOpportunities, notes: [], sources: ['outputs/api/opportunities.json'], budget: 50 },
+  { id: 'f-close', title: 'Conclusions, Terrata, and future work', section: 'Close', theme: 'dark', steps: 2, Component: FConclusion, notes: [], sources: ['reports/final_report.md', 'reports/15_generalization.md'], budget: 55 },
 ]

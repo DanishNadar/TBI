@@ -8,12 +8,14 @@ import { enrichSlides } from './slides/sEnrich'
 import { storySlides } from './slides/sStory'
 import { finalSlides } from './slides/sTalk'
 import { appendixSlides } from './slides/sAppendix'
+import { generalizeSlide } from './slides/sGeneralize'
 import { NOTES } from './slides/notes'
 import { TALK_NOTES } from './slides/notesTalk'
 
 // Story slides take precedence when an id exists in both places (the expanded Terrata slide replaces the original)
 const POOL = new Map<string, SlideDef>([...slides1to4, ...slides5to8, ...slides9to12, ...slides13to18, ...enrichSlides].map((s) => [s.id, s]))
 for (const s of Object.values(storySlides)) POOL.set(s.id, s)
+POOL.set(generalizeSlide.id, generalizeSlide)
 const research = (id: string) => {
   const s = POOL.get(id)
   if (!s) throw new Error(`Unknown slide id: ${id}`)
@@ -27,11 +29,11 @@ const ORDER: [number, string[]][] = [
   [2, ['network', 'recommendation', 'markets']],
   [3, ['data', 'ablation', 'currency', 'fx', 'calendars', 'weather', 'nowcast']],
   [4, ['semantics', 'taste', 'architecture', 'explorer', 'backtest', 'playbook', 'lessons']],
-  [5, ['global', 'terrata', 'events', 'anywhere', 'conclusions']],
+  [5, ['generalize', 'global', 'terrata', 'events', 'anywhere', 'conclusions']],
 ]
 
 // Model and statistics slides add a coordinate grid over the night Earth
-const GRID = new Set(['features', 'segmentation', 'repeat', 'value', 'network', 'recommendation', 'ablation', 'fx', 'weather', 'nowcast', 'backtest', 'f-predict', 'f-features'])
+const GRID = new Set(['features', 'segmentation', 'repeat', 'value', 'network', 'recommendation', 'ablation', 'fx', 'weather', 'nowcast', 'backtest', 'f-predict', 'f-features', 'generalize'])
 const finish = (s: SlideDef, act: number): SlideDef => ({ ...s, act, theme: 'dark', bg: GRID.has(s.id) ? 'grid' : s.bg })
 
 const FULL: SlideDef[] = ORDER.flatMap(([act, ids]) => ids.map((id) => ({ ...finish(research(id), act), notes: NOTES[id] ?? research(id).notes })))

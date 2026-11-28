@@ -1,0 +1,772 @@
+{
+  "presence": {
+    "best": {
+      "model": "logistic \u00b7 all theories",
+      "theory": "all theories",
+      "rocAuc": 0.9500840336134455,
+      "rocAucSd": 0.03236384597408074,
+      "prAuc": 0.8521871606819639,
+      "baseRate": 0.18269230769230768,
+      "countries": 208,
+      "positives": 38
+    },
+    "distanceOnly": {
+      "model": "logistic \u00b7 distance",
+      "theory": "distance",
+      "rocAuc": 0.7180357142857143,
+      "rocAucSd": 0.11099691106247979,
+      "prAuc": 0.5089254553402804,
+      "baseRate": 0.18269230769230768,
+      "countries": 208,
+      "positives": 38
+    },
+    "table": [
+      {
+        "model": "logistic \u00b7 all theories",
+        "theory": "all theories",
+        "rocAuc": 0.9500840336134455,
+        "rocAucSd": 0.03236384597408074,
+        "prAuc": 0.8521871606819639,
+        "baseRate": 0.18269230769230768,
+        "countries": 208,
+        "positives": 38
+      },
+      {
+        "model": "logistic \u00b7 gravity + proximity",
+        "theory": "gravity + proximity",
+        "rocAuc": 0.9483193277310924,
+        "rocAucSd": 0.029565549335443288,
+        "prAuc": 0.8414026828872295,
+        "baseRate": 0.18269230769230768,
+        "countries": 208,
+        "positives": 38
+      },
+      {
+        "model": "logistic \u00b7 gravity + Linder",
+        "theory": "gravity + Linder",
+        "rocAuc": 0.9447584033613444,
+        "rocAucSd": 0.03629527585118705,
+        "prAuc": 0.861524345414103,
+        "baseRate": 0.18269230769230768,
+        "countries": 208,
+        "positives": 38
+      },
+      {
+        "model": "logistic \u00b7 gravity + digital",
+        "theory": "gravity + digital",
+        "rocAuc": 0.9446323529411764,
+        "rocAucSd": 0.03233026905313706,
+        "prAuc": 0.8341056158922285,
+        "baseRate": 0.18269230769230768,
+        "countries": 208,
+        "positives": 38
+      },
+      {
+        "model": "logistic \u00b7 gravity",
+        "theory": "gravity",
+        "rocAuc": 0.9415336134453782,
+        "rocAucSd": 0.0330121908607651,
+        "prAuc": 0.8303443614019674,
+        "baseRate": 0.18269230769230768,
+        "countries": 208,
+        "positives": 38
+      },
+      {
+        "model": "random forest \u00b7 all theories",
+        "theory": "all theories",
+        "rocAuc": 0.9284348739495798,
+        "rocAucSd": 0.050063934346435385,
+        "prAuc": 0.8401286434194095,
+        "baseRate": 0.18269230769230768,
+        "countries": 208,
+        "positives": 38
+      },
+      {
+        "model": "logistic \u00b7 distance",
+        "theory": "distance",
+        "rocAuc": 0.7180357142857143,
+        "rocAucSd": 0.11099691106247979,
+        "prAuc": 0.5089254553402804,
+        "baseRate": 0.18269230769230768,
+        "countries": 208,
+        "positives": 38
+      }
+    ]
+  },
+  "loco": {
+    "logRevenue": {
+      "bestModel": "ridge",
+      "bestTheory": "gravity + proximity",
+      "mae": 1.1202447437226688,
+      "naiveMae": 1.772108988771158,
+      "spearman": 0.7508365508365509,
+      "diff": -0.6518642450484899,
+      "ciLow": -1.0063237863833374,
+      "ciHigh": -0.30684763378619706,
+      "beatsNaive": true,
+      "countries": 36
+    },
+    "logCustomers": {
+      "bestModel": "ridge",
+      "bestTheory": "gravity",
+      "mae": 0.6858246564307674,
+      "naiveMae": 1.2140053132131303,
+      "spearman": 0.7476442425956304,
+      "diff": -0.5281806567823629,
+      "ciLow": -0.7658515525376559,
+      "ciHigh": -0.27278530638547355,
+      "beatsNaive": true,
+      "countries": 36
+    },
+    "repeatRate": {
+      "bestModel": "ridge",
+      "bestTheory": "distance",
+      "mae": 0.10247897020838434,
+      "naiveMae": 0.10250692080623233,
+      "spearman": 0.18764177567015447,
+      "diff": -2.795059784798104e-05,
+      "ciLow": -0.016466795068581112,
+      "ciHigh": 0.021082527044284198,
+      "beatsNaive": false,
+      "countries": 20
+    },
+    "logMedianOrderValue": {
+      "bestModel": "random forest",
+      "bestTheory": "gravity",
+      "mae": 0.24596766700043857,
+      "naiveMae": 0.2776597890609852,
+      "spearman": 0.19548872180451127,
+      "diff": -0.03169212206054661,
+      "ciLow": -0.08976305271516472,
+      "ciHigh": 0.030362829634278866,
+      "beatsNaive": false,
+      "countries": 20
+    }
+  },
+  "gravity": {
+    "n": 36,
+    "rSquared": 0.6088454848166109,
+    "coefficients": [
+      {
+        "term": "(Intercept)",
+        "estimate": -3.3115985617902934,
+        "stdError": 5.137832632057139,
+        "tValue": -0.6445516619455082,
+        "pValue": 0.5238117713422781,
+        "ciLow": -13.777021163144852,
+        "ciHigh": 7.153824039564266
+      },
+      {
+        "term": "logGdpPerCapita",
+        "estimate": 1.5424710616906838,
+        "stdError": 0.32343001558958234,
+        "tValue": 4.7691030125293254,
+        "pValue": 3.8831857206123976e-05,
+        "ciLow": 0.8836656786604432,
+        "ciHigh": 2.2012764447209245
+      },
+      {
+        "term": "logPopulation",
+        "estimate": 0.22930859810210275,
+        "stdError": 0.15085887279739643,
+        "tValue": 1.52002062490593,
+        "pValue": 0.1383259571839634,
+        "ciLow": -0.07798087005572008,
+        "ciHigh": 0.5365980662599256
+      },
+      {
+        "term": "logDistanceKm",
+        "estimate": -0.80966491856846,
+        "stdError": 0.24085466664490393,
+        "tValue": -3.36163268018453,
+        "pValue": 0.002019696303352194,
+        "ciLow": -1.3002698199854323,
+        "ciHigh": -0.31906001715148774
+      }
+    ]
+  },
+  "world": {
+    "presenceModel": "logistic \u00b7 all theories",
+    "presenceColumns": [
+      "logGdpPerCapita",
+      "logPopulation",
+      "logDistanceKm",
+      "incomeGapToUk",
+      "internetUsersPct",
+      "euMember",
+      "englishOfficial",
+      "landlocked"
+    ],
+    "sizeModel": "ridge \u00b7 gravity + proximity",
+    "sizeColumns": [
+      "logGdpPerCapita",
+      "logPopulation",
+      "logDistanceKm",
+      "euMember",
+      "englishOfficial"
+    ],
+    "scoredCountries": 208,
+    "unseenCountries": 170,
+    "unseenInDomain": 95,
+    "domainThreshold": 1.987458849102901,
+    "exportCheck": {
+      "countries": 155,
+      "spearmanExpectedRevenue": 0.6166607585962425,
+      "spearmanPresence": 0.6921949018723211,
+      "spearmanDistanceOnly": 0.32587734845799365,
+      "spearmanInDomain": 0.45316955134626946,
+      "inDomainCountries": 92,
+      "seenCountriesRevenueVsExports": 0.633976833976834
+    },
+    "topUnseen": [
+      {
+        "iso3": "LUX",
+        "name": "Luxembourg",
+        "presenceProbability": 0.48792363200717065,
+        "expectedRevenue": 131169.53602336204,
+        "extrapolation": false,
+        "nearestMarket": "DNK"
+      },
+      {
+        "iso3": "SVN",
+        "name": "Slovenia",
+        "presenceProbability": 0.6639832773233255,
+        "expectedRevenue": 15889.982647338276,
+        "extrapolation": false,
+        "nearestMarket": "LTU"
+      },
+      {
+        "iso3": "IMN",
+        "name": "Isle of Man",
+        "presenceProbability": 0.3301210365155995,
+        "expectedRevenue": 15857.81570094006,
+        "extrapolation": true,
+        "nearestMarket": "ISL"
+      },
+      {
+        "iso3": "QAT",
+        "name": "Qatar",
+        "presenceProbability": 0.4113016703792209,
+        "expectedRevenue": 9218.979306520634,
+        "extrapolation": false,
+        "nearestMarket": "ARE"
+      },
+      {
+        "iso3": "SVK",
+        "name": "Slovak Republic",
+        "presenceProbability": 0.3826145121682599,
+        "expectedRevenue": 6786.508813542605,
+        "extrapolation": false,
+        "nearestMarket": "CZE"
+      },
+      {
+        "iso3": "MCO",
+        "name": "Monaco",
+        "presenceProbability": 0.09513988344598148,
+        "expectedRevenue": 5847.69920123108,
+        "extrapolation": true,
+        "nearestMarket": "ISL"
+      },
+      {
+        "iso3": "NZL",
+        "name": "New Zealand",
+        "presenceProbability": 0.719257531563526,
+        "expectedRevenue": 4872.989052552384,
+        "extrapolation": false,
+        "nearestMarket": "SGP"
+      },
+      {
+        "iso3": "KWT",
+        "name": "Kuwait",
+        "presenceProbability": 0.46386703792319384,
+        "expectedRevenue": 4533.721134759398,
+        "extrapolation": false,
+        "nearestMarket": "ARE"
+      },
+      {
+        "iso3": "HUN",
+        "name": "Hungary",
+        "presenceProbability": 0.312899157576324,
+        "expectedRevenue": 4146.034031348537,
+        "extrapolation": false,
+        "nearestMarket": "CZE"
+      },
+      {
+        "iso3": "EST",
+        "name": "Estonia",
+        "presenceProbability": 0.424643965854394,
+        "expectedRevenue": 3983.500399424076,
+        "extrapolation": false,
+        "nearestMarket": "LTU"
+      },
+      {
+        "iso3": "PRI",
+        "name": "Puerto Rico (US)",
+        "presenceProbability": 0.44849846209626965,
+        "expectedRevenue": 3210.849474267914,
+        "extrapolation": false,
+        "nearestMarket": "SGP"
+      },
+      {
+        "iso3": "ROU",
+        "name": "Romania",
+        "presenceProbability": 0.40919677170144375,
+        "expectedRevenue": 2739.335674195375,
+        "extrapolation": false,
+        "nearestMarket": "POL"
+      }
+    ]
+  },
+  "customerTransfer": {
+    "exportTestRows": 1322,
+    "exportCountries": 37,
+    "aucUkOnlyOnExports": 0.7764181955763959,
+    "aucPooledOnExports": 0.7753997494200687,
+    "aucRfmOnExports": 0.7760162752905859,
+    "aucUkOnlyOnUk": 0.7924768300320056,
+    "featureCount": 30
+  },
+  "businessProfiles": {
+    "UK gift wholesaler": {
+      "orders": 36369,
+      "customers": 5843,
+      "from": "2009-12-01T07:45:00",
+      "to": "2011-12-09T12:50:00",
+      "repeatCustomerShare": 0.723258600034229
+    },
+    "Olist marketplace (Brazil)": {
+      "orders": 98205,
+      "customers": 94989,
+      "from": "2016-09-04T21:15:19",
+      "to": "2018-09-03T09:06:57",
+      "repeatCustomerShare": 0.030392992872858963
+    },
+    "CDNOW music (US)": {
+      "orders": 67511,
+      "customers": 23502,
+      "from": "1997-01-01T00:00:00",
+      "to": "1998-06-30T00:00:00",
+      "repeatCustomerShare": 0.48987320228065695
+    }
+  },
+  "repeatTransfer": [
+    {
+      "business": "UK gift wholesaler",
+      "variant": "raw features",
+      "method": "model trained on this business",
+      "rocAuc": 0.7876740589659492,
+      "ciLow": 0.7779772194678801,
+      "ciHigh": 0.7976572780239655,
+      "prAuc": 0.6813764500732367,
+      "baseRate": 0.3251986018430251,
+      "testSnapshots": 15735,
+      "customers": 5405,
+      "repeatCustomerShare": 0.723258600034229
+    },
+    {
+      "business": "UK gift wholesaler",
+      "variant": "raw features",
+      "method": "RFM rank rule",
+      "rocAuc": 0.7893039272067708,
+      "ciLow": 0.7791021689324988,
+      "ciHigh": 0.7988578633299288,
+      "prAuc": 0.6705804408114664,
+      "baseRate": 0.3251986018430251,
+      "testSnapshots": 15735,
+      "customers": 5405,
+      "repeatCustomerShare": 0.723258600034229
+    },
+    {
+      "business": "UK gift wholesaler",
+      "variant": "raw features",
+      "method": "recency only",
+      "rocAuc": 0.7577880460291893,
+      "ciLow": 0.7478106349623651,
+      "ciHigh": 0.7676756980632174,
+      "prAuc": 0.5587479633422558,
+      "baseRate": 0.3251986018430251,
+      "testSnapshots": 15735,
+      "customers": 5405,
+      "repeatCustomerShare": 0.723258600034229
+    },
+    {
+      "business": "Olist marketplace (Brazil)",
+      "variant": "raw features",
+      "method": "UK-trained model (zero-shot)",
+      "rocAuc": 0.5634326619034805,
+      "ciLow": 0.5435616739361883,
+      "ciHigh": 0.5834673269438497,
+      "prAuc": 0.010063717042608637,
+      "baseRate": 0.004594421823976017,
+      "testSnapshots": 317559,
+      "customers": 76843,
+      "repeatCustomerShare": 0.030392992872858963
+    },
+    {
+      "business": "Olist marketplace (Brazil)",
+      "variant": "raw features",
+      "method": "model trained on this business",
+      "rocAuc": 0.5920388542767308,
+      "ciLow": 0.5712220323802629,
+      "ciHigh": 0.6108088090531285,
+      "prAuc": 0.009732408405692238,
+      "baseRate": 0.004594421823976017,
+      "testSnapshots": 317559,
+      "customers": 76843,
+      "repeatCustomerShare": 0.030392992872858963
+    },
+    {
+      "business": "Olist marketplace (Brazil)",
+      "variant": "raw features",
+      "method": "RFM rank rule",
+      "rocAuc": 0.5824160654862562,
+      "ciLow": 0.5595227313135877,
+      "ciHigh": 0.6031712454366884,
+      "prAuc": 0.011121335160055907,
+      "baseRate": 0.004594421823976017,
+      "testSnapshots": 317559,
+      "customers": 76843,
+      "repeatCustomerShare": 0.030392992872858963
+    },
+    {
+      "business": "Olist marketplace (Brazil)",
+      "variant": "raw features",
+      "method": "recency only",
+      "rocAuc": 0.5974407548820996,
+      "ciLow": 0.5795841881634207,
+      "ciHigh": 0.6181443950031332,
+      "prAuc": 0.006983096497779976,
+      "baseRate": 0.004594421823976017,
+      "testSnapshots": 317559,
+      "customers": 76843,
+      "repeatCustomerShare": 0.030392992872858963
+    },
+    {
+      "business": "CDNOW music (US)",
+      "variant": "raw features",
+      "method": "UK-trained model (zero-shot)",
+      "rocAuc": 0.7853933718348469,
+      "ciLow": 0.7791481161299044,
+      "ciHigh": 0.7924768103779627,
+      "prAuc": 0.4211244103553674,
+      "baseRate": 0.1186962811675602,
+      "testSnapshots": 117510,
+      "customers": 23502,
+      "repeatCustomerShare": 0.48987320228065695
+    },
+    {
+      "business": "CDNOW music (US)",
+      "variant": "raw features",
+      "method": "model trained on this business",
+      "rocAuc": 0.8138791767081618,
+      "ciLow": 0.8075675181816856,
+      "ciHigh": 0.8201337653726439,
+      "prAuc": 0.45648245665567416,
+      "baseRate": 0.1186962811675602,
+      "testSnapshots": 117510,
+      "customers": 23502,
+      "repeatCustomerShare": 0.48987320228065695
+    },
+    {
+      "business": "CDNOW music (US)",
+      "variant": "raw features",
+      "method": "RFM rank rule",
+      "rocAuc": 0.8154089741115751,
+      "ciLow": 0.8091247234539215,
+      "ciHigh": 0.8211114694780811,
+      "prAuc": 0.44702084605066056,
+      "baseRate": 0.1186962811675602,
+      "testSnapshots": 117510,
+      "customers": 23502,
+      "repeatCustomerShare": 0.48987320228065695
+    },
+    {
+      "business": "CDNOW music (US)",
+      "variant": "raw features",
+      "method": "recency only",
+      "rocAuc": 0.8025701678564009,
+      "ciLow": 0.7969552173497344,
+      "ciHigh": 0.8079047376298943,
+      "prAuc": 0.36234067865323105,
+      "baseRate": 0.1186962811675602,
+      "testSnapshots": 117510,
+      "customers": 23502,
+      "repeatCustomerShare": 0.48987320228065695
+    },
+    {
+      "business": "UK gift wholesaler",
+      "variant": "within-business percentiles",
+      "method": "model trained on this business",
+      "rocAuc": 0.7879312448104081,
+      "ciLow": 0.7777025195676451,
+      "ciHigh": 0.7976586102844491,
+      "prAuc": 0.6819983272237684,
+      "baseRate": 0.3251986018430251,
+      "testSnapshots": 15735,
+      "customers": 5405,
+      "repeatCustomerShare": 0.723258600034229
+    },
+    {
+      "business": "Olist marketplace (Brazil)",
+      "variant": "within-business percentiles",
+      "method": "UK-trained model (zero-shot)",
+      "rocAuc": 0.5881122570116996,
+      "ciLow": 0.5690442050420406,
+      "ciHigh": 0.6093372187723346,
+      "prAuc": 0.010031078662789072,
+      "baseRate": 0.004594421823976017,
+      "testSnapshots": 317559,
+      "customers": 76843,
+      "repeatCustomerShare": 0.030392992872858963
+    },
+    {
+      "business": "Olist marketplace (Brazil)",
+      "variant": "within-business percentiles",
+      "method": "model trained on this business",
+      "rocAuc": 0.6144929821750216,
+      "ciLow": 0.5931747608679441,
+      "ciHigh": 0.6342580733122191,
+      "prAuc": 0.013447260016723465,
+      "baseRate": 0.004594421823976017,
+      "testSnapshots": 317559,
+      "customers": 76843,
+      "repeatCustomerShare": 0.030392992872858963
+    },
+    {
+      "business": "CDNOW music (US)",
+      "variant": "within-business percentiles",
+      "method": "UK-trained model (zero-shot)",
+      "rocAuc": 0.8063766448815032,
+      "ciLow": 0.8002098804241434,
+      "ciHigh": 0.8125387699479363,
+      "prAuc": 0.4310091983847408,
+      "baseRate": 0.1186962811675602,
+      "testSnapshots": 117510,
+      "customers": 23502,
+      "repeatCustomerShare": 0.48987320228065695
+    },
+    {
+      "business": "CDNOW music (US)",
+      "variant": "within-business percentiles",
+      "method": "model trained on this business",
+      "rocAuc": 0.8165146778461829,
+      "ciLow": 0.811056203185392,
+      "ciHigh": 0.8225084421822779,
+      "prAuc": 0.45795426259880223,
+      "baseRate": 0.1186962811675602,
+      "testSnapshots": 117510,
+      "customers": 23502,
+      "repeatCustomerShare": 0.48987320228065695
+    }
+  ],
+  "brazilGravity": {
+    "states": 27,
+    "hubState": "SP",
+    "hubSellerRevenueShare": 0.6437175041834444,
+    "rSquared": 0.9509610282237327,
+    "coefficients": [
+      {
+        "term": "(Intercept)",
+        "estimate": -3.9390053749631293,
+        "stdError": 4.742691444015474,
+        "tValue": -0.8305421977079135,
+        "pValue": 0.4147709017961243,
+        "ciLow": -13.750010124495008,
+        "ciHigh": 5.87199937456875
+      },
+      {
+        "term": "logGdpPerCapita",
+        "estimate": 0.40842135326846213,
+        "stdError": 0.25830091545485445,
+        "tValue": 1.5811843041642086,
+        "pValue": 0.1274913395464931,
+        "ciLow": -0.1259148012654277,
+        "ciHigh": 0.942757507802352
+      },
+      {
+        "term": "logPopulation",
+        "estimate": 1.0254693421110423,
+        "stdError": 0.10246491230932192,
+        "tValue": 10.0080048769802,
+        "pValue": 7.530055562774539e-10,
+        "ciLow": 0.8135045214614439,
+        "ciHigh": 1.2374341627606409
+      },
+      {
+        "term": "logDistanceKm",
+        "estimate": -0.5529690941983957,
+        "stdError": 0.17998912878045925,
+        "tValue": -3.072236073062372,
+        "pValue": 0.005390384543707946,
+        "ciLow": -0.9253049752427855,
+        "ciHigh": -0.18063321315400588
+      }
+    ],
+    "ukCoefficients": [
+      {
+        "term": "(Intercept)",
+        "estimate": -3.3115985617902934,
+        "stdError": 5.137832632057139,
+        "tValue": -0.6445516619455082,
+        "pValue": 0.5238117713422781,
+        "ciLow": -13.777021163144852,
+        "ciHigh": 7.153824039564266
+      },
+      {
+        "term": "logGdpPerCapita",
+        "estimate": 1.5424710616906838,
+        "stdError": 0.32343001558958234,
+        "tValue": 4.7691030125293254,
+        "pValue": 3.8831857206123976e-05,
+        "ciLow": 0.8836656786604432,
+        "ciHigh": 2.2012764447209245
+      },
+      {
+        "term": "logPopulation",
+        "estimate": 0.22930859810210275,
+        "stdError": 0.15085887279739643,
+        "tValue": 1.52002062490593,
+        "pValue": 0.1383259571839634,
+        "ciLow": -0.07798087005572008,
+        "ciHigh": 0.5365980662599256
+      },
+      {
+        "term": "logDistanceKm",
+        "estimate": -0.80966491856846,
+        "stdError": 0.24085466664490393,
+        "tValue": -3.36163268018453,
+        "pValue": 0.002019696303352194,
+        "ciLow": -1.3002698199854323,
+        "ciHigh": -0.31906001715148774
+      }
+    ],
+    "loso": {
+      "naive mean": {
+        "mae": 1.243044256591072,
+        "spearman": null
+      },
+      "OLS gravity": {
+        "mae": 0.2686689596172182,
+        "spearman": 0.9682539682539683
+      },
+      "ridge gravity": {
+        "mae": 0.28755411450195295,
+        "spearman": 0.9737484737484736
+      }
+    },
+    "ukElasticitiesSpearman": 0.81013431013431,
+    "populationOnlySpearman": 0.8577533577533577
+  },
+  "semantics": {
+    "olistCategories": 72,
+    "mappedCategories": 11,
+    "mappedRevenueShare": 0.1085120425868727,
+    "ukMappedRevenueShare": 0.8987779128711426,
+    "fuzzyMappedCategories": 55,
+    "fuzzyMappedRevenueShare": 0.7577305532221978,
+    "fuzzyExamples": [
+      [
+        "health_beauty",
+        "stationery_party"
+      ],
+      [
+        "watches_gifts",
+        "jewellery"
+      ],
+      [
+        "bed_bath_table",
+        "toys_games"
+      ],
+      [
+        "sports_leisure",
+        "kitchen_dining"
+      ],
+      [
+        "furniture_decor",
+        "seasonal"
+      ],
+      [
+        "housewares",
+        "textiles"
+      ],
+      [
+        "garden_tools",
+        "garden_outdoor"
+      ],
+      [
+        "toys",
+        "toys_games"
+      ]
+    ],
+    "auditKeyword": {
+      "accuracy": 0.8,
+      "mappedPrecision": 1.0,
+      "mappedCount": 4,
+      "audited": 25
+    },
+    "auditStem": {
+      "accuracy": 0.48,
+      "mappedPrecision": 0.2777777777777778,
+      "mappedCount": 18,
+      "audited": 25
+    },
+    "meanTokenCoverage": 0.40546981233280366,
+    "sharedCategories": [
+      "bags",
+      "garden_outdoor",
+      "home_decor",
+      "kitchen_dining",
+      "lighting_candles",
+      "seasonal",
+      "stationery_party",
+      "toys_games"
+    ],
+    "preferenceSpearman": -0.28571428571428575,
+    "liftPairs": 2,
+    "liftSpearman": null,
+    "olistMultiCategoryOrderShare": 0.00796627004236515,
+    "ukMultiCategoryInvoiceShare": 0.8649123714005067,
+    "examplesUnmapped": [
+      "health_beauty",
+      "watches_gifts",
+      "bed_bath_table",
+      "sports_leisure",
+      "computers_accessories",
+      "furniture_decor"
+    ],
+    "examplesMapped": [
+      [
+        "garden_tools",
+        "garden_outdoor"
+      ],
+      [
+        "toys",
+        "toys_games"
+      ],
+      [
+        "consoles_games",
+        "toys_games"
+      ],
+      [
+        "fashion_bags_accessories",
+        "bags"
+      ],
+      [
+        "small_appliances_home_oven_and_coffee",
+        "kitchen_dining"
+      ],
+      [
+        "kitchen_dining_laundry_garden_furniture",
+        "kitchen_dining"
+      ]
+    ]
+  },
+  "theories": {
+    "distance": "trade falls with distance (the simplest gravity term)",
+    "gravity": "Tinbergen gravity: market size (population), purchasing power (GDP per capita), and trade cost (distance)",
+    "gravity + Linder": "Linder hypothesis: countries with income close to the UK's share its taste for this kind of product",
+    "gravity + digital": "an online wholesaler needs online buyers: internet adoption",
+    "gravity + proximity": "institutional and cultural proximity: EU single market and English as an official language",
+    "all theories": "every block together"
+  }
+}

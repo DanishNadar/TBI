@@ -10,3 +10,5 @@ data/interim/
 data/processed/
 data/features/
 outputs/api/customerInsights.json
+data/raw/olist/
+data/raw/cdnow/

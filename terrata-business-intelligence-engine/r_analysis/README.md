@@ -13,6 +13,7 @@ Each report is an R Markdown source (`.Rmd`) and its knitted, GitHub-readable re
 | [07 · Geographic markets and external data](07_geographic_and_external_data.md) | Country-quarter panel, gravity regression in R, market clusters, forecasts, the annual external-data ablation |
 | [08 · Daily context enrichment](08_daily_context_enrichment.md) | Currency restatement and FX elasticity in R, holiday event study, Christmas timing, weather, daily forecast errors, product families |
 | [09 · Opportunity engine](09_opportunity_engine.md) | Score construction, opportunity counts, ranking backtest, retention flags, weight sensitivity, market playbook |
+| [10 · Generalization](10_generalization.md) | Market presence for 208 countries, leave-one-country-out models (also refit in R), unseen-country scores against UK exports, customer models across countries, Olist and CDNOW transfer, gravity across Brazilian states, product semantics |
 
 To re-knit everything from the repository root after running the Python pipeline (requires R 4.x and pandoc; RStudio includes pandoc):
 

@@ -28,6 +28,7 @@ STAGES: list[tuple[str, list[str]]] = [
                     "opportunityEngine.enrichment.demandNowcast", "opportunityEngine.enrichment.marketPlaybook"]),
     ("opportunities", ["opportunityEngine.models.opportunityRanking.opportunityEngine"]),
     ("experiments", ["opportunityEngine.evaluation.experiments"]),
+    ("generalization", ["opportunityEngine.generalization.generalizationStudy"]),
     ("export", ["opportunityEngine.export.apiExport", "opportunityEngine.export.rExport"]),
     ("reports", ["opportunityEngine.reporting.componentReports", "opportunityEngine.reporting.enrichmentReport", "opportunityEngine.reporting.finalReport"]),
 ]

@@ -284,5 +284,14 @@ data["grains"] = {"rawRows": raw["rows"], "salesLines": clean["salesLines"], "or
                   "customerFeatureColumns": [c for c in snapshots.columns if c not in ("customerId", "country", "iso3", "cutoff", "futureOrders", "futureRevenue", "purchased", "split")],
                   "panelColumns": [c for c in panel.columns if c not in ("iso3", "period", "periodStart", "targetPeriodStart")]}
 
+# Generalization beyond the dataset: unseen countries, two other businesses, and catalogue semantics
+gen = J("outputs/metrics/generalization.json")
+worldScores = pd.read_csv(P("outputs", "tables", "gen_world_scores.csv"))
+unseen = worldScores.loc[worldScores["present"] == 0].sort_values("presenceProbability", ascending=False)
+data["gen"] = {k: gen[k] for k in ("presence", "loco", "gravity", "world", "customerTransfer", "businessProfiles", "repeatTransfer", "brazilGravity", "semantics", "theories")}
+data["gen"]["unseenTop"] = [{"iso3": r.iso3, "name": r.name, "p": round(float(r.presenceProbability), 3), "extrapolation": bool(r.extrapolation),
+                             "nearest": r.nearestMarket, "ukGiftExports": None if pd.isna(r.ukGiftExports) else float(r.ukGiftExports)} for r in unseen.head(12).itertuples()]
+data["gen"]["customersByCountry"] = C("outputs", "tables", "gen_customer_transfer.csv")
+
 json.dump(data, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
 print("wrote", out, os.path.getsize(out), "bytes")

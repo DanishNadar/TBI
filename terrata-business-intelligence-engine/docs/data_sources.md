@@ -1,6 +1,6 @@
 # Data sources
 
-Only one course dataset is used (Online Retail II). The supplemental sources add country-level context; none of the other course datasets (Online Retail I, clickstream, Amazon/Google reviews) is used.
+Only one course dataset is used for the main analysis (Online Retail II). The supplemental sources add country-level context; none of the other course datasets (Online Retail I, clickstream, Amazon/Google reviews) is used. Sections 11-15 list the sources used only by the generalization study (`src/opportunityEngine/generalization/`, report 15), which tests the models outside the retailer.
 
 ## 1. Online Retail II (primary)
 
@@ -91,3 +91,23 @@ Monthly consumer confidence index (amplitude adjusted, long-run average = 100) f
 ## 10. Product names (derived, not external)
 
 Stock-code descriptions are embedded with TF-IDF (colour, size, and pack words removed) and combined with a basket SVD to form product families (`enrichment/productSemantics.py`). Join key: stock code.
+
+## 11. World Bank, every country (generalization)
+
+The same six indicators as section 2, for every World Bank economy and 2008-2011 (`country/all/indicator/...`), cached at `data/external/worldBankGlobal.json`, plus the country list with region, income group, and capital coordinates (`data/external/worldBankCountries.json`). Aggregates are dropped, leaving 208 countries with complete 2010 GDP and population. Distances are great-circle from London to each capital. Licence: CC BY 4.0. Join key: ISO alpha-3. Used to score countries that never appear in the transactions.
+
+## 12. Country languages (generalization)
+
+Official languages and landlocked status from the mledoze/countries dataset on GitHub (ODbL), cached at `data/external/countryLanguages.json`; only `cca3`, languages, and landlocked are kept. EU-27 membership in 2010 is a documented list in `generalization/sources.py` (Croatia joined in 2013 and is excluded).
+
+## 13. UK exports by partner (generalization)
+
+UN Comtrade public preview, reporter 826 (United Kingdom), flow X, 2010, chapters TOTAL and 39, 42, 48, 63, 69, 70, 71, 83, 94, 95, cached at `data/external/comtradeUkExports2010.json`. Chapter 71 is excluded from the gift-goods sum because UK exports there are mostly gold and precious stones. Used only as an independent check on unseen-country scores: a market with no retailer sales still has a measured UK export flow.
+
+## 14. Olist Brazilian marketplace and IBGE state statistics (generalization)
+
+Olist's public e-commerce dataset (about 99,000 orders, 2016-2018; CC BY-NC-SA 4.0), downloaded from `github.com/olist/work-at-olist-data` to `data/raw/olist/` (git-ignored, about 100 MB). Customers are identified by `customer_unique_id`; order revenue is the sum of item prices; cancelled orders are dropped; state centroids are the median zip-prefix coordinates in the geolocation file. State population (SIDRA table 6579, 2017) and GDP (table 5938, 2017) come from IBGE's SIDRA API, cached as `data/external/ibge_*.json`. Join key: two-letter state code.
+
+## 15. CDNOW music retailer (generalization)
+
+The CDNOW master sample (23,570 customers, 1997-1998; Fader and Hardie) from `brucehardie.com/datasets/CDNOW_master.zip`, cached at `data/raw/cdnow/`. Columns: customer, date, units, dollar amount. Same-day transactions are combined into one order.
