@@ -83,7 +83,7 @@ dtype: int64
 {'meta': 7, 'overview': 4, 'opportunities': 674, 'markets': 40, 'marketDetails': 40, 'customerInsights': 5843, 'products': 561, 'performance': 9, 'research': 4, 'segments': 4, 'marketsGeo': 2}
 
 === [export] opportunityEngine.export.rExport
-Wrote 6 R input files to C:\Users\Danis\Documents\Development\Terrata_Business_Analysis\terrata-opportunity-engine\data\features\r
+Wrote 6 R input files to C:\Users\Danis\Documents\Development\Terrata_Business_Analysis\terrata-business-intelligence-engine\data\features\r
 
 === [reports] opportunityEngine.reporting.componentReports
 Wrote 13 component reports; HS mapping table has 11 rows

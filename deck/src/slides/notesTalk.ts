@@ -23,7 +23,7 @@ export const TALK_NOTES: Record<string, string[]> = {
   ],
   plan: [
     'Time: 0:45 · finish by 1:35.',
-    'Say: This was an individual project, so I did every phase myself. The timeline follows my implementation log: inspection, cleaning and EDA, features, segmentation, predictive models, geographic data, evaluation, and the opportunity engine. Every experiment followed the same loop: start from what EDA showed, state a hypothesis, build features, and keep a model only if it beats a simple baseline.',
+    'Say: This was an individual project, so I did every phase myself. The timeline follows my implementation log: inspection, cleaning and EDA, features, segmentation, predictive models, geographic data, evaluation, and the business intelligence engine. Every experiment followed the same loop: start from what EDA showed, state a hypothesis, build features, and keep a model only if it beats a simple baseline.',
     'Point: the orange extension at the end of the timeline, then the four change cards.',
     'Say: The plan changed when results said so. Annual economic data didn’t help, so I tested daily holidays and weather. Plain error favoured a naive baseline, so I chose a business-weighted metric. And a test caught overlapping validation dates, which I fixed.',
     'Transition: It all starts with the raw data.',
@@ -71,7 +71,7 @@ export const TALK_NOTES: Record<string, string[]> = {
   opps: [
     'Time: 1:05 · finish by 8:35.',
     `Say: For recommendations, Hit Rate at 10 asks whether at least one of ten suggested new products appeared in a customer’s real later purchases. Popularity gets ${pct1(rec('popularity').hitRateAt10)}. A learned reranker that weighs association rules, collaborative filtering, and SVD reaches ${pct1(rec('reranker').hitRateAt10)}, about ${Math.round(recLift * 100)}% better.`,
-    `Say: (Advance) The Opportunity Engine combines customer predictions, recommendations, and market forecasts into ${oppTotal} ranked opportunities. Each one shows its model output, evidence, confidence, an action, and uncertainty. The score is a relative priority, not a probability of success.`,
+    `Say: (Advance) The Business Intelligence Engine combines customer predictions, recommendations, and market forecasts into ${oppTotal} ranked opportunities. Each one shows its model output, evidence, confidence, an action, and uncertainty. The score is a relative priority, not a probability of success.`,
     'Do: click one or two opportunity types.',
     `Say: (Advance) In a backtest, the engine’s top 500 held ${pct1(strat('Opportunity').revenueCaptureAt500 as number)} of next-quarter revenue against ${pct1(strat('RFM').revenueCaptureAt500 as number)} for RFM, but ranking by historical spend alone did slightly better, so it doesn’t beat every baseline.`,
     'Transition: To wrap up.',

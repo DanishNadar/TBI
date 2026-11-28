@@ -165,7 +165,7 @@ function S14({ n }: SlideProps) {
   const total = parts.reduce((a, p) => a + 100 * p.w * p.v, 0)
   return (
     <>
-      <SlideHead n={n} section="System architecture" title="The Opportunity Engine: from models to ranked decisions"
+      <SlideHead n={n} section="System architecture" title="The Business Intelligence Engine: from models to ranked decisions"
         lede="Eight stages from raw lines to Terrata, each reproducible from the pipeline. Select a stage to see what it holds." />
       <ResearchStrip logic={{ q: 'How do separate predictions become one decision?', m: 'percentile-normalize components × documented weights', e: `backtest at ${R.engine.backtestCutoff}; ${R.engine.sensitivityScenarios} weight scenarios`,
         r: `top-500 capture ${fmt.pct(ENG.revenueCaptureAt500 as number)} vs RFM ${fmt.pct(RFMS.revenueCaptureAt500 as number)}`, i: 'a ranking index, not a probability', n: 'show real, verbatim opportunities' }} />
@@ -324,7 +324,7 @@ function S16({ step, n }: SlideProps) {
   const [k, setK] = useState<'100' | '250' | '500' | '1000'>('500')
   const [metric, setMetric] = useState<'revenueCapture' | 'purchaseRate'>('revenueCapture')
   const strat = R.engine.rankingComparison as Strat[]
-  const name = (s: string) => s.replace(' (combined)', '').replace(' (R+F+M quintiles)', '').replace(' (most recent first)', '')
+  const name = (s: string) => s.replace('Opportunity engine', 'Business Intelligence Engine').replace(' (combined)', '').replace(' (R+F+M quintiles)', '').replace(' (most recent first)', '')
   const rows = strat.map((s) => ({ label: name(s.strategy), value: s[`${metric}At${k}`] as number,
     tone: (s.strategy.startsWith('Opportunity') ? 'hl' : s.strategy.startsWith('RFM') ? 'base' : undefined) as 'hl' | 'base' | undefined }))
   const ev = R.engine.engineVsRfm, rb = R.engine.retentionBacktest, sens = R.engine.sensitivity
@@ -391,7 +391,7 @@ const VERDICTS: [string, 'ok' | 'no' | 'mid', string][] = [
   ['E', 'mid', 'combined ranking beats every baseline'], ['F', 'ok', 'daily holidays + weather improve demand forecasts'], ['G', 'no', 'exchange rates detectably move export demand'], ['H', 'ok', 'product names find a new product’s basket partners'],
 ]
 // Closing sequence: back to the Earth, the one analysed business, then the conceptual markets the architecture could serve
-export function Finale({ title = 'From one dataset to a world of business intelligence.', body = 'We transformed historical retail transactions into predictive customer, product, and geographic intelligence, learned which external signals actually improved analysis, and developed the foundation for Terrata’s globally applicable business opportunity engine.' }: { title?: string; body?: string }) {
+export function Finale({ title = 'From one dataset to a world of business intelligence.', body = 'We transformed historical retail transactions into predictive customer, product, and geographic intelligence, learned which external signals actually improved analysis, and developed the foundation for Terrata’s globally applicable business intelligence engine.' }: { title?: string; body?: string }) {
   const [grow, setGrow] = useState(false)
   useEffect(() => { const timer = setTimeout(() => setGrow(true), 1300); return () => clearTimeout(timer) }, [])
   return (
@@ -476,7 +476,7 @@ export const slides13to18: SlideDef[] = [
     notes: [],
   },
   {
-    id: 'architecture', title: 'Opportunity Engine architecture', section: 'System', theme: 'dark', steps: 1, Component: S14,
+    id: 'architecture', title: 'Business Intelligence Engine architecture', section: 'System', theme: 'dark', steps: 1, Component: S14,
     sources: ['reports/10_opportunity_engine.md', 'docs/architecture.md', 'outputs/metrics/opportunityEngine.json'],
     notes: [],
   },

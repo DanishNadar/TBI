@@ -10,7 +10,7 @@ export const REPORT_TITLES: Record<string, string> = {
   '06_product_intelligence': '06 · Product intelligence',
   '07_geographic_and_external_data': '07 · Geographic markets and external data',
   '08_daily_context_enrichment': '08 · Daily context enrichment',
-  '09_opportunity_engine': '09 · Opportunity engine',
+  '09_opportunity_engine': '09 · Business Intelligence Engine',
 }
 
 export const APPENDIX_FIGURES: AppendixFigure[] = [

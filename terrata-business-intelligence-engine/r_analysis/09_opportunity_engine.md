@@ -15,9 +15,9 @@
 
 Each model answers a different question: will this customer order soon,
 how much will they spend, which new product fits them, which market is
-growing. The Opportunity Engine converts each model output to a
-percentile within its opportunity type and combines the components with
-documented weights. For customer growth:
+growing. The Terrata Business Intelligence Engine converts each model
+output to a percentile within its opportunity type and combines the
+components with documented weights. For customer growth:
 
 $$\text{score} = 100 \times \left(0.45 \cdot \text{pct}(\widehat{\text{spend}}) + 0.35 \cdot \widehat{P}(\text{order}) + 0.2 \cdot \text{pct}(\text{spend to date})\right)$$
 
@@ -63,7 +63,7 @@ with what those customers actually did next.
 rankings %>%
   pivot_longer(-c(strategy, revenueNdcg), names_to = c("metric", "k"), names_pattern = "(revenueCapture|purchaseRate)At(\\d+)") %>%
   mutate(k = as.integer(k), metric = recode(metric, revenueCapture = "Share of next-quarter revenue captured", purchaseRate = "Share who ordered within 60 days"),
-         strategy = sub(" \\(.*\\)", "", strategy)) %>%
+         strategy = sub("Opportunity engine", "Business Intelligence Engine", sub(" \\(.*\\)", "", strategy))) %>%
   ggplot(aes(k, value, colour = strategy)) +
   geom_line(linewidth = 0.9) + geom_point(size = 2) +
   facet_wrap(~metric) +
@@ -77,13 +77,13 @@ rankings %>%
 <img src="09_opportunity_engine_files/figure-gfm/backtest-1.png" alt="" style="display: block; margin: auto;" />
 
 ``` r
-kable(rankings %>% transmute(strategy, capture500 = fmtPct(revenueCaptureAt500), purchase500 = fmtPct(purchaseRateAt500, 0), capture1000 = fmtPct(revenueCaptureAt1000)),
+kable(rankings %>% transmute(strategy = sub("Opportunity engine", "Business Intelligence Engine", strategy), capture500 = fmtPct(revenueCaptureAt500), purchase500 = fmtPct(purchaseRateAt500, 0), capture1000 = fmtPct(revenueCaptureAt1000)),
       col.names = c("Strategy", "Revenue captured, top 500", "Ordered within 60 days, top 500", "Revenue captured, top 1,000"))
 ```
 
 | Strategy | Revenue captured, top 500 | Ordered within 60 days, top 500 | Revenue captured, top 1,000 |
 |:---|:---|:---|:---|
-| Opportunity engine (combined) | 58.4% | 85% | 71.8% |
+| Business Intelligence Engine (combined) | 58.4% | 85% | 71.8% |
 | RFM score (R+F+M quintiles) | 55.9% | 80% | 69.8% |
 | Historical spend | 58.8% | 76% | 70.4% |
 | Recency (most recent first) | 39.0% | 65% | 61.7% |

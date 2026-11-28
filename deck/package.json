@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "build:single": "tsc -b && vite build --mode single && cp -r public/figures dist-single/",
     "validate": "node scripts/validate-data.mjs",
-    "extract": "python -I scripts/extract.py ../terrata-opportunity-engine src/data/research.json"
+    "extract": "python -I scripts/extract.py ../terrata-business-intelligence-engine src/data/research.json"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

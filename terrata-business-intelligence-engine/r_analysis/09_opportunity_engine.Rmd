@@ -20,7 +20,7 @@ playbook <- readTable("enrich_market_playbook.csv")
 
 ## How separate models become one decision
 
-Each model answers a different question: will this customer order soon, how much will they spend, which new product fits them, which market is growing. The Opportunity Engine converts each model output to a percentile within its opportunity type and combines the components with documented weights. For customer growth:
+Each model answers a different question: will this customer order soon, how much will they spend, which new product fits them, which market is growing. The Terrata Business Intelligence Engine converts each model output to a percentile within its opportunity type and combines the components with documented weights. For customer growth:
 
 $$\text{score} = 100 \times \left(`r engine$weights$predictedSpend` \cdot \text{pct}(\widehat{\text{spend}}) + `r engine$weights$purchaseProbability` \cdot \widehat{P}(\text{order}) + `r engine$weights$historicalValue` \cdot \text{pct}(\text{spend to date})\right)$$
 
@@ -55,7 +55,7 @@ The backtest freezes everything at `r engine$backtestCutoff`: models trained onl
 rankings %>%
   pivot_longer(-c(strategy, revenueNdcg), names_to = c("metric", "k"), names_pattern = "(revenueCapture|purchaseRate)At(\\d+)") %>%
   mutate(k = as.integer(k), metric = recode(metric, revenueCapture = "Share of next-quarter revenue captured", purchaseRate = "Share who ordered within 60 days"),
-         strategy = sub(" \\(.*\\)", "", strategy)) %>%
+         strategy = sub("Opportunity engine", "Business Intelligence Engine", sub(" \\(.*\\)", "", strategy))) %>%
   ggplot(aes(k, value, colour = strategy)) +
   geom_line(linewidth = 0.9) + geom_point(size = 2) +
   facet_wrap(~metric) +
@@ -67,7 +67,7 @@ rankings %>%
 ```
 
 ```{r backtest-table}
-kable(rankings %>% transmute(strategy, capture500 = fmtPct(revenueCaptureAt500), purchase500 = fmtPct(purchaseRateAt500, 0), capture1000 = fmtPct(revenueCaptureAt1000)),
+kable(rankings %>% transmute(strategy = sub("Opportunity engine", "Business Intelligence Engine", strategy), capture500 = fmtPct(revenueCaptureAt500), purchase500 = fmtPct(purchaseRateAt500, 0), capture1000 = fmtPct(revenueCaptureAt1000)),
       col.names = c("Strategy", "Revenue captured, top 500", "Ordered within 60 days, top 500", "Revenue captured, top 1,000"))
 ```
 

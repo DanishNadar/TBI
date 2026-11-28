@@ -22,7 +22,7 @@ function figureSlide(figure: AppendixFigure, index: number): SlideDef {
                 {line}
               </motion.div>
             ))}
-            <div className="xsmall muted">Chart and full analysis: <code>terrata-opportunity-engine/r_analysis/{figure.report}.md</code></div>
+            <div className="xsmall muted">Chart and full analysis: <code>terrata-business-intelligence-engine/r_analysis/{figure.report}.md</code></div>
           </div>
         </div>
       </>

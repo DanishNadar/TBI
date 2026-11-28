@@ -93,7 +93,7 @@ const PHASES: { t: string; d: string; ext?: boolean }[] = [
   { t: 'Predictive models', d: 'repeat purchase, value, recommendations' },
   { t: 'Geographic & external data', d: 'country-quarter panel + World Bank, Comtrade' },
   { t: 'Experimental evaluation', d: 'hypotheses A–E, ablations, backtest' },
-  { t: 'Opportunity Engine & API', d: '674 opportunities, Terrata contracts' },
+  { t: 'Business Intelligence Engine & API', d: '674 opportunities, Terrata contracts' },
   { t: 'Extension: daily context', d: 'US$, holidays, weather, FX, product names', ext: true },
 ]
 const CHANGES = [
@@ -464,7 +464,7 @@ function FOpportunities({ step, n }: SlideProps) {
           <motion.div className="card stack" style={{ gap: 6 }} animate={{ opacity: step >= 2 ? 1 : 0.25 }}>
             <div className="row" style={{ justifyContent: 'space-between' }}><h3>Backtest: next-quarter revenue held by the top 500</h3><Tag kind="test" /></div>
             <HBars domain={[0.4, 0.65]} format={(v) => fmt.pct(v)} height={22} rows={[
-              { label: 'Opportunity engine', value: eng.revenueCaptureAt500 as number, tone: 'hl' },
+              { label: 'Business Intelligence Engine', value: eng.revenueCaptureAt500 as number, tone: 'hl' },
               { label: 'RFM score', value: rfm.revenueCaptureAt500 as number, tone: 'base' },
               { label: 'Historical spend', value: hist.revenueCaptureAt500 as number },
             ]} />

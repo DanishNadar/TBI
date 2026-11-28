@@ -2,7 +2,7 @@
 import { cpSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 
-const source = process.argv[2] ?? '../terrata-opportunity-engine/r_analysis'
+const source = process.argv[2] ?? '../terrata-business-intelligence-engine/r_analysis'
 const target = join('public', 'r')
 rmSync(target, { recursive: true, force: true })
 let copied = 0
