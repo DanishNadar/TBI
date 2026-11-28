@@ -1,0 +1,111 @@
+---
+title: "01 · Raw data profile and cleaning"
+output:
+  github_document:
+    html_preview: false
+    toc: true
+---
+
+```{r root, include = FALSE}
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r setup, include = FALSE}
+source("r_analysis/setup.R")
+profile <- readMetric("rawProfile.json")
+summary <- readMetric("cleaningSummary.json")
+cleaning <- readTable("cleaning_log.csv")
+countries <- readTable("raw_country_counts.csv")
+validation <- readMetric("dataValidation.json")
+```
+
+## What the raw workbook contains
+
+Online Retail II (UCI repository, CC BY 4.0) records every invoice line of a UK-based online giftware wholesaler that sells mostly to business customers. The workbook has two sheets, `r paste(names(profile$rowsBySheet), collapse = " and ")`, with `r fmtNum(profile$rows)` lines in total, covering `r substr(profile$dateMin, 1, 10)` to `r substr(profile$dateMax, 1, 10)`.
+
+Each line has eight fields: `Invoice`, `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `Price`, `Customer ID`, and `Country`. Only two of them describe *where* and *when*: `Country` and `InvoiceDate`. Those two fields later become the join keys for every external data source.
+
+```{r raw-facts}
+facts <- tibble(
+  measure = c("Lines", "Invoices", "Cancellation lines (invoice starts with C)", "Exact duplicate rows", "Lines with price <= 0",
+              "Lines with negative quantity", "Distinct customers", "Distinct stock codes", "Countries"),
+  value = c(profile$rows, profile$invoices, profile$cancellationLines, profile$exactDuplicateRows, profile$nonPositivePriceLines,
+            profile$negativeQuantityLines, profile$customers, profile$stockCodes, profile$countries)
+)
+kable(mutate(facts, value = fmtNum(value)), col.names = c("Raw workbook", "Count"), align = c("l", "r"))
+```
+
+## Missing values
+
+```{r missing, fig.height = 3.2}
+missing <- tibble(column = names(profile$missingPct), pct = unlist(profile$missingPct) / 100) %>%
+  mutate(column = reorder(column, pct))
+ggplot(missing, aes(pct, column)) +
+  geom_col(fill = colours["blue"], width = 0.6) +
+  geom_text(aes(label = fmtPct(pct)), hjust = -0.15, size = 3.3) +
+  scale_x_continuous(labels = percent, expand = expansion(mult = c(0, 0.15))) +
+  labs(title = "Share of raw lines with a missing value, by field", x = "Share of lines", y = NULL)
+```
+
+Almost all missingness sits in `Customer ID` (`r fmtPct(profile$missingPct[["customerId"]] / 100)` of lines). These anonymous lines are real sales, so they are kept for revenue, product, and country totals and excluded only from customer-level models. Removing them would understate revenue by roughly a seventh.
+
+## Where the raw lines come from
+
+```{r countries, fig.height = 4.6}
+countries %>%
+  slice_max(rows, n = 15) %>%
+  mutate(country = reorder(country, rows)) %>%
+  ggplot(aes(rows, country, fill = country == "United Kingdom")) +
+  geom_col(width = 0.65) +
+  scale_x_log10(labels = label_comma()) +
+  scale_fill_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), guide = "none") +
+  labs(title = "Raw lines by customer country (log scale)", subtitle = "The 15 largest of 43 country labels", x = "Lines", y = NULL)
+```
+
+The UK dominates the line count, but the long tail of export countries is what later makes geographic analysis possible. Country labels such as "EIRE" and "RSA" are mapped to ISO-3 codes during cleaning so they can join external data.
+
+## Ten logged cleaning rules
+
+Raw rows are never edited in place. Each rule writes a new table and logs how many rows it touched, so every downstream number can be traced back to this log.
+
+```{r cleaning-log}
+kable(cleaning %>% transmute(step, rowsAffected = fmtNum(rowsAffected), rowsRemaining = fmtNum(rowsRemaining), decision),
+      col.names = c("Step", "Rows affected", "Rows remaining", "Decision"), align = c("l", "r", "r", "l"))
+```
+
+```{r waterfall, fig.height = 4}
+removals <- cleaning %>%
+  mutate(previous = lag(rowsRemaining), removed = previous - rowsRemaining) %>%
+  filter(!is.na(removed), removed > 0) %>%
+  mutate(step = factor(step, levels = rev(step)))
+ggplot(removals, aes(removed, step, fill = step == "cancellations")) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = fmtNum(removed)), hjust = -0.15, size = 3.3) +
+  scale_x_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.15))) +
+  scale_fill_manual(values = c(`TRUE` = colours[["blue"]], `FALSE` = colours[["orange"]]), labels = c("Deleted", "Moved to the returns table"), name = NULL) +
+  labs(title = "Rows removed from the sales table at each rule",
+       subtitle = sprintf("%s raw lines become %s valid merchandise sales lines", fmtNum(profile$rows), fmtNum(summary$salesLines)),
+       x = "Rows removed", y = NULL)
+```
+
+The largest removals are the nine-day overlap between the two sheets (verified identical before dropping), exact duplicate scans, and cancellations. Cancellations are not discarded: they move to a returns table of `r fmtNum(summary$returnLines)` lines that feeds return-rate features. Orders that were entered and exactly reversed within 30 days are removed in pairs, which eliminates bookkeeping errors such as an 80,995-unit order that would otherwise make one customer look like the largest account in the data.
+
+Some rules fix values rather than remove rows: one canonical description per stock code, one date and country per invoice, a flag for anonymous lines, and a currency restatement. Every price is converted to US dollars at the FRED daily rate on the invoice date, and the original sterling price is kept alongside it.
+
+## Validation checks
+
+```{r validation}
+kable(as_tibble(validation) %>% mutate(passed = ifelse(passed, "pass", "fail")), col.names = c("Table", "Check", "Result"))
+```
+
+All `r nrow(validation)` checks pass. The same checks run inside the Python test suite, so a change to the cleaning rules that breaks an invariant fails the build.
+
+## Result
+
+```{r cleaned-facts}
+kable(tibble(
+  measure = c("Valid sales lines", "Return lines", "Customer orders", "Identified customers", "Products", "Countries", "Net sales revenue (US$)", "Revenue from identified customers"),
+  value = c(fmtNum(summary$salesLines), fmtNum(summary$returnLines), fmtNum(summary$orders), fmtNum(summary$customers), fmtNum(summary$products),
+            fmtNum(summary$countries), fmtUsd(summary$netSalesRevenue), fmtPct(summary$identifiedCustomerRevenueShare))
+), col.names = c("Cleaned data", ""), align = c("l", "r"))
+```

@@ -1,0 +1,104 @@
+---
+title: "06 · Product associations and recommendations"
+output:
+  github_document:
+    html_preview: false
+    toc: true
+---
+
+```{r root, include = FALSE}
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r setup, include = FALSE}
+source("r_analysis/setup.R")
+rules <- readTable("rec_association_rules_top500.csv")
+recModels <- readTable("rec_model_comparison.csv")
+rerankerImportance <- readTable("rec_reranker_importance.csv")
+recMetrics <- readMetric("recommendations.json")
+topProducts <- readTable("eda_product_summary_top500.csv")
+```
+
+## Which products are bought together?
+
+Association rules are counted from a sparse invoice × product matrix. For a rule A → B:
+
+$$\text{support}(A,B) = P(A \cap B) \qquad \text{confidence}(A \to B) = P(B \mid A) \qquad \text{lift}(A,B) = \frac{P(B \mid A)}{P(B)}$$
+
+A lift of 1 means the two products are independent; a lift of 50 means a basket containing A is fifty times more likely than average to contain B. Rules need at least 30 shared invoices, and the 500 rules with the highest lift are kept.
+
+```{r rules-scatter, fig.height = 4.6}
+ggplot(rules, aes(support, lift, colour = confidence)) +
+  geom_point(alpha = 0.7, size = 1.8) +
+  scale_x_log10(labels = label_percent(accuracy = 0.01)) +
+  scale_y_log10() +
+  scale_colour_gradient(low = "#bcd6f2", high = colours["orange"], labels = percent, name = "Confidence") +
+  labs(title = "The 500 strongest product rules", subtitle = "Rare pairs (low support) can still be very tightly linked (high lift)", x = "Support (share of invoices, log scale)", y = "Lift (log scale)") +
+  theme(legend.position = "right")
+```
+
+```{r top-rules}
+kable(rules %>% slice_max(lift, n = 10) %>%
+        transmute(rule = paste(tools::toTitleCase(tolower(antecedentDescription)), "->", tools::toTitleCase(tolower(consequentDescription))),
+                  invoices = pairCount, confidence = fmtPct(confidence, 0), lift = round(lift)),
+      col.names = c("Rule", "Shared invoices", "Confidence", "Lift"))
+```
+
+The strongest rules link the same design in different colours or sizes: knitted egg cosies, herb markers, children's tableware. That is real co-purchase structure, but it is association, not causation, and colour variants may cannibalise each other. The rules are therefore one input to recommendation rather than the recommendation itself.
+
+## From a bestseller list to personal recommendations
+
+**Task.** Recommend ten products each customer has never bought, using purchases before `r recMetrics$testCutoff`, and check them against what the customer actually bought for the first time between `r recMetrics$testCutoff` and `r recMetrics$dataEnd`. `r fmtNum(recMetrics$customersWithNewPurchases)` customers made at least one new-product purchase in that window.
+
+**Metric.** Hit Rate@10 is the share of customers with at least one of the ten suggestions among those later purchases. NDCG@10 additionally rewards hits near the top of the list.
+
+```{r rec-comparison, fig.height = 4}
+popularity <- filter(recModels, method == "popularity")
+reranker <- filter(recModels, method == "reranker")
+recModels %>%
+  mutate(label = reorder(label, hitRateAt10), highlight = case_when(method == "reranker" ~ "Learned reranker", method == "popularity" ~ "Popularity baseline", TRUE ~ "Other")) %>%
+  ggplot(aes(hitRateAt10, label, colour = highlight)) +
+  geom_errorbarh(aes(xmin = hitRateAt10CiLow, xmax = hitRateAt10CiHigh), height = 0.25) +
+  geom_point(size = 3) +
+  scale_colour_manual(values = c(`Learned reranker` = colours[["orange"]], `Popularity baseline` = colours[["grey"]], Other = colours[["blue"]]), name = NULL) +
+  scale_x_continuous(labels = percent) +
+  labs(title = "Hit Rate@10 on future new-product purchases", subtitle = "95% bootstrap intervals over customers", x = "Hit Rate@10", y = NULL)
+```
+
+```{r rec-table}
+kable(recModels %>% arrange(desc(hitRateAt10)) %>%
+        transmute(label, hitRate = fmtPct(hitRateAt10), ndcg = round(ndcgAt10, 3), precision = fmtPct(precisionAt10), coverage = fmtPct(catalogCoverage)),
+      col.names = c("Method", "Hit Rate@10", "NDCG@10", "Precision@10", "Catalogue coverage"))
+```
+
+Popularity recommends the same bestsellers to everyone and reaches `r fmtPct(popularity$hitRateAt10)`. Association rules, item-item collaborative filtering (cosine similarity of purchase vectors), and SVD (64 latent factors of the customer × product matrix) each do better; simply averaging their ranks does better still. A gradient-boosted reranker trained on June–September outcomes learns *how to weigh* these signals for each customer and reaches `r fmtPct(reranker$hitRateAt10)`, a `r fmtPct(reranker$hitRateAt10 / popularity$hitRateAt10 - 1, 0)` relative improvement over popularity with non-overlapping intervals. It also covers far more of the catalogue, so customers see more than the same top sellers.
+
+The candidate pool from the four generators contains `r fmtPct(recMetrics$candidateRecall)` of the products customers actually went on to buy, which is the ceiling for any reranker built on it.
+
+```{r reranker-importance, fig.height = 4.2}
+rerankerImportance %>%
+  slice_max(importance, n = 10) %>%
+  mutate(feature = reorder(feature, importance)) %>%
+  ggplot(aes(importance, feature)) +
+  geom_col(fill = colours["blue"], width = 0.65) +
+  labs(title = "What the reranker relies on", subtitle = "Permutation importance on held-out customer-product pairs", x = "Importance", y = NULL)
+```
+
+## Cold start
+
+Brand-new customers have no history, so they receive the popularity list; their hit rate is `r fmtPct(recMetrics$coldStart$hitRateAt10)`. New *products* have no purchases either; report 08 shows how product names fill that gap.
+
+## Catalogue concentration
+
+```{r catalogue, fig.height = 3.8}
+topProducts %>%
+  arrange(desc(revenue)) %>%
+  mutate(rank = row_number(), category = gsub("_", " ", category)) %>%
+  slice_head(n = 60) %>%
+  ggplot(aes(rank, revenue, fill = category)) +
+  geom_col(width = 0.9) +
+  scale_fill_manual(values = c(categorical, colours[["grey"]], "#5b6273", "#b9a6ee"), name = NULL) +
+  scale_y_continuous(labels = label_dollar(scale = 1e-3, suffix = "k")) +
+  labs(title = "Revenue of the 60 best-selling products, by keyword category", x = "Product rank", y = "Revenue (US$)") +
+  theme(legend.position = "right")
+```

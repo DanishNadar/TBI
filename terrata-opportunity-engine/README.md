@@ -40,7 +40,7 @@ src/opportunityEngine/
   export/           schemas (versioned contracts), apiExport, rExport
   reporting/        component and final reports generated from outputs
   pipeline.py       one command for everything
-r_analysis/         R replications: regression, logistic + glmnet, PCA/K-Means/mclust, tests, survival
+r_analysis/         R Markdown reports 01-09 (rendered .md + figures) and render_all.R
 dashboard/backend   FastAPI REST API (reads outputs/api only)
 dashboard/frontend  React + TypeScript dashboard (Plotly, MapLibre)
 outputs/            figures (PNG + SVG + figureCatalog.json), tables, metrics, models, predictions, recommendations, api
@@ -77,15 +77,13 @@ python -m pytest                                      # tests
 
 Stages: `ingest -> clean -> external -> eda -> segmentation -> customerModels -> productModels -> geographicModels -> enrichment -> opportunities -> experiments -> export -> reports`. Each writes its outputs and a metrics JSON; `outputs/metrics/pipelineRunHistory.json` records every run with timings.
 
-### R replications
+### R Markdown reports
 
-R was not available on the development machine (the winget R package has no per-user installer, and installing for all users needs administrator rights), so the R scripts were written but **not executed**. After installing R 4.x:
+Nine R Markdown reports in `r_analysis/` cover the whole analysis, from the raw data profile to the opportunity engine, with charts and written interpretation. Each `.Rmd` knits to a GitHub-readable `.md` with its figures in `<report>_files/`, so the rendered results can be read directly on GitHub. They read the pipeline outputs in `outputs/` and the R inputs in `data/features/r/` (written by the Python pipeline with identical definitions), and refit the course methods in R: OLS, logistic regression with ridge and lasso, PCA, K-Means, Gaussian mixtures, hypothesis tests, Kaplan-Meier, and Cox models.
 
 ```bash
-Rscript r_analysis/run_all.R      # from the repository root, after the Python pipeline
+Rscript r_analysis/render_all.R   # from the repository root, after the Python pipeline; needs pandoc
 ```
-
-They read `data/features/r/*.csv` (same definitions as Python), install missing CRAN packages, and write `outputs/r/*.json` plus `outputs/figures/r_*.png`, each comparing its estimates with the Python results.
 
 ## Dashboard
 

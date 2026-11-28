@@ -29,12 +29,11 @@ Full pipeline: `python -m opportunityEngine.pipeline` completed all 22 steps in 
 - UN Comtrade preview quota was exhausted mid-download; the collector now batches ~21 reporters per request (8 calls instead of ~156) and caches each batch.
 
 ## Open issues
-- **R scripts not executed.** R is not installed and the winget package has no per-user installer (system install needs administrator rights). Scripts are complete; run `Rscript r_analysis/run_all.R` after installing R 4.x. Results will land in `outputs/r/`.
+- **R analyses** were blocked at first (no R installation). R 4.6.2 was later installed per user, and the R work now lives in nine knitted R Markdown reports in `r_analysis/` (`Rscript r_analysis/render_all.R`).
 - Comtrade data come from the free preview API (published series, possibly revised after 2011).
 - The pseudonym salt is a repository constant; a production deployment must use a secret salt.
 - The frontend bundle is large (~5.7 MB, mostly Plotly); code-splitting per page would reduce it.
 
 ## Remaining work (optional extensions)
-- Execute and record the R replications (above).
 - Additional backtest cutoffs for the opportunity ranking (currently one, 2011-09-01).
 - Monthly rather than quarterly market panel if more countries or years become available.

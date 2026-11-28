@@ -1,0 +1,202 @@
+---
+title: "08 · Daily context: currency, holidays, weather, and product meaning"
+output:
+  github_document:
+    html_preview: false
+    toc: true
+---
+
+```{r root, include = FALSE}
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r setup, include = FALSE}
+source("r_analysis/setup.R")
+fxMonthly <- readTable("enrich_fx_monthly.csv")
+fxPanel <- readTable("enrich_fx_panel.csv")
+calendar <- readMetric("enrichmentCalendar.json")
+christmas <- readTable("enrich_christmas_windows.csv")
+weatherCategories <- readTable("enrich_weather_categories.csv")
+nowcastUk <- readTable("enrich_nowcast_uk.csv")
+nowcastExports <- readTable("enrich_nowcast_exports.csv")
+themes <- readTable("enrich_theme_momentum.csv")
+productMap <- readTable("enrich_product_map.csv")
+semantics <- readMetric("enrichmentSemantics.json")
+names <- readTable("eda_country_profile.csv") %>% select(iso3, countryName)
+```
+
+Report 07 showed that annual national indicators do not improve forecasts. The hypothesis tested here is that context helps when it moves at the same speed as ordering. `InvoiceDate` and `Country` make that possible: exchange rates, public holidays, and weather all join on country and day.
+
+## Currency: reporting in dollars changes the growth story
+
+All prices are restated in US dollars at the FRED rate on each invoice date. The pound moved during 2010–2011, so part of the change in dollar revenue is exchange-rate movement rather than business growth.
+
+```{r fx-bridge, fig.height = 4}
+fxMonthly %>%
+  filter(invoiceMonth < max(invoiceMonth)) %>%
+  select(invoiceMonth, `US$ at each day's rate` = revenueUsd, `US$ at one fixed rate` = revenueConstantRate) %>%
+  pivot_longer(-invoiceMonth) %>%
+  ggplot(aes(invoiceMonth, value, colour = name)) +
+  geom_line(linewidth = 1) +
+  scale_colour_manual(values = c(colours[["orange"]], colours[["blue"]]), name = NULL) +
+  scale_y_continuous(labels = label_dollar(scale = 1e-6, suffix = "M")) +
+  labs(title = "Monthly revenue in dollars: actual rates versus a constant rate", subtitle = "The gap between the lines is currency movement, not demand", x = NULL, y = "Revenue")
+```
+
+### Does a cheaper pound raise export demand?
+
+A two-way fixed-effects regression relates each export market's monthly log revenue to the log of its currency per pound, removing everything constant within a country and everything common to a month.
+
+$$\log(\text{revenue}_{ct}) = \beta\,\log(\text{FX}_{ct}) + \alpha_c + \gamma_t + \varepsilon_{ct}$$
+
+```{r fx-elasticity}
+fxData <- fxPanel %>% filter(!is.na(logRevenue), is.finite(logRevenue), currency != "GBP")
+elasticity <- lm(logRevenue ~ logFx + factor(iso3) + factor(invoiceMonth), data = fxData)
+estimate <- coef(summary(elasticity))["logFx", ]
+interval <- confint(elasticity)["logFx", ]
+```
+
+The estimated elasticity is `r sprintf("%.2f", estimate["Estimate"])` with a 95% interval of `r sprintf("%.2f", interval[1])` to `r sprintf("%.2f", interval[2])` (`r fmtNum(nrow(fxData))` country-months, `r n_distinct(fxData$iso3)` markets). The interval is wide and includes zero: two years of data, with most currencies moving together against the pound, cannot separate an exchange-rate effect from noise. The Python analysis reaches the same conclusion with clustered bootstrap intervals and a placebo test. Currency is reported as context, not as a demand driver.
+
+```{r fx-scatter, fig.height = 4}
+fxData %>%
+  group_by(iso3) %>% mutate(logFxWithin = logFx - mean(logFx), logRevenueWithin = logRevenue - mean(logRevenue)) %>% ungroup() %>%
+  ggplot(aes(logFxWithin, logRevenueWithin)) +
+  geom_point(alpha = 0.35, colour = colours["blue"]) +
+  geom_smooth(method = "lm", formula = y ~ x, colour = colours["orange"], fill = colours["orange"], alpha = 0.15) +
+  labs(title = "Within-country variation: exchange rate versus revenue", subtitle = "Each point is a country-month, centred on the country's own average", x = "log currency per £ (centred)", y = "log revenue (centred)")
+```
+
+## Holidays: every market runs on its own calendar
+
+`r fmtNum(calendar$holidayRows)` public holidays for `r calendar$holidayMarkets` markets are joined on country and day. Orders on and around each holiday are compared with the same weekday in the surrounding weeks.
+
+```{r event-study, fig.height = 4}
+bind_rows(as_tibble(calendar$ukEventStudy) %>% mutate(calendar = "UK bank holidays, UK orders"),
+          as_tibble(calendar$exportEventStudy) %>% mutate(calendar = "Each export market's own holidays")) %>%
+  ggplot(aes(offset, index, colour = calendar, fill = calendar)) +
+  geom_hline(yintercept = 1, linetype = "dashed", colour = colours["grey"]) +
+  geom_ribbon(aes(ymin = ciLow, ymax = ciHigh), alpha = 0.12, colour = NA) +
+  geom_line(linewidth = 0.9) + geom_point(size = 1.6) +
+  scale_colour_manual(values = c(colours[["orange"]], colours[["blue"]]), name = NULL) +
+  scale_fill_manual(values = c(colours[["orange"]], colours[["blue"]]), name = NULL) +
+  scale_x_continuous(breaks = -7:7) +
+  labs(title = "Orders around a public holiday relative to normal", subtitle = "1 = the same weekday in nearby weeks; bands are 95% bootstrap intervals", x = "Days from the holiday", y = "Order index")
+```
+
+UK orders stop entirely on UK bank holidays. Export markets also order far less on *their own* holidays, which the UK calendar knows nothing about. A model that only knows UK dates mistimes every export market.
+
+```{r christmas, fig.height = 4.6}
+christmas %>%
+  group_by(iso3) %>% slice_max(season, n = 1) %>% ungroup() %>%
+  left_join(names, by = "iso3") %>%
+  mutate(countryName = reorder(countryName, p50DaysBefore)) %>%
+  ggplot(aes(y = countryName)) +
+  geom_segment(aes(x = p25DaysBefore, xend = p75DaysBefore, yend = countryName, colour = iso3 == "GBR"), linewidth = 4, alpha = 0.4) +
+  geom_point(aes(x = p50DaysBefore, colour = iso3 == "GBR"), size = 3) +
+  scale_x_reverse() +
+  scale_colour_manual(values = c(`TRUE` = colours[["grey"]], `FALSE` = colours[["orange"]]), guide = "none") +
+  labs(title = "When each market buys its Christmas ranges", subtitle = "Latest season with enough orders · bar: 25-75% of seasonal-range revenue · point: half ordered",
+       x = "Days before Christmas", y = NULL)
+```
+
+The earliest export markets have bought half their seasonal range weeks before the UK reaches the same point, so a catalogue timed to the UK calendar arrives late for them.
+
+## Weather reshuffles the basket
+
+Daily ERA5 temperature anomalies (observed temperature minus that date's normal) are joined by country and day. A regression of each category's revenue on the anomaly, with block-bootstrap intervals, asks which categories gain in unusually warm or cold weeks.
+
+```{r weather, fig.height = 4.4}
+weatherCategories %>%
+  filter(category != "_total") %>%
+  mutate(category = reorder(gsub("_", " ", category), pctPerDegree), significant = ciHigh < 0 | ciLow > 0) %>%
+  ggplot(aes(pctPerDegree, category, colour = pctPerDegree > 0, alpha = significant)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = colours["grey"]) +
+  geom_errorbarh(aes(xmin = ciLow, xmax = ciHigh), height = 0.25) +
+  geom_point(size = 2.6) +
+  scale_colour_manual(values = c(`TRUE` = colours[["orange"]], `FALSE` = colours[["blue"]]), labels = c("Gains in cold weeks", "Gains in warm weeks"), name = NULL) +
+  scale_alpha_manual(values = c(`TRUE` = 1, `FALSE` = 0.4), guide = "none") +
+  labs(title = "Change in category revenue per +1 °C temperature anomaly", subtitle = "Faded: 95% block-bootstrap interval includes zero", x = "% change in share per degree", y = NULL)
+```
+
+```{r weather-facts, include = FALSE}
+totalEffect <- filter(weatherCategories, category == "_total")
+clearCategories <- weatherCategories %>% filter(category != "_total", ciHigh < 0 | ciLow > 0)
+largest <- weatherCategories %>% filter(category != "_total") %>% slice_max(abs(pctPerDegree), n = 1)
+```
+
+Total revenue moves `r sprintf("%+.1f%%", totalEffect$pctPerDegree)` per degree, with an interval from `r sprintf("%+.1f%%", totalEffect$ciLow)` to `r sprintf("%+.1f%%", totalEffect$ciHigh)` that includes zero. The category effects point in different directions, with the largest estimate for `r gsub("_", " ", largest$category)` (`r sprintf("%+.1f%%", largest$pctPerDegree)` per degree), but most intervals are wide; only `r paste(gsub("_", " ", clearCategories$category), collapse = ", ")` clearly excludes zero. Weather is therefore weak as a driver of how much is bought and is better treated as a hint about *what* is bought, which is how the daily model below uses it.
+
+## The test: does daily context improve a daily forecast?
+
+A Poisson gradient-boosting model predicts daily order counts. For each month of 2011 it is trained on all earlier days and predicts every day of that month (rolling origin, `r nrow(nowcastUk)` test days). Feature blocks are added one at a time on top of a calendar-only model that already knows weekdays and season.
+
+```{r nowcast-errors}
+modelColumns <- c(seasonalNaive = "Seasonal naive (same weekday last year)", calendar = "Calendar only", holidays = "+ Holiday calendars", weather = "+ Weather", markets = "+ FX and consumer confidence")
+errorTable <- function(frame, scope) {
+  tibble(scope = scope, model = unname(modelColumns), mae = sapply(names(modelColumns), function(m) mean(abs(frame[[m]] - frame$actual))))
+}
+errors <- bind_rows(errorTable(nowcastUk, "UK orders"), errorTable(nowcastExports, "Export orders")) %>%
+  group_by(scope) %>% mutate(change = mae / mae[model == "Calendar only"] - 1) %>% ungroup()
+kable(errors %>% mutate(mae = round(mae, 2), change = ifelse(model == "Calendar only", "", sprintf("%+.1f%%", 100 * change))),
+      col.names = c("Series", "Model", "MAE (orders per day)", "Change vs calendar only"))
+```
+
+```{r nowcast-plot, fig.height = 4}
+nowcastUk %>%
+  filter(date >= as.Date("2011-03-15"), date <= as.Date("2011-06-15")) %>%
+  select(date, Actual = actual, `Calendar only` = calendar, `+ Holidays and weather` = weather) %>%
+  pivot_longer(-date) %>%
+  ggplot(aes(date, value, colour = name, linewidth = name)) +
+  geom_line() +
+  scale_colour_manual(values = c(Actual = "#9aa3b2", `Calendar only` = colours[["blue"]], `+ Holidays and weather` = colours[["orange"]]), name = NULL) +
+  scale_linewidth_manual(values = c(Actual = 0.6, `Calendar only` = 0.8, `+ Holidays and weather` = 1), guide = "none") +
+  labs(title = "Out-of-sample daily UK orders, spring 2011", subtitle = "UK bank holidays fall on days the calendar-only model cannot anticipate", x = NULL, y = "Orders per day")
+```
+
+```{r nowcast-facts, include = FALSE}
+ukCalendar <- errors$mae[errors$scope == "UK orders" & errors$model == "Calendar only"]
+ukWeather <- errors$mae[errors$scope == "UK orders" & errors$model == "+ Weather"]
+```
+
+Holiday calendars and weather cut the UK daily error from `r sprintf("%.1f", ukCalendar)` to `r sprintf("%.1f", ukWeather)` orders per day (`r sprintf("%+.0f%%", 100 * (ukWeather / ukCalendar - 1))`). Exchange rates and consumer confidence, which move monthly, add nothing on top. This is the same lesson as the annual ablation seen from the other side: context helps when its time scale matches the decision. The country-quarter and daily tasks have different targets, so their errors are never compared directly.
+
+## Product meaning from names
+
+Product descriptions are embedded with TF-IDF (colours and sizes removed) and combined with basket co-occurrence, then clustered into `r nrow(themes)` product families.
+
+```{r product-map, fig.height = 5.2}
+topThemes <- themes %>% slice_max(revenue, n = 7)
+productMap %>%
+  mutate(family = ifelse(theme %in% topThemes$theme, themes$label[match(theme, themes$theme)], "smaller families")) %>%
+  ggplot(aes(x, y, colour = family, size = revenue)) +
+  geom_point(alpha = 0.65) +
+  scale_colour_manual(values = c(setNames(categorical[1:7], topThemes$label), `smaller families` = "#c9c4b6"), name = NULL) +
+  scale_size_area(max_size = 5, guide = "none") +
+  guides(colour = guide_legend(override.aes = list(size = 3), ncol = 2)) +
+  labs(title = "The top products laid out by name and basket similarity (t-SNE)", subtitle = "Point size = revenue; families are labelled by their most distinctive words", x = NULL, y = NULL) +
+  theme(axis.text = element_blank(), legend.position = "right")
+```
+
+```{r momentum, fig.height = 4.2}
+themes %>%
+  filter(!is.na(growth)) %>%
+  ggplot(aes(share, growth, size = products, label = label)) +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = colours["grey"]) +
+  geom_point(colour = colours["blue"], alpha = 0.7) +
+  geom_text(size = 2.8, vjust = -1.2, colour = "#5b6273") +
+  scale_x_continuous(labels = percent) + scale_y_continuous(labels = percent) +
+  scale_size_area(max_size = 9, name = "Products") +
+  labs(title = "Product families: share of revenue versus year-on-year growth", x = "Share of revenue", y = "Growth, 2011 vs 2010") +
+  theme(legend.position = "right")
+```
+
+```{r cold-start}
+coldStart <- semantics$coldStart
+kable(tibble(method = c("Products with the most similar names", "Random products", "Bestsellers"),
+             precision = c(coldStart$names$precisionAtK, coldStart$random$precisionAtK, coldStart$popularity$precisionAtK)) %>%
+        mutate(precision = fmtPct(precision)),
+      col.names = c(sprintf("Partners suggested for %d brand-new products", coldStart$newProducts), "Precision@10"))
+```
+
+For products launched after March 2011, before any of their sales were seen, the most similar names point to real basket partners `r sprintf("%.0f", coldStart$names$precisionAtK / coldStart$random$precisionAtK)` times as often as random products. Names therefore solve the product cold-start problem that purchase-based recommenders cannot.

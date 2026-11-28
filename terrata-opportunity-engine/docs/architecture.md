@@ -36,7 +36,7 @@ evaluation/{metrics, ols, experiments}.py      explainability/evidence.py
 export/{schemas, apiExport, rExport}.py ─► outputs/api/*.json (versioned contracts)
 reporting/ ─► reports/*.md, presentation/
 dashboard/backend (FastAPI, reads outputs/api only) ◄── dashboard/frontend (React + TS, Plotly, MapLibre)
-r_analysis/*.R (reads data/features/r/*.csv, writes outputs/r/)
+r_analysis/*.Rmd (reads outputs/ and data/features/r/*.csv, knits to .md reports with figures)
 ```
 
 ## Principles

@@ -100,7 +100,7 @@ const CHANGES = [
   { what: 'Annual World Bank / Comtrade features did not help (hypotheses C and D not supported)', then: 'tested daily holidays and weather instead' },
   { what: 'Plain MAE favoured the “same as last quarter” baseline', then: 'chose the value model by value-weighted error' },
   { what: 'Validation labels overlapped the first test cutoff (caught by a unit test)', then: 'moved validation cutoffs earlier' },
-  { what: 'Planned R replications could not run (R not installed)', then: 'scripts kept; reported as open' },
+  { what: 'Planned R replications were blocked at first (R not installed)', then: 'installed R; rewrote them as nine R Markdown reports' },
 ]
 const METHOD = ['EDA', 'Hypothesis', 'Features', 'Model', 'Baseline', 'Evaluate', 'Revise']
 function FPlan({ n }: SlideProps) {
