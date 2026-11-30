@@ -1,10 +1,10 @@
 # Terrata Business Intelligence Engine
 
-An explainable business-opportunity engine built on the **Online Retail II** dataset (UCI #502), restated in **US dollars** at invoice-day exchange rates, with **World Bank** and **UN Comtrade** context plus a high-frequency enrichment layer: **FRED** and **ECB** daily exchange rates, **Nager.Date** public holidays, **Open-Meteo** daily weather, **OECD** consumer confidence, and a semantic model of product names. CSP 571 / DS 451 (Data Preparation & Analysis, Illinois Institute of Technology) final project, and the analytical foundation for later integration into **Terrata**, a location-aware intelligence application.
+This folder holds the analysis code for my CSP 571 / DS 451 final project. It takes the Online Retail II dataset (UCI #502), cleans it, adds outside data, builds and evaluates models, and outputs a ranked list of business opportunities. The R Markdown reports in `r_analysis/` fit and evaluate the models. The Python package in `src/opportunityEngine/` prepares the data and runs the parts R doesn't cover.
 
-**Research question:** can customer purchasing behaviour, product relationships, and external geographic-economic data identify actionable business opportunities more effectively than traditional descriptive analytics and customer segmentation?
+Each opportunity has a 0-100 priority score broken into its parts, a predicted outcome (with an interval where the model gives one), the evidence behind it, a confidence label, and a suggested action. All money is in US dollars, converted from sterling at each invoice day's exchange rate.
 
-The engine produces ranked customer, product, and market opportunities. Each has a decomposed 0-100 priority score, a predicted outcome with an interval where a model supports one, the evidence behind it, a confidence label, uncertainty, limitations, and a suggested action, served through a versioned REST API and an interactive dashboard.
+**Research question:** can customer purchasing behaviour, product relationships, and external geographic and economic data identify actionable business opportunities better than traditional descriptive analytics and customer segmentation?
 
 <!-- KEY-RESULTS:START -->
 ## Key results (generated from the latest run)
@@ -22,40 +22,36 @@ The engine produces ranked customer, product, and market opportunities. Each has
 Behaviour and product relationships beat descriptive baselines on every task; annual national context did not improve predictions and is shown as labelled context, while day-level holiday and weather context did. All money is in US dollars, converted at the invoice-day exchange rate. 674 opportunities are exported. Full write-up: [final report](reports/final_report.md).
 <!-- KEY-RESULTS:END -->
 
-## Repository layout
+## What's where
 
 ```
-config/             datasets.yaml, models.yaml (windows, grids, weights, seed 571), experiments.yaml
-data/               raw/ (workbook untouched; olist/ and cdnow/ downloads, git-ignored), interim/, processed/, features/, external/ (cached API responses)
+config/            datasets.yaml, models.yaml (time windows, grids, score weights, seed 571), experiments.yaml
+data/              raw/ (the workbook, untouched; olist/ and cdnow/ are downloaded and git-ignored),
+                   interim/, processed/, features/ (features/r/ is the input for the R reports), external/ (cached API responses)
+r_analysis/        R Markdown reports 01-10 with knitted .md files and figures, setup.R, render_all.R
 src/opportunityEngine/
-  data/             ingest, cleaning, validation, profiling, countries, productCategories, externalSources
-  features/         customerFeatures, targets, snapshots, countryContext, marketFeatures
-  analysis/         edaRevenue, edaCustomers, edaProducts, edaGeography, edaTime, statisticalTests
-  models/           baselines/rfm, segmentation, repeatPurchase, customerValue (+ survival),
-                    recommendations (affinity, recommenders, reranker), geographic, opportunityRanking
-  enrichment/       fxIntelligence, calendarIntelligence, weatherIntelligence, productSemantics, demandNowcast, marketPlaybook
-  evaluation/       metrics, ols, experiments (A-E)
-  generalization/   sources (World Bank for every country, UK exports, Olist, CDNOW, IBGE), countryTransfer, businessTransfer, generalizationStudy
-  explainability/   evidence, confidence, pseudonyms
-  visualization/    theme, figure export with captions, maps
-  export/           schemas (versioned contracts), apiExport, rExport
-  reporting/        component and final reports generated from outputs
-  pipeline.py       one command for everything
-r_analysis/         R Markdown reports 01-10 (rendered .md + figures) and render_all.R
-dashboard/backend   FastAPI REST API (reads outputs/api only)
-dashboard/frontend  React + TypeScript dashboard (Plotly, MapLibre)
-outputs/            figures (PNG + SVG + figureCatalog.json), tables, metrics, models, predictions, recommendations, api
-experiments/        saved configuration and results of experiments A-E
-reports/            15 component reports + final_report.md
-presentation/       outline, chart selection, speaker notes
-docs/               architecture, data_sources, terrata_integration
-notebooks/          read-only walkthrough of the outputs
-tests/              pytest suite (cleaning, features, targets, splits, leakage, models, ranking, API, schemas)
+  data/            ingest, cleaning rules, validation, profiling, country and product mapping, external sources
+  features/        customer snapshots, targets, country context, market features
+  analysis/        EDA and statistical tests
+  models/          RFM baseline, segmentation, repeat purchase, customer value and survival,
+                   recommendations (rules, collaborative filtering, SVD, reranker), geographic models, opportunity ranking
+  enrichment/      exchange rates, holidays, weather, product semantics, daily nowcast, market playbook
+  generalization/  World Bank for every country, UK exports, Olist, CDNOW, IBGE; country and business transfer tests
+  evaluation/      metrics, bootstrap intervals, OLS (evaluation/ols.py), experiments A-E
+  explainability/  evidence, confidence labels, pseudonymized customer IDs
+  export/          versioned JSON contracts for the API and the R inputs
+  reporting/       component reports and the final report, generated from the outputs
+  pipeline.py      runs everything
+tests/             pytest suite (cleaning, features, targets, time splits, leakage, models, ranking, API, schemas)
+outputs/           figures, tables, metrics, models, predictions, recommendations, api
+reports/           15 component reports and final_report.md
+dashboard/         FastAPI backend and React frontend
+docs/              architecture, data sources and licences, Terrata integration plan
 ```
 
 ## Setup
 
-Python 3.11+ (developed on 3.12, Windows ARM64) and Node 18+.
+Python 3.11 or newer (I developed on 3.12 on Windows ARM64), R 4.x with pandoc, and Node 18+ if you want the dashboard.
 
 ```bash
 python -m venv .venv
@@ -63,44 +59,52 @@ python -m venv .venv
 .venv/Scripts/python -m pip install --no-deps -e .
 ```
 
-The workbook is extracted from the course archive on first run; its path is `onlineRetail.archivePath` in `config/datasets.yaml`. World Bank and Comtrade responses are cached in `data/external/`, so reruns work offline. Deleting `data/external/comtradeImports.json` forces a refetch; the free Comtrade preview has a call quota, and the collector resumes from its cache if interrupted.
+On first run the workbook is extracted from the course archive. Its path is `onlineRetail.archivePath` in `config/datasets.yaml`. Outside API responses are cached in `data/external/`, so reruns work offline. The free Comtrade API has a call quota. If a download is interrupted, rerunning resumes from the cache. Delete `data/external/comtradeImports.json` to force a fresh download.
 
 ## Run
 
+Python goes first because the R reports read its outputs.
+
 ```bash
-python -m opportunityEngine.pipeline                  # full pipeline (~12 minutes)
-python -m opportunityEngine.pipeline --list           # stages
-python -m opportunityEngine.pipeline --stage eda      # one stage (inputs must exist)
+python -m opportunityEngine.pipeline                  # everything, about 12 minutes
+python -m opportunityEngine.pipeline --list           # list the stages
+python -m opportunityEngine.pipeline --stage eda      # one stage (its inputs must already exist)
 python -m opportunityEngine.pipeline --from models    # a stage and everything after it
-python -m opportunityEngine.models.repeatPurchase.repeatPurchase   # any analysis on its own
-python -m pytest                                      # tests
+Rscript r_analysis/render_all.R                       # knit all R reports, from this folder
+python -m pytest                                      # 53 tests
 ```
 
-Stages: `ingest -> clean -> external -> eda -> segmentation -> customerModels -> productModels -> geographicModels -> enrichment -> opportunities -> experiments -> export -> reports`. Each writes its outputs and a metrics JSON; `outputs/metrics/pipelineRunHistory.json` records every run with timings.
+Stages: `ingest → clean → external → eda → segmentation → customerModels → productModels → geographicModels → enrichment → opportunities → experiments → generalization → export → reports`. Each stage writes its outputs and a metrics JSON. `outputs/metrics/pipelineRunHistory.json` logs every run with its timings.
 
-### R Markdown reports
+### What the R reports do
 
-Nine R Markdown reports in `r_analysis/` cover the whole analysis, from the raw data profile to the opportunity engine, with charts and written interpretation. Each `.Rmd` knits to a GitHub-readable `.md` with its figures in `<report>_files/`, so the rendered results can be read directly on GitHub. They read the pipeline outputs in `outputs/` and the R inputs in `data/features/r/` (written by the Python pipeline with identical definitions), and refit the course methods in R: OLS, logistic regression with ridge and lasso, PCA, K-Means, Gaussian mixtures, hypothesis tests, Kaplan-Meier, and Cox models.
+They read `outputs/` and `data/features/r/`. Python writes those files with the same definitions, so the R reports refit the models on the same data:
+- OLS and gravity regressions
+- logistic regression with ridge and lasso
+- PCA, K-Means, and Gaussian mixtures
+- hypothesis tests
+- Kaplan-Meier and Cox models
+- the leave-one-country-out models
 
-```bash
-Rscript r_analysis/render_all.R   # from the repository root, after the Python pipeline; needs pandoc
-```
+Every report knits to a `.md` that can be read on GitHub. See [r_analysis/README.md](r_analysis/README.md).
 
-## Dashboard
+## Dashboard and API
 
 ```bash
 cd dashboard/frontend && npm install && npm run build && cd ../..
-python -m uvicorn app:app --app-dir dashboard/backend --port 8571
-# open http://127.0.0.1:8571
+python -m uvicorn app:app --app-dir dashboard/backend --port 8571    # http://127.0.0.1:8571
 ```
 
-For frontend development: run the API as above, then `npm run dev` in `dashboard/frontend` (port 5571, proxies `/api` and `/figures`).
+The API serves:
+- `GET /api/opportunities`, filtered by `type`, `category`, `countryCode`, `confidence`, `evidenceType`, `minScore`, `q`, `limit`, `offset`
+- `/api/opportunities/{id}`
+- `/api/markets` and `/api/markets/{countryCode}`
+- `/api/customers/{customerRef}/insights`
+- `/api/products/{productId}/opportunities`
+- `/api/models/performance`
+- `/api/overview`, `/api/segments`, `/api/research`, and `/api/figures`
 
-Pages: Overview, Opportunity Explorer, Customer Intelligence, Product Intelligence, Global Markets (MapLibre choropleth with country profiles), Model Lab, Research Findings.
-
-## API
-
-`GET /api/opportunities` (filters: `type`, `category`, `countryCode`, `confidence`, `evidenceType`, `minScore`, `q`, `limit`, `offset`), `/api/opportunities/{id}`, `/api/markets`, `/api/markets/{countryCode}`, `/api/markets/geojson`, `/api/customers/{customerRef}/insights`, `/api/products/{productId}/opportunities`, `/api/models/performance`, plus `/api/overview`, `/api/segments`, `/api/research`, `/api/figures`, `/api/meta`. Responses use `{data, meta}`; errors use `{error: {code, message}}`. Interactive docs at `/docs`. Contracts: `src/opportunityEngine/export/schemas.py` (schema 1.0.0). Integration plan: `docs/terrata_integration.md`.
+Responses use `{data, meta}`. The contracts are in `src/opportunityEngine/export/schemas.py` (schema 1.0.0), and interactive docs are at `/docs`.
 
 ## Reports
 
@@ -121,14 +125,27 @@ Pages: Overview, Opportunity Explorer, Customer Intelligence, Product Intelligen
 | 13 | [Terrata integration](reports/13_terrata_integration.md) |
 | 14 | [Enrichment: currency, calendars, weather, nowcast, product semantics](reports/14_enrichment.md) |
 | 15 | [Generalization: unseen countries, other businesses, other catalogues](reports/15_generalization.md) |
-| — | [Final CSP 571 / DS 451 report](reports/final_report.md) · [Presentation](presentation/presentation_outline.md) |
+| — | [Final report](reports/final_report.md) |
 
-Reports are regenerated by the `reports` stage from the metrics files, so their numbers always match the latest run.
+The `reports` stage regenerates these from the metrics files, so their numbers always match the latest run.
 
 ## Reproducibility
 
-Seed 571 everywhere; configurations in `config/`; dataset versions in `config/datasets.yaml`; serialized models in `outputs/models/`; experiment records in `experiments/`; exact package versions in `requirements.txt`. Platform note: Windows ARM64 has no wheels for `pyarrow` or `statsmodels`, so data frames are stored as pickles and OLS inference is implemented in `evaluation/ols.py` (cross-checked by the R scripts).
+- **Run settings:** seed 571 everywhere. Settings are in `config/`, dataset versions in `config/datasets.yaml`, saved models in `outputs/models/`, experiment records in `experiments/`, and exact package versions in `requirements.txt`.
+- **Windows ARM64:** there are no `pyarrow` or `statsmodels` builds for it, so data frames are stored as pickles and OLS inference is written by hand in `evaluation/ols.py`. The R reports cross-check it.
 
 ## Data and licences
 
-Online Retail II and World Bank WDI: CC BY 4.0. Generalization study: Olist public dataset (CC BY-NC-SA 4.0, downloaded from github.com/olist/work-at-olist-data), CDNOW sample (Fader and Hardie, brucehardie.com), IBGE SIDRA tables 6579 and 5938, mledoze/countries (ODbL), UN Comtrade UK exports. UN Comtrade: public preview API under UN Comtrade terms. FRED: public domain. ECB reference rates and OECD data: free reuse with attribution. Nager.Date: MIT. Open-Meteo: CC BY 4.0. Natural Earth: public domain. Customer IDs are pseudonymized in all exports. Terrata itself was read for reference only and was not modified.
+| Source | Licence |
+|---|---|
+| Online Retail II, World Bank WDI, Open-Meteo | CC BY 4.0 |
+| UN Comtrade | Public preview API, under UN Comtrade terms |
+| FRED, Natural Earth | Public domain |
+| ECB reference rates, OECD | Free reuse with attribution |
+| Nager.Date | MIT |
+| Olist | CC BY-NC-SA 4.0 |
+| CDNOW sample | Fader and Hardie |
+| IBGE SIDRA tables 6579 and 5938 | — |
+| mledoze/countries | ODbL |
+
+Customer IDs are pseudonymized in every export. Terrata itself was only read for reference and was not modified.
