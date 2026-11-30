@@ -8,9 +8,9 @@ Final project for CSP 571 / DS 451 (Data Preparation and Analysis, Illinois Inst
 
 ## Inspiration: Terrata
 
-I'm building Terrata, a location-intelligence platform. The idea behind it is that a business's own sales only tell part of the story. Where its customers are matters too, along with what is happening in those places: the economy, trade, holidays, weather, and local events. Terrata is meant to combine the two and tell any business, anywhere, where its next opportunities are.
+This project started with a quote I was reminded of: "Information is wealth." Most of the information that could help people make better decisions is already public, as open data on economies, trade, holidays, weather, and local events. But few people get access to it in a form that has been properly computed and given real meaning and purpose. I wanted to give people that access, so I started building Terrata, a location-intelligence platform. It turns open-source information into useful intel that people can act on to make informed decisions.
 
-This project was my chance to test that idea properly on real data before building it into the product. Everything here is designed to plug into Terrata later through a versioned API (see `terrata-business-intelligence-engine/docs/terrata_integration.md`).
+I got quite far with Terrata, but with limited time I could only get the full visual interface working. There is still a lot to do to make it work end-to-end and at scale. This project builds and tests the analytical engine that Terrata needs underneath, on real business data. It shows how a business's own sales can be combined with open data about the places it sells to. Everything here is designed to plug into Terrata later through a versioned API (see `terrata-business-intelligence-engine/docs/terrata_integration.md`).
 
 ## What I did
 
