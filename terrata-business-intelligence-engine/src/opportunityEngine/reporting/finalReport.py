@@ -1,4 +1,4 @@
-# Final CSP 571 / DS 451 research report and presentation materials, rendered from pipeline outputs.
+# Final CSP 571 / DS 451 research report, rendered from pipeline outputs.
 
 from __future__ import annotations
 
@@ -191,54 +191,6 @@ Predictive models built on customer behaviour and product relationships produce 
     write("final_report.md", text)
 
 
-def presentation(data: dict) -> None:
-    h = headline(data)
-    k = h["test"]["k"]
-    slides = [
-        ("Title", "Terrata Business Intelligence Engine: from transactions to explainable business opportunities", [],
-         "Introduce the question: can behaviour, product relationships, and context beat descriptive analytics? Name the data (Online Retail II, World Bank, UN Comtrade) and say every number shown comes from the reproducible pipeline."),
-        ("The business problem", "A wholesaler with thousands of customers and limited account managers needs to know whom to call and what to offer.", ["rev_concentration_lorenz", "rev_monthly_trend"],
-         f"Top 10% of customers produce {pct(data['edaRevenue']['concentration']['customerTop10Share'], 0)} of revenue; November is the peak. Descriptive charts show this but do not tell a manager what to do on Monday."),
-        ("Data preparation", "Ten logged cleaning rules; raw data preserved; leakage-safe snapshots.", ["dq_cleaning_impact", "dq_missing_and_issues"],
-         "Highlight the sheet overlap, cancellations kept as returns, matched order reversals, and keeping anonymous lines for revenue only. Mention automated validation."),
-        ("Traditional analytics: RFM and segments", "RFM and K-Means describe who was valuable, and they largely agree.", ["seg_rfm_segments", "seg_pca_projection"],
-         f"K-Means segments overlap with RFM (ARI {data['segmentation']['comparison'][0]['ariWithRfm']:.2f}); customers form a continuum. This is the baseline the engine must beat."),
-        ("Who will buy again?", f"Gradient boosting: ROC-AUC {h['bestRepeat']['rocAuc']:.3f} vs {h['rfmRepeat']['rocAuc']:.3f} for the RFM rule.", ["pred_roc_pr_curves", "pred_calibration"],
-         f"Precision among the top 100: {h['bestRepeat']['precisionAt100']:.2f} vs {h['rfmRepeat']['precisionAt100']:.2f}. Chronological splits, customer-clustered CIs. Low probability is not churn."),
-        ("What should we offer?", f"Learned reranker hit rate@10 {pct(h['reranker']['hitRateAt10'], 0)} vs {pct(h['popularity']['hitRateAt10'], 0)} for bestsellers.", ["rec_model_comparison", "rec_top_rules"],
-         "Evaluated on products new to each customer bought after the recommendation date. Rules give the 'because you bought' reason."),
-        ("Where should we grow?", "Country demand is volatile; external data did not improve forecasts.", ["geo_choropleth_revenue", "geo_external_ablation"],
-         "Show the map, then the ablation: be candid that World Bank and Comtrade context did not help, and explain why (UK dominance, annual national indicators)."),
-        ("Experiments A-E", "Behaviour helps; national context does not; the combined ranking beats RFM.", ["exp_feature_ablation", "opp_backtest_rankings"],
-         f"Experiment E: top-{k} revenue capture {pct(h['engine'][f'revenueCaptureAt{k}'])} vs {pct(h['rfm'][f'revenueCaptureAt{k}'])} for RFM ({h['test']['difference'] * 100:+.1f} points, CI {h['test']['ciLow'] * 100:+.1f} to {h['test']['ciHigh'] * 100:+.1f}). Mention the honest caveat at top-100."),
-        ("The Opportunity Engine", "Each opportunity: score decomposition, predicted outcome, evidence, confidence, limitations, action.", ["opp_score_decomposition", "opp_sensitivity"],
-         "Demo the dashboard Opportunity Explorer. Stress that scores are priority indices, not probabilities, and that rankings are stable to weight changes."),
-        ("Terrata integration", "Versioned API mirroring Terrata's contracts; markets as an economic map layer.", ["opp_mix_and_markets"],
-         "Show the Global Markets page (MapLibre) and the JSON for one opportunity. Explain the DataCollector integration path and privacy (pseudonyms, spend bands)."),
-        ("Limitations and ethics", "One retailer, 2009-2011, country-level geography, retrospective backtests.", [],
-         "Cover privacy, not using models for pricing/credit, and the null result on external data."),
-        ("Conclusion", "Predictive, explainable opportunities beat descriptive segmentation; context is description, not prediction, here.", [],
-         "Close on the research question and what Terrata gains: an API that turns data into evidence-backed actions."),
-    ]
-    lines = ["# Final presentation: outline, chart selection, and speaker notes", "",
-             "*Audience: CSP 571 / DS 451 instructor and classmates. Target length 12-15 minutes plus a 3-minute dashboard demo. All figures are in `outputs/figures/`; numbers are generated from pipeline outputs.*", ""]
-    for number, (title, message, figures, notes) in enumerate(slides, start=1):
-        lines += [f"## Slide {number}: {title}", "", f"**Message:** {message}", ""]
-        if figures:
-            lines += ["**Charts:** " + ", ".join(f"`{name}.png`" for name in figures), ""]
-            lines += [f"![{name}](../outputs/figures/{name}.png)" for name in figures] + [""]
-        lines += [f"**Speaker notes:** {notes}", ""]
-    lines += ["## Demo script (3 minutes)", "",
-              "1. Start the API and dashboard (`README.md`, section *Dashboard*).",
-              "2. Overview: KPIs and headline findings.",
-              "3. Opportunity Explorer: filter to *customer retention*, open the top item, walk through the score decomposition, evidence, and limitations.",
-              "4. Global Markets: switch the map metric to *Priority score*, click Germany, show forecast interval and context.",
-              "5. Model Lab: Experiments A-D tab, then Research Findings for the hypothesis tests."]
-    target = REPO_ROOT / "presentation" / "presentation_outline.md"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
 def updateReadme(data: dict) -> None:
     # Replace the README key-results block with numbers from this run.
     h = headline(data)
@@ -277,9 +229,8 @@ Behaviour and product relationships beat descriptive baselines on every task; an
 def run() -> None:
     data = collect()
     finalReport(data)
-    presentation(data)
     updateReadme(data)
-    print("Wrote reports/final_report.md, presentation/presentation_outline.md, and README key results")
+    print("Wrote reports/final_report.md and README key results")
 
 
 if __name__ == "__main__":

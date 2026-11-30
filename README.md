@@ -2,11 +2,29 @@
 
 Final project for CSP 571 / DS 451 (Data Preparation and Analysis, Illinois Institute of Technology).
 
-The project starts from one dataset, Online Retail II (UCI #502), which has about 1.07 million transaction lines from a UK online gift wholesaler between December 2009 and December 2011. It cleans that data, joins it to outside country and daily data, predicts what customers and markets will do next, and turns the predictions into ranked business opportunities. It then tests how far the models generalize: to countries the retailer never sold to, and to two other businesses (CDNOW and Olist).
+- **Presentation:** https://tbi-presentation.vercel.app
+- **Repository:** https://github.com/DanishNadar/TBI
+- **Dataset:** [Online Retail II, UCI #502](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+
+## Inspiration: Terrata
+
+I'm building Terrata, a location-intelligence platform. The idea behind it is that a business's own sales only tell part of the story. Where its customers are matters too, along with what is happening in those places: the economy, trade, holidays, weather, and local events. Terrata is meant to combine the two and tell any business, anywhere, where its next opportunities are.
+
+This project was my chance to test that idea properly on real data before building it into the product. Everything here is designed to plug into Terrata later through a versioned API (see `terrata-business-intelligence-engine/docs/terrata_integration.md`).
+
+## What I did
+
+I started with one dataset, Online Retail II. It has about 1.067 million transaction lines from a UK online gift wholesaler, from December 2009 to December 2011.
+1. **Cleaned it:** I removed the overlap between the two workbook sheets, exact duplicates, fees, and reversed orders, and moved cancellations into a returns table.
+2. **Converted currency:** I converted every sale to US dollars at that day's exchange rate.
+3. **Joined outside data:** I joined it to World Bank, UN Comtrade, exchange-rate, holiday, and weather data, using the country and date fields as join keys.
+4. **Built the models:** I built models that predict which customers will order again, what they will spend, and what they will buy next.
+5. **Ranked opportunities:** I combined those predictions into 674 ranked business opportunities.
+6. **Tested generalization:** I tested how far the models generalize. This covered 208 countries, including 170 the retailer never sold to, and two other businesses, CDNOW (US music) and Olist (a Brazilian marketplace).
+
+Every model was compared against a simple baseline, such as RFM, last quarter's spend, or bestsellers, on data it had never seen.
 
 **Research question:** can customer purchasing behaviour, product relationships, and external geographic and economic data identify actionable business opportunities better than traditional descriptive analytics and customer segmentation?
-
-It is also the analytical groundwork for Terrata, a location-intelligence app I'm building.
 
 ## How the code is organized
 

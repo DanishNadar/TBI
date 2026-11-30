@@ -464,7 +464,7 @@ function S12({ n }: SlideProps) {
   return (
     <>
       <SlideHead n={n} section="Geographic intelligence" title="Where could the business grow?"
-        lede="Country is the only location in the data, so every geographic result is country-level. Click a market, or jump to the four the brief asked about." />
+        lede="Country is the only location in the data, so every geographic result is country-level. Click a market, or jump to one of four key export markets." />
       <ResearchStrip logic={{ q: 'Which export markets merit a closer look?', m: 'country-quarter panel; OLS, ridge, lasso, GAM, forest vs seasonal naive', e: `${R.grains.countryQuarters} rows (${R.grains.panelCountries} countries × ${R.grains.panelPeriods} quarters); last 2 quarters held out`,
         r: 'forecasts with wide 80% intervals', i: 'small markets swing on single accounts', n: 'can outside context sharpen this?' }} />
       <div className="body cols-73">

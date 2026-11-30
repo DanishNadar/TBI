@@ -1,10 +1,10 @@
 # Terrata integration guide
 
-The Terrata Business Intelligence Engine is deliberately independent of Terrata: it shares no database, authentication, subscription logic, or frontend code, and no Terrata file was modified. Integration happens through **versioned JSON contracts** served by a small REST API. This document records what was learned from the Terrata snapshot (`C:\Users\Danis\Documents\Development\Terrata`) and how Terrata can consume the engine later.
+The Terrata Business Intelligence Engine is deliberately independent of Terrata: it shares no database, authentication, subscription logic, or frontend code, and no Terrata file was modified. Integration happens through **versioned JSON contracts** served by a small REST API. This document covers the Terrata conventions I reused here and how Terrata can consume the engine later.
 
-## 1. What exists in the Terrata snapshot
+## 1. Terrata conventions reused here
 
-Every path named in the project brief was verified to exist:
+These are the parts of the Terrata codebase the engine follows:
 
 | Path | What it does | Principle reused here |
 |---|---|---|

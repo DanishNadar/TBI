@@ -1,6 +1,6 @@
 # Terrata Business Intelligence Engine
 
-This folder holds the analysis code for my CSP 571 / DS 451 final project. It takes the Online Retail II dataset (UCI #502), cleans it, adds outside data, builds and evaluates models, and outputs a ranked list of business opportunities. The R Markdown reports in `r_analysis/` fit and evaluate the models. The Python package in `src/opportunityEngine/` prepares the data and runs the parts R doesn't cover.
+This folder holds the analysis code for my CSP 571 / DS 451 final project. With it, I cleaned the Online Retail II dataset (UCI #502), joined it to outside data, built and evaluated the models, and produced a ranked list of business opportunities. The R Markdown reports in `r_analysis/` fit and evaluate the models. The Python package in `src/opportunityEngine/` prepares the data and runs the parts R doesn't cover.
 
 Each opportunity has a 0-100 priority score broken into its parts, a predicted outcome (with an interval where the model gives one), the evidence behind it, a confidence label, and a suggested action. All money is in US dollars, converted from sterling at each invoice day's exchange rate.
 

@@ -34,7 +34,7 @@ models/
   geographic/marketModels.py  opportunityRanking/opportunityEngine.py
 evaluation/{metrics, ols, experiments}.py      explainability/evidence.py
 export/{schemas, apiExport, rExport}.py ─► outputs/api/*.json (versioned contracts)
-reporting/ ─► reports/*.md, presentation/
+reporting/ ─► reports/*.md
 dashboard/backend (FastAPI, reads outputs/api only) ◄── dashboard/frontend (React + TS, Plotly, MapLibre)
 r_analysis/*.Rmd (reads outputs/ and data/features/r/*.csv, knits to .md reports with figures)
 ```
