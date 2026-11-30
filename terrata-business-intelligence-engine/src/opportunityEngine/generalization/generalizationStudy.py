@@ -1,11 +1,14 @@
-# Runs every generalization experiment, saves its tables and metrics, and writes reports/15_generalization.md.
+# Runs every generalization experiment (models in R/generalization.R), saves its tables and metrics, and writes reports/15_generalization.md.
 
 from __future__ import annotations
+
+import json
 
 import pandas as pd
 
 from opportunityEngine.config import REPO_ROOT, saveJson, saveTable
 from opportunityEngine.generalization import businessTransfer, countryTransfer
+from opportunityEngine.rModels import R_INPUTS, result, resultFrame, runR, writeFeatureGroups, writeInput
 
 
 def pct(value: float, digits: int = 1) -> str:
@@ -139,9 +142,31 @@ def writeReport(summary: dict, business: dict) -> None:
     (REPO_ROOT / "reports" / "15_generalization.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def writeInputs() -> dict:
+    writeFeatureGroups()
+    writeInput(countryTransfer.modelInput(), "gen_world.csv")
+    (R_INPUTS / "gen_theory_blocks.json").write_text(json.dumps(countryTransfer.THEORY_BLOCKS, indent=2), encoding="utf-8")
+    orders = businessTransfer.businessOrders()
+    profiles = businessTransfer.businessProfiles(orders)
+    (R_INPUTS / "gen_business_profiles.json").write_text(json.dumps(profiles, indent=2, default=str), encoding="utf-8")
+    writeInput(businessTransfer.businessSnapshots(orders), "gen_business_snapshots.csv")
+    states, hub = businessTransfer.brazilStates()
+    writeInput(states, "gen_brazil_states.csv")
+    (R_INPUTS / "gen_brazil_hub.json").write_text(json.dumps(hub), encoding="utf-8")
+    return profiles
+
+
 def run() -> dict:
-    country = countryTransfer.run()
-    business = businessTransfer.run()
+    profiles = writeInputs()
+    runR("generalization.R")
+    fitted = result("generalization", "summary")
+    country = {"presence": resultFrame("generalization", "presence"), "loco": resultFrame("generalization", "loco"),
+               "locoPredictions": resultFrame("generalization", "locoPredictions"), "scored": resultFrame("generalization", "scored"),
+               "worldSummary": fitted["world"], "gravity": fitted["gravity"], "customers": resultFrame("generalization", "customers"),
+               "customerSummary": fitted["customers"]}
+    categories, semantics = businessTransfer.semanticTransfer()
+    business = {"repeat": resultFrame("generalization", "repeatTransfer"), "states": resultFrame("generalization", "brazilStates"),
+                "brazilGravity": fitted["brazil"], "categories": categories, "semantics": semantics, "profiles": profiles}
     saveTable(country["presence"], "gen_presence_models")
     saveTable(country["loco"], "gen_loco_models")
     saveTable(country["locoPredictions"], "gen_loco_predictions")

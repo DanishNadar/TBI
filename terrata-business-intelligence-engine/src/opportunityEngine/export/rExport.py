@@ -1,4 +1,4 @@
-# CSV inputs for the R replication scripts, so R and Python use identical data definitions.
+# CSV inputs for the R Markdown reports in r_analysis/, so the reports and the model scripts use identical data definitions.
 
 from __future__ import annotations
 

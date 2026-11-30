@@ -1,11 +1,13 @@
-# Serialized model loading, exported schemas, and the REST API contract.
+# R model outputs, exported schemas, and the REST API contract.
 
-import joblib
+import subprocess
+
+import pandas as pd
 import pytest
 
-from opportunityEngine.config import PATHS, loadFrame, loadJson
+from opportunityEngine.config import PATHS, REPO_ROOT, loadFrame, loadJson
 from opportunityEngine.export.schemas import SCHEMA_VERSION, MarketSummary, Opportunity
-from opportunityEngine.models.modelFactory import frameFor
+from opportunityEngine.rModels import R_RESULTS, rscriptPath
 from tests.conftest import requiresOutputs
 
 pytestmark = requiresOutputs("opportunities", "meta", "repeatPurchase", "customerValue")
@@ -18,23 +20,26 @@ def client():
     return TestClient(app)
 
 
-@pytest.mark.parametrize("prefix, metrics", [("repeatPurchase", "repeatPurchase"), ("customerValue", "customerValue")])
-def test_best_models_load_and_predict(prefix, metrics):
-    best = loadJson("metrics", metrics)["bestModel"]
-    bundle = joblib.load(PATHS["models"] / f"{prefix}_{best}.joblib")
-    sample = loadFrame("features", f"{prefix}_test").head(50)
-    frame = frameFor(sample, bundle["features"])
-    predictions = bundle["model"].predict_proba(frame)[:, 1] if prefix == "repeatPurchase" else bundle["model"].predict(frame)
-    assert len(predictions) == 50
-    assert (predictions >= 0).all()
+@pytest.mark.parametrize("task, name, column", [("repeatPurchase", "testProbabilities", "purchased"), ("customerValue", "testPredictions", "futureRevenue")])
+def test_r_test_predictions_cover_the_best_model(task, name, column):
+    best = loadJson("metrics", task)["bestModel"]
+    predictions = pd.read_csv(R_RESULTS / task / f"{name}.csv")
+    assert len(predictions) == len(pd.read_csv(PATHS["features"] / "r" / f"{task}_test.csv", usecols=[column]))
+    assert (predictions[best] >= 0).all()
+    if task == "repeatPurchase":
+        assert (predictions[best] <= 1).all()
 
 
-def test_every_serialized_model_loads():
-    # Bundles must unpickle outside the process that trained them (no __main__ references).
-    bundles = sorted(PATHS["models"].glob("*.joblib"))
-    assert len(bundles) >= 15
-    for path in bundles:
-        assert joblib.load(path), path.name
+def test_r_unit_tests_pass():
+    # The R model code has its own testthat suite, including loading every saved .rds model in a fresh session
+    try:
+        rscript = rscriptPath()
+    except FileNotFoundError:
+        pytest.skip("R is not installed")
+    completed = subprocess.run([rscript, "R/tests/runTests.R"], cwd=REPO_ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                               stdin=subprocess.DEVNULL)
+    # testthat can crash while R shuts down under a captured pipe on Windows, so the verdict is read from its summary line
+    assert "[ FAIL 0 |" in completed.stdout and "PASS" in completed.stdout, completed.stdout[-3000:] + completed.stderr[-3000:]
 
 
 def test_exported_opportunities_match_schema():

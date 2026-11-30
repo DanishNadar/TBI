@@ -190,16 +190,16 @@ kable(errors %>% mutate(mae = round(mae, 2), change = ifelse(model == "Calendar 
 
 | Series | Model | MAE (orders per day) | Change vs calendar only |
 |:---|:---|---:|:---|
-| UK orders | Seasonal naive (same weekday last year) | 11.75 | +0.8% |
-| UK orders | Calendar only | 11.66 |  |
-| UK orders | \+ Holiday calendars | 10.03 | -14.0% |
-| UK orders | \+ Weather | 9.70 | -16.8% |
-| UK orders | \+ FX and consumer confidence | 9.92 | -14.9% |
-| Export orders | Seasonal naive (same weekday last year) | 2.75 | +10.9% |
-| Export orders | Calendar only | 2.48 |  |
-| Export orders | \+ Holiday calendars | 2.38 | -4.1% |
-| Export orders | \+ Weather | 2.31 | -7.1% |
-| Export orders | \+ FX and consumer confidence | 2.33 | -6.2% |
+| UK orders | Seasonal naive (same weekday last year) | 11.75 | +5.3% |
+| UK orders | Calendar only | 11.16 |  |
+| UK orders | \+ Holiday calendars | 9.12 | -18.2% |
+| UK orders | \+ Weather | 9.37 | -16.0% |
+| UK orders | \+ FX and consumer confidence | 9.56 | -14.3% |
+| Export orders | Seasonal naive (same weekday last year) | 2.75 | +14.3% |
+| Export orders | Calendar only | 2.41 |  |
+| Export orders | \+ Holiday calendars | 2.28 | -5.6% |
+| Export orders | \+ Weather | 2.27 | -5.7% |
+| Export orders | \+ FX and consumer confidence | 2.28 | -5.5% |
 
 ``` r
 nowcastUk %>%
@@ -215,8 +215,8 @@ nowcastUk %>%
 
 <img src="08_daily_context_enrichment_files/figure-gfm/nowcast-plot-1.png" alt="" style="display: block; margin: auto;" />
 
-Holiday calendars and weather cut the UK daily error from 11.7 to 9.7
-orders per day (-17%). Exchange rates and consumer confidence, which
+Holiday calendars and weather cut the UK daily error from 11.2 to 9.4
+orders per day (-16%). Exchange rates and consumer confidence, which
 move monthly, add nothing on top. This is the same lesson as the annual
 ablation seen from the other side: context helps when its time scale
 matches the decision. The country-quarter and daily tasks have different

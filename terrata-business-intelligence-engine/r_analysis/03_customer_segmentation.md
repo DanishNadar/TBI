@@ -126,7 +126,7 @@ kmeansSelection %>%
 ggplot(gmmSelection, aes(components, bic)) +
   geom_line(colour = colours["blue"]) + geom_point(colour = colours["blue"], size = 2.4) +
   scale_y_continuous(labels = label_comma()) +
-  labs(title = "Gaussian mixture: BIC by number of components (Python fit)", x = "Components", y = "BIC (lower is better)")
+  labs(title = "Gaussian mixture: BIC by number of components (R/segmentation.R)", x = "Components", y = "BIC (lower is better)")
 ```
 
 <img src="03_customer_segmentation_files/figure-gfm/gmm-selection-1.png" alt="" style="display: block; margin: auto;" />
@@ -137,25 +137,27 @@ ggplot(gmmSelection, aes(components, bic)) +
 kmeansFit <- kmeans(scaled, centers = 4, nstart = 20, iter.max = 100)
 sampleRows <- sample(nrow(scaled), 3000)
 silhouetteR <- mean(silhouette(kmeansFit$cluster[sampleRows], dist(scaled[sampleRows, ]))[, 3])
-agreementWithPython <- adjustedRandIndex(kmeansFit$cluster, features$cluster)
+agreementWithPipeline <- adjustedRandIndex(kmeansFit$cluster, features$cluster)
 agreementWithRfm <- adjustedRandIndex(kmeansFit$cluster, features$rfmSegment)
 mixture <- Mclust(scaled[sampleRows, ], G = 2:8, modelNames = c("EII", "VVI", "VVV"), verbose = FALSE)
 kable(tibble(
-  measure = c("Silhouette, R K-Means (3,000-customer sample)", "Agreement with the Python K-Means labels (ARI)", "Agreement with RFM segments (ARI)", "mclust model chosen by BIC (same sample)"),
-  value = c(sprintf("%.3f", silhouetteR), sprintf("%.2f", agreementWithPython), sprintf("%.2f", agreementWithRfm), sprintf("%s, %d components", mixture$modelName, mixture$G))
+  measure = c("Silhouette, R K-Means (3,000-customer sample)", "Agreement with the pipeline K-Means labels (ARI)", "Agreement with RFM segments (ARI)", "mclust model chosen by BIC (same sample)"),
+  value = c(sprintf("%.3f", silhouetteR), sprintf("%.2f", agreementWithPipeline), sprintf("%.2f", agreementWithRfm), sprintf("%s, %d components", mixture$modelName, mixture$G))
 ), col.names = c("R replication", ""))
 ```
 
-| R replication                                  |                   |
-|:-----------------------------------------------|:------------------|
-| Silhouette, R K-Means (3,000-customer sample)  | 0.148             |
-| Agreement with the Python K-Means labels (ARI) | 1.00              |
-| Agreement with RFM segments (ARI)              | 0.29              |
-| mclust model chosen by BIC (same sample)       | VVV, 2 components |
+| R replication                                    |                   |
+|:-------------------------------------------------|:------------------|
+| Silhouette, R K-Means (3,000-customer sample)    | 0.148             |
+| Agreement with the pipeline K-Means labels (ARI) | 1.00              |
+| Agreement with RFM segments (ARI)                | 0.29              |
+| mclust model chosen by BIC (same sample)         | VVV, 2 components |
 
 Cluster numbers are arbitrary, so agreement is measured with the
-adjusted Rand index (1 = identical partitions, 0 = chance). The R refit
-recovers essentially the same partition as the Python pipeline.
+adjusted Rand index (1 = identical partitions, 0 = chance). A fresh
+K-Means run here recovers essentially the same partition as the pipeline
+model in `R/segmentation.R`, so the segments do not depend on one lucky
+start.
 
 ``` r
 segmentName <- setNames(sub(" buyers.*$", "", profiles$name), profiles$cluster)
@@ -180,10 +182,10 @@ kable(profiles %>% transmute(segment = sub(" \\(.*$", "", name), customers = fmt
 
 | Segment | Customers | Share | Revenue share | Median spend | Median orders | Days since last order | Suggested treatment |
 |:---|:---|:---|:---|:---|---:|---:|:---|
-| High-value active frequent buyers | 2,425 | 41.5% | 87.6% | \$4,075 | 8 | 33 | Protect: account management, early access to seasonal ranges, and cross-sell from co-purchase rules. |
-| Mid-value lapsed occasional buyers | 1,760 | 30.1% | 7.8% | \$849 | 2 | 373 | Nurture: seasonal reminders and category-based recommendations. |
-| Low-value active one-off buyers | 625 | 10.7% | 2.6% | \$660 | 1 | 26 | Convert: a second-order incentive within 30-60 days and bestseller recommendations. |
-| Low-value lapsed one-off buyers | 1,033 | 17.7% | 2.0% | \$302 | 1 | 366 | Convert: a second-order incentive within 30-60 days and bestseller recommendations. |
+| High-value active frequent buyers | 2,422 | 41.5% | 87.6% | \$4,079 | 8 | 33 | Protect: account management, early access to seasonal ranges, and cross-sell from co-purchase rules. |
+| Mid-value lapsed occasional buyers | 1,764 | 30.2% | 7.8% | \$852 | 2 | 373 | Nurture: seasonal reminders and category-based recommendations. |
+| Low-value active one-off buyers | 623 | 10.7% | 2.6% | \$660 | 1 | 26 | Convert: a second-order incentive within 30-60 days and bestseller recommendations. |
+| Low-value lapsed one-off buyers | 1,034 | 17.7% | 2.0% | \$302 | 1 | 366 | Convert: a second-order incentive within 30-60 days and bestseller recommendations. |
 
 ## Verdict
 
@@ -194,8 +196,8 @@ kable(comparison %>% mutate(across(where(is.numeric), ~ round(.x, 3))),
 
 | Method | Silhouette | Davies-Bouldin | Calinski-Harabasz | ARI with RFM | ARI K-Means vs GMM |
 |:---|---:|---:|---:|---:|---:|
-| K-Means (k=4) | 0.153 | 2.068 | 845.319 | 0.295 | 0.37 |
-| GMM full covariance (k=4) | 0.119 | 3.069 | 541.413 | 0.290 | 0.37 |
+| K-Means (k=4) | 0.151 | 2.067 | 845.320 | 0.295 | 0.305 |
+| GMM full covariance (k=4) | 0.066 | 2.638 | 554.751 | 0.297 | 0.305 |
 
 A silhouette of 0.15 means the clusters overlap heavily: customers form
 a continuum of engagement rather than distinct groups. The richer

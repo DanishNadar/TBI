@@ -9,15 +9,15 @@
   "rankingComparison": [
     {
       "strategy": "Opportunity engine (combined)",
-      "revenueCaptureAt100": 0.3637557781342131,
-      "purchaseRateAt100": 1.0,
-      "revenueCaptureAt250": 0.475104355086967,
-      "purchaseRateAt250": 0.908,
-      "revenueCaptureAt500": 0.5841582629939818,
-      "purchaseRateAt500": 0.848,
-      "revenueCaptureAt1000": 0.718078882602474,
-      "purchaseRateAt1000": 0.731,
-      "revenueNdcg": 0.7647467727350782
+      "revenueCaptureAt100": 0.3725654924613179,
+      "purchaseRateAt100": 0.97,
+      "revenueCaptureAt250": 0.4764561640948513,
+      "purchaseRateAt250": 0.896,
+      "revenueCaptureAt500": 0.583090467357413,
+      "purchaseRateAt500": 0.842,
+      "revenueCaptureAt1000": 0.7214282567384572,
+      "purchaseRateAt1000": 0.72,
+      "revenueNdcg": 0.8371910965299894
     },
     {
       "strategy": "RFM score (R+F+M quintiles)",
@@ -57,49 +57,49 @@
     },
     {
       "strategy": "Purchase probability only",
-      "revenueCaptureAt100": 0.33513416549383623,
-      "purchaseRateAt100": 0.98,
-      "revenueCaptureAt250": 0.4414982500498618,
+      "revenueCaptureAt100": 0.34415392289868085,
+      "purchaseRateAt100": 1.0,
+      "revenueCaptureAt250": 0.44251877132480466,
       "purchaseRateAt250": 0.912,
-      "revenueCaptureAt500": 0.56341700024657,
-      "purchaseRateAt500": 0.866,
-      "revenueCaptureAt1000": 0.6940390028171475,
-      "purchaseRateAt1000": 0.741,
-      "revenueNdcg": 0.6265816733435647
+      "revenueCaptureAt500": 0.56807876032814,
+      "purchaseRateAt500": 0.86,
+      "revenueCaptureAt1000": 0.6906142047236822,
+      "purchaseRateAt1000": 0.738,
+      "revenueNdcg": 0.6560819068965991
     },
     {
       "strategy": "Predicted spend only",
-      "revenueCaptureAt100": 0.3823143266701847,
-      "purchaseRateAt100": 0.93,
-      "revenueCaptureAt250": 0.48702227540815035,
-      "purchaseRateAt250": 0.864,
-      "revenueCaptureAt500": 0.587971972966182,
-      "purchaseRateAt500": 0.788,
-      "revenueCaptureAt1000": 0.7154441697701065,
-      "purchaseRateAt1000": 0.704,
-      "revenueNdcg": 0.8983015502330457
+      "revenueCaptureAt100": 0.38214427070662277,
+      "purchaseRateAt100": 0.9,
+      "revenueCaptureAt250": 0.48258194165267154,
+      "purchaseRateAt250": 0.82,
+      "revenueCaptureAt500": 0.5900785628872685,
+      "purchaseRateAt500": 0.768,
+      "revenueCaptureAt1000": 0.7159032663593273,
+      "purchaseRateAt1000": 0.69,
+      "revenueNdcg": 0.9168045000659807
     }
   ],
   "engineVsRfm": {
     "k": 500,
-    "difference": 0.025161301991945884,
-    "ciLow": 0.013838568367859076,
-    "ciHigh": 0.04201548317786178,
+    "difference": 0.024093506355377103,
+    "ciLow": 0.013148690407677835,
+    "ciHigh": 0.04163275270456286,
     "pValue": 0.0
   },
   "retentionBacktest": {
     "highValueCustomers": 1044,
-    "flagged": 122,
-    "flaggedNoOrderRate60d": 0.8278688524590164,
+    "flagged": 24,
+    "flaggedNoOrderRate60d": 0.9166666666666666,
     "highValueNoOrderRate60d": 0.34099616858237547,
     "rfmAtRiskCustomers": 485,
     "rfmAtRiskNoOrderRate60d": 0.7752577319587629,
-    "flaggedHistoricalSpend": 845150.0299999999
+    "flaggedHistoricalSpend": 127606.93
   },
   "sensitivity": {
-    "captureMin": 0.4662126450301363,
-    "captureMax": 0.48098662122695,
-    "medianTop100Jaccard": 0.9230769230769231
+    "captureMin": 0.46652536069243883,
+    "captureMax": 0.4864580039639446,
+    "medianTop100Jaccard": 0.9324122479462286
   },
   "opportunityCounts": {
     "cross_sell": 100,
@@ -113,9 +113,9 @@
   },
   "confidenceCounts": {
     "EMERGING": 2,
-    "HIGH": 369,
-    "LOW": 61,
-    "MEDIUM": 242
+    "HIGH": 354,
+    "LOW": 59,
+    "MEDIUM": 259
   },
   "evidenceTypeCounts": {
     "demonstrated": 80,

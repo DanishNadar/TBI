@@ -2,8 +2,8 @@
 ================
 
 - [The prediction task](#the-prediction-task)
-- [Models compared in the Python
-  pipeline](#models-compared-in-the-python-pipeline)
+- [Models compared in the pipeline
+  (R/repeatPurchase.R)](#models-compared-in-the-pipeline-rrepeatpurchaser)
 - [Logistic regression, ridge, and lasso in
   R](#logistic-regression-ridge-and-lasso-in-r)
 - [What drives the prediction](#what-drives-the-prediction)
@@ -52,11 +52,11 @@ The test period begins after the validation window ends, so
 hyperparameters chosen on validation are never tuned against test
 outcomes.
 
-## Models compared in the Python pipeline
+## Models compared in the pipeline (R/repeatPurchase.R)
 
 ``` r
-pythonModels %>%
-  mutate(label = reorder(label, rocAuc), highlight = case_when(model == "gradientBoosting" ~ "Selected", model == "rfmRule" ~ "RFM baseline", TRUE ~ "Other")) %>%
+pipelineModels %>%
+  mutate(label = reorder(label, rocAuc), highlight = case_when(model == bestName ~ "Selected", model == "rfmRule" ~ "RFM baseline", TRUE ~ "Other")) %>%
   ggplot(aes(rocAuc, label, colour = highlight)) +
   geom_errorbarh(aes(xmin = rocAucCiLow, xmax = rocAucCiHigh), height = 0.25) +
   geom_point(size = 2.8) +
@@ -64,29 +64,31 @@ pythonModels %>%
   labs(title = "Test ROC-AUC with 95% bootstrap intervals", subtitle = "ROC-AUC: chance that a random buyer is ranked above a random non-buyer (0.5 = coin flip)", x = "ROC-AUC", y = NULL)
 ```
 
-<img src="04_repeat_purchase_files/figure-gfm/python-comparison-1.png" alt="" style="display: block; margin: auto;" />
+<img src="04_repeat_purchase_files/figure-gfm/model-comparison-1.png" alt="" style="display: block; margin: auto;" />
 
 ``` r
-kable(pythonModels %>% arrange(desc(prAuc)) %>% transmute(label, rocAuc = round(rocAuc, 3), prAuc = round(prAuc, 3), precisionAt100 = round(precisionAt100, 2), f1 = round(f1, 3), brier = round(brier, 3)),
+kable(pipelineModels %>% arrange(desc(prAuc)) %>% transmute(label, rocAuc = round(rocAuc, 3), prAuc = round(prAuc, 3), precisionAt100 = round(precisionAt100, 2), f1 = round(f1, 3), brier = round(brier, 3)),
       col.names = c("Model", "ROC-AUC", "PR-AUC", "Precision@100", "F1", "Brier"))
 ```
 
 | Model               | ROC-AUC | PR-AUC | <Precision@100> |    F1 | Brier |
 |:--------------------|--------:|-------:|----------------:|------:|------:|
-| Gradient boosting   |   0.810 |  0.704 |            0.99 | 0.619 | 0.163 |
-| Random forest       |   0.803 |  0.703 |            0.99 | 0.630 | 0.164 |
-| Lasso logistic (L1) |   0.798 |  0.695 |            0.99 | 0.622 | 0.169 |
-| Logistic regression |   0.798 |  0.695 |            0.99 | 0.620 | 0.169 |
-| Ridge logistic (L2) |   0.798 |  0.695 |            0.99 | 0.619 | 0.169 |
-| SVM (RBF)           |   0.786 |  0.676 |            0.91 | 0.623 | 0.167 |
+| Lasso logistic (L1) |   0.798 |  0.695 |            0.99 | 0.620 | 0.169 |
+| Logistic regression |   0.798 |  0.695 |            0.99 | 0.621 | 0.169 |
+| Ridge logistic (L2) |   0.798 |  0.695 |            0.99 | 0.618 | 0.168 |
+| Gradient boosting   |   0.792 |  0.694 |            0.99 | 0.611 | 0.167 |
+| Random forest       |   0.781 |  0.686 |            0.95 | 0.612 | 0.178 |
+| SVM (RBF)           |   0.776 |  0.666 |            0.97 | 0.608 | 0.172 |
 | RFM rule baseline   |   0.784 |  0.630 |            0.77 | 0.591 | 0.170 |
-| Decision tree       |   0.756 |  0.626 |            0.92 | 0.595 | 0.180 |
+| Decision tree       |   0.752 |  0.608 |            0.87 | 0.565 | 0.175 |
 
-Gradient boosting is selected: ROC-AUC 0.810 against 0.784 for the RFM
-rule, and PR-AUC 0.704 against 0.630. PR-AUC is the stricter metric here
-because only about a third of snapshots are positive; its chance level
-is the positive rate. Of the 100 highest-scored snapshots, 99 really
-ordered, which is what a sales call list experiences.
+Gradient boosting is selected, because it had the best PR-AUC on the
+validation window (the test period is never used to choose). On test it
+reaches ROC-AUC 0.792 against 0.784 for the RFM rule, and PR-AUC 0.694
+against 0.630. PR-AUC is the stricter metric here because only about a
+third of snapshots are positive; its chance level is the positive rate.
+Of the 100 highest-scored snapshots, 99 really ordered, which is what a
+sales call list experiences.
 
 ## Logistic regression, ridge, and lasso in R
 
@@ -176,7 +178,7 @@ importance %>%
   ggplot(aes(importance, feature)) +
   geom_errorbarh(aes(xmin = importance - std, xmax = importance + std), height = 0.25, colour = colours["grey"]) +
   geom_point(colour = colours["orange"], size = 2.6) +
-  labs(title = "Permutation importance of the selected gradient-boosting model", subtitle = "Drop in test score when a feature is shuffled; bars are ± one standard deviation", x = "Importance", y = NULL)
+  labs(title = paste("Permutation importance of the selected model:", gb$label), subtitle = "Drop in test score when a feature is shuffled; bars are ± one standard deviation", x = "Importance", y = NULL)
 ```
 
 <img src="04_repeat_purchase_files/figure-gfm/importance-1.png" alt="" style="display: block; margin: auto;" />

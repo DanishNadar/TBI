@@ -16,7 +16,8 @@ suppressPackageStartupMessages(library(glmnet))
 train <- readFeature("repeat_train.csv")
 validation <- readFeature("repeat_validation.csv")
 test <- readFeature("repeat_test.csv")
-pythonModels <- readTable("pred_model_comparison.csv")
+pipelineModels <- readTable("pred_model_comparison.csv")
+bestName <- readMetric("repeatPurchase.json")$bestModel
 importance <- readTable("pred_feature_importance.csv")
 errors <- readTable("pred_error_analysis.csv")
 ```
@@ -49,11 +50,11 @@ splitSummary %>%
 
 The test period begins after the validation window ends, so hyperparameters chosen on validation are never tuned against test outcomes.
 
-## Models compared in the Python pipeline
+## Models compared in the pipeline (R/repeatPurchase.R)
 
-```{r python-comparison, fig.height = 4}
-pythonModels %>%
-  mutate(label = reorder(label, rocAuc), highlight = case_when(model == "gradientBoosting" ~ "Selected", model == "rfmRule" ~ "RFM baseline", TRUE ~ "Other")) %>%
+```{r model-comparison, fig.height = 4}
+pipelineModels %>%
+  mutate(label = reorder(label, rocAuc), highlight = case_when(model == bestName ~ "Selected", model == "rfmRule" ~ "RFM baseline", TRUE ~ "Other")) %>%
   ggplot(aes(rocAuc, label, colour = highlight)) +
   geom_errorbarh(aes(xmin = rocAucCiLow, xmax = rocAucCiHigh), height = 0.25) +
   geom_point(size = 2.8) +
@@ -61,17 +62,17 @@ pythonModels %>%
   labs(title = "Test ROC-AUC with 95% bootstrap intervals", subtitle = "ROC-AUC: chance that a random buyer is ranked above a random non-buyer (0.5 = coin flip)", x = "ROC-AUC", y = NULL)
 ```
 
-```{r python-table}
-kable(pythonModels %>% arrange(desc(prAuc)) %>% transmute(label, rocAuc = round(rocAuc, 3), prAuc = round(prAuc, 3), precisionAt100 = round(precisionAt100, 2), f1 = round(f1, 3), brier = round(brier, 3)),
+```{r model-table}
+kable(pipelineModels %>% arrange(desc(prAuc)) %>% transmute(label, rocAuc = round(rocAuc, 3), prAuc = round(prAuc, 3), precisionAt100 = round(precisionAt100, 2), f1 = round(f1, 3), brier = round(brier, 3)),
       col.names = c("Model", "ROC-AUC", "PR-AUC", "Precision@100", "F1", "Brier"))
 ```
 
 ```{r headline, include = FALSE}
-gb <- filter(pythonModels, model == "gradientBoosting")
-rfm <- filter(pythonModels, model == "rfmRule")
+gb <- filter(pipelineModels, model == bestName)
+rfm <- filter(pipelineModels, model == "rfmRule")
 ```
 
-Gradient boosting is selected: ROC-AUC `r sprintf("%.3f", gb$rocAuc)` against `r sprintf("%.3f", rfm$rocAuc)` for the RFM rule, and PR-AUC `r sprintf("%.3f", gb$prAuc)` against `r sprintf("%.3f", rfm$prAuc)`. PR-AUC is the stricter metric here because only about a third of snapshots are positive; its chance level is the positive rate. Of the 100 highest-scored snapshots, `r round(100 * gb$precisionAt100)` really ordered, which is what a sales call list experiences.
+`r gb$label` is selected, because it had the best PR-AUC on the validation window (the test period is never used to choose). On test it reaches ROC-AUC `r sprintf("%.3f", gb$rocAuc)` against `r sprintf("%.3f", rfm$rocAuc)` for the RFM rule, and PR-AUC `r sprintf("%.3f", gb$prAuc)` against `r sprintf("%.3f", rfm$prAuc)`. PR-AUC is the stricter metric here because only about a third of snapshots are positive; its chance level is the positive rate. Of the 100 highest-scored snapshots, `r round(100 * gb$precisionAt100)` really ordered, which is what a sales call list experiences.
 
 ## Logistic regression, ridge, and lasso in R
 
@@ -142,7 +143,7 @@ importance %>%
   ggplot(aes(importance, feature)) +
   geom_errorbarh(aes(xmin = importance - std, xmax = importance + std), height = 0.25, colour = colours["grey"]) +
   geom_point(colour = colours["orange"], size = 2.6) +
-  labs(title = "Permutation importance of the selected gradient-boosting model", subtitle = "Drop in test score when a feature is shuffled; bars are ± one standard deviation", x = "Importance", y = NULL)
+  labs(title = paste("Permutation importance of the selected model:", gb$label), subtitle = "Drop in test score when a feature is shuffled; bars are ± one standard deviation", x = "Importance", y = NULL)
 ```
 
 Ordering *rhythm* matters more than lifetime spend: the usual gap between orders, days since the last order, and order frequency lead. A customer who is "late" relative to their own rhythm is the clearest signal.

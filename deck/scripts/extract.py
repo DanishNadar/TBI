@@ -106,14 +106,14 @@ data["pcaSample"] = [{"pc1": round(float(r.pc1), 3), "pc2": round(float(r.pc2), 
 
 # Repeat purchase
 rp = perf["repeatPurchase"]
-data["repeat"] = {"splitSizes": rp["splitSizes"], "positiveRates": rp["positiveRates"],
+data["repeat"] = {"bestModel": rp["bestModel"], "splitSizes": rp["splitSizes"], "positiveRates": rp["positiveRates"],
                   "models": [{k: m[k] for k in ("model", "label", "rocAuc", "rocAucCiLow", "rocAucCiHigh", "prAuc",
                               "prAucCiLow", "prAucCiHigh", "precisionAt100", "precisionAt500", "brier", "f1")}
                              for m in rp["models"]],
                   "featureImportance": [{"feature": r["feature"], "importance": f(r["importance"]), "std": f(r["std"])}
                                         for r in C("outputs/tables/pred_feature_importance.csv")][:10]}
 cv = perf["customerValue"]
-data["value"] = {"models": [{k: m[k] for k in ("model", "label", "mae", "maeCiLow", "maeCiHigh", "valueWeightedMae",
+data["value"] = {"bestModel": cv["bestModel"], "models": [{k: m[k] for k in ("model", "label", "mae", "maeCiLow", "maeCiHigh", "valueWeightedMae",
                                                "top10RevenueCapture", "spearman", "totalBias", "rmse")} for m in cv["models"]]}
 
 # Two contrasting customers: a frequent recent buyer and a once-loyal account gone quiet

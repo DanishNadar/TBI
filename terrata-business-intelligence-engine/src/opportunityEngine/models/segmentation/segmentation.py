@@ -1,21 +1,15 @@
-# Behavioural segmentation: standardized features -> PCA -> K-Means, compared with GMM and RFM. Segment names are generated from each cluster's measured profile (value tier, activity, and most distinctive behaviour) after clustering, never assigned in advance.
+# Behavioural segmentation: R/segmentation.R standardizes 16 behaviour features, runs PCA, K-Means, and Gaussian mixtures, and compares them with RFM. Segment names are generated here from each cluster's measured profile (value tier, activity, and most distinctive behaviour) after clustering, never assigned in advance.
 
 from __future__ import annotations
 
-import joblib
 import numpy as np
 import pandas as pd
-from sklearn.cluster import KMeans
-from sklearn.decomposition import PCA
-from sklearn.metrics import adjusted_rand_score, calinski_harabasz_score, davies_bouldin_score, silhouette_score
-from sklearn.mixture import GaussianMixture
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
 from opportunityEngine.config import PATHS, loadConfig, randomSeed, saveFrame, saveJson, saveTable
 from opportunityEngine.features.customerFeatures import computeCustomerFeatures
 from opportunityEngine.features.snapshots import loadTransactionTables
 from opportunityEngine.models.baselines.rfm import rfmRulesTable, scoreRfm
+from opportunityEngine.rModels import result, resultFrame, runR, writeInput
 from opportunityEngine.visualization.style import BLUE, CATEGORICAL, INK_SECONDARY, MUTED, ORANGE, diverging, newFigure, saveFigure
 
 # Skewed quantities are log-transformed before scaling so a few wholesale accounts do not dominate
@@ -30,61 +24,6 @@ READABLE = {
     "share_home_decor": "home decor share", "share_kitchen_dining": "kitchen share", "share_bags": "bags share",
     "share_seasonal": "Christmas share", "share_stationery_party": "party/stationery share",
 }
-
-
-def logTransform(frame: pd.DataFrame) -> pd.DataFrame:
-    transformed = frame.copy()
-    transformed[LOG_FEATURES] = np.log1p(transformed[LOG_FEATURES].clip(lower=0))
-    return transformed
-
-
-def preprocessor() -> Pipeline:
-    return Pipeline([("log", FunctionTransformer(logTransform, validate=False)), ("scale", StandardScaler())])
-
-
-def selectKMeans(scaled: np.ndarray, settings: dict, seed: int) -> pd.DataFrame:
-    rows = []
-    generator = np.random.default_rng(seed)
-    sampleSize = min(settings["silhouetteSample"], len(scaled))
-    for k in settings["kRange"]:
-        model = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(scaled)
-        labels = model.labels_
-        # Stability: refit on bootstrap subsamples and compare labels on the full data (adjusted Rand)
-        agreements = []
-        for draw in range(settings["stabilityBootstraps"]):
-            index = generator.choice(len(scaled), size=int(0.8 * len(scaled)), replace=False)
-            refit = KMeans(n_clusters=k, n_init=3, random_state=seed + draw + 1).fit(scaled[index])
-            agreements.append(adjusted_rand_score(labels, refit.predict(scaled)))
-        rows.append({
-            "k": k, "inertia": model.inertia_,
-            "silhouette": silhouette_score(scaled, labels, sample_size=sampleSize, random_state=seed),
-            "calinskiHarabasz": calinski_harabasz_score(scaled, labels),
-            "daviesBouldin": davies_bouldin_score(scaled, labels),
-            "stabilityAriMean": float(np.mean(agreements)), "stabilityAriStd": float(np.std(agreements)),
-            "smallestClusterShare": float(np.bincount(labels).min() / len(labels)),
-        })
-    return pd.DataFrame(rows)
-
-
-def chooseK(selection: pd.DataFrame, settings: dict) -> int:
-    # Most granular solution (k >= 3) that is stable under resampling and has no tiny cluster. Silhouette alone picks k = 3, which reproduces the recency split RFM already provides; the business needs the finest partition that is still reproducible. Thresholds live in models.yaml.
-    eligible = selection.loc[(selection["k"] >= 3) & (selection["stabilityAriMean"] >= settings["minStabilityAri"])
-                             & (selection["smallestClusterShare"] >= settings["minClusterShare"])]
-    if eligible.empty:
-        eligible = selection.loc[selection["k"] >= 3].sort_values("silhouette", ascending=False).head(1)
-    return int(eligible["k"].max())
-
-
-def selectGmm(scaled: np.ndarray, settings: dict, seed: int) -> pd.DataFrame:
-    rows = []
-    sampleSize = min(settings["silhouetteSample"], len(scaled))
-    for components in settings["gmmComponents"]:
-        model = GaussianMixture(n_components=components, covariance_type="full", reg_covar=settings["gmmRegCovar"], n_init=3, random_state=seed).fit(scaled)
-        labels = model.predict(scaled)
-        silhouette = silhouette_score(scaled, labels, sample_size=sampleSize, random_state=seed) if len(set(labels)) > 1 else np.nan
-        rows.append({"components": components, "bic": model.bic(scaled), "aic": model.aic(scaled), "silhouette": silhouette,
-                     "meanMaxPosterior": float(model.predict_proba(scaled).max(axis=1).mean())})
-    return pd.DataFrame(rows)
 
 
 def nameSegment(profile: pd.Series, population: pd.Series, zScores: pd.Series) -> str:
@@ -138,8 +77,7 @@ def profileSegments(features: pd.DataFrame, labels: np.ndarray, scaledFrame: pd.
     return pd.DataFrame(rows).sort_values("revenueShare", ascending=False)
 
 
-def plotPca(pca: PCA, scaledFrame: pd.DataFrame, projection: np.ndarray, labels: np.ndarray, profiles: pd.DataFrame) -> None:
-    explained = pca.explained_variance_ratio_
+def plotPca(explained: np.ndarray, loadingTable: pd.DataFrame, projection: np.ndarray, labels: np.ndarray, profiles: pd.DataFrame) -> None:
     figure, axis = newFigure(8, 4)
     components = np.arange(1, len(explained) + 1)
     axis.bar(components, explained * 100, color=BLUE, width=0.6, label="Per component")
@@ -154,7 +92,7 @@ def plotPca(pca: PCA, scaledFrame: pd.DataFrame, projection: np.ndarray, labels:
                "Customer behaviour has one dominant engagement axis plus several independent product-mix dimensions.",
                "A single engagement score summarizes much of RFM, but product-mix dimensions carry extra information for recommendations.")
 
-    loadings = pd.DataFrame(pca.components_[:4].T, index=[READABLE[name] for name in scaledFrame.columns], columns=[f"PC{i}" for i in range(1, 5)])
+    loadings = loadingTable.rename(index=READABLE)
     figure, axis = newFigure(6.5, 6.5)
     bound = np.abs(loadings.to_numpy()).max()
     image = axis.imshow(loadings.to_numpy(), cmap=diverging, vmin=-bound, vmax=bound, aspect="auto")
@@ -253,80 +191,51 @@ def plotRfmSegments(rfm: pd.DataFrame) -> None:
 
 def run() -> dict:
     settings = loadConfig("models")["segmentation"]
-    seed = randomSeed()
     orders, lines, returns = loadTransactionTables()
-    features = computeCustomerFeatures(orders, lines, returns, settings["asOf"]).set_index("customerId", drop=False)
-    features.index.name = None
+    features = computeCustomerFeatures(orders, lines, returns, settings["asOf"]).reset_index(drop=True)
 
-    rfm = scoreRfm(features.reset_index(drop=True))
+    rfm = scoreRfm(features)
     saveTable(rfm.groupby("rfmSegment").agg(customers=("customerId", "size"), revenue=("monetary", "sum"), medianRecency=("recencyDays", "median"),
                                             medianFrequency=("frequency", "median")).sort_values("revenue", ascending=False), "seg_rfm_summary", index=True)
     saveTable(rfmRulesTable(), "seg_rfm_rules")
     plotRfmSegments(rfm)
 
-    prep = preprocessor()
-    scaled = prep.fit_transform(features[SEGMENT_FEATURES])
-    scaledFrame = pd.DataFrame(scaled, columns=SEGMENT_FEATURES, index=features.index)
+    writeInput(features[["customerId"] + SEGMENT_FEATURES].assign(rfmSegment=rfm["rfmSegment"]), "segmentation_input.csv")
+    runR("segmentation.R")
+    fitted = result("segmentation", "summary")
+    assignments = resultFrame("segmentation", "assignments")
+    scaledFrame = resultFrame("segmentation", "scaledFeatures").drop(columns="customerId")
+    labels = assignments["cluster"].to_numpy()
+    chosenK, chosenGmm = fitted["chosenK"], fitted["chosenGmmByBic"]
+    explained = np.asarray(fitted["explainedVariance"])
+    selection = pd.read_csv(PATHS["tables"] / "seg_kmeans_selection.csv")
+    gmmSelection = pd.read_csv(PATHS["tables"] / "seg_gmm_selection.csv")
+    comparison = pd.read_csv(PATHS["tables"] / "seg_method_comparison.csv")
+    loadings = pd.read_csv(PATHS["tables"] / "seg_pca_loadings.csv", index_col=0)
 
-    pca = PCA(random_state=seed).fit(scaled)
-    projection = pca.transform(scaled)
-
-    selection = selectKMeans(scaled, settings, seed)
-    chosenK = chooseK(selection, settings)
-    kmeans = KMeans(n_clusters=chosenK, n_init=20, random_state=seed).fit(scaled)
-    gmmSelection = selectGmm(scaled, settings, seed)
-    chosenGmm = int(gmmSelection.sort_values("bic").iloc[0]["components"])
-    gmmAtK = GaussianMixture(n_components=chosenK, covariance_type="full", reg_covar=settings["gmmRegCovar"], n_init=3, random_state=seed).fit(scaled)
-    gmmLabels = gmmAtK.predict(scaled)
-
-    profiles = profileSegments(features, kmeans.labels_, scaledFrame, "cluster")
-    gmmProfiles = profileSegments(features, gmmLabels, scaledFrame, "cluster")
-    comparison = pd.DataFrame([
-        {"method": f"K-Means (k={chosenK})", "silhouette": silhouette_score(scaled, kmeans.labels_, sample_size=4000, random_state=seed),
-         "daviesBouldin": davies_bouldin_score(scaled, kmeans.labels_), "calinskiHarabasz": calinski_harabasz_score(scaled, kmeans.labels_)},
-        {"method": f"GMM full covariance (k={chosenK})", "silhouette": silhouette_score(scaled, gmmLabels, sample_size=4000, random_state=seed),
-         "daviesBouldin": davies_bouldin_score(scaled, gmmLabels), "calinskiHarabasz": calinski_harabasz_score(scaled, gmmLabels)},
-    ])
-    rfmCodes = rfm["rfmSegment"].astype("category").cat.codes.to_numpy()
-    comparison["ariWithRfm"] = [adjusted_rand_score(rfmCodes, kmeans.labels_), adjusted_rand_score(rfmCodes, gmmLabels)]
-    comparison["ariKMeansVsGmm"] = adjusted_rand_score(kmeans.labels_, gmmLabels)
-
+    profiles = profileSegments(features, labels, scaledFrame, "cluster")
+    gmmProfiles = profileSegments(features, assignments["gmmComponent"].to_numpy(), scaledFrame, "cluster")
     plotSelection(selection, gmmSelection, chosenK, chosenGmm)
-    plotPca(pca, scaledFrame, projection, kmeans.labels_, profiles)
-    plotProfiles(profiles, scaledFrame, kmeans.labels_)
+    plotPca(explained, loadings, assignments[["pc1", "pc2"]].to_numpy(), labels, profiles)
+    plotProfiles(profiles, scaledFrame, labels)
 
-    assignments = features[["customerId", "country", "iso3", "monetary", "frequency", "recencyDays"]].reset_index(drop=True)
-    assignments["cluster"] = kmeans.labels_
-    assignments["segmentName"] = assignments["cluster"].map(profiles.set_index("cluster")["name"])
-    assignments["gmmComponent"] = gmmLabels
-    assignments["gmmMaxPosterior"] = gmmAtK.predict_proba(scaled).max(axis=1)
-    assignments = assignments.merge(rfm[["customerId", "R", "F", "M", "rfmScore", "rfmSegment"]], on="customerId")
-    assignments["pc1"] = projection[:, 0]
-    assignments["pc2"] = projection[:, 1]
-    saveFrame(assignments, "features", "customerSegments")
-
-    saveTable(selection, "seg_kmeans_selection")
-    saveTable(gmmSelection, "seg_gmm_selection")
+    frame = features[["customerId", "country", "iso3", "monetary", "frequency", "recencyDays"]].merge(assignments, on="customerId")
+    frame["segmentName"] = frame["cluster"].map(profiles.set_index("cluster")["name"])
+    frame = frame.merge(rfm[["customerId", "R", "F", "M", "rfmScore", "rfmSegment"]], on="customerId")
+    saveFrame(frame[["customerId", "country", "iso3", "monetary", "frequency", "recencyDays", "cluster", "segmentName", "gmmComponent", "gmmMaxPosterior",
+                     "R", "F", "M", "rfmScore", "rfmSegment", "pc1", "pc2"]], "features", "customerSegments")
     saveTable(profiles, "seg_kmeans_profiles")
     saveTable(gmmProfiles, "seg_gmm_profiles")
-    saveTable(comparison, "seg_method_comparison")
-    saveTable(pd.DataFrame(pca.components_[:4].T, index=SEGMENT_FEATURES, columns=["PC1", "PC2", "PC3", "PC4"]), "seg_pca_loadings", index=True)
-    joblib.dump({"preprocessor": prep, "pca": pca, "kmeans": kmeans, "gmm": gmmAtK, "features": SEGMENT_FEATURES, "asOf": settings["asOf"]},
-                PATHS["models"] / "segmentation.joblib")
     summary = {
         "asOf": settings["asOf"], "customers": len(features), "chosenK": chosenK, "chosenGmmByBic": chosenGmm,
-        "pcaExplainedVariance": pca.explained_variance_ratio_.round(4).tolist(),
+        "pcaExplainedVariance": explained.round(4).tolist(),
         "comparison": comparison.to_dict(orient="records"), "profiles": profiles.to_dict(orient="records"),
         "rfmSegmentCounts": rfm["rfmSegment"].value_counts().to_dict(),
     }
     saveJson(summary, "metrics", "segmentation")
     print(profiles[["cluster", "name", "customers", "revenueShare", "medianSpend", "medianOrders", "medianRecencyDays"]].to_string())
-    print(comparison.to_string())
     return summary
 
 
 if __name__ == "__main__":
-    # Run through the canonical module path so pickled objects reference it, not __main__
-    import importlib
-
-    importlib.import_module("opportunityEngine.models.segmentation.segmentation").run()
+    run()

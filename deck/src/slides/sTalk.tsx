@@ -150,7 +150,7 @@ function FPlan({ n }: SlideProps) {
           </div>
         </div>
       </div>
-      <Sources files={['IMPLEMENTATION_STATUS.md (phases, issues fixed, open issues)', 'reports/final_report.md §3 (hypotheses A–E)', 'git history (enrichment commit)']} />
+      <Sources files={['ROADMAP.md (what is built, problems fixed, next steps)', 'reports/final_report.md §3 (hypotheses A–E)', 'git history (enrichment commit)']} />
     </>
   )
 }
@@ -330,7 +330,7 @@ const FEATURE_NAME: Record<string, string> = { meanIntervalDays: 'Usual gap betw
 function FPredict({ step, n }: SlideProps) {
   const [leak, setLeak] = useState(false)
   const cls = ['gradientBoosting', 'randomForest', 'logistic', 'svm', 'decisionTree', 'rfmRule'].map(repeatModel)
-  const vBase = valueModel('historicalBaseline'), vGb = valueModel('gradientBoosting')
+  const vBase = valueModel('historicalBaseline'), vGb = valueModel(R.value.bestModel as string)
   const fi = (R.repeat.featureImportance as { feature: string; importance: number }[]).slice(0, 5)
   return (
     <>
@@ -357,20 +357,20 @@ function FPredict({ step, n }: SlideProps) {
             <div className="xsmall muted">Plain MAE, US$ per customer (lower is better)</div>
             <HBars domain={[0, 480]} format={fmt.usd} height={22} rows={[
               { label: 'Last quarter’s spend', value: vBase.mae, lo: vBase.maeCiLow, hi: vBase.maeCiHigh, tone: 'base' },
-              { label: 'Poisson GBM', value: vGb.mae, lo: vGb.maeCiLow, hi: vGb.maeCiHigh, tone: 'hl' },
+              { label: vGb.label, value: vGb.mae, lo: vGb.maeCiLow, hi: vGb.maeCiHigh, tone: 'hl' },
             ]} />
             <div className="xsmall muted">Share of next-quarter revenue held by the predicted top 10% (higher is better)</div>
             <HBars domain={[0.7, 0.9]} format={(v) => fmt.pct(v)} height={22} rows={[
               { label: 'Last quarter’s spend', value: vBase.top10RevenueCapture, tone: 'base' },
-              { label: 'Poisson GBM', value: vGb.top10RevenueCapture, tone: 'hl' },
+              { label: vGb.label, value: vGb.top10RevenueCapture, tone: 'hl' },
             ]} />
-            <div className="xsmall">The baseline wins plain MAE because most customers spend $0. Weighted by real spend, error falls {fmt.usdK(vBase.valueWeightedMae)} → <b>{fmt.usdK(vGb.valueWeightedMae)}</b>.</div>
+            <div className="xsmall">The baseline wins plain MAE because most customers spend $0. The model’s edge is ranking: its top 10% hold <b>{fmt.pct(vGb.top10RevenueCapture)}</b> of next-quarter revenue.</div>
           </motion.div>
           <motion.div className="card stack" style={{ gap: 6 }} animate={{ opacity: step >= 2 ? 1 : 0.25 }}>
             <h3>What drives model A</h3>
             <div className="xsmall muted">Permutation importance (drop in test score)</div>
             <HBars domain={[0, fi[0].importance * 1.2]} format={(v) => v.toFixed(3)} height={22} rows={fi.map((f, i) => ({ label: FEATURE_NAME[f.feature] ?? f.feature, value: f.importance, tone: i < 2 ? 'hl' : undefined }))} />
-            <div className="xsmall">Rhythm beats lifetime spend. Logistic regression is close ({repeatModel('logistic').rocAuc.toFixed(3)}); the single decision tree is worst.</div>
+            <div className="xsmall">Rhythm beats lifetime spend. Plain logistic regression scores {repeatModel('logistic').rocAuc.toFixed(3)} on test, so the gain over a linear model is small; the single decision tree is worst.</div>
           </motion.div>
         </div>
       </div>
@@ -566,7 +566,7 @@ function FConclusion({ step, n }: SlideProps) {
 
 export const finalSlides: SlideDef[] = [
   { id: 'f-exec', title: 'Executive summary', section: 'Summary', theme: 'dark', steps: 1, Component: FExec, notes: [], sources: ['reports/final_report.md'], budget: 45 },
-  { id: 'f-plan', title: 'Research plan, team, and methodology', section: 'Plan', theme: 'dark', steps: 1, Component: FPlan, notes: [], sources: ['IMPLEMENTATION_STATUS.md'], budget: 45 },
+  { id: 'f-plan', title: 'Research plan, team, and methodology', section: 'Plan', theme: 'dark', steps: 1, Component: FPlan, notes: [], sources: ['ROADMAP.md'], budget: 45 },
   { id: 'f-processing', title: 'Original dataset and data processing', section: 'Data', theme: 'dark', steps: 1, Component: FProcessing, notes: [], sources: ['outputs/tables/cleaning_log.csv'], budget: 60 },
   { id: 'f-eda', title: 'EDA: what the data revealed', section: 'EDA', theme: 'dark', steps: 1, Component: FEda, notes: [], sources: ['outputs/metrics/edaRevenue.json'], budget: 55 },
   { id: 'f-features', title: 'Feature engineering and unsupervised learning', section: 'Features', theme: 'dark', steps: 2, Component: FFeatures, notes: [], sources: ['outputs/metrics/segmentation.json'], budget: 60 },

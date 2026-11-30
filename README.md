@@ -31,32 +31,33 @@ Every model was compared against a simple baseline, such as RFM, last quarter's 
 | Part | Where | What it does |
 |---|---|---|
 | README | this file, plus one in each folder | Overview of the codebase and how to run it |
-| R (primary) | [`terrata-business-intelligence-engine/r_analysis/`](terrata-business-intelligence-engine/r_analysis/) | Training and evaluation analysis: 10 R Markdown reports that fit, test, and interpret the models |
-| Python (secondary) | [`terrata-business-intelligence-engine/src/opportunityEngine/`](terrata-business-intelligence-engine/src/opportunityEngine/) | Data preparation, outside data collection, the gradient-boosting and recommendation models, the opportunity engine, and the API |
-| Other | `requirements.txt`, `r_analysis/setup.R`, [`deck/`](deck/), `dashboard/` | Dependencies, the interactive presentation, and the dashboard |
+| R (primary) | [`terrata-business-intelligence-engine/R/`](terrata-business-intelligence-engine/R/) and [`r_analysis/`](terrata-business-intelligence-engine/r_analysis/) | The training and evaluation pipeline: every model is fit, tuned, tested, and saved in R, and 10 R Markdown reports walk through the analysis |
+| Python (secondary) | [`terrata-business-intelligence-engine/src/opportunityEngine/`](terrata-business-intelligence-engine/src/opportunityEngine/) | Specific operations around the models: data cleaning and feature building, outside data collection, product-name text processing, figures, the opportunity assembly, and the REST API |
+| Other | `R/install.R`, `requirements.txt`, [`deck/`](deck/), `dashboard/` | Dependencies, the interactive presentation, and the dashboard |
 
 ## R: training and evaluation
 
-Each report is an `.Rmd` file with a knitted `.md` beside it, so the code, charts, and written interpretation can all be read on GitHub.
+I wrote one R script for each modelling task in [`R/`](terrata-business-intelligence-engine/R/). Each script reads the prepared data, tunes on a validation window, refits, tests once on held-out data, and saves the model (`.rds`), its metrics, and its predictions.
 
-| Report | What it covers (R functions are the models refit in R) |
+| Script | Models trained and evaluated |
 |---|---|
-| 01 Data profile and cleaning | Missing values, country coverage, the logged cleaning rules and how many rows each one removed |
-| 02 Exploratory analysis | Lorenz curve, order intervals, cohort retention; t-test, Wilcoxon, chi-squared, and Kruskal-Wallis tests |
-| 03 Customer segmentation | RFM baseline, PCA (`prcomp`), K-Means, Gaussian mixtures (`mclust`), silhouette |
-| 04 Repeat purchase | Logistic regression, ridge and lasso (`glmnet` with cross-validation), ROC curves on a time-based test set |
-| 05 Customer value and survival | Lasso path, decile calibration, Kaplan-Meier, log-rank test, Cox model |
-| 06 Product intelligence | Evaluation of association rules, each recommender's Hit Rate@10, and the reranker |
-| 07 Geography and external data | Gravity regression (`lm`), market clusters, forecasts, the annual external-data ablation |
-| 08 Daily context | Exchange-rate elasticity (`lm`), holiday event study, Christmas timing, weather, daily forecast errors |
-| 09 Opportunity engine | Evaluation of score construction, the ranking backtest against RFM, and weight sensitivity |
-| 10 Generalization | Market presence for 208 countries (`glm`), leave-one-country-out gravity, checks against UK exports, Olist and CDNOW transfer, Brazilian states |
+| `segmentation.R` | PCA, K-Means (k chosen by bootstrap stability), Gaussian mixtures (`mclust`), compared with RFM |
+| `repeatPurchase.R` | RFM rule, logistic, ridge and lasso logistic (`glmnet`), decision tree (`rpart`), random forest, gradient boosting (`gbm`), SVM (`e1071`) |
+| `customerValue.R` | Last-quarter baseline, linear, ridge, lasso, random forest, Poisson gradient boosting |
+| `survival.R` | Kaplan-Meier, log-rank tests, Cox model (`survival`) |
+| `recommendations.R` | Association rules, item-item CF, SVD (`irlba`), rank fusion, gradient-boosted reranker |
+| `marketModels.R` | Regression, ridge, lasso, random forest, and GAM (`mgcv`) for country demand, with and without outside data; gravity regression; market clusters |
+| `demandNowcast.R` | Rolling daily Poisson boosting with holiday, weather, and market feature blocks |
+| `experiments.R` | Experiments A-D: what each block of information adds, with paired bootstrap tests |
+| `generalization.R` | Market presence for 208 countries, leave-one-country-out models, countries never served, other businesses (CDNOW, Olist), Brazilian states |
 
-The R reports read the cleaned tables and features that the Python pipeline writes. Python writes them with the same definitions, so both languages work on identical data.
+`common.R` holds the shared evaluation code: ROC-AUC, average precision, precision@k, calibration, customer-clustered bootstrap intervals, regression metrics, and OLS with VIFs. `R/tests/` has testthat unit tests for the metrics, recommenders, and transfer helpers, and checks that every saved model reloads and predicts.
+
+The 10 R Markdown reports in [`r_analysis/`](terrata-business-intelligence-engine/r_analysis/) turn those results into charts and written interpretation, and refit the core course methods step by step (OLS, logistic with ridge and lasso, PCA, K-Means, Gaussian mixtures, hypothesis tests, Kaplan-Meier, Cox). Each `.Rmd` has its knitted `.md` beside it, so the code, charts, and text can all be read on GitHub.
 
 ## Python: data preparation and specific components
 
-The package is `src/opportunityEngine/`. One command runs the whole pipeline in about 12 minutes:
+The package is `src/opportunityEngine/`. One command runs everything, and each model stage calls its R script:
 
 ```
 ingest → clean → external → eda → segmentation → customerModels → productModels
@@ -65,17 +66,18 @@ ingest → clean → external → eda → segmentation → customerModels → pr
 
 - `data/`: reads the raw workbook, applies the cleaning rules, maps countries to ISO codes, and converts prices to US dollars at each invoice day's exchange rate.
 - `features/`: builds customer snapshots with a strict time cutoff, so features only use orders before it and targets only use orders after it.
-- `models/`: gradient boosting, random forest, SVM, recommenders, the learned reranker, and the opportunity ranking.
-- `enrichment/`: FRED and ECB exchange rates, Nager.Date holidays, Open-Meteo weather, and the daily nowcast.
-- `generalization/`: World Bank data for every country, UK exports from UN Comtrade, the Olist, CDNOW, and IBGE (Brazil) data, and the transfer tests.
+- `rModels.py`: writes each R script's inputs, runs it with `Rscript`, and reads its results back.
+- `models/`: draws the figures from the R results and assembles the 674 ranked opportunities.
+- `enrichment/`: FRED and ECB exchange rates, Nager.Date holidays, Open-Meteo weather, and the TF-IDF model of product names.
+- `generalization/`: World Bank data for every country, UK exports from UN Comtrade, and the Olist, CDNOW, and IBGE (Brazil) data.
 - `export/`: versioned JSON for the REST API and the dashboard.
 
-`tests/` has 53 pytest tests, including checks that no future data leaks into features and that a held-out country never informs its own prediction.
+`tests/` has pytest tests for cleaning, leakage-safe features, the opportunity ranking, the exported schemas, and the API, and it also runs the R unit tests.
 
 ## Other: dependencies
 
-- **Python 3.11+:** packages pinned in `terrata-business-intelligence-engine/requirements.txt` (pandas, numpy, scipy, scikit-learn, lifelines, pygam, matplotlib, FastAPI, pytest).
-- **R 4.x and pandoc:** rmarkdown, knitr, readr, dplyr, tidyr, ggplot2, scales, jsonlite, glmnet, mclust, cluster, survival. RStudio includes pandoc.
+- **R 4.x:** `Rscript R/install.R` installs the packages (glmnet, rpart, randomForest, gbm, e1071, mclust, cluster, survival, mgcv, irlba, Matrix, jsonlite, yaml, testthat, plus rmarkdown, knitr, and the tidyverse pieces for the reports). Knitting the reports also needs pandoc, which RStudio includes.
+- **Python 3.11+:** packages pinned in `terrata-business-intelligence-engine/requirements.txt` (pandas, numpy, scipy, scikit-learn for the product-name text model, matplotlib, FastAPI, pytest).
 - **Node 18+:** only needed for the presentation in `deck/` (React, Vite, D3) and the dashboard.
 - **Outside data:**
   - Sources: World Bank WDI, UN Comtrade, FRED, ECB, Nager.Date, Open-Meteo, OECD, Olist, CDNOW, and IBGE.
@@ -87,24 +89,26 @@ ingest → clean → external → eda → segmentation → customerModels → pr
 From `terrata-business-intelligence-engine/`:
 
 ```bash
+Rscript R/install.R                                        # once: R packages
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt    # macOS/Linux: .venv/bin/python
 .venv/Scripts/python -m pip install --no-deps -e .
-.venv/Scripts/python -m opportunityEngine.pipeline          # Python first: cleaning, features, models
-Rscript r_analysis/render_all.R                            # then R: training and evaluation reports
-.venv/Scripts/python -m pytest
+.venv/Scripts/python -m opportunityEngine.pipeline          # data prep in Python, every model in R
+Rscript r_analysis/render_all.R                            # knit the R Markdown reports
+.venv/Scripts/python -m pytest                             # Python tests, which also run R/tests
 ```
 
-The presentation runs locally with `cd deck && npm install && npm run dev`. It is also live at https://tbi-presentation.vercel.app.
+If `Rscript` is not on the PATH, set the `RSCRIPT` environment variable to its full path. The presentation runs locally with `cd deck && npm install && npm run dev`. It is also live at https://tbi-presentation.vercel.app.
 
 ## Main results
 
 | Question | Baseline | This project |
 |---|---|---|
-| Who orders in the next 60 days? | RFM rule, ROC-AUC 0.784 | Gradient boosting, 0.810 |
-| What should we recommend? | Bestsellers, Hit Rate@10 30.6% | Learned reranker, 48.5% |
-| Whom to contact first (top 500)? | RFM, 55.9% of next-quarter revenue | Opportunity engine, 58.4% (historical spend alone: 58.8%) |
-| Does outside data help? | Annual World Bank and Comtrade data: no reliable gain | Daily holidays and weather: UK daily-order error 11.7 → 9.7 |
+| Who orders in the next 60 days? | RFM rule, ROC-AUC 0.784 | Gradient boosting (chosen on validation), 0.792; 99 of its top 100 picks ordered, against 77 for RFM |
+| Who will spend most next quarter? | Last quarter's spend: its top 10% hold 80.6% of next-quarter revenue | Random forest: 84.3% (the baseline still has the lower average error) |
+| What should we recommend? | Bestsellers, Hit Rate@10 30.6% | Learned reranker, 49.5% |
+| Whom to contact first (top 500)? | RFM, 55.9% of next-quarter revenue | Opportunity engine, 58.3% (historical spend alone: 58.8%) |
+| Does outside data help? | Annual World Bank and Comtrade data: no reliable gain | Daily holiday calendars: UK daily-order error 11.2 → 9.1 |
 | Which countries become markets? | Distance alone, ROC-AUC 0.72 | Gravity model, 0.95, scored only on countries each model never saw |
 | Does the customer model transfer? | CDNOW's own model, 0.81 | The UK model without retraining, 0.81; Olist fails because only 3% of its customers return |
 

@@ -191,12 +191,12 @@
   "headlineFindings": [
     {
       "title": "Predictive ranking beats RFM",
-      "value": "58.4% vs 55.9%",
+      "value": "58.3% vs 55.9%",
       "detail": "Share of next-90-day revenue held by the top 500 customers at the 2011-09-01 backtest: opportunity engine vs RFM score."
     },
     {
       "title": "Repeat-purchase model",
-      "value": "ROC-AUC 0.810",
+      "value": "ROC-AUC 0.792",
       "detail": "Gradient boosting on Aug-Oct 2011 test snapshots vs 0.784 for the RFM rule baseline."
     },
     {

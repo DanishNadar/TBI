@@ -61,7 +61,7 @@ def finalReport(data: dict) -> None:
 *CSP 571 / DS 451 Data Preparation & Analysis, Illinois Institute of Technology, Fall 2026. Final project report. All numbers in this report are generated from the pipeline outputs (`python -m opportunityEngine.reporting.finalReport`).*
 
 ## Abstract
-Using 1.07 million transaction lines from a UK online giftware wholesaler (Online Retail II, December 2009 to December 2011), restated in US dollars at invoice-day exchange rates and enriched with World Bank indicators, UN Comtrade trade flows, daily exchange rates, public-holiday calendars, daily weather, and monthly consumer confidence, we test whether customer behaviour, product relationships, and geographic-economic context identify actionable opportunities better than descriptive analytics and RFM segmentation. A gradient-boosting repeat-purchase model reaches test ROC-AUC {h['bestRepeat']['rocAuc']:.3f} (RFM rule {h['rfmRepeat']['rocAuc']:.3f}); a learned cross-sell reranker finds a future new purchase in the top 10 for {pct(h['reranker']['hitRateAt10'], 0)} of customers (popularity {pct(h['popularity']['hitRateAt10'], 0)}); and a combined opportunity ranking captures {pct(h['engine'][f'revenueCaptureAt{k}'])} of next-quarter revenue among its top {k} customers versus {pct(h['rfm'][f'revenueCaptureAt{k}'])} for RFM ({h['test']['difference'] * 100:+.1f} points, 95% CI {h['test']['ciLow'] * 100:+.1f} to {h['test']['ciHigh'] * 100:+.1f}). {'External economic and trade context did **not** improve predictions at customer or market level.' if not (h['externalHelps'] or h['marketHelps']) else 'External context improved some predictions (see section 13).'} Day-level context does help: holiday calendars and weather cut daily UK order-forecast error by {-ukW['diffVsCalendar'] / ukC['mae']:.0%} against a calendar-only model. The engine outputs {len(data['opportunities'])} ranked, evidence-backed opportunities through a versioned API designed for later integration into Terrata.
+Using 1.067 million transaction lines from a UK online giftware wholesaler (Online Retail II, December 2009 to December 2011), restated in US dollars at invoice-day exchange rates and enriched with World Bank indicators, UN Comtrade trade flows, daily exchange rates, public-holiday calendars, daily weather, and monthly consumer confidence, we test whether customer behaviour, product relationships, and geographic-economic context identify actionable opportunities better than descriptive analytics and RFM segmentation. A gradient-boosting repeat-purchase model reaches test ROC-AUC {h['bestRepeat']['rocAuc']:.3f} (RFM rule {h['rfmRepeat']['rocAuc']:.3f}); a learned cross-sell reranker finds a future new purchase in the top 10 for {pct(h['reranker']['hitRateAt10'], 0)} of customers (popularity {pct(h['popularity']['hitRateAt10'], 0)}); and a combined opportunity ranking captures {pct(h['engine'][f'revenueCaptureAt{k}'])} of next-quarter revenue among its top {k} customers versus {pct(h['rfm'][f'revenueCaptureAt{k}'])} for RFM ({h['test']['difference'] * 100:+.1f} points, 95% CI {h['test']['ciLow'] * 100:+.1f} to {h['test']['ciHigh'] * 100:+.1f}). {'External economic and trade context did **not** improve predictions at customer or market level.' if not (h['externalHelps'] or h['marketHelps']) else 'External context improved some predictions (see section 13).'} Day-level context does help: holiday calendars and weather cut daily UK order-forecast error by {-ukW['diffVsCalendar'] / ukC['mae']:.0%} against a calendar-only model. The engine outputs {len(data['opportunities'])} ranked, evidence-backed opportunities through a versioned API designed for later integration into Terrata.
 
 ## 1. Introduction
 Retail analytics usually answers *what happened*: revenue by month, top products, best customers. Decisions need *what to do next*: who will buy again, who is slipping away, what to offer, and which markets to develop. This project builds an **Opportunity Engine** that turns transactions and context into ranked opportunities, each with a score decomposition, predicted outcome, evidence, uncertainty, and limitations. It is also the analytical foundation for **Terrata**, a location-aware intelligence application whose evidence, confidence, and map-layer conventions the engine adopts.
@@ -101,11 +101,13 @@ Revenue {usd(revenue['totalRevenue'])}; median order {usd(revenue['medianOrderVa
 {figure('cust_cohort_retention', '../outputs/figures')}
 
 ## 7. Statistical methods
-Descriptive statistics and distributions; Mann-Whitney, Kruskal-Wallis, chi-square, Spearman, and Welch tests with Holm and Benjamini-Hochberg corrections; bootstrap confidence intervals (customer- or country-clustered); Kaplan-Meier estimation, log-rank tests, and penalized Cox proportional hazards with Schoenfeld-residual checks; OLS with standard errors, VIFs, and residual diagnostics; PCA.
+Descriptive statistics and distributions; Mann-Whitney, Kruskal-Wallis, chi-square, Spearman, and Welch tests with Holm and Benjamini-Hochberg corrections; bootstrap confidence intervals (customer- or country-clustered); Kaplan-Meier estimation, log-rank tests, and Cox proportional hazards with Schoenfeld-residual checks; OLS with standard errors, VIFs, and residual diagnostics; PCA.
 
 {table(data['tests'][['id', 'question', 'test', 'pHolm', 'effect']], {'pHolm': '{:.2e}'})}
 
 ## 8. Machine-learning models
+Every model is fit and evaluated in R (`R/`); Python prepares the data and draws the figures.
+
 | Task | Models | Report |
 |---|---|---|
 | Segmentation | RFM rules, PCA, K-Means, Gaussian mixtures | 4 |
@@ -184,9 +186,13 @@ Predictive models built on customer behaviour and product relationships produce 
 - Cox, D. R. (1972). Regression models and life-tables. *JRSS B*, 34(2).
 - Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate. *JRSS B*, 57(1).
 - Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2).
-- Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *JMLR*, 12.
-- Davidson-Pilon, C. (2019). lifelines: survival analysis in Python. *JOSS*, 4(40).
-- Servén, D., & Brummitt, C. (2018). pyGAM: Generalized additive models in Python.
+- R Core Team (2026). R: A language and environment for statistical computing. R Foundation for Statistical Computing.
+- Friedman, J., Hastie, T., & Tibshirani, R. (2010). Regularization paths for generalized linear models via coordinate descent. *Journal of Statistical Software*, 33(1).
+- Liaw, A., & Wiener, M. (2002). Classification and regression by randomForest. *R News*, 2(3).
+- Ridgeway, G., & GBM Developers. gbm: Generalized boosted regression models. R package.
+- Therneau, T. M. survival: A package for survival analysis in R. R package.
+- Wood, S. N. (2017). *Generalized Additive Models: An Introduction with R* (2nd ed.). CRC Press.
+- Scrucca, L., Fop, M., Murphy, T. B., & Raftery, A. E. (2016). mclust 5. *The R Journal*, 8(1).
 """
     write("final_report.md", text)
 

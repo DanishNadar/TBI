@@ -18,7 +18,7 @@ $$\text{MAE} = \frac{1}{n}\sum_i |\hat y_i - y_i| \qquad \text{value-weighted MA
 
 ``` r
 baseline <- filter(valueModels, model == "historicalBaseline")
-selected <- filter(valueModels, model == "gradientBoosting")
+selected <- filter(valueModels, model == readMetric("customerValue.json")$bestModel)
 valueModels %>%
   select(label, mae, valueWeightedMae, top10RevenueCapture) %>%
   pivot_longer(-label) %>%
@@ -35,13 +35,14 @@ valueModels %>%
 <img src="05_customer_value_and_survival_files/figure-gfm/value-metrics-1.png" alt="" style="display: block; margin: auto;" />
 
 The metrics disagree, and the disagreement is the finding. On plain MAE
-the baseline (last quarter’s spend) wins, \$318 against \$378, because
+the baseline (last quarter’s spend) wins, \$318 against \$469, because
 predicting zero is right for most customers. Weighted by what customers
-actually spent, the Poisson gradient-boosting model is far better
-(\$8,577 down to \$5,833), and its predicted top 10% of customers hold
-85.0% of next-quarter revenue against 80.6%. The business question is
+actually spent, the selected model (Random forest) is far better
+(\$8,577 down to \$9,193), and its predicted top 10% of customers hold
+84.3% of next-quarter revenue against 80.6%. The business question is
 “who are the valuable customers”, so the model is selected on
-value-weighted error and the choice is documented.
+value-weighted error in the validation window and the choice is
+documented.
 
 The linear models were fit on log spend and then back-transformed. They
 rank reasonably, but on a target full of zeros the back-transformation
@@ -127,7 +128,7 @@ holdoutConcordance <- concordance(cox, newdata = standardise(holdoutRows))$conco
 coxTable <- as_tibble(summary(cox)$conf.int, rownames = "covariate") %>%
   transmute(covariate, hazardRatio = `exp(coef)`, low = `lower .95`, high = `upper .95`) %>%
   mutate(pValue = summary(cox)$coefficients[, "Pr(>|z|)"], phTest = proportionalHazards$table[covariates, "p"],
-         pythonHazardRatio = pythonCox$hazardRatio[match(covariate, pythonCox$covariate)])
+         pipelineHazardRatio = pipelineCox$hazardRatio[match(covariate, pipelineCox$covariate)])
 ```
 
 ``` r
@@ -141,23 +142,24 @@ ggplot(coxTable, aes(hazardRatio, reorder(covariate, hazardRatio))) +
 <img src="05_customer_value_and_survival_files/figure-gfm/cox-plot-1.png" alt="" style="display: block; margin: auto;" />
 
 ``` r
-kable(coxTable %>% mutate(across(c(hazardRatio, low, high, pythonHazardRatio), ~ round(.x, 3)), across(c(pValue, phTest), ~ format(.x, digits = 2))),
-      col.names = c("Covariate", "Hazard ratio (R)", "95% low", "95% high", "p-value", "Schoenfeld PH test p", "Hazard ratio (Python)"))
+kable(coxTable %>% mutate(across(c(hazardRatio, low, high, pipelineHazardRatio), ~ round(.x, 3)), across(c(pValue, phTest), ~ format(.x, digits = 2))),
+      col.names = c("Covariate", "Hazard ratio (R)", "95% low", "95% high", "p-value", "Schoenfeld PH test p", "Hazard ratio (pipeline)"))
 ```
 
-| Covariate | Hazard ratio (R) | 95% low | 95% high | p-value | Schoenfeld PH test p | Hazard ratio (Python) |
+| Covariate | Hazard ratio (R) | 95% low | 95% high | p-value | Schoenfeld PH test p | Hazard ratio (pipeline) |
 |:---|---:|---:|---:|:---|:---|---:|
-| logFirstOrderValue | 1.200 | 1.135 | 1.268 | 1.4e-10 | 2.9e-01 | 1.196 |
+| logFirstOrderValue | 1.200 | 1.135 | 1.268 | 1.4e-10 | 2.9e-01 | 1.200 |
 | logFirstOrderItems | 1.091 | 1.032 | 1.153 | 2.0e-03 | 5.2e-01 | 1.091 |
-| isUk | 1.052 | 1.004 | 1.102 | 3.3e-02 | 1.5e-01 | 1.051 |
-| acquiredInAutumn | 0.876 | 0.832 | 0.921 | 3.0e-07 | 1.2e-06 | 0.878 |
+| isUk | 1.052 | 1.004 | 1.102 | 3.3e-02 | 1.5e-01 | 1.052 |
+| acquiredInAutumn | 0.876 | 0.832 | 0.921 | 3.0e-07 | 1.2e-06 | 0.876 |
 | firstOrderSeasonalShare | 0.978 | 0.927 | 1.032 | 4.2e-01 | 4.2e-02 | 0.978 |
 | firstOrderAvgUnitPrice | 1.017 | 0.972 | 1.065 | 4.6e-01 | 7.8e-02 | 1.017 |
 
-R’s `coxph` is unpenalised while the Python model uses a small ridge
-penalty, so the two columns of hazard ratios differ slightly. The
-Schoenfeld residual tests check the proportional-hazards assumption
-covariate by covariate. Holdout concordance is 0.53: the first order
-says something about how soon a customer returns, but not much. That is
-why the repeat-purchase model, which uses the whole order history, is
-the main tool for timing outreach.
+The pipeline model in `R/survival.R` is the same `coxph` fit, so the two
+hazard-ratio columns should agree; small differences would point to a
+change in the input table. The Schoenfeld residual tests check the
+proportional-hazards assumption covariate by covariate. Holdout
+concordance is 0.53: the first order says something about how soon a
+customer returns, but not much. That is why the repeat-purchase model,
+which uses the whole order history, is the main tool for timing
+outreach.

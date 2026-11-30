@@ -82,27 +82,27 @@ Every unit price is converted from sterling at the invoice-day FRED DEXUSUK rate
 
 ## 3. Daily demand nowcast: does high-frequency context help?
 
-Rolling origin over 2011-01-01 to 2011-11-30: for each month a Poisson gradient-boosting model trained on all earlier days predicts every day of the month. Feature blocks are added one at a time; intervals are paired bootstrap intervals over test days for the MAE difference from the calendar-only model. Weather uses the observed day's weather, so it is a nowcast (a forecast would use a weather forecast).
+Rolling origin over 2011-01-01 to 2011-11-30: for each month a Poisson gradient-boosting model (`gbm` in `R/demandNowcast.R`) trained on all earlier days predicts every day of the month. Feature blocks are added one at a time; intervals are paired bootstrap intervals over test days for the MAE difference from the calendar-only model. Weather uses the observed day's weather, so it is a nowcast (a forecast would use a weather forecast).
 
 **UK** (334 test days, 46.8 orders/day on average)
 
 | label | mae | wape | maeHolidayDays | diffVsCalendar | diffCiLow | diffCiHigh |
 |---|---|---|---|---|---|---|
-| Seasonal naive (same weekday last year) | 11.75 | 25.1% | 22.44 | +0.09 | -1.29 | +1.35 |
-| Calendar only | 11.66 | 24.9% | 16.68 | +0.00 | +0.00 | +0.00 |
-| + Holiday calendars | 10.03 | 21.4% | 7.58 | -1.63 | -2.50 | -0.80 |
-| + Weather | 9.70 | 20.7% | 8.97 | -1.96 | -3.00 | -0.97 |
-| + FX & consumer confidence | 9.92 | 21.2% | 9.07 | -1.74 | -2.78 | -0.75 |
+| Seasonal naive (same weekday last year) | 11.75 | 25.1% | 22.44 | +0.59 | -0.80 | +1.98 |
+| Calendar only | 11.16 | 23.8% | 15.60 | +0.00 | +0.00 | +0.00 |
+| + Holiday calendars | 9.12 | 19.5% | 6.28 | -2.03 | -2.83 | -1.17 |
+| + Weather | 9.37 | 20.0% | 8.16 | -1.78 | -2.65 | -0.86 |
+| + FX & consumer confidence | 9.56 | 20.4% | 9.22 | -1.60 | -2.49 | -0.67 |
 
 **Exports** (334 test days, 4.9 orders/day on average)
 
 | label | mae | wape | maeHolidayDays | diffVsCalendar | diffCiLow | diffCiHigh |
 |---|---|---|---|---|---|---|
-| Seasonal naive (same weekday last year) | 2.75 | 56.2% | 2.19 | +0.27 | +0.05 | +0.49 |
-| Calendar only | 2.48 | 50.6% | 2.69 | +0.00 | +0.00 | +0.00 |
-| + Holiday calendars | 2.38 | 48.5% | 1.15 | -0.10 | -0.23 | +0.03 |
-| + Weather | 2.31 | 47.0% | 1.47 | -0.18 | -0.32 | -0.04 |
-| + FX & consumer confidence | 2.33 | 47.5% | 1.38 | -0.15 | -0.31 | -0.00 |
+| Seasonal naive (same weekday last year) | 2.75 | 56.2% | 2.19 | +0.34 | +0.13 | +0.56 |
+| Calendar only | 2.41 | 49.2% | 2.48 | +0.00 | +0.00 | +0.00 |
+| + Holiday calendars | 2.28 | 46.4% | 1.31 | -0.14 | -0.25 | -0.03 |
+| + Weather | 2.27 | 46.4% | 1.49 | -0.14 | -0.25 | -0.02 |
+| + FX & consumer confidence | 2.28 | 46.4% | 1.48 | -0.13 | -0.27 | -0.01 |
 
 ![Daily demand nowcast: feature-block ablation](../outputs/figures/nowcast_feature_ablation.png)
 
@@ -155,14 +155,14 @@ Strongly co-purchased pairs (lift ≥ 5, ≥ 30 shared baskets; 148,597 pairs) h
 | countryName | marketScore | poundChangePct | confidenceMomentum | favouriteFamily | contactBy | action |
 |---|---|---|---|---|---|---|
 | Switzerland | 82.2 | -3.9% | -1.1 | retrospot · polkadot · egg | 09 Sep | Price in local currency now: the pound is 4% cheaper for buyers; lead with retrospot · polkadot · egg (1.6x the export average); start seasonal outreach by 09 Sep; expect cautious buyers (confidence falling). |
-| Germany | 82.0 | -0.1% | -0.7 | box · trinket · tissue | 02 Sep | Lead with box · trinket · tissue (1.5x the export average); start seasonal outreach by 02 Sep. |
+| Germany | 81.1 | -0.1% | -0.7 | box · trinket · tissue | 02 Sep | Lead with box · trinket · tissue (1.5x the export average); start seasonal outreach by 02 Sep. |
 | Belgium | 74.3 | -0.1% | -0.6 | box · trinket · tissue | 26 Sep | Lead with box · trinket · tissue (2.1x the export average); start seasonal outreach by 26 Sep. |
-| France | 73.7 | -0.1% | -0.7 | retrospot · polkadot · egg | 20 Sep | Lead with retrospot · polkadot · egg (1.5x the export average); start seasonal outreach by 20 Sep. |
-| Netherlands | 67.8 | -0.1% | -2.4 | box · trinket · tissue | 05 Aug | Lead with box · trinket · tissue (1.8x the export average); start seasonal outreach by 05 Aug; expect cautious buyers (confidence falling). |
-| Australia | 67.6 | -1.4% | -0.4 | vintage · doily · font | nan | Lead with vintage · doily · font (1.8x the export average). |
+| France | 72.8 | -0.1% | -0.7 | retrospot · polkadot · egg | 20 Sep | Lead with retrospot · polkadot · egg (1.5x the export average); start seasonal outreach by 20 Sep. |
+| Netherlands | 68.7 | -0.1% | -2.4 | box · trinket · tissue | 05 Aug | Lead with box · trinket · tissue (1.8x the export average); start seasonal outreach by 05 Aug; expect cautious buyers (confidence falling). |
+| Australia | 66.7 | -1.4% | -0.4 | vintage · doily · font | nan | Lead with vintage · doily · font (1.8x the export average). |
 | Channel Islands | 62.6 | — | — | nan | nan | Monitor. |
+| Finland | 60.9 | -0.1% | -2.6 | nan | nan | Expect cautious buyers (confidence falling). |
 | Denmark | 59.7 | -0.3% | -1.6 | paper · honeycomb · doilies | nan | Lead with paper · honeycomb · doilies (1.8x the export average); expect cautious buyers (confidence falling). |
-| Finland | 59.3 | -0.1% | -2.6 | nan | nan | Expect cautious buyers (confidence falling). |
 | Portugal | 58.9 | -0.1% | -1.2 | bag · lunch · picnic | 15 Sep | Lead with bag · lunch · picnic (2.4x the export average); start seasonal outreach by 15 Sep; expect cautious buyers (confidence falling). |
 | Austria | 57.0 | -0.1% | -1.5 | nan | nan | Expect cautious buyers (confidence falling). |
-| Ireland | 56.1 | -0.1% | +0.1 | metal · sign · french | 29 Aug | Lead with metal · sign · french (1.9x the export average); start seasonal outreach by 29 Aug. |
+| Ireland | 55.2 | -0.1% | +0.1 | metal · sign · french | 29 Aug | Lead with metal · sign · french (1.9x the export average); start seasonal outreach by 29 Aug. |

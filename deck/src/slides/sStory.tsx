@@ -327,7 +327,7 @@ function SGlobal({ step, n }: SlideProps) {
 function STerrata({ n }: SlideProps) {
   const feat = R.geoFeatureCHE
   const lanes: { t: string; tag: ReactNode; items: string[] }[] = [
-    { t: 'Built and tested in this project', tag: <Tag kind="test" label="built & tested" />, items: ['Python pipeline (seed 571, pytest suite)', 'FastAPI: /api/opportunities, /markets, /markets/geojson, /customers/{ref}/insights, /models/performance', `Schema 1.0.0 contracts; ${Object.values(R.engine.opportunityCounts as Record<string, number>).reduce((a, b) => a + b, 0)} exported opportunities`] },
+    { t: 'Built and tested in this project', tag: <Tag kind="test" label="built & tested" />, items: ['Python data pipeline and R models (seed 571, pytest and testthat suites)', 'FastAPI: /api/opportunities, /markets, /markets/geojson, /customers/{ref}/insights, /models/performance', `Schema 1.0.0 contracts; ${Object.values(R.engine.opportunityCounts as Record<string, number>).reduce((a, b) => a + b, 0)} exported opportunities`] },
     { t: 'Designed against Terrata’s code', tag: <Tag kind="historical" label="mirrors Terrata types" />, items: ['{data, meta} envelopes and coded errors', 'ConfidenceBreakdown: HIGH / MEDIUM / LOW / EMERGING', 'GeoJSON [lng, lat] for the “economic” map layer', 'DataCollector-style collect / normalize / healthCheck'] },
     { t: 'Proposed, not yet built in Terrata', tag: <Tag kind="concept" label="proposed" />, items: ['Collector that loads markets into LayerDock', 'Market section in location briefs', 'Ask Terrata citing opportunity evidence', 'Alerts when a watched score or playbook date changes'] },
   ]

@@ -83,15 +83,15 @@ kable(rankings %>% transmute(strategy = sub("Opportunity engine", "Business Inte
 
 | Strategy | Revenue captured, top 500 | Ordered within 60 days, top 500 | Revenue captured, top 1,000 |
 |:---|:---|:---|:---|
-| Business Intelligence Engine (combined) | 58.4% | 85% | 71.8% |
+| Business Intelligence Engine (combined) | 58.3% | 84% | 72.1% |
 | RFM score (R+F+M quintiles) | 55.9% | 80% | 69.8% |
 | Historical spend | 58.8% | 76% | 70.4% |
 | Recency (most recent first) | 39.0% | 65% | 61.7% |
-| Purchase probability only | 56.3% | 87% | 69.4% |
-| Predicted spend only | 58.8% | 79% | 71.5% |
+| Purchase probability only | 56.8% | 86% | 69.1% |
+| Predicted spend only | 59.0% | 77% | 71.6% |
 
-The combined ranking captures 58.4% of next-quarter revenue in its top
-500, +2.5 points above RFM (95% interval +1.4 to +4.2), and its
+The combined ranking captures 58.3% of next-quarter revenue in its top
+500, +2.4 points above RFM (95% interval +1.3 to +4.2), and its
 top-ranked customers are more likely to order than RFM’s at every list
 size. It is not best on every measure: ranking by historical spend alone
 captures 58.8% at the same list size. The best ranking depends on the
@@ -128,8 +128,8 @@ ggplot(sensitivity, aes(revenueCaptureAt250, top100Jaccard)) +
 
 <img src="09_opportunity_engine_files/figure-gfm/sensitivity-1.png" alt="" style="display: block; margin: auto;" />
 
-Across the weight scenarios, top-250 revenue capture stays between 46.6%
-and 48.1%, and the median top-100 overlap with the base ranking is 0.92.
+Across the weight scenarios, top-250 revenue capture stays between 46.7%
+and 48.6%, and the median top-100 overlap with the base ranking is 0.93.
 The list a manager receives does not hinge on the exact weights.
 
 ## Market playbook
@@ -148,13 +148,13 @@ kable(playbook %>% slice_max(marketScore, n = 8) %>%
 | Market | Score | Start outreach by | Currency | £ change | Over-bought family | Lift |
 |:---|---:|:---|:---|:---|:---|:---|
 | Switzerland | 82.2 | 09 Sep | CHF | -3.9% | retrospot · polkadot · egg | 1.6x |
-| Germany | 82.0 | 02 Sep | EUR | -0.1% | box · trinket · tissue | 1.5x |
+| Germany | 81.1 | 02 Sep | EUR | -0.1% | box · trinket · tissue | 1.5x |
 | Belgium | 74.3 | 26 Sep | EUR | -0.1% | box · trinket · tissue | 2.1x |
-| France | 73.7 | 20 Sep | EUR | -0.1% | retrospot · polkadot · egg | 1.5x |
-| Netherlands | 67.8 | 05 Aug | EUR | -0.1% | box · trinket · tissue | 1.8x |
-| Australia | 67.6 |  | AUD | -1.4% | vintage · doily · font | 1.8x |
+| France | 72.8 | 20 Sep | EUR | -0.1% | retrospot · polkadot · egg | 1.5x |
+| Netherlands | 68.7 | 05 Aug | EUR | -0.1% | box · trinket · tissue | 1.8x |
+| Australia | 66.7 |  | AUD | -1.4% | vintage · doily · font | 1.8x |
 | Channel Islands | 62.6 |  | GBP | NA% |  | NAx |
-| Denmark | 59.7 |  | DKK | -0.3% | paper · honeycomb · doilies | 1.8x |
+| Finland | 60.9 |  | EUR | -0.1% |  | NAx |
 
 ## Limits
 

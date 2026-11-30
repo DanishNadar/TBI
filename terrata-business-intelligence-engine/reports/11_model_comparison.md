@@ -5,62 +5,62 @@ Every comparison below holds the task, data split, and metric fixed; models from
 ## Repeat purchase (60 days; test cutoffs Aug-Oct 2011)
 | label | rocAuc | prAuc | f1 | brier | precisionAt100 | precisionAt500 |
 |---|---|---|---|---|---|---|
-| Gradient boosting | 0.810 | 0.704 | 0.619 | 0.163 | 0.990 | 0.966 |
-| Random forest | 0.803 | 0.703 | 0.630 | 0.164 | 0.990 | 0.972 |
-| Lasso logistic (L1) | 0.798 | 0.695 | 0.622 | 0.169 | 0.990 | 0.956 |
-| Logistic regression | 0.798 | 0.695 | 0.620 | 0.169 | 0.990 | 0.960 |
-| Ridge logistic (L2) | 0.798 | 0.695 | 0.619 | 0.169 | 0.990 | 0.958 |
-| SVM (RBF) | 0.786 | 0.676 | 0.623 | 0.167 | 0.910 | 0.890 |
+| Lasso logistic (L1) | 0.798 | 0.695 | 0.620 | 0.169 | 0.990 | 0.956 |
+| Logistic regression | 0.798 | 0.695 | 0.621 | 0.169 | 0.990 | 0.960 |
+| Ridge logistic (L2) | 0.798 | 0.695 | 0.618 | 0.168 | 0.990 | 0.960 |
+| Gradient boosting | 0.792 | 0.694 | 0.611 | 0.167 | 0.990 | 0.954 |
+| Random forest | 0.781 | 0.686 | 0.612 | 0.178 | 0.950 | 0.946 |
+| SVM (RBF) | 0.776 | 0.666 | 0.608 | 0.172 | 0.970 | 0.898 |
 | RFM rule baseline | 0.784 | 0.630 | 0.591 | 0.170 | 0.770 | 0.784 |
-| Decision tree | 0.756 | 0.626 | 0.595 | 0.180 | 0.920 | 0.926 |
+| Decision tree | 0.752 | 0.608 | 0.565 | 0.175 | 0.870 | 0.898 |
 
 ## Customer value (90 days; test cutoffs Jul-Sep 2011)
 | label | mae | rmse | valueWeightedMae | top10RevenueCapture | spearman |
 |---|---|---|---|---|---|
 | Historical spend baseline | $318 | $1,544 | $8,577 | 80.6% | 0.502 |
-| Gradient boosting (Poisson) | $378 | $1,622 | $5,833 | 85.0% | 0.561 |
-| Random forest | $405 | $1,605 | $9,297 | 84.7% | 0.535 |
-| Lasso regression (log target) | $1,071 | $9,969 | $32,447 | 81.3% | 0.557 |
-| Ridge regression (log target) | $1,143 | $9,741 | $31,161 | 81.2% | 0.557 |
-| Linear regression (log target) | $1,192 | $9,953 | $31,268 | 81.0% | 0.556 |
+| Gradient boosting (Poisson) | $381 | $1,733 | $10,024 | 84.6% | 0.539 |
+| Random forest | $469 | $1,627 | $9,193 | 84.3% | 0.511 |
+| Ridge regression (log target) | $807 | $8,587 | $27,726 | 81.5% | 0.557 |
+| Lasso regression (log target) | $1,069 | $9,933 | $32,367 | 81.3% | 0.557 |
+| Linear regression (log target) | $1,192 | $9,953 | $31,267 | 81.0% | 0.556 |
 
 ## Recommendations (new products bought Sep-Dec 2011)
 | label | precisionAt10 | recallAt10 | hitRateAt10 | ndcgAt10 | catalogCoverage |
 |---|---|---|---|---|---|
 | Popularity | 0.050 | 0.023 | 0.306 | 0.053 | 0.018 |
-| Association rules | 0.058 | 0.033 | 0.372 | 0.065 | 0.331 |
+| Association rules | 0.058 | 0.033 | 0.371 | 0.064 | 0.330 |
 | Item-item CF | 0.060 | 0.034 | 0.353 | 0.069 | 0.197 |
-| Matrix factorization (SVD) | 0.071 | 0.043 | 0.408 | 0.082 | 0.314 |
-| Rank fusion (untrained hybrid) | 0.076 | 0.045 | 0.432 | 0.087 | 0.204 |
-| Learned reranker (GBM) | 0.093 | 0.053 | 0.485 | 0.108 | 0.252 |
+| Matrix factorization (SVD) | 0.072 | 0.043 | 0.409 | 0.083 | 0.314 |
+| Rank fusion (untrained hybrid) | 0.076 | 0.044 | 0.432 | 0.088 | 0.205 |
+| Learned reranker (GBM) | 0.094 | 0.053 | 0.495 | 0.109 | 0.230 |
 
 ## Segmentation (unsupervised; 2011-12-10)
 | method | silhouette | daviesBouldin | calinskiHarabasz | ariWithRfm | ariKMeansVsGmm |
 |---|---|---|---|---|---|
-| K-Means (k=4) | 0.153 | 2.07 | 845 | 0.295 | 0.370 |
-| GMM full covariance (k=4) | 0.119 | 3.07 | 541 | 0.290 | 0.370 |
+| K-Means (k=4) | 0.151 | 2.07 | 845 | 0.295 | 0.305 |
+| GMM full covariance (k=4) | 0.066 | 2.64 | 555 | 0.297 | 0.305 |
 
 ## Country demand (best 8 configurations; last two quarters)
 | label | maeLog | maeLogCiLow | maeLogCiHigh |
 |---|---|---|---|
-| + UN Comtrade · Random forest | 1.158 | 0.708 | 1.685 |
-| Transactions only · Random forest | 1.195 | 0.723 | 1.725 |
-| Combined · Random forest | 1.212 | 0.736 | 1.739 |
-| + World Bank · Random forest | 1.212 | 0.726 | 1.755 |
-| Transactions only · GAM (splines) | 1.264 | 0.800 | 1.822 |
-| + World Bank · GAM (splines) | 1.282 | 0.833 | 1.850 |
-| Transactions only · Ridge | 1.305 | 0.836 | 1.843 |
-| Combined · GAM (splines) | 1.307 | 0.825 | 1.902 |
+| + UN Comtrade · Random forest | 1.103 | 0.687 | 1.626 |
+| Transactions only · Random forest | 1.151 | 0.710 | 1.700 |
+| + World Bank · Random forest | 1.176 | 0.702 | 1.755 |
+| Combined · Random forest | 1.177 | 0.713 | 1.741 |
+| Combined · Ridge | 1.287 | 0.765 | 1.901 |
+| Combined · Lasso | 1.327 | 0.807 | 1.942 |
+| + World Bank · Lasso | 1.333 | 0.809 | 1.948 |
+| + World Bank · Ridge | 1.334 | 0.851 | 1.902 |
 
 ## Opportunity ranking backtest (2011-09-01)
 | strategy | revenueCaptureAt100 | revenueCaptureAt500 | purchaseRateAt100 | purchaseRateAt500 |
 |---|---|---|---|---|
-| Opportunity engine (combined) | 0.364 | 0.584 | 1.000 | 0.848 |
+| Opportunity engine (combined) | 0.373 | 0.583 | 0.970 | 0.842 |
 | RFM score (R+F+M quintiles) | 0.375 | 0.559 | 0.940 | 0.804 |
 | Historical spend | 0.364 | 0.588 | 0.840 | 0.760 |
 | Recency (most recent first) | 0.082 | 0.390 | 0.660 | 0.646 |
-| Purchase probability only | 0.335 | 0.563 | 0.980 | 0.866 |
-| Predicted spend only | 0.382 | 0.588 | 0.930 | 0.788 |
+| Purchase probability only | 0.344 | 0.568 | 1.000 | 0.860 |
+| Predicted spend only | 0.382 | 0.590 | 0.900 | 0.768 |
 
 ## Summary
 - Ensembles (gradient boosting, random forest) win classification and value tasks, but regularized logistic regression is within about 0.01 ROC-AUC and is fully interpretable; the engine uses gradient boosting for probabilities and ridge logistic contributions for explanations.

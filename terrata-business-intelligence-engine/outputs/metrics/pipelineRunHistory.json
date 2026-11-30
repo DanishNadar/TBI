@@ -211,5 +211,159 @@
         "seconds": 0.1
       }
     ]
+  },
+  {
+    "startedAt": "2026-11-30T20:06:18.793774+00:00",
+    "finishedAt": "2026-11-30T22:37:22.669526+00:00",
+    "arguments": [
+      "--from",
+      "productModels"
+    ],
+    "fullRun": false,
+    "steps": [
+      {
+        "stage": "productModels",
+        "module": "opportunityEngine.models.recommendations.recommendationEngine",
+        "seconds": 741.5
+      },
+      {
+        "stage": "geographicModels",
+        "module": "opportunityEngine.models.geographic.marketModels",
+        "seconds": 15.3
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.fxIntelligence",
+        "seconds": 29.4
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.calendarIntelligence",
+        "seconds": 5.0
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.weatherIntelligence",
+        "seconds": 26.8
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.productSemantics",
+        "seconds": 29.9
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.demandNowcast",
+        "seconds": 325.7
+      },
+      {
+        "stage": "enrichment",
+        "module": "opportunityEngine.enrichment.marketPlaybook",
+        "seconds": 0.8
+      },
+      {
+        "stage": "opportunities",
+        "module": "opportunityEngine.models.opportunityRanking.opportunityEngine",
+        "seconds": 51.4
+      },
+      {
+        "stage": "experiments",
+        "module": "opportunityEngine.evaluation.experiments",
+        "seconds": 5754.2
+      },
+      {
+        "stage": "generalization",
+        "module": "opportunityEngine.generalization.generalizationStudy",
+        "seconds": 2072.4
+      },
+      {
+        "stage": "export",
+        "module": "opportunityEngine.export.apiExport",
+        "seconds": 7.9
+      },
+      {
+        "stage": "export",
+        "module": "opportunityEngine.export.rExport",
+        "seconds": 3.0
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.componentReports",
+        "seconds": 0.6
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.enrichmentReport",
+        "seconds": 0.1
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.finalReport",
+        "seconds": 0.1
+      }
+    ]
+  },
+  {
+    "startedAt": "2026-11-30T22:37:32.304590+00:00",
+    "finishedAt": "2026-11-30T22:37:42.954019+00:00",
+    "arguments": [
+      "--stage",
+      "opportunities"
+    ],
+    "fullRun": false,
+    "steps": [
+      {
+        "stage": "opportunities",
+        "module": "opportunityEngine.models.opportunityRanking.opportunityEngine",
+        "seconds": 10.6
+      }
+    ]
+  },
+  {
+    "startedAt": "2026-11-30T22:37:44.430284+00:00",
+    "finishedAt": "2026-11-30T22:37:56.448903+00:00",
+    "arguments": [
+      "--stage",
+      "export"
+    ],
+    "fullRun": false,
+    "steps": [
+      {
+        "stage": "export",
+        "module": "opportunityEngine.export.apiExport",
+        "seconds": 8.7
+      },
+      {
+        "stage": "export",
+        "module": "opportunityEngine.export.rExport",
+        "seconds": 3.3
+      }
+    ]
+  },
+  {
+    "startedAt": "2026-11-30T22:37:57.757458+00:00",
+    "finishedAt": "2026-11-30T22:37:58.145729+00:00",
+    "arguments": [
+      "--stage",
+      "reports"
+    ],
+    "fullRun": false,
+    "steps": [
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.componentReports",
+        "seconds": 0.3
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.enrichmentReport",
+        "seconds": 0.0
+      },
+      {
+        "stage": "reports",
+        "module": "opportunityEngine.reporting.finalReport",
+        "seconds": 0.1
+      }
+    ]
   }
 ]

@@ -58,18 +58,18 @@ tradeTest <- anova(gravity, withTrade)
 coefficients <- as_tibble(coef(summary(gravity)), rownames = "term") %>%
   bind_cols(as_tibble(confint(gravity))) %>%
   rename(estimate = Estimate, stdError = `Std. Error`, pValue = `Pr(>|t|)`, low = `2.5 %`, high = `97.5 %`) %>%
-  mutate(vif = vif[term], python = pythonGravity$estimate[match(term, pythonGravity$term)])
-kable(coefficients %>% transmute(term, estimate = round(estimate, 3), low = round(low, 3), high = round(high, 3), pValue = format(pValue, digits = 2), vif = round(vif, 2), python = round(python, 3)),
-      col.names = c("Term", "Estimate", "95% low", "95% high", "p-value", "VIF", "Python estimate"))
+  mutate(vif = vif[term], pipeline = pipelineGravity$estimate[match(term, pipelineGravity$term)])
+kable(coefficients %>% transmute(term, estimate = round(estimate, 3), low = round(low, 3), high = round(high, 3), pValue = format(pValue, digits = 2), vif = round(vif, 2), pipeline = round(pipeline, 3)),
+      col.names = c("Term", "Estimate", "95% low", "95% high", "p-value", "VIF", "Pipeline estimate"))
 ```
 
-| Term             | Estimate | 95% low | 95% high | p-value |  VIF | Python estimate |
-|:-----------------|---------:|--------:|---------:|:--------|-----:|----------------:|
-| (Intercept)      |   -1.127 | -15.901 |   13.647 | 0.877   |      |          -1.127 |
-| logGdpPerCapita  |    1.017 |  -0.565 |    2.600 | 0.198   | 3.28 |           1.017 |
-| logPopulation    |    0.275 |  -0.056 |    0.605 | 0.100   | 1.05 |           0.275 |
-| logDistanceKm    |   -0.730 |  -1.303 |   -0.156 | 0.014   | 1.24 |          -0.730 |
-| internetUsersPct |    0.020 |  -0.037 |    0.077 | 0.470   | 3.65 |           0.020 |
+| Term             | Estimate | 95% low | 95% high | p-value |  VIF | Pipeline estimate |
+|:-----------------|---------:|--------:|---------:|:--------|-----:|------------------:|
+| (Intercept)      |   -1.127 | -15.901 |   13.647 | 0.877   |      |            -1.127 |
+| logGdpPerCapita  |    1.017 |  -0.565 |    2.600 | 0.198   | 3.28 |             1.017 |
+| logPopulation    |    0.275 |  -0.056 |    0.605 | 0.100   | 1.05 |             0.275 |
+| logDistanceKm    |   -0.730 |  -1.303 |   -0.156 | 0.014   | 1.24 |            -0.730 |
+| internetUsersPct |    0.020 |  -0.037 |    0.077 | 0.470   | 3.65 |             0.020 |
 
 ``` r
 coefficients %>%
@@ -168,12 +168,12 @@ kable(customerAblation %>% filter(task == "repeatPurchase", model == "gradientBo
       col.names = c("Experiment", "Adds", "PR-AUC", "Change vs previous", "95% interval"))
 ```
 
-| Experiment | Adds           | PR-AUC | Change vs previous | 95% interval      |
-|:-----------|:---------------|-------:|-------------------:|:------------------|
-| A          | RFM only       |  0.679 |                    |                   |
-| B          | \+ behaviour   |  0.704 |             0.0251 | 0.0207 to 0.0299  |
-| C          | \+ World Bank  |  0.703 |            -0.0011 | -0.0040 to 0.0014 |
-| D          | \+ UN Comtrade |  0.703 |            -0.0005 | -0.0012 to 0.0002 |
+| Experiment | Adds           | PR-AUC | Change vs previous | 95% interval       |
+|:-----------|:---------------|-------:|-------------------:|:-------------------|
+| A          | RFM only       |  0.679 |                    |                    |
+| B          | \+ behaviour   |  0.694 |             0.0147 | 0.0098 to 0.0191   |
+| C          | \+ World Bank  |  0.693 |            -0.0011 | -0.0018 to -0.0002 |
+| D          | \+ UN Comtrade |  0.693 |             0.0001 | -0.0004 to 0.0007  |
 
 At the customer level, behavioural features improve on RFM with an
 interval that excludes zero. Adding country economics and trade flows

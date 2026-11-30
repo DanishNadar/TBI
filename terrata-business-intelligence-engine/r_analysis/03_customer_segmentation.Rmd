@@ -111,7 +111,7 @@ kmeansSelection %>%
 ggplot(gmmSelection, aes(components, bic)) +
   geom_line(colour = colours["blue"]) + geom_point(colour = colours["blue"], size = 2.4) +
   scale_y_continuous(labels = label_comma()) +
-  labs(title = "Gaussian mixture: BIC by number of components (Python fit)", x = "Components", y = "BIC (lower is better)")
+  labs(title = "Gaussian mixture: BIC by number of components (R/segmentation.R)", x = "Components", y = "BIC (lower is better)")
 ```
 
 ## Refitting the clusters in R
@@ -120,16 +120,16 @@ ggplot(gmmSelection, aes(components, bic)) +
 kmeansFit <- kmeans(scaled, centers = 4, nstart = 20, iter.max = 100)
 sampleRows <- sample(nrow(scaled), 3000)
 silhouetteR <- mean(silhouette(kmeansFit$cluster[sampleRows], dist(scaled[sampleRows, ]))[, 3])
-agreementWithPython <- adjustedRandIndex(kmeansFit$cluster, features$cluster)
+agreementWithPipeline <- adjustedRandIndex(kmeansFit$cluster, features$cluster)
 agreementWithRfm <- adjustedRandIndex(kmeansFit$cluster, features$rfmSegment)
 mixture <- Mclust(scaled[sampleRows, ], G = 2:8, modelNames = c("EII", "VVI", "VVV"), verbose = FALSE)
 kable(tibble(
-  measure = c("Silhouette, R K-Means (3,000-customer sample)", "Agreement with the Python K-Means labels (ARI)", "Agreement with RFM segments (ARI)", "mclust model chosen by BIC (same sample)"),
-  value = c(sprintf("%.3f", silhouetteR), sprintf("%.2f", agreementWithPython), sprintf("%.2f", agreementWithRfm), sprintf("%s, %d components", mixture$modelName, mixture$G))
+  measure = c("Silhouette, R K-Means (3,000-customer sample)", "Agreement with the pipeline K-Means labels (ARI)", "Agreement with RFM segments (ARI)", "mclust model chosen by BIC (same sample)"),
+  value = c(sprintf("%.3f", silhouetteR), sprintf("%.2f", agreementWithPipeline), sprintf("%.2f", agreementWithRfm), sprintf("%s, %d components", mixture$modelName, mixture$G))
 ), col.names = c("R replication", ""))
 ```
 
-Cluster numbers are arbitrary, so agreement is measured with the adjusted Rand index (1 = identical partitions, 0 = chance). The R refit recovers essentially the same partition as the Python pipeline.
+Cluster numbers are arbitrary, so agreement is measured with the adjusted Rand index (1 = identical partitions, 0 = chance). A fresh K-Means run here recovers essentially the same partition as the pipeline model in `R/segmentation.R`, so the segments do not depend on one lucky start.
 
 ```{r scatter, fig.height = 5}
 segmentName <- setNames(sub(" buyers.*$", "", profiles$name), profiles$cluster)

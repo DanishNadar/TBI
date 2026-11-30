@@ -1,4 +1,4 @@
-# One command for the full research pipeline, or any stage on its own. python -m opportunityEngine.pipeline # everything, in order python -m opportunityEngine.pipeline --stage eda # one stage (its inputs must already exist) python -m opportunityEngine.pipeline --from models # a stage and everything after it python -m opportunityEngine.pipeline --list
+# One command for the full research pipeline, or any stage on its own: Python prepares the data and draws the figures, and each model stage runs its R script in R/. python -m opportunityEngine.pipeline (everything), --stage eda (one stage), --from models (a stage and everything after it), --list
 
 from __future__ import annotations
 

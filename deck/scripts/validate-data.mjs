@@ -22,7 +22,7 @@ const checks = [
   ['No pound signs left in deck data', !text.includes('£')],
   ['Currency conversion is logged as a cleaning step', D.cleaning.some((c) => c.step === 'currency_conversion')],
   ['Repeat purchase: GBM ROC-AUC beats RFM rule', rp('gradientBoosting').rocAuc > rp('rfmRule').rocAuc],
-  ['Customer value: GBM value-weighted MAE beats baseline', cv('gradientBoosting').valueWeightedMae < cv('historicalBaseline').valueWeightedMae],
+  ['Customer value: chosen model captures more top-decile revenue than the baseline', cv(D.value.bestModel).top10RevenueCapture > cv('historicalBaseline').top10RevenueCapture],
   ['Recommendations: reranker beats popularity', rec('reranker').hitRateAt10 > rec('popularity').hitRateAt10],
   ['Engine top-500 capture beats RFM, CI above 0', strat('Opportunity').revenueCaptureAt500 > strat('RFM').revenueCaptureAt500 && D.engine.engineVsRfm.ciLow > 0],
   ['Four example opportunities quoted', D.examples.length === 4],

@@ -35,8 +35,8 @@
         "countryName": "Ireland",
         "revenue": 961507.9,
         "customers": 3,
-        "marketScore": 55.22,
-        "forecastNextQuarter": 64835.78,
+        "marketScore": 53.7,
+        "forecastNextQuarter": 46827.93,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -56,7 +56,7 @@
         "revenue": 865914.28,
         "customers": 22,
         "marketScore": 68.7,
-        "forecastNextQuarter": 102177.09,
+        "forecastNextQuarter": 97564.02,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -76,7 +76,7 @@
         "revenue": 601024.27,
         "customers": 107,
         "marketScore": 81.09,
-        "forecastNextQuarter": 84203.57,
+        "forecastNextQuarter": 82950.96,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -95,8 +95,8 @@
         "countryName": "France",
         "revenue": 488620.8,
         "customers": 93,
-        "marketScore": 72.83,
-        "forecastNextQuarter": 73854.27,
+        "marketScore": 73.7,
+        "forecastNextQuarter": 76190.46,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -115,8 +115,8 @@
         "countryName": "Australia",
         "revenue": 267341.35,
         "customers": 15,
-        "marketScore": 66.74,
-        "forecastNextQuarter": 59997.64,
+        "marketScore": 69.13,
+        "forecastNextQuarter": 59509.12,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -135,8 +135,8 @@
         "countryName": "Switzerland",
         "revenue": 147415.29,
         "customers": 22,
-        "marketScore": 82.17,
-        "forecastNextQuarter": 27705.82,
+        "marketScore": 83.04,
+        "forecastNextQuarter": 29330.7,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -156,7 +156,7 @@
         "revenue": 135176.75,
         "customers": 38,
         "marketScore": 53.04,
-        "forecastNextQuarter": 21385.12,
+        "forecastNextQuarter": 20963.0,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -175,8 +175,8 @@
         "countryName": "Sweden",
         "revenue": 135095.91,
         "customers": 19,
-        "marketScore": 46.09,
-        "forecastNextQuarter": 15079.58,
+        "marketScore": 47.61,
+        "forecastNextQuarter": 14082.46,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -195,8 +195,8 @@
         "countryName": "Denmark",
         "revenue": 100290.96,
         "customers": 12,
-        "marketScore": 59.67,
-        "forecastNextQuarter": 9198.16,
+        "marketScore": 60.54,
+        "forecastNextQuarter": 8039.73,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -216,7 +216,7 @@
         "revenue": 90232.59,
         "customers": 29,
         "marketScore": 74.35,
-        "forecastNextQuarter": 18640.41,
+        "forecastNextQuarter": 18009.11,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -235,8 +235,8 @@
         "countryName": "Portugal",
         "revenue": 74108.85,
         "customers": 22,
-        "marketScore": 58.91,
-        "forecastNextQuarter": 13609.97,
+        "marketScore": 60.43,
+        "forecastNextQuarter": 14040.42,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -256,7 +256,7 @@
         "revenue": 67762.86,
         "customers": 13,
         "marketScore": 62.61,
-        "forecastNextQuarter": 8752.04,
+        "forecastNextQuarter": 7983.22,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -275,8 +275,8 @@
         "countryName": "Japan",
         "revenue": 67160.71,
         "customers": 10,
-        "marketScore": 36.09,
-        "forecastNextQuarter": 7675.03,
+        "marketScore": 37.61,
+        "forecastNextQuarter": 7778.08,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -295,8 +295,8 @@
         "countryName": "Norway",
         "revenue": 61137.91,
         "customers": 12,
-        "marketScore": 53.8,
-        "forecastNextQuarter": 17001.88,
+        "marketScore": 49.89,
+        "forecastNextQuarter": 12719.7,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -315,8 +315,8 @@
         "countryName": "Italy",
         "revenue": 45287.07,
         "customers": 17,
-        "marketScore": 44.57,
-        "forecastNextQuarter": 7419.56,
+        "marketScore": 42.83,
+        "forecastNextQuarter": 6800.67,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -335,8 +335,8 @@
         "countryName": "Finland",
         "revenue": 39999.45,
         "customers": 13,
-        "marketScore": 60.87,
-        "forecastNextQuarter": 7971.8,
+        "marketScore": 59.35,
+        "forecastNextQuarter": 6952.51,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -356,7 +356,7 @@
         "revenue": 38125.23,
         "customers": 11,
         "marketScore": 22.83,
-        "forecastNextQuarter": 5080.86,
+        "forecastNextQuarter": 3669.28,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -375,8 +375,8 @@
         "countryName": "Austria",
         "revenue": 31839.77,
         "customers": 13,
-        "marketScore": 56.96,
-        "forecastNextQuarter": 3828.02,
+        "marketScore": 56.09,
+        "forecastNextQuarter": 3134.28,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -395,8 +395,8 @@
         "countryName": "Greece",
         "revenue": 29506.67,
         "customers": 5,
-        "marketScore": 10.11,
-        "forecastNextQuarter": 91.9,
+        "marketScore": 13.15,
+        "forecastNextQuarter": 122.81,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -456,7 +456,7 @@
         "revenue": 18197.78,
         "customers": 4,
         "marketScore": 18.37,
-        "forecastNextQuarter": 1826.55,
+        "forecastNextQuarter": 1343.78,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -475,8 +475,8 @@
         "countryName": "United Arab Emirates",
         "revenue": 16057.33,
         "customers": 4,
-        "marketScore": 12.28,
-        "forecastNextQuarter": 133.56,
+        "marketScore": 10.76,
+        "forecastNextQuarter": 55.6,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -496,7 +496,7 @@
         "revenue": 15852.13,
         "customers": 6,
         "marketScore": 29.02,
-        "forecastNextQuarter": 2768.5,
+        "forecastNextQuarter": 2601.15,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -515,8 +515,8 @@
         "countryName": "United States",
         "revenue": 9628.13,
         "customers": 6,
-        "marketScore": 37.28,
-        "forecastNextQuarter": 96.71,
+        "marketScore": 35.76,
+        "forecastNextQuarter": 14.64,
         "category": "economic",
         "layer": "opportunity-markets"
       }
@@ -596,7 +596,7 @@
         "revenue": 6974.2,
         "customers": 5,
         "marketScore": 36.41,
-        "forecastNextQuarter": 1246.96,
+        "forecastNextQuarter": 924.49,
         "category": "economic",
         "layer": "opportunity-markets"
       }

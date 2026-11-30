@@ -32,15 +32,16 @@ repeatPurchase:
   testCutoffs: ["2011-08-01", "2011-09-01", "2011-10-01"]
   scoringCutoff: "2011-12-10"
   topK: [100, 500]
-  svmMaxTrainRows: 15000
+  # e1071 SVMs fit Platt probabilities with internal cross-validation, which is slow, so they train on a sample
+  svmMaxTrainRows: 6000
   models:
-    logistic: {C: 1000000.0}
-    ridgeLogistic: {Cs: [0.001, 0.01, 0.1, 1.0, 10.0]}
-    lassoLogistic: {Cs: [0.001, 0.01, 0.1, 1.0, 10.0]}
-    decisionTree: {max_depth: [3, 4, 5, 6, 8], min_samples_leaf: 50}
-    randomForest: {n_estimators: 300, max_depth: [6, 10, null], min_samples_leaf: 20}
-    gradientBoosting: {learning_rate: [0.03, 0.1], max_depth: [2, 3], n_estimators: 300}
-    svm: {C: [0.1, 1.0], kernel: rbf}
+    ridgeLogistic: {lambda: [0.00001, 0.0001, 0.001, 0.01, 0.1]}
+    lassoLogistic: {lambda: [0.00001, 0.0001, 0.001, 0.01, 0.1]}
+    decisionTree: {maxdepth: [3, 4, 5, 6, 8], minbucket: 50}
+    randomForest: {ntree: 300, maxnodes: [64, 1024, null], nodesize: 20}
+    # gbm counts splits per tree, so interaction depth 7 matches trees three levels deep
+    gradientBoosting: {shrinkage: [0.03, 0.1], interactionDepth: [3, 7], nTrees: 300, minObsInNode: 20}
+    svm: {cost: [0.1, 1.0], kernel: radial}
 
 customerValue:
   horizonDays: 90
@@ -48,14 +49,18 @@ customerValue:
   validationCutoffs: ["2011-03-01", "2011-04-01"]
   testCutoffs: ["2011-07-01", "2011-08-01", "2011-09-01"]
   scoringCutoff: "2011-12-10"
-  alphas: [0.01, 0.1, 1.0, 10.0, 100.0]
+  # glmnet penalties for the log-target linear models
+  ridgeLambda: [0.0001, 0.001, 0.01, 0.1, 1.0]
+  lassoLambda: [0.00001, 0.0001, 0.001, 0.01, 0.1]
+  randomForest: {ntree: 300, maxnodes: 4096, nodesize: [10, 30], mtryShare: 0.5}
+  gradientBoosting: {shrinkage: [0.03, 0.1], interactionDepth: 7, nTrees: 300, minObsInNode: 20}
 
 survival:
   # Time from first observed order to second order; customers first seen before this date are excluded because their true first purchase may predate the dataset (left truncation).
   firstOrderAfter: "2010-03-01"
   studyEnd: "2011-12-09"
-  # Small ridge penalty (lifelines penalizer) stabilizes the Cox coefficients
-  coxPenalizer: 0.01
+  # Cox model: fit on customers acquired before this date, concordance checked on later acquisitions
+  holdoutFrom: "2011-01-01"
 
 recommendations:
   # Reranker training: history before trainCutoff, labels in [trainCutoff, testCutoff)
@@ -76,7 +81,10 @@ geographic:
   periods: 8
   minCustomersForModel: 3
   testPeriods: 2
-  alphas: [0.01, 0.1, 1.0, 10.0, 100.0]
+  # glmnet penalties chosen by expanding-window validation inside the training periods
+  ridgeLambda: [0.0001, 0.001, 0.01, 0.1, 1.0]
+  lassoLambda: [0.0001, 0.001, 0.01, 0.1, 1.0]
+  randomForest: {ntree: 400, nodesize: [2, 5], mtryShare: 0.5}
 
 opportunities:
   customerWeights:

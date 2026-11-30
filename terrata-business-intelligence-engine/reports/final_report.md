@@ -3,7 +3,7 @@
 *CSP 571 / DS 451 Data Preparation & Analysis, Illinois Institute of Technology, Fall 2026. Final project report. All numbers in this report are generated from the pipeline outputs (`python -m opportunityEngine.reporting.finalReport`).*
 
 ## Abstract
-Using 1.07 million transaction lines from a UK online giftware wholesaler (Online Retail II, December 2009 to December 2011), restated in US dollars at invoice-day exchange rates and enriched with World Bank indicators, UN Comtrade trade flows, daily exchange rates, public-holiday calendars, daily weather, and monthly consumer confidence, we test whether customer behaviour, product relationships, and geographic-economic context identify actionable opportunities better than descriptive analytics and RFM segmentation. A gradient-boosting repeat-purchase model reaches test ROC-AUC 0.810 (RFM rule 0.784); a learned cross-sell reranker finds a future new purchase in the top 10 for 49% of customers (popularity 31%); and a combined opportunity ranking captures 58.4% of next-quarter revenue among its top 500 customers versus 55.9% for RFM (+2.5 points, 95% CI +1.4 to +4.2). External economic and trade context did **not** improve predictions at customer or market level. Day-level context does help: holiday calendars and weather cut daily UK order-forecast error by 17% against a calendar-only model. The engine outputs 674 ranked, evidence-backed opportunities through a versioned API designed for later integration into Terrata.
+Using 1.067 million transaction lines from a UK online giftware wholesaler (Online Retail II, December 2009 to December 2011), restated in US dollars at invoice-day exchange rates and enriched with World Bank indicators, UN Comtrade trade flows, daily exchange rates, public-holiday calendars, daily weather, and monthly consumer confidence, we test whether customer behaviour, product relationships, and geographic-economic context identify actionable opportunities better than descriptive analytics and RFM segmentation. A gradient-boosting repeat-purchase model reaches test ROC-AUC 0.792 (RFM rule 0.784); a learned cross-sell reranker finds a future new purchase in the top 10 for 49% of customers (popularity 31%); and a combined opportunity ranking captures 58.3% of next-quarter revenue among its top 500 customers versus 55.9% for RFM (+2.4 points, 95% CI +1.3 to +4.2). External economic and trade context did **not** improve predictions at customer or market level. Day-level context does help: holiday calendars and weather cut daily UK order-forecast error by 16% against a calendar-only model. The engine outputs 674 ranked, evidence-backed opportunities through a versioned API designed for later integration into Terrata.
 
 ## 1. Introduction
 Retail analytics usually answers *what happened*: revenue by month, top products, best customers. Decisions need *what to do next*: who will buy again, who is slipping away, what to offer, and which markets to develop. This project builds an **Opportunity Engine** that turns transactions and context into ranked opportunities, each with a score decomposition, predicted outcome, evidence, uncertainty, and limitations. It is also the analytical foundation for **Terrata**, a location-aware intelligence application whose evidence, confidence, and map-layer conventions the engine adopts.
@@ -17,9 +17,9 @@ A wholesaler with 5,843 identified customers, 4,716 products, and buyers in 40 c
 | ID | Hypothesis | Verdict |
 |---|---|---|
 | A | RFM alone ranks customers better than chance. | Supported (PR-AUC 0.679 vs base rate 0.325). |
-| B | Behavioural features improve on RFM. | Supported (mean ΔPR-AUC +0.027, every CI excludes 0). |
+| B | Behavioural features improve on RFM. | Supported (mean ΔPR-AUC +0.022, every CI excludes 0). |
 | C | Country economic context improves on B. | Not supported (mean ΔPR-AUC -0.0010). |
-| D | Trade enrichment improves on C. | Not supported (mean ΔPR-AUC -0.0006). |
+| D | Trade enrichment improves on C. | Not supported (mean ΔPR-AUC -0.0004). |
 | E | The combined opportunity ranking beats RFM, spend, and recency rankings. | Partly supported: better purchase precision at every list size and more revenue from top-250 onward; not at top-100, and predicted spend alone captures slightly more revenue. |
 
 ## 4. Data sources
@@ -52,7 +52,7 @@ Revenue $30.18M; median order $473; 72% of customers order more than once, with 
 
 
 ## 7. Statistical methods
-Descriptive statistics and distributions; Mann-Whitney, Kruskal-Wallis, chi-square, Spearman, and Welch tests with Holm and Benjamini-Hochberg corrections; bootstrap confidence intervals (customer- or country-clustered); Kaplan-Meier estimation, log-rank tests, and penalized Cox proportional hazards with Schoenfeld-residual checks; OLS with standard errors, VIFs, and residual diagnostics; PCA.
+Descriptive statistics and distributions; Mann-Whitney, Kruskal-Wallis, chi-square, Spearman, and Welch tests with Holm and Benjamini-Hochberg corrections; bootstrap confidence intervals (customer- or country-clustered); Kaplan-Meier estimation, log-rank tests, and Cox proportional hazards with Schoenfeld-residual checks; OLS with standard errors, VIFs, and residual diagnostics; PCA.
 
 | id | question | test | pHolm | effect |
 |---|---|---|---|---|
@@ -65,6 +65,8 @@ Descriptive statistics and distributions; Mann-Whitney, Kruskal-Wallis, chi-squa
 
 
 ## 8. Machine-learning models
+Every model is fit and evaluated in R (`R/`); Python prepares the data and draws the figures.
+
 | Task | Models | Report |
 |---|---|---|
 | Segmentation | RFM rules, PCA, K-Means, Gaussian mixtures | 4 |
@@ -78,27 +80,27 @@ Descriptive statistics and distributions; Mann-Whitney, Kruskal-Wallis, chi-squa
 All supervised tasks use **time-based snapshots**: features from data strictly before a cutoff, outcomes strictly after, only cutoffs whose full outcome window is observed. Splits are chronological (train, validation, test); hyperparameters and thresholds are set on validation, final models are refit on train + validation and scored once on test. Tests in `tests/` enforce non-overlapping label windows and leakage-free features. Experiments A-D add one information block at a time on the same task, split, and models; Experiment E backtests the opportunity ranking at 2011-09-01. Configurations are saved in `config/` and `experiments/`; the seed is 571.
 
 ## 10. Results
-**Repeat purchase.** Gradient boosting: ROC-AUC 0.810 (95% CI 0.801-0.818), PR-AUC 0.704, precision@100 0.99; RFM rule ROC-AUC 0.784, PR-AUC 0.630, precision@100 0.77.
+**Repeat purchase.** Gradient boosting: ROC-AUC 0.792 (95% CI 0.782-0.802), PR-AUC 0.694, precision@100 0.99; RFM rule ROC-AUC 0.784, PR-AUC 0.630, precision@100 0.77.
 
 ![Repeat-purchase ROC and precision-recall curves](../outputs/figures/pred_roc_pr_curves.png)
 
-*Figure: Repeat-purchase ROC and precision-recall curves.* Gradient boosting reaches ROC-AUC 0.810 and PR-AUC 0.704 on the test period, versus 0.784 and 0.630 for the RFM rule. The positive rate is 33%, so PR-AUC is the stricter measure. **Business relevance:** Better ranking means a fixed outreach budget reaches more customers who will actually buy in the next 60 days.
+*Figure: Repeat-purchase ROC and precision-recall curves.* Gradient boosting reaches ROC-AUC 0.792 and PR-AUC 0.694 on the test period, versus 0.784 and 0.630 for the RFM rule. The positive rate is 33%, so PR-AUC is the stricter measure. **Business relevance:** Better ranking means a fixed outreach budget reaches more customers who will actually buy in the next 60 days.
 
 
-**Customer value.** Gradient boosting (Poisson) reduces value-weighted MAE from $8,577 (last-quarter spend) to $5,833 and raises top-decile revenue capture from 80.6% to 85.0%; plain MAE favours the baseline because most customers spend nothing in a quarter.
+**Customer value.** Random forest reduces value-weighted MAE from $8,577 (last-quarter spend) to $9,193 and raises top-decile revenue capture from 80.6% to 84.3%; plain MAE favours the baseline because most customers spend nothing in a quarter.
 
 **Survival.** 40% of new customers order again within 90 days; median time to second order 140 days; larger first orders return faster (log-rank p = 4.4e-24); Cox holdout concordance 0.528.
 
 **Segmentation.** k = 4 stable K-Means segments; silhouettes are low and segments overlap with RFM (ARI 0.29).
 
-**Recommendations.** Reranker hit rate@10 48.5%, NDCG@10 0.108 versus popularity 30.6% and 0.053.
+**Recommendations.** Reranker hit rate@10 49.5%, NDCG@10 0.109 versus popularity 30.6% and 0.053.
 
 ![Recommendation accuracy on future purchases](../outputs/figures/rec_model_comparison.png)
 
-*Figure: Recommendation accuracy on future purchases.* On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 48.5% and NDCG@10 0.108, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers. **Business relevance:** Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.
+*Figure: Recommendation accuracy on future purchases.* On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 49.5% and NDCG@10 0.109, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers. **Business relevance:** Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.
 
 
-**Markets.** Best demand model + UN Comtrade · Random forest (test MAE 1.16 log units vs 1.51 for seasonal naive). Cross-country gravity regression: adjusted R² 0.44 (n = 33).
+**Markets.** Best demand model + UN Comtrade · Random forest (test MAE 1.10 log units vs 1.51 for seasonal naive). Cross-country gravity regression: adjusted R² 0.44 (n = 33).
 
 ## 11. Model comparisons
 Ensembles lead every supervised task but regularized linear models stay close and remain fully interpretable (report 11). Every learned model beats its traditional baseline on the business-relevant metric.
@@ -108,18 +110,18 @@ The engine produced 674 opportunities: 300 customer growth, 150 customer retenti
 
 | strategy | revenueCaptureAt100 | revenueCaptureAt250 | revenueCaptureAt500 | purchaseRateAt100 | purchaseRateAt500 |
 |---|---|---|---|---|---|
-| Opportunity engine (combined) | 0.364 | 0.475 | 0.584 | 1.000 | 0.848 |
+| Opportunity engine (combined) | 0.373 | 0.476 | 0.583 | 0.970 | 0.842 |
 | RFM score (R+F+M quintiles) | 0.375 | 0.467 | 0.559 | 0.940 | 0.804 |
 | Historical spend | 0.364 | 0.474 | 0.588 | 0.840 | 0.760 |
 | Recency (most recent first) | 0.082 | 0.216 | 0.390 | 0.660 | 0.646 |
-| Purchase probability only | 0.335 | 0.441 | 0.563 | 0.980 | 0.866 |
-| Predicted spend only | 0.382 | 0.487 | 0.588 | 0.930 | 0.788 |
+| Purchase probability only | 0.344 | 0.443 | 0.568 | 1.000 | 0.860 |
+| Predicted spend only | 0.382 | 0.483 | 0.590 | 0.900 | 0.768 |
 
-Retention flags: 83% of flagged high-value customers did not order in the next 60 days, versus 34% of high-value customers overall.
+Retention flags: 92% of flagged high-value customers did not order in the next 60 days, versus 34% of high-value customers overall.
 
 ![Opportunity ranking vs traditional rankings (backtest)](../outputs/figures/opp_backtest_rankings.png)
 
-*Figure: Opportunity ranking vs traditional rankings (backtest).* Contacting the engine's top 500 customers at 2011-09-01 would have reached 58.4% of all revenue in the next 90 days, versus 55.9% for the RFM ranking (difference +2.5 points, 95% CI +1.4 to +4.2). **Business relevance:** This is the core test of the research question: the combined predictive ranking finds more future revenue per contact than descriptive segmentation.
+*Figure: Opportunity ranking vs traditional rankings (backtest).* Contacting the engine's top 500 customers at 2011-09-01 would have reached 58.3% of all revenue in the next 90 days, versus 55.9% for the RFM ranking (difference +2.4 points, 95% CI +1.3 to +4.2). **Business relevance:** This is the core test of the research question: the combined predictive ranking finds more future revenue per contact than descriptive segmentation.
 
 ![Score decomposition of top customer opportunities](../outputs/figures/opp_score_decomposition.png)
 
@@ -129,11 +131,11 @@ Retention flags: 83% of flagged high-value customers did not order in the next 6
 ## 13. External-data contribution
 ![Experiments A-D: what each information block adds](../outputs/figures/exp_feature_ablation.png)
 
-*Figure: Experiments A-D: what each information block adds.* Behavioural features change repeat-purchase PR-AUC by +0.027 on average over RFM; World Bank context adds -0.001 and Comtrade -0.001. Every comparison uses the same customers, cutoffs, and model families, with customer-clustered bootstrap intervals in the experiment table. **Business relevance:** Customer behaviour carries the predictive signal; national context mostly duplicates what a customer's own history already reveals.
+*Figure: Experiments A-D: what each information block adds.* Behavioural features change repeat-purchase PR-AUC by +0.022 on average over RFM; World Bank context adds -0.001 and Comtrade -0.000. Every comparison uses the same customers, cutoffs, and model families, with customer-clustered bootstrap intervals in the experiment table. **Business relevance:** Customer behaviour carries the predictive signal; national context mostly duplicates what a customer's own history already reveals.
 
-Behaviour carries the signal. Annual national context, lagged one year and constant across most customers (the UK dominates), leaves repeat-purchase accuracy unchanged (mean ΔPR-AUC -0.0010 for World Bank, -0.0006 for Comtrade), raises customer-value error when World Bank features are added, and trade features only partly offset that; market-level differences are within noise (report 9). The engine therefore shows external indicators as labelled context and weights them at 10% of the market score.
+Behaviour carries the signal. Annual national context, lagged one year and constant across most customers (the UK dominates), leaves repeat-purchase accuracy unchanged (mean ΔPR-AUC -0.0010 for World Bank, -0.0004 for Comtrade), raises customer-value error when World Bank features are added, and trade features only partly offset that; market-level differences are within noise (report 9). The engine therefore shows external indicators as labelled context and weights them at 10% of the market score.
 
-Context that moves at the speed of ordering behaves differently (report 14). In a rolling-origin daily nowcast, holiday calendars and weather reduce UK order error from 11.66 to 9.70 orders per day (-1.96, 95% CI -3.00 to -0.97); exchange rates and consumer confidence add nothing on top. In US dollars, 2011 revenue grew 5.6% but only 2.2% at a constant exchange rate.
+Context that moves at the speed of ordering behaves differently (report 14). In a rolling-origin daily nowcast, holiday calendars and weather reduce UK order error from 11.16 to 9.37 orders per day (-1.78, 95% CI -2.65 to -0.86); exchange rates and consumer confidence add nothing on top. In US dollars, 2011 revenue grew 5.6% but only 2.2% at a constant exchange rate.
 
 ![Daily demand nowcast: feature-block ablation](../outputs/figures/nowcast_feature_ablation.png)
 
@@ -169,6 +171,10 @@ Predictive models built on customer behaviour and product relationships produce 
 - Cox, D. R. (1972). Regression models and life-tables. *JRSS B*, 34(2).
 - Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate. *JRSS B*, 57(1).
 - Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2).
-- Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *JMLR*, 12.
-- Davidson-Pilon, C. (2019). lifelines: survival analysis in Python. *JOSS*, 4(40).
-- Servén, D., & Brummitt, C. (2018). pyGAM: Generalized additive models in Python.
+- R Core Team (2026). R: A language and environment for statistical computing. R Foundation for Statistical Computing.
+- Friedman, J., Hastie, T., & Tibshirani, R. (2010). Regularization paths for generalized linear models via coordinate descent. *Journal of Statistical Software*, 33(1).
+- Liaw, A., & Wiener, M. (2002). Classification and regression by randomForest. *R News*, 2(3).
+- Ridgeway, G., & GBM Developers. gbm: Generalized boosted regression models. R package.
+- Therneau, T. M. survival: A package for survival analysis in R. R package.
+- Wood, S. N. (2017). *Generalized Additive Models: An Introduction with R* (2nd ed.). CRC Press.
+- Scrucca, L., Fop, M., Murphy, T. B., & Raftery, A. E. (2016). mclust 5. *The R Journal*, 8(1).

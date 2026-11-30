@@ -28,4 +28,4 @@
 - Every opportunity shows its evidence, uncertainty, and limitations so that a person makes the final decision.
 
 ## Reproducibility and research integrity
-All results come from `python -m opportunityEngine.pipeline` with fixed seeds (571) and saved configurations. Null results (segmentation adds little to RFM; external data does not improve predictions) are reported as found. The R scripts replicate key analyses as a cross-check.
+All results come from `python -m opportunityEngine.pipeline` with fixed seeds (571) and saved configurations: Python prepares the data and R (`R/`) fits and evaluates every model. Null results (segmentation adds little to RFM; external data does not improve predictions) are reported as found. The R Markdown reports in `r_analysis/` walk through the analysis with charts.

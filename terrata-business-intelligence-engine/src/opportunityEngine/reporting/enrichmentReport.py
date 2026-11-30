@@ -54,7 +54,7 @@ def nowcastSection(nowcast: dict) -> str:
                      + table(rows, {'mae': '{:.2f}', 'wape': '{:.1%}', 'maeHolidayDays': '{:.2f}', 'diffVsCalendar': '{:+.2f}', 'diffCiLow': '{:+.2f}', 'diffCiHigh': '{:+.2f}'}))
     return f"""## 3. Daily demand nowcast: does high-frequency context help?
 
-Rolling origin over {nowcast['testWindow'][0]} to {nowcast['testWindow'][1]}: for each month a Poisson gradient-boosting model trained on all earlier days predicts every day of the month. Feature blocks are added one at a time; intervals are paired bootstrap intervals over test days for the MAE difference from the calendar-only model. Weather uses the observed day's weather, so it is a nowcast (a forecast would use a weather forecast).
+Rolling origin over {nowcast['testWindow'][0]} to {nowcast['testWindow'][1]}: for each month a Poisson gradient-boosting model (`gbm` in `R/demandNowcast.R`) trained on all earlier days predicts every day of the month. Feature blocks are added one at a time; intervals are paired bootstrap intervals over test days for the MAE difference from the calendar-only model. Weather uses the observed day's weather, so it is a nowcast (a forecast would use a weather forecast).
 
 {chr(10).join(parts)}
 {figure('nowcast_feature_ablation')}

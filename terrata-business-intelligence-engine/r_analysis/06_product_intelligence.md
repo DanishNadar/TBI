@@ -41,12 +41,12 @@ kable(rules %>% slice_max(lift, n = 10) %>%
 
 | Rule | Shared invoices | Confidence | Lift |
 |:---|---:|:---|---:|
-| Pink Knitted Egg Cosy -\> Blue Knitted Egg Cosy | 32 | 84% | 650 |
 | Blue Knitted Egg Cosy -\> Pink Knitted Egg Cosy | 32 | 84% | 650 |
-| Set/6 Woodland Paper Cups -\> Set/6 Woodland Paper Plates | 33 | 59% | 508 |
+| Pink Knitted Egg Cosy -\> Blue Knitted Egg Cosy | 32 | 84% | 650 |
 | Set/6 Woodland Paper Plates -\> Set/6 Woodland Paper Cups | 33 | 97% | 508 |
-| Regency Tea Spoon -\> Regency Cake Fork | 31 | 74% | 492 |
+| Set/6 Woodland Paper Cups -\> Set/6 Woodland Paper Plates | 33 | 59% | 508 |
 | Regency Cake Fork -\> Regency Tea Spoon | 31 | 70% | 492 |
+| Regency Tea Spoon -\> Regency Cake Fork | 31 | 74% | 492 |
 | Spaceboy Beaker -\> Dolly Girl Beaker | 42 | 84% | 483 |
 | Dolly Girl Beaker -\> Spaceboy Beaker | 42 | 82% | 483 |
 | Camphor Wood Portobello Mushroom -\> Small Tall Camphor Wood Toadstool | 32 | 73% | 427 |
@@ -92,10 +92,10 @@ kable(recModels %>% arrange(desc(hitRateAt10)) %>%
 
 | Method | Hit <Rate@10> | <NDCG@10> | <Precision@10> | Catalogue coverage |
 |:---|:---|---:|:---|:---|
-| Learned reranker (GBM) | 48.5% | 0.108 | 9.3% | 25.2% |
-| Rank fusion (untrained hybrid) | 43.2% | 0.087 | 7.6% | 20.4% |
-| Matrix factorization (SVD) | 40.8% | 0.082 | 7.1% | 31.4% |
-| Association rules | 37.2% | 0.065 | 5.8% | 33.1% |
+| Learned reranker (GBM) | 49.5% | 0.109 | 9.4% | 23.0% |
+| Rank fusion (untrained hybrid) | 43.2% | 0.088 | 7.6% | 20.5% |
+| Matrix factorization (SVD) | 40.9% | 0.083 | 7.2% | 31.4% |
+| Association rules | 37.1% | 0.064 | 5.8% | 33.0% |
 | Item-item CF | 35.3% | 0.069 | 6.0% | 19.7% |
 | Popularity | 30.6% | 0.053 | 5.0% | 1.8% |
 
@@ -105,11 +105,11 @@ similarity of purchase vectors), and SVD (64 latent factors of the
 customer × product matrix) each do better; simply averaging their ranks
 does better still. A gradient-boosted reranker trained on June–September
 outcomes learns *how to weigh* these signals for each customer and
-reaches 48.5%, a 59% relative improvement over popularity with
+reaches 49.5%, a 62% relative improvement over popularity with
 non-overlapping intervals. It also covers far more of the catalogue, so
 customers see more than the same top sellers.
 
-The candidate pool from the four generators contains 20.7% of the
+The candidate pool from the four generators contains 20.8% of the
 products customers actually went on to buy, which is the ceiling for any
 reranker built on it.
 

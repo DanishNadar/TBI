@@ -13,7 +13,7 @@ knitr::opts_knit$set(root.dir = normalizePath(".."))
 ```{r setup, include = FALSE}
 source("r_analysis/setup.R")
 crossSection <- readTable("geo_country_cross_section.csv")
-pythonGravity <- readTable("geo_gravity_ols.csv")
+pipelineGravity <- readTable("geo_gravity_ols.csv")
 panel <- readTable("geo_market_panel.csv")
 forecasts <- readTable("geo_forecast_next_quarter.csv")
 clusters <- readTable("geo_market_clusters.csv") %>% rename(iso3 = 1)
@@ -59,9 +59,9 @@ tradeTest <- anova(gravity, withTrade)
 coefficients <- as_tibble(coef(summary(gravity)), rownames = "term") %>%
   bind_cols(as_tibble(confint(gravity))) %>%
   rename(estimate = Estimate, stdError = `Std. Error`, pValue = `Pr(>|t|)`, low = `2.5 %`, high = `97.5 %`) %>%
-  mutate(vif = vif[term], python = pythonGravity$estimate[match(term, pythonGravity$term)])
-kable(coefficients %>% transmute(term, estimate = round(estimate, 3), low = round(low, 3), high = round(high, 3), pValue = format(pValue, digits = 2), vif = round(vif, 2), python = round(python, 3)),
-      col.names = c("Term", "Estimate", "95% low", "95% high", "p-value", "VIF", "Python estimate"))
+  mutate(vif = vif[term], pipeline = pipelineGravity$estimate[match(term, pipelineGravity$term)])
+kable(coefficients %>% transmute(term, estimate = round(estimate, 3), low = round(low, 3), high = round(high, 3), pValue = format(pValue, digits = 2), vif = round(vif, 2), pipeline = round(pipeline, 3)),
+      col.names = c("Term", "Estimate", "95% low", "95% high", "p-value", "VIF", "Pipeline estimate"))
 ```
 
 ```{r gravity-plot, fig.height = 3.4}

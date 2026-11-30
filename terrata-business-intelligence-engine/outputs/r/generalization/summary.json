@@ -1,0 +1,268 @@
+{
+  "world": {
+    "presenceModel": "logistic · all theories",
+    "presenceColumns": ["logGdpPerCapita", "logPopulation", "logDistanceKm", "incomeGapToUk", "internetUsersPct", "euMember", "englishOfficial", "landlocked"],
+    "sizeModel": "random forest · gravity",
+    "sizeColumns": ["logGdpPerCapita", "logPopulation", "logDistanceKm"],
+    "scoredCountries": 208,
+    "unseenCountries": 170,
+    "unseenInDomain": 48,
+    "domainThreshold": 1.02066831317233,
+    "exportCheck": {
+      "countries": 155,
+      "spearmanExpectedRevenue": 0.600599400599401,
+      "spearmanPresence": 0.692162676033644,
+      "spearmanDistanceOnly": 0.325877348457994,
+      "spearmanInDomain": 0.534343200740055,
+      "inDomainCountries": 47,
+      "seenCountriesRevenueVsExports": 0.633976833976834
+    },
+    "topUnseen": [
+      {
+        "iso3": "LUX",
+        "name": "Luxembourg",
+        "presenceProbability": 0.489148117908089,
+        "expectedRevenue": 88944.0808286219,
+        "extrapolation": true,
+        "nearestMarket": "NOR"
+      },
+      {
+        "iso3": "IMN",
+        "name": "Isle of Man",
+        "presenceProbability": 0.331365735114177,
+        "expectedRevenue": 61249.6604855746,
+        "extrapolation": true,
+        "nearestMarket": "ISL"
+      },
+      {
+        "iso3": "NZL",
+        "name": "New Zealand",
+        "presenceProbability": 0.719561471583449,
+        "expectedRevenue": 22292.2831022893,
+        "extrapolation": false,
+        "nearestMarket": "SGP"
+      },
+      {
+        "iso3": "SVN",
+        "name": "Slovenia",
+        "presenceProbability": 0.663281994732158,
+        "expectedRevenue": 13814.3614452515,
+        "extrapolation": false,
+        "nearestMarket": "LTU"
+      },
+      {
+        "iso3": "QAT",
+        "name": "Qatar",
+        "presenceProbability": 0.411627620231759,
+        "expectedRevenue": 12689.5150411814,
+        "extrapolation": true,
+        "nearestMarket": "ARE"
+      },
+      {
+        "iso3": "KWT",
+        "name": "Kuwait",
+        "presenceProbability": 0.463651388262599,
+        "expectedRevenue": 7012.36224873565,
+        "extrapolation": false,
+        "nearestMarket": "ARE"
+      },
+      {
+        "iso3": "MCO",
+        "name": "Monaco",
+        "presenceProbability": 0.0954455248650924,
+        "expectedRevenue": 5386.630100893,
+        "extrapolation": true,
+        "nearestMarket": "ISL"
+      },
+      {
+        "iso3": "PRI",
+        "name": "Puerto Rico (US)",
+        "presenceProbability": 0.449305617572393,
+        "expectedRevenue": 5254.64284355687,
+        "extrapolation": false,
+        "nearestMarket": "ISR"
+      },
+      {
+        "iso3": "MAC",
+        "name": "Macao SAR, China",
+        "presenceProbability": 0.157050168195372,
+        "expectedRevenue": 5020.87739477658,
+        "extrapolation": true,
+        "nearestMarket": "CYP"
+      },
+      {
+        "iso3": "FRO",
+        "name": "Faroe Islands",
+        "presenceProbability": 0.117450327522159,
+        "expectedRevenue": 4411.26698626563,
+        "extrapolation": true,
+        "nearestMarket": "ISL"
+      },
+      {
+        "iso3": "CYM",
+        "name": "Cayman Islands",
+        "presenceProbability": 0.133940813689726,
+        "expectedRevenue": 3712.23391986252,
+        "extrapolation": true,
+        "nearestMarket": "ISL"
+      },
+      {
+        "iso3": "LIE",
+        "name": "Liechtenstein",
+        "presenceProbability": 0.0308151050683079,
+        "expectedRevenue": 3419.09756400333,
+        "extrapolation": true,
+        "nearestMarket": "ISL"
+      }
+    ]
+  },
+  "gravity": {
+    "n": 36,
+    "rSquared": 0.608845484816611,
+    "coefficients": [
+      {
+        "term": "(Intercept)",
+        "estimate": -3.3115985617902,
+        "stdError": 5.13783263205369,
+        "tValue": -0.644551661945923,
+        "pValue": 0.523811771342013,
+        "ciLow": -13.7770211631377,
+        "ciHigh": 7.15382403955734
+      },
+      {
+        "term": "logGdpPerCapita",
+        "estimate": 1.54247106169068,
+        "stdError": 0.323430015589428,
+        "tValue": 4.76910301253159,
+        "pValue": 3.88318572058693e-05,
+        "ciLow": 0.883665678660753,
+        "ciHigh": 2.20127644472061
+      },
+      {
+        "term": "logPopulation",
+        "estimate": 0.229308598102101,
+        "stdError": 0.150858872797365,
+        "tValue": 1.52002062490624,
+        "pValue": 0.138325957183886,
+        "ciLow": -0.0779808700556575,
+        "ciHigh": 0.53659806625986
+      },
+      {
+        "term": "logDistanceKm",
+        "estimate": -0.809664918568465,
+        "stdError": 0.240854666644867,
+        "tValue": -3.36163268018507,
+        "pValue": 0.00201969630334929,
+        "ciLow": -1.30026981998536,
+        "ciHigh": -0.319060017151568
+      }
+    ]
+  },
+  "customers": {
+    "exportTestRows": 1346,
+    "exportCountries": 38,
+    "aucUkOnlyOnExports": 0.769065454992018,
+    "aucPooledOnExports": 0.76728358050822,
+    "aucRfmOnExports": 0.774300313272798,
+    "aucUkOnlyOnUk": 0.780917241203333,
+    "featureCount": 30
+  },
+  "brazil": {
+    "states": 27,
+    "hubState": "SP",
+    "hubSellerRevenueShare": 0.643717504183444,
+    "rSquared": 0.950961028223733,
+    "coefficients": [
+      {
+        "term": "(Intercept)",
+        "estimate": -3.93900537496305,
+        "stdError": 4.7426914440659,
+        "tValue": -0.830542197699065,
+        "pValue": 0.414770901801023,
+        "ciLow": -13.7500101245993,
+        "ciHigh": 5.87199937467319
+      },
+      {
+        "term": "logGdpPerCapita",
+        "estimate": 0.40842135326846,
+        "stdError": 0.258300915457135,
+        "tValue": 1.58118430415024,
+        "pValue": 0.127491339549689,
+        "ciLow": -0.125914801270149,
+        "ciHigh": 0.942757507807068
+      },
+      {
+        "term": "logPopulation",
+        "estimate": 1.02546934211104,
+        "stdError": 0.102464912309918,
+        "tValue": 10.0080048769219,
+        "pValue": 7.53005556360215e-10,
+        "ciLow": 0.813504521460207,
+        "ciHigh": 1.23743416276187
+      },
+      {
+        "term": "logDistanceKm",
+        "estimate": -0.552969094198398,
+        "stdError": 0.179989128782124,
+        "tValue": -3.07223607303396,
+        "pValue": 0.00539038454406988,
+        "ciLow": -0.925304975246234,
+        "ciHigh": -0.180633213150562
+      }
+    ],
+    "ukCoefficients": [
+      {
+        "term": "(Intercept)",
+        "estimate": -3.3115985617902,
+        "stdError": 5.13783263205369,
+        "tValue": -0.644551661945923,
+        "pValue": 0.523811771342013,
+        "ciLow": -13.7770211631377,
+        "ciHigh": 7.15382403955734
+      },
+      {
+        "term": "logGdpPerCapita",
+        "estimate": 1.54247106169068,
+        "stdError": 0.323430015589428,
+        "tValue": 4.76910301253159,
+        "pValue": 3.88318572058693e-05,
+        "ciLow": 0.883665678660753,
+        "ciHigh": 2.20127644472061
+      },
+      {
+        "term": "logPopulation",
+        "estimate": 0.229308598102101,
+        "stdError": 0.150858872797365,
+        "tValue": 1.52002062490624,
+        "pValue": 0.138325957183886,
+        "ciLow": -0.0779808700556575,
+        "ciHigh": 0.53659806625986
+      },
+      {
+        "term": "logDistanceKm",
+        "estimate": -0.809664918568465,
+        "stdError": 0.240854666644867,
+        "tValue": -3.36163268018507,
+        "pValue": 0.00201969630334929,
+        "ciLow": -1.30026981998536,
+        "ciHigh": -0.319060017151568
+      }
+    ],
+    "loso": {
+      "naive mean": {
+        "mae": 1.24304425659107,
+        "spearman": null
+      },
+      "OLS gravity": {
+        "mae": 0.268668959617217,
+        "spearman": 0.968253968253968
+      },
+      "ridge gravity": {
+        "mae": 0.287554114501954,
+        "spearman": 0.973748473748474
+      }
+    },
+    "ukElasticitiesSpearman": 0.81013431013431,
+    "populationOnlySpearman": 0.857753357753358
+  }
+}

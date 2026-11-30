@@ -58,7 +58,7 @@
   "exp_feature_ablation": {
     "group": "Research",
     "title": "Experiments A-D: what each information block adds",
-    "interpretation": "Behavioural features change repeat-purchase PR-AUC by +0.027 on average over RFM; World Bank context adds -0.001 and Comtrade -0.001. Every comparison uses the same customers, cutoffs, and model families, with customer-clustered bootstrap intervals in the experiment table.",
+    "interpretation": "Behavioural features change repeat-purchase PR-AUC by +0.022 on average over RFM; World Bank context adds -0.001 and Comtrade -0.000. Every comparison uses the same customers, cutoffs, and model families, with customer-clustered bootstrap intervals in the experiment table.",
     "businessRelevance": "Customer behaviour carries the predictive signal; national context mostly duplicates what a customer's own history already reveals.",
     "png": "outputs/figures/exp_feature_ablation.png",
     "svg": "outputs/figures/exp_feature_ablation.svg"
@@ -106,7 +106,7 @@
   "geo_external_ablation": {
     "group": "Geography",
     "title": "External-data ablation for country demand forecasts",
-    "interpretation": "The best configuration is + UN Comtrade \u00b7 Random forest (MAE 1.16 log units). Adding World Bank indicators significantly reduces error for 0 of 5 model families (bootstrap CI of the difference below zero); intervals overlap heavily because only 24 export countries are observed.",
+    "interpretation": "The best configuration is + UN Comtrade \u00b7 Random forest (MAE 1.10 log units). Adding World Bank indicators significantly reduces error for 0 of 5 model families (bootstrap CI of the difference below zero); intervals overlap heavily because only 24 export countries are observed.",
     "businessRelevance": "External context is reported honestly: where it does not improve forecasts, the engine uses it only as descriptive market context, not as a ranking signal.",
     "png": "outputs/figures/geo_external_ablation.png",
     "svg": "outputs/figures/geo_external_ablation.svg"
@@ -114,7 +114,7 @@
   "geo_forecast_next_quarter": {
     "group": "Geography",
     "title": "Next-quarter country demand forecast",
-    "interpretation": "Forecasts use + UN Comtrade \u00b7 Random forest; 80% intervals come from test-period residuals and span roughly a factor of 3.7 above to 2.3 below the point forecast.",
+    "interpretation": "Forecasts use + UN Comtrade \u00b7 Random forest; 80% intervals come from test-period residuals and span roughly a factor of 4.4 above to 2.7 below the point forecast.",
     "businessRelevance": "Forecast ranges, not point values, should drive market prioritization; narrow-interval markets are safer bets.",
     "png": "outputs/figures/geo_forecast_next_quarter.png",
     "svg": "outputs/figures/geo_forecast_next_quarter.svg"
@@ -138,7 +138,7 @@
   "geo_market_clusters": {
     "group": "Geography",
     "title": "Market clustering (PCA biplot)",
-    "interpretation": "K-Means on nine standardized market measures picks k = 6 by silhouette (0.22). Arrows show how each measure loads on the two components; established European markets separate from small, distant ones.",
+    "interpretation": "K-Means on nine standardized market measures picks k = 6 by silhouette (0.23). Arrows show how each measure loads on the two components; established European markets separate from small, distant ones.",
     "businessRelevance": "Market clusters suggest different playbooks: deepen accounts in established markets, test demand cautiously in distant ones.",
     "png": "outputs/figures/geo_market_clusters.png",
     "svg": "outputs/figures/geo_market_clusters.svg"
@@ -154,7 +154,7 @@
   "opp_backtest_rankings": {
     "group": "Opportunity Engine",
     "title": "Opportunity ranking vs traditional rankings (backtest)",
-    "interpretation": "Contacting the engine's top 500 customers at 2011-09-01 would have reached 58.4% of all revenue in the next 90 days, versus 55.9% for the RFM ranking (difference +2.5 points, 95% CI +1.4 to +4.2).",
+    "interpretation": "Contacting the engine's top 500 customers at 2011-09-01 would have reached 58.3% of all revenue in the next 90 days, versus 55.9% for the RFM ranking (difference +2.4 points, 95% CI +1.3 to +4.2).",
     "businessRelevance": "This is the core test of the research question: the combined predictive ranking finds more future revenue per contact than descriptive segmentation.",
     "png": "outputs/figures/opp_backtest_rankings.png",
     "svg": "outputs/figures/opp_backtest_rankings.svg"
@@ -178,7 +178,7 @@
   "opp_sensitivity": {
     "group": "Opportunity Engine",
     "title": "Sensitivity of the ranking to its weights",
-    "interpretation": "Across 100 random weightings, revenue captured at top 250 stays between 46.6% and 48.1%, and the top-100 list keeps a median Jaccard overlap of 0.92 with the base list. Conclusions do not hinge on the exact weights.",
+    "interpretation": "Across 100 random weightings, revenue captured at top 250 stays between 46.7% and 48.6%, and the top-100 list keeps a median Jaccard overlap of 0.93 with the base list. Conclusions do not hinge on the exact weights.",
     "businessRelevance": "Stable rankings mean account teams receive consistent lists even if business priorities shift the weights slightly.",
     "png": "outputs/figures/opp_sensitivity.png",
     "svg": "outputs/figures/opp_sensitivity.svg"
@@ -186,7 +186,7 @@
   "pred_calibration": {
     "group": "Predictions",
     "title": "Probability calibration",
-    "interpretation": "Expected calibration error (decile-weighted): Gradient boosting 0.066, Random forest 0.060, Lasso logistic (L1) 0.084, RFM rule baseline 0.033. RFM rule baseline is best calibrated. Test-period purchase rates differ from training because the test window includes the autumn peak.",
+    "interpretation": "Expected calibration error (decile-weighted): Gradient boosting 0.060, Lasso logistic (L1) 0.084, Logistic regression 0.085, RFM rule baseline 0.033. RFM rule baseline is best calibrated. Test-period purchase rates differ from training because the test window includes the autumn peak.",
     "businessRelevance": "Calibrated probabilities can be multiplied by order values to estimate expected revenue; uncalibrated scores can only rank.",
     "png": "outputs/figures/pred_calibration.png",
     "svg": "outputs/figures/pred_calibration.svg"
@@ -194,7 +194,7 @@
   "pred_confusion_matrix": {
     "group": "Predictions",
     "title": "Confusion matrix of the best model",
-    "interpretation": "At the validation-chosen threshold (0.47) precision is 0.65 and recall 0.59 on test snapshots.",
+    "interpretation": "At the validation-chosen threshold (0.48) precision is 0.66 and recall 0.57 on test snapshots.",
     "businessRelevance": "The threshold trades wasted outreach (false positives) against missed buyers (false negatives); ranking by probability avoids fixing it.",
     "png": "outputs/figures/pred_confusion_matrix.png",
     "svg": "outputs/figures/pred_confusion_matrix.svg"
@@ -202,7 +202,7 @@
   "pred_error_analysis": {
     "group": "Predictions",
     "title": "Calibration and error by customer group",
-    "interpretation": "The largest gap between predicted and actual rates is for frequency = 2-3 orders (0.32 predicted vs 0.24 actual). Discrimination is weakest among single-order customers, who have the least history.",
+    "interpretation": "The largest gap between predicted and actual rates is for frequency = 1 order (0.20 predicted vs 0.13 actual). Discrimination is weakest among single-order customers, who have the least history.",
     "businessRelevance": "Predictions for new and single-order customers carry more uncertainty, so the engine flags them with lower confidence.",
     "png": "outputs/figures/pred_error_analysis.png",
     "svg": "outputs/figures/pred_error_analysis.svg"
@@ -210,7 +210,7 @@
   "pred_feature_importance": {
     "group": "Predictions",
     "title": "Feature importance for repeat purchase",
-    "interpretation": "The most important signals are meanIntervalDays, recencyDays, frequency. Lasso logistic regression sets 3 of 30 coefficients to zero, confirming that a compact set of recency, frequency, and recent-activity features carries most of the signal.",
+    "interpretation": "The most important signals are meanIntervalDays, frequency, revenueLast90. Lasso logistic regression sets 0 of 30 coefficients to zero, confirming that a compact set of recency, frequency, and recent-activity features carries most of the signal.",
     "businessRelevance": "Recent ordering rhythm, not lifetime spend, predicts the next order; campaigns should key off recency relative to each customer's own cycle.",
     "png": "outputs/figures/pred_feature_importance.png",
     "svg": "outputs/figures/pred_feature_importance.svg"
@@ -218,7 +218,7 @@
   "pred_roc_pr_curves": {
     "group": "Predictions",
     "title": "Repeat-purchase ROC and precision-recall curves",
-    "interpretation": "Gradient boosting reaches ROC-AUC 0.810 and PR-AUC 0.704 on the test period, versus 0.784 and 0.630 for the RFM rule. The positive rate is 33%, so PR-AUC is the stricter measure.",
+    "interpretation": "Gradient boosting reaches ROC-AUC 0.792 and PR-AUC 0.694 on the test period, versus 0.784 and 0.630 for the RFM rule. The positive rate is 33%, so PR-AUC is the stricter measure.",
     "businessRelevance": "Better ranking means a fixed outreach budget reaches more customers who will actually buy in the next 60 days.",
     "png": "outputs/figures/pred_roc_pr_curves.png",
     "svg": "outputs/figures/pred_roc_pr_curves.svg"
@@ -258,7 +258,7 @@
   "rec_model_comparison": {
     "group": "Products",
     "title": "Recommendation accuracy on future purchases",
-    "interpretation": "On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 48.5% and NDCG@10 0.108, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers.",
+    "interpretation": "On Sep-Dec 2011 purchases of products new to each customer, Learned reranker (GBM) reaches hit rate@10 49.5% and NDCG@10 0.109, versus 30.6% and 0.053 for popularity. Bars show 95% bootstrap intervals over customers.",
     "businessRelevance": "Personalized cross-sell lists find products customers will actually add far more often than a generic bestseller list.",
     "png": "outputs/figures/rec_model_comparison.png",
     "svg": "outputs/figures/rec_model_comparison.svg"
@@ -322,7 +322,7 @@
   "seg_model_selection": {
     "group": "Segmentation",
     "title": "Choosing the number of segments",
-    "interpretation": "The elbow has no sharp kink and silhouettes are low everywhere (0.12-0.20): customers form a continuum, not islands. k = 4 is the most granular solution that stays stable under resampling (bootstrap ARI 0.89) with no cluster under 3% of customers. GMM BIC is lowest at 8 components, but those mixtures fit density detail rather than better-separated groups (see comparison table).",
+    "interpretation": "The elbow has no sharp kink and silhouettes are low everywhere (0.12-0.20): customers form a continuum, not islands. k = 4 is the most granular solution that stays stable under resampling (bootstrap ARI 0.94) with no cluster under 3% of customers. GMM BIC is lowest at 8 components, but those mixtures fit density detail rather than better-separated groups (see comparison table).",
     "businessRelevance": "A small number of stable, interpretable segments is more actionable than the statistically finest partition.",
     "png": "outputs/figures/seg_model_selection.png",
     "svg": "outputs/figures/seg_model_selection.svg"
@@ -386,7 +386,7 @@
   "surv_cox_hazard_ratios": {
     "group": "Customers",
     "title": "Cox model hazard ratios",
-    "interpretation": "Holdout concordance (customers acquired in 2011) is 0.528. The proportional-hazards assumption is questionable for first order Sep-Nov (Schoenfeld test p < 0.05), so those ratios are time-averaged effects.",
+    "interpretation": "Holdout concordance (customers acquired in 2011) is 0.528. The proportional-hazards assumption is questionable for first order Sep-Nov, Christmas share of first order (Schoenfeld test p < 0.05), so those ratios are time-averaged effects.",
     "businessRelevance": "First-order characteristics give an early, modest signal of which new customers will come back; they complement, not replace, behavioural models.",
     "png": "outputs/figures/surv_cox_hazard_ratios.png",
     "svg": "outputs/figures/surv_cox_hazard_ratios.svg"
@@ -418,7 +418,7 @@
   "value_decile_calibration": {
     "group": "Customers",
     "title": "Decile calibration of predicted spend",
-    "interpretation": "The top predicted decile spends $2.7k on average in the next 90 days versus $16 in the bottom decile; predicted and actual means track each other across deciles.",
+    "interpretation": "The top predicted decile spends $2.7k on average in the next 90 days versus $63 in the bottom decile; predicted and actual means track each other across deciles.",
     "businessRelevance": "Predicted spend is usable as an expected-value input to opportunity scoring, with the caveat that individual predictions are noisy.",
     "png": "outputs/figures/value_decile_calibration.png",
     "svg": "outputs/figures/value_decile_calibration.svg"
@@ -434,7 +434,7 @@
   "value_model_comparison": {
     "group": "Customers",
     "title": "Future 90-day spend: model comparison",
-    "interpretation": "The last-90-day spend baseline has the lowest plain MAE ($318) because most customers spend nothing in a given quarter. Gradient boosting (Poisson) is better where revenue is: value-weighted MAE $5.8k vs $8.6k, and its predicted top 10% hold 85% of the revenue an oracle top 10% would hold (baseline 81%).",
+    "interpretation": "The last-90-day spend baseline has the lowest plain MAE ($318) because most customers spend nothing in a given quarter. Random forest is better where revenue is: value-weighted MAE $9.2k vs $8.6k, and its predicted top 10% hold 84% of the revenue an oracle top 10% would hold (baseline 81%).",
     "businessRelevance": "Ranking customers by predicted future spend, not past spend, focuses account management on where the next quarter's revenue will come from.",
     "png": "outputs/figures/value_model_comparison.png",
     "svg": "outputs/figures/value_model_comparison.svg"

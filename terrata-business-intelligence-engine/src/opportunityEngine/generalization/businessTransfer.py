@@ -1,6 +1,4 @@
-# Does anything learned on the UK wholesaler carry over to other businesses and regions? Olist (a Brazilian online marketplace, 2016-2018)
-# and CDNOW (a US online music retailer, 1997-1998) test three things: a repeat-purchase model built on portable features, the gravity
-# theory across Brazilian states, and whether the UK product vocabulary and co-purchase patterns describe another catalogue.
+# Does anything learned on the UK wholesaler carry over to other businesses and regions? Olist (a Brazilian online marketplace, 2016-2018) and CDNOW (a US online music retailer, 1997-1998) test three things: a repeat-purchase model built on portable features, the gravity theory across Brazilian states, and whether the UK product vocabulary and co-purchase patterns describe another catalogue. This module builds the snapshots and state table that R/generalization.R models, and runs the vocabulary study itself.
 
 from __future__ import annotations
 
@@ -9,15 +7,9 @@ import re
 import numpy as np
 import pandas as pd
 from scipy import stats
-from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.linear_model import LinearRegression, Ridge
-from sklearn.metrics import average_precision_score, roc_auc_score
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
-from opportunityEngine.config import loadFrame, randomSeed
+from opportunityEngine.config import loadFrame
 from opportunityEngine.data.productCategories import OTHER_CATEGORY, categorizeDescription
-from opportunityEngine.evaluation.ols import fitOls
 from opportunityEngine.generalization import sources
 
 HORIZON_DAYS = 60
@@ -68,60 +60,24 @@ def snapshots(orders: pd.DataFrame, cutoffs) -> pd.DataFrame:
     return pd.concat([portableSnapshot(orders, cutoff) for cutoff in cutoffs], ignore_index=True)
 
 
-def rankNormalized(frame: pd.DataFrame) -> pd.DataFrame:
-    # Percentile of each feature within its business and cutoff: "relative" behaviour, free of currency and catalogue scale
-    out = frame.copy()
-    out[PORTABLE_FEATURES] = frame.groupby("cutoff")[PORTABLE_FEATURES].rank(pct=True, na_option="keep")
-    return out
+def businessSnapshots(orders: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    # Train and test snapshots of every business in one frame, as R reads them
+    frames = []
+    for name, frame in orders.items():
+        for split, cutoffs in zip(("train", "test"), CUTOFFS[name]):
+            frames.append(snapshots(frame, cutoffs).assign(business=name, split=split))
+    combined = pd.concat(frames, ignore_index=True)
+    combined["customerId"] = combined["customerId"].astype(str)
+    return combined
 
 
-def customerAuc(labels: np.ndarray, scores: np.ndarray, groups: np.ndarray, seed: int, draws: int = 300) -> tuple[float, float, float]:
-    rng = np.random.default_rng(seed)
-    unique = np.unique(groups)
-    position = {g: i for i, g in enumerate(unique)}
-    index = np.array([position[g] for g in groups])
-    members = [np.where(index == i)[0] for i in range(len(unique))]
-    boots = []
-    for _ in range(draws):
-        rows = np.concatenate([members[i] for i in rng.integers(0, len(unique), len(unique))])
-        if labels[rows].min() != labels[rows].max():
-            boots.append(roc_auc_score(labels[rows], scores[rows]))
-    return float(roc_auc_score(labels, scores)), float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
+def businessProfiles(orders: dict[str, pd.DataFrame]) -> dict:
+    return {name: {"orders": int(len(f)), "customers": int(f["customerId"].nunique()), "from": f["invoiceDate"].min(), "to": f["invoiceDate"].max(),
+                   "repeatCustomerShare": float((f.groupby("customerId").size() > 1).mean())} for name, f in orders.items()}
 
 
-def repeatPurchaseTransfer(orders: dict[str, pd.DataFrame], seed: int) -> pd.DataFrame:
-    def model():
-        return HistGradientBoostingClassifier(learning_rate=0.05, max_depth=3, max_iter=300, random_state=seed)
-
-    built = {name: (snapshots(frame, CUTOFFS[name][0]), snapshots(frame, CUTOFFS[name][1])) for name, frame in orders.items()}
-    rows = []
-    for variant, transform in [("raw features", lambda f: f), ("within-business percentiles", rankNormalized)]:
-        ukTrain = transform(built["UK gift wholesaler"][0])
-        ukModel = model().fit(ukTrain[PORTABLE_FEATURES], ukTrain["purchased"])
-        for name, (train, test) in built.items():
-            train, test = transform(train), transform(test)
-            labels, groups = test["purchased"].to_numpy(), test["customerId"].astype(str).to_numpy()
-            own = model().fit(train[PORTABLE_FEATURES], train["purchased"])
-            raw = built[name][1]
-            candidates = {
-                "UK-trained model (zero-shot)": ukModel.predict_proba(test[PORTABLE_FEATURES])[:, 1],
-                "model trained on this business": own.predict_proba(test[PORTABLE_FEATURES])[:, 1],
-                "RFM rank rule": (-raw["recencyDays"].rank() + raw["frequency"].rank() + raw["logMonetary"].rank()).to_numpy(),
-                "recency only": -raw["recencyDays"].to_numpy(),
-            }
-            for method, scores in candidates.items():
-                if (variant != "raw features" and method in ("RFM rank rule", "recency only")) or (name == "UK gift wholesaler" and method.startswith("UK-trained")):
-                    continue
-                auc, low, high = customerAuc(labels, scores, groups, seed)
-                rows.append({"business": name, "variant": variant, "method": method, "rocAuc": auc, "ciLow": low, "ciHigh": high,
-                             "prAuc": float(average_precision_score(labels, scores)), "baseRate": float(labels.mean()),
-                             "testSnapshots": int(len(test)), "customers": int(test["customerId"].nunique()),
-                             "repeatCustomerShare": float((orders[name].groupby("customerId").size() > 1).mean())})
-    return pd.DataFrame(rows)
-
-
-def brazilGravity(seed: int) -> tuple[pd.DataFrame, dict]:
-    # The gravity theory one level down: Brazilian states buying from a marketplace whose sellers cluster in Sao Paulo
+def brazilStates() -> tuple[pd.DataFrame, dict]:
+    # Olist revenue by Brazilian state with IBGE population and GDP, and distance from the state where most seller revenue originates
     olist = sources.olistTables()
     centroids = sources.brazilStateCentroids(olist["geolocation"])
     items = olist["order_items"].merge(olist["orders"][["order_id", "customer_id", "order_status"]], on="order_id")
@@ -136,34 +92,7 @@ def brazilGravity(seed: int) -> tuple[pd.DataFrame, dict]:
     states["logPopulation"] = np.log(states["population"])
     states["logRevenue"] = np.log(states["revenue"])
     states["logRevenuePerCapita"] = states["logRevenue"] - states["logPopulation"]
-    columns = ["logGdpPerCapita", "logPopulation", "logDistanceKm"]
-    fit = fitOls(states, "logRevenue", columns)
-    loso = {}
-    for name, estimator in {"naive mean": None, "OLS gravity": LinearRegression(), "ridge gravity": make_pipeline(StandardScaler(), Ridge(alpha=3.0))}.items():
-        predictions = []
-        for position in range(len(states)):
-            train = states.drop(states.index[position])
-            if estimator is None:
-                predictions.append(train["logRevenue"].mean())
-            else:
-                predictions.append(estimator.fit(train[columns], train["logRevenue"]).predict(states.iloc[[position]][columns])[0])
-        predictions = np.array(predictions)
-        loso[name] = {"mae": float(np.mean(np.abs(states["logRevenue"] - predictions))), "spearman": float(stats.spearmanr(states["logRevenue"], predictions).statistic) if estimator is not None else None}
-        states[f"pred_{name}"] = predictions
-    # Transfer the UK wholesaler's country elasticities unchanged; only the ranking is compared because the intercepts mean different things
-    from opportunityEngine.generalization.countryTransfer import THEORY_BLOCKS, worldFrame
-    world = worldFrame()
-    ukFit = fitOls(world.loc[world["present"].eq(1)], "logRevenue", THEORY_BLOCKS["gravity"])
-    beta = ukFit["coefficients"].set_index("term")["estimate"]
-    transferred = sum(beta[c] * states[c] for c in columns)
-    summary = {
-        "states": int(len(states)), "hubState": str(sellerShare.idxmax()), "hubSellerRevenueShare": float(sellerShare.max()),
-        "rSquared": fit["rSquared"], "coefficients": fit["coefficients"].drop(columns=["vif"]).to_dict("records"),
-        "ukCoefficients": ukFit["coefficients"].drop(columns=["vif"]).to_dict("records"), "loso": loso,
-        "ukElasticitiesSpearman": float(stats.spearmanr(transferred, states["logRevenue"]).statistic),
-        "populationOnlySpearman": float(stats.spearmanr(states["logPopulation"], states["logRevenue"]).statistic),
-    }
-    return states.drop(columns=["lat", "lng"]), summary
+    return states.drop(columns=["lat", "lng"]), {"state": str(sellerShare.idxmax()), "share": float(sellerShare.max())}
 
 
 # Author's judgement of the acceptable UK category for Olist's 25 largest categories by revenue ("other" = no UK equivalent), used only to
@@ -265,14 +194,3 @@ def semanticTransfer() -> tuple[pd.DataFrame, dict]:
         "examplesMapped": categories.loc[categories["mapped"]].nlargest(6, "revenue")[["englishCategory", "ukCategory"]].values.tolist(),
     }
     return categories.sort_values("revenue", ascending=False), summary
-
-
-def run() -> dict:
-    seed = randomSeed()
-    orders = businessOrders()
-    repeat = repeatPurchaseTransfer(orders, seed)
-    states, gravity = brazilGravity(seed)
-    categories, semantics = semanticTransfer()
-    profiles = {name: {"orders": int(len(f)), "customers": int(f["customerId"].nunique()), "from": f["invoiceDate"].min(), "to": f["invoiceDate"].max(),
-                       "repeatCustomerShare": float((f.groupby("customerId").size() > 1).mean())} for name, f in orders.items()}
-    return {"repeat": repeat, "states": states, "brazilGravity": gravity, "categories": categories, "semantics": semantics, "profiles": profiles}

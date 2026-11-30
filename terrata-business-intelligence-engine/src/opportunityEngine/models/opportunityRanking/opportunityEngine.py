@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 from datetime import datetime, timezone
 
-import joblib
 import numpy as np
 import pandas as pd
 
@@ -14,7 +13,7 @@ from opportunityEngine.data.countries import countryReference
 from opportunityEngine.explainability.evidence import confidenceFrom, percentileRank, pseudonymize, usd, scoreComponents
 from opportunityEngine.export.schemas import Opportunity
 from opportunityEngine.models.baselines.rfm import quintileScore
-from opportunityEngine.models.modelFactory import frameFor
+from opportunityEngine.rModels import resultFrame
 from opportunityEngine.visualization.style import BLUE, CATEGORICAL, INK_SECONDARY, MUTED, ORANGE, newFigure, saveFigure
 
 BACKTEST_CUTOFF = pd.Timestamp("2011-09-01")
@@ -51,9 +50,11 @@ def analysisPeriod() -> dict:
     return {"dataFrom": DATA_FROM, "dataTo": DATA_TO, "scoredAsOf": SCORED_AS_OF}
 
 
-def loadBestModel(prefix: str, metricsName: str):
-    best = loadJson("metrics", metricsName)["bestModel"]
-    return best, joblib.load(PATHS["models"] / f"{prefix}_{best}.joblib")
+def bestTestPredictions(task: str, column: str) -> pd.DataFrame:
+    # Test-period predictions of the selected model, written by the R model script (trained only on labels before the test cutoffs)
+    best = loadJson("metrics", task)["bestModel"]
+    predictions = resultFrame(task, "testPredictions" if task == "customerValue" else "testProbabilities")
+    return predictions[["customerId", "cutoff", best]].rename(columns={best: column})
 
 
 # ---------------------------------------------------------------- customer ranking and backtest
@@ -71,14 +72,15 @@ def engineScore(frame: pd.DataFrame, weights: dict) -> pd.Series:
 
 def backtestFrame() -> pd.DataFrame:
     # Predictions at the 2011-09-01 cutoff (models trained only on earlier labels) joined to actual outcomes.
-    repeatName, repeatBundle = loadBestModel("repeatPurchase", "repeatPurchase")
-    valueName, valueBundle = loadBestModel("customerValue", "customerValue")
     repeat = loadFrame("features", "repeatPurchase_test")
     value = loadFrame("features", "customerValue_test")
     repeat = repeat.loc[repeat["cutoff"] == BACKTEST_CUTOFF].copy()
     value = value.loc[value["cutoff"] == BACKTEST_CUTOFF].copy()
-    repeat["purchaseProbability"] = repeatBundle["model"].predict_proba(frameFor(repeat, repeatBundle["features"]))[:, 1]
-    value["predictedSpend"] = valueBundle["model"].predict(frameFor(value, valueBundle["features"]))
+    cutoff = str(pd.Timestamp(BACKTEST_CUTOFF).date())
+    repeatPredictions = bestTestPredictions("repeatPurchase", "purchaseProbability")
+    valuePredictions = bestTestPredictions("customerValue", "predictedSpend")
+    repeat = repeat.merge(repeatPredictions.loc[repeatPredictions["cutoff"] == cutoff, ["customerId", "purchaseProbability"]], on="customerId")
+    value = value.merge(valuePredictions.loc[valuePredictions["cutoff"] == cutoff, ["customerId", "predictedSpend"]], on="customerId")
     frame = value[["customerId", "recencyDays", "frequency", "monetary", "predictedSpend", "futureRevenue"]].merge(
         repeat[["customerId", "purchaseProbability", "purchased"]], on="customerId")
     frame["rfmScore"] = quintileScore(frame["recencyDays"], higherIsBetter=False) + quintileScore(frame["frequency"]) + quintileScore(frame["monetary"])

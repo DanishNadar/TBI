@@ -5,7 +5,7 @@
   "featureGroups": [
     "rfm"
   ],
-  "runAt": "2026-11-27T03:35:56+00:00",
+  "runAt": "2026-11-30T22:02:38+00:00",
   "randomSeed": 571,
   "features": [
     "recencyDays",
@@ -65,29 +65,29 @@
       "task": "repeatPurchase",
       "model": "ridgeLogistic",
       "features": 3,
-      "rocAuc": 0.7887963378546826,
-      "prAuc": 0.6655040722066754,
+      "rocAuc": 0.788826504069236,
+      "prAuc": 0.665457756649522,
       "mae": null,
+      "top10RevenueCapture": null,
       "deltaPrimary": null,
       "deltaCiLow": null,
       "deltaCiHigh": null,
       "pValue": null,
-      "params": "{'C': 0.01}",
-      "top10RevenueCapture": null
+      "params": "{lambda: 0.01}"
     },
     {
       "task": "repeatPurchase",
       "model": "gradientBoosting",
       "features": 3,
-      "rocAuc": 0.7963065197343179,
-      "prAuc": 0.6791297155177515,
+      "rocAuc": 0.795516308474004,
+      "prAuc": 0.679250680731463,
       "mae": null,
+      "top10RevenueCapture": null,
       "deltaPrimary": null,
       "deltaCiLow": null,
       "deltaCiHigh": null,
       "pValue": null,
-      "params": "{'learning_rate': 0.03, 'max_depth': 2}",
-      "top10RevenueCapture": null
+      "params": "{shrinkage: 0.03, interactionDepth: 3}"
     },
     {
       "task": "customerValue",
@@ -95,13 +95,13 @@
       "features": 3,
       "rocAuc": null,
       "prAuc": null,
-      "mae": 710.2521688132542,
+      "mae": 600.115569327687,
+      "top10RevenueCapture": 0.803887641200411,
       "deltaPrimary": null,
       "deltaCiLow": null,
       "deltaCiHigh": null,
       "pValue": null,
-      "params": "{'alpha': 100.0}",
-      "top10RevenueCapture": 0.803762294402898
+      "params": "{lambda: 1}"
     },
     {
       "task": "customerValue",
@@ -109,13 +109,13 @@
       "features": 3,
       "rocAuc": null,
       "prAuc": null,
-      "mae": 433.562780926013,
+      "mae": 422.847491943346,
+      "top10RevenueCapture": 0.835503949620591,
       "deltaPrimary": null,
       "deltaCiLow": null,
       "deltaCiHigh": null,
       "pValue": null,
-      "params": "{'learning_rate': 0.03}",
-      "top10RevenueCapture": 0.8370173471427634
+      "params": "{shrinkage: 0.1}"
     }
   ]
 }

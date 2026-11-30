@@ -6,94 +6,97 @@
   "censored": 1485,
   "kaplanMeier": {
     "valueTercile": {
-      "testStatistic": 107.55526256822289,
-      "pValue": 4.4123655332569514e-24,
+      "testStatistic": 107.555262568223,
+      "pValue": 4.41236553325606e-24,
       "degreesOfFreedom": 2
     },
     "isUk": {
-      "testStatistic": 0.0556551810276547,
-      "pValue": 0.8134997898616472,
+      "testStatistic": 0.0556551810276546,
+      "pValue": 0.813499789861647,
       "degreesOfFreedom": 1
     },
     "acquiredInAutumn": {
-      "testStatistic": 3.631505947507331,
-      "pValue": 0.05669549330716196,
+      "testStatistic": 3.6315059475074,
+      "pValue": 0.0566954933071595,
       "degreesOfFreedom": 1
     },
-    "overallMedianDays": 140.0,
-    "secondOrderWithin90Days": 0.4046090085687821,
-    "secondOrderWithin180Days": 0.5557369991374714,
+    "overallMedianDays": 140,
+    "secondOrderWithin90Days": 0.404609008568781,
+    "secondOrderWithin180Days": 0.555736999137472,
     "valueTercilePairwise": {
-      "High first order vs Low first order": 8.094780530285354e-25,
-      "High first order vs Mid first order": 0.0002468135215333915,
-      "Low first order vs Mid first order": 2.110745299690918e-11
+      "High first order vs Low first order": 8.09478053028528e-25,
+      "High first order vs Mid first order": 0.000246813521533383,
+      "Low first order vs Mid first order": 2.11074529969112e-11
     }
   },
   "cox": {
     "trainCustomers": 2614,
     "holdoutCustomers": 1536,
-    "trainConcordance": 0.5722998153140146,
-    "holdoutConcordance": 0.5281072133773824,
-    "penalizer": 0.01,
+    "trainConcordance": 0.572330176423888,
+    "holdoutConcordance": 0.527703293719186,
     "coefficients": [
       {
         "covariate": "logFirstOrderValue",
-        "coef": 0.17875154464929272,
-        "hazardRatio": 1.195723623326598,
-        "hrLow": 1.1318754181572788,
-        "hrHigh": 1.2631734557050145,
-        "pValue": 1.7209852674979212e-10,
-        "phTestP": 0.40076957438081173
+        "coef": 0.181934504358657,
+        "hazardRatio": 1.1995356269518,
+        "hrLow": 1.13468999544587,
+        "hrHigh": 1.2680870776174,
+        "pValue": 1.39641690581594e-10,
+        "phTestP": 0.245983707396711,
+        "_row": "logFirstOrderValue"
       },
       {
         "covariate": "logFirstOrderItems",
-        "coef": 0.08716154706694064,
-        "hazardRatio": 1.0910729251128015,
-        "hrLow": 1.0331696958534249,
-        "hrHigh": 1.152221297906798,
-        "pValue": 0.001731299711480163,
-        "phTestP": 0.904149508834926
+        "coef": 0.0871213913763525,
+        "hazardRatio": 1.09102911320567,
+        "hrLow": 1.03241032509044,
+        "hrHigh": 1.15297619263742,
+        "pValue": 0.00198831449808178,
+        "phTestP": 0.461989620577423,
+        "_row": "logFirstOrderItems"
       },
       {
         "covariate": "isUk",
-        "coef": 0.049372998190026204,
-        "hazardRatio": 1.0506121540964117,
-        "hrLow": 1.003194488518743,
-        "hrHigh": 1.1002710949547647,
-        "pValue": 0.03614279622933336,
-        "phTestP": 0.16761012809423934
+        "coef": 0.0507476337584752,
+        "hazardRatio": 1.05205735601749,
+        "hrLow": 1.00416331606849,
+        "hrHigh": 1.10223572464682,
+        "pValue": 0.0327828178838299,
+        "phTestP": 0.190085746600166,
+        "_row": "isUk"
       },
       {
         "covariate": "acquiredInAutumn",
-        "coef": -0.1302421491389947,
-        "hazardRatio": 0.8778828266100229,
-        "hrLow": 0.8348777210866185,
-        "hrHigh": 0.9231031536615237,
-        "pValue": 3.730138012273827e-07,
-        "phTestP": 3.512472538978433e-05
+        "coef": -0.132691300393,
+        "hazardRatio": 0.875735389556858,
+        "hrLow": 0.832386265413252,
+        "hrHigh": 0.921342055231481,
+        "pValue": 3.01062619265644e-07,
+        "phTestP": 5.0796111899428e-06,
+        "_row": "acquiredInAutumn"
       },
       {
         "covariate": "firstOrderSeasonalShare",
-        "coef": -0.022585569225806713,
-        "hazardRatio": 0.9776675753564286,
-        "hrLow": 0.9270842945351335,
-        "hrHigh": 1.0310107651889415,
-        "pValue": 0.40470039210382114,
-        "phTestP": 0.6818315767466873
+        "coef": -0.0221927435048134,
+        "hazardRatio": 0.978051703769431,
+        "hrLow": 0.926894670507564,
+        "hrHigh": 1.03203218842812,
+        "pValue": 0.418136284085597,
+        "phTestP": 0.0392040699151208,
+        "_row": "firstOrderSeasonalShare"
       },
       {
         "covariate": "firstOrderAvgUnitPrice",
-        "coef": 0.016742348192780202,
-        "hazardRatio": 1.0168832867531574,
-        "hrLow": 0.9716662767618565,
-        "hrHigh": 1.0642044944936766,
-        "pValue": 0.4706450158203348,
-        "phTestP": 0.06902455815305333
+        "coef": 0.0172428653722732,
+        "hazardRatio": 1.01739238170247,
+        "hrLow": 0.971824236098164,
+        "hrHigh": 1.06509718516803,
+        "pValue": 0.460807764360015,
+        "phTestP": 0.0889587065497107,
+        "_row": "firstOrderAvgUnitPrice"
       }
     ],
-    "phViolations": [
-      "first order Sep-Nov"
-    ]
+    "phViolations": ["acquiredInAutumn", "firstOrderSeasonalShare"]
   },
   "firstOrderAfter": "2010-03-01",
   "studyEnd": "2011-12-09"

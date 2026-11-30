@@ -9,7 +9,7 @@
     "trade"
   ],
   "compareWith": "C",
-  "runAt": "2026-11-27T03:35:56+00:00",
+  "runAt": "2026-11-30T22:02:38+00:00",
   "randomSeed": 571,
   "features": [
     "recencyDays",
@@ -106,29 +106,29 @@
       "task": "repeatPurchase",
       "model": "ridgeLogistic",
       "features": 40,
-      "rocAuc": 0.796908178349728,
-      "prAuc": 0.6931480385597661,
+      "rocAuc": 0.797171631183848,
+      "prAuc": 0.692926335059497,
       "mae": null,
-      "deltaPrimary": -0.0007341147193187236,
-      "deltaCiLow": -0.002228567550108887,
-      "deltaCiHigh": 0.00044454230990732184,
-      "pValue": 0.32,
-      "params": "{'C': 0.1}",
-      "top10RevenueCapture": null
+      "top10RevenueCapture": null,
+      "deltaPrimary": -0.000846792595903145,
+      "deltaCiLow": -0.00210189770972465,
+      "deltaCiHigh": 0.000329626076882646,
+      "pValue": 0.26,
+      "params": "{lambda: 0.001}"
     },
     {
       "task": "repeatPurchase",
       "model": "gradientBoosting",
       "features": 40,
-      "rocAuc": 0.8068191602248578,
-      "prAuc": 0.702604664306222,
+      "rocAuc": 0.791264289426626,
+      "prAuc": 0.69296965107413,
       "mae": null,
-      "deltaPrimary": -0.0005444243372019208,
-      "deltaCiLow": -0.0012417522922247958,
-      "deltaCiHigh": 0.00019240156151999175,
-      "pValue": 0.14,
-      "params": "{'learning_rate': 0.03, 'max_depth': 3}",
-      "top10RevenueCapture": null
+      "top10RevenueCapture": null,
+      "deltaPrimary": 0.000112008012591591,
+      "deltaCiLow": -0.000352026290805976,
+      "deltaCiHigh": 0.000650436832705034,
+      "pValue": 0.76,
+      "params": "{shrinkage: 0.03, interactionDepth: 7}"
     },
     {
       "task": "customerValue",
@@ -136,13 +136,13 @@
       "features": 40,
       "rocAuc": null,
       "prAuc": null,
-      "mae": 1734.3082540779005,
-      "deltaPrimary": -116.29394781892097,
-      "deltaCiLow": -136.15024122087436,
-      "deltaCiHigh": -96.98929500014997,
-      "pValue": 0.0,
-      "params": "{'alpha': 100.0}",
-      "top10RevenueCapture": 0.8149476189532523
+      "mae": 708.570611763847,
+      "top10RevenueCapture": 0.81394303419712,
+      "deltaPrimary": -51.7567084536763,
+      "deltaCiLow": -93.8137087420084,
+      "deltaCiHigh": -6.52447678116789,
+      "pValue": 0.04,
+      "params": "{lambda: 1}"
     },
     {
       "task": "customerValue",
@@ -150,13 +150,13 @@
       "features": 40,
       "rocAuc": null,
       "prAuc": null,
-      "mae": 410.3780349482866,
-      "deltaPrimary": -6.573048075597455,
-      "deltaCiLow": -10.626822791889598,
-      "deltaCiHigh": -3.174671622081458,
+      "mae": 384.890978384521,
+      "top10RevenueCapture": 0.845098443122507,
+      "deltaPrimary": -0.575831542208391,
+      "deltaCiLow": -0.806619126280708,
+      "deltaCiHigh": -0.358534866664806,
       "pValue": 0.0,
-      "params": "{'learning_rate': 0.03}",
-      "top10RevenueCapture": 0.8467123033681028
+      "params": "{shrinkage: 0.03}"
     }
   ]
 }

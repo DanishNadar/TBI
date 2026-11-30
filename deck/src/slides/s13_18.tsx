@@ -125,7 +125,7 @@ const STAGES = [
   { t: 'Raw transactions', d: `${fmt.int(R.kpis.rawRows)} invoice lines, 8 columns, two workbook sheets (Dec 2009 – Dec 2011).` },
   { t: 'Data validation', d: `10 logged cleaning rules → ${fmt.int(R.kpis.salesLines)} sales lines in US$; 21 automated checks pass.` },
   { t: 'Feature engineering', d: `${fmt.int(R.grains.snapshotSplits.train + R.grains.snapshotSplits.validation + R.grains.snapshotSplits.test)} leakage-safe customer snapshots; pair statistics; ${R.grains.countryQuarters} country-quarters.` },
-  { t: 'Predictive models', d: 'GBM (60-day purchase), Poisson GBM (90-day value), GBM reranker (cross-sell), random forest (country demand): each beat its baseline on held-out data.' },
+  { t: 'Predictive models', d: 'All trained in R: gradient boosting (60-day purchase), random forest (90-day value), GBM reranker (cross-sell), random forest (country demand), each compared with its baseline on held-out data.' },
   { t: 'Geographic enrichment', d: `Daily FX, ${R.calendar.holidayMarkets}-market holiday calendars, ERA5 weather, OECD confidence, product families; annual context kept as labelled context only.` },
   { t: 'Opportunity ranking', d: 'Percentile-normalized components × documented weights → a 0–100 priority index within each opportunity type.' },
   { t: 'Business recommendations', d: `${OPP_TOTAL} opportunities with evidence, confidence, uncertainty, limitations, and an action; a dated market playbook.` },
@@ -460,7 +460,7 @@ function S18({ step, n }: SlideProps) {
         </div>
       </div>
       <AnimatePresence>{step >= 2 && <Finale />}</AnimatePresence>
-      <Sources files={['reports/final_report.md §17', 'reports/12_limitations_ethics.md', 'IMPLEMENTATION_STATUS.md']} />
+      <Sources files={['reports/final_report.md §17', 'reports/12_limitations_ethics.md', 'ROADMAP.md']} />
       <p className="xsmall muted" style={{ marginTop: 4 }}>Data: Chen, D. (2019). Online Retail II. UCI ML Repository, doi:10.24432/C5CG6D (CC BY 4.0) · World Bank WDI · UN Comtrade · FRED DEXUSUK · ECB reference rates · Nager.Date · Open-Meteo ERA5 (CC BY 4.0) · OECD CCI · Natural Earth via world-atlas.</p>
     </>
   )

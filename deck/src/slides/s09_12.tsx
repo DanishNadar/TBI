@@ -35,10 +35,11 @@ function S9({ step, n }: SlideProps) {
   const a = R.customers.active as Cust
   const b = R.customers.quiet as Cust
   type V = { model: string; label: string; mae: number; maeCiLow: number; maeCiHigh: number; valueWeightedMae: number; top10RevenueCapture: number; totalBias: number }
+  const chosen = R.value.bestModel as string
   const vm = (R.value.models as V[]).filter((m) => ['historicalBaseline', 'gradientBoosting', 'randomForest'].includes(m.model))
-  const tone = (m: V) => (m.model === 'gradientBoosting' ? 'hl' : m.model === 'historicalBaseline' ? 'base' : undefined) as 'hl' | 'base' | undefined
+  const tone = (m: V) => (m.model === chosen ? 'hl' : m.model === 'historicalBaseline' ? 'base' : undefined) as 'hl' | 'base' | undefined
   const S = R.survival
-  const base = vm.find((m) => m.model === 'historicalBaseline')!, gb = vm.find((m) => m.model === 'gradientBoosting')!
+  const base = vm.find((m) => m.model === 'historicalBaseline')!, gb = vm.find((m) => m.model === chosen)!
   const linear = (R.value.models as V[]).filter((m) => ['linear', 'ridge', 'lasso'].includes(m.model))
   const maxMae = Math.max(...vm.map((m) => m.maeCiHigh)) * 1.1
   const maxVw = Math.max(...vm.map((m) => m.valueWeightedMae)) * 1.15
@@ -47,7 +48,7 @@ function S9({ step, n }: SlideProps) {
       <SlideHead n={n} section="Predictive modelling · customer value" title="How much will a customer spend in the next 90 days?"
         lede="Past spend is a feature; future spend is the target (zero if no order). Most customers spend nothing in a given quarter, which changes which error metric is fair." />
       <ResearchStrip logic={{ q: 'How much will a customer spend in the next 90 days?', m: 'linear, ridge, lasso (log spend), forest, Poisson GBM vs last-quarter spend', e: 'chronological cutoffs; test Jul–Sep 2011',
-        r: `value-weighted MAE ${fmt.usdK(base.valueWeightedMae)} → ${fmt.usdK(gb.valueWeightedMae)}`, i: 'the business metric decides the winner', n: 'what should we offer them?' }} />
+        r: `top-decile revenue capture ${fmt.pct(base.top10RevenueCapture)} → ${fmt.pct(gb.top10RevenueCapture)}`, i: 'the business metric decides the winner', n: 'what should we offer them?' }} />
       <div className="body cols-2">
         <div className="stack">
           <div className="row" style={{ justifyContent: 'space-between' }}><span className="small" style={{ fontWeight: 600 }}>Two real customers, both once valuable (scored as of 2011-12-10)</span><Tag kind="prediction" /></div>
@@ -83,12 +84,12 @@ function S9({ step, n }: SlideProps) {
             <HBars rows={vm.map((m) => ({ label: m.label, value: m.top10RevenueCapture, tone: tone(m) }))} domain={[0.7, 0.9]} format={(v) => fmt.pct(v)} height={22} />
           </div>
           <div className="callout small">
-            <b>{base.mae < gb.mae ? 'Plain MAE favours the baseline' : 'GBM wins plain MAE too'}</b> ({fmt.usd(base.mae)} vs {fmt.usd(gb.mae)}): “zero” is right for most customers. Where the money is, Poisson GBM wins: {fmt.usdK(gb.valueWeightedMae)} vs {fmt.usdK(base.valueWeightedMae)} value-weighted, top-decile capture {fmt.pct(gb.top10RevenueCapture)} vs {fmt.pct(base.top10RevenueCapture)}.
+            <b>{base.mae < gb.mae ? 'Plain MAE favours the baseline' : `${gb.label} wins plain MAE too`}</b> ({fmt.usd(base.mae)} vs {fmt.usd(gb.mae)}): “zero” is right for most customers. {gb.valueWeightedMae < base.valueWeightedMae ? `Weighted by real spend, ${gb.label} wins (${fmt.usdK(gb.valueWeightedMae)} vs ${fmt.usdK(base.valueWeightedMae)}).` : `On value-weighted error the baseline still wins (${fmt.usdK(base.valueWeightedMae)} vs ${fmt.usdK(gb.valueWeightedMae)}), because the models over-predict levels.`} Where the decision is, finding the top spenders, {gb.label} wins: top-decile capture {fmt.pct(gb.top10RevenueCapture)} vs {fmt.pct(base.top10RevenueCapture)}.
           </div>
           <TechPanel label="Why value differs from purchase probability">
             <p>Probability answers “will they order?”; value answers “how much, including zero?”. The target is zero-inflated and heavy-tailed, so error metrics disagree.</p>
             <p className="eq">MAE = (1/n) Σ |ŷᵢ − yᵢ| · value-weighted MAE = Σ wᵢ |ŷᵢ − yᵢ|, wᵢ = yᵢ / Σ y</p>
-            <p>Poisson GBM minimizes the Poisson deviance <span className="eq">2 Σ [y log(y/μ) − (y − μ)]</span>, which suits non-negative, skewed spend without a log back-transform.</p>
+            <p>Poisson GBM minimizes the Poisson deviance <span className="eq">2 Σ [y log(y/μ) − (y − μ)]</span>, which suits non-negative, skewed spend without a log back-transform. The production model is whichever family has the lowest value-weighted error on the validation window: here {gb.label}.</p>
           </TechPanel>
           <Expander label="Regularization and why the linear models look bad">
             <p>Linear, ridge and lasso on log spend: plain MAE {fmt.usd(Math.min(...linear.map((m) => m.mae)))}–{fmt.usd(Math.max(...linear.map((m) => m.mae)))}, value-weighted above {fmt.usdK(Math.min(...linear.map((m) => m.valueWeightedMae)))}. They rank well but over-predict totals after back-transforming a target full of zeros.</p>

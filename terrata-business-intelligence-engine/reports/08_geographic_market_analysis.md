@@ -4,39 +4,39 @@ Online Retail II records each customer's **country only**, so all geographic ana
 
 ## Methods
 - **Market panel** (`features/marketFeatures.py`): 24 export countries with at least 3 customers x 8 seasonal quarters (Dec-Feb, Mar-May, Jun-Aug, Sep-Nov, from 2009-12-01). Features at quarter t: log revenue, previous-quarter log revenue, log customers, orders, average order value, products, cumulative customers, repeat rate to date, target-season indicators. Target: log revenue in quarter t + 1. World Bank and Comtrade values for the target's calendar year use the previous year's figures (publication lag). One row per country-quarter: national indicators are not repeated across transactions.
-- **Models** for each feature set: multiple regression, ridge, lasso, random forest, GAM (smoothing splines on the three lagged-demand terms, linear elsewhere). Hyperparameters by expanding-window time-series cross-validation inside the training quarters. Test: the last 2 quarters (48 country-quarters; 96 training rows). Baseline: seasonal naive (same quarter last year).
-- **Cross-country regression** (`evaluation/ols.py`, replicated in `r_analysis/01_regression.R`): log Jan-Nov 2011 revenue on log GDP per capita, log population, log distance from the UK, and internet use — a gravity-style specification, one row per export country.
+- **Models** for each feature set (`R/marketModels.R`): multiple regression, ridge, lasso, random forest, GAM (`mgcv` smoothing splines on the three lagged-demand terms, linear elsewhere, smoothness by REML). Hyperparameters by expanding-window time-series cross-validation inside the training quarters. Test: the last 2 quarters (48 country-quarters; 96 training rows). Baseline: seasonal naive (same quarter last year).
+- **Cross-country regression** (`lm` in `R/marketModels.R`, discussed in `r_analysis/07_geographic_and_external_data.md`): log Jan-Nov 2011 revenue on log GDP per capita, log population, log distance from the UK, and internet use — a gravity-style specification, one row per export country.
 - **Market clustering:** standardized market measures -> PCA -> K-Means (k by silhouette).
 - **Country-category screen:** demonstrated demand (2011 revenue, growth vs 2010, buyers, preference index) against UK-sourced imports in mapped HS chapters (speculative potential).
 
 ## Results: forecasting and external data
 | label | maeLog | maeLogCiLow | maeLogCiHigh | maeUsd | diffVsTransactionOnly | diffCiLow | diffCiHigh | wilcoxonPVsTransactionOnly |
 |---|---|---|---|---|---|---|---|---|
-| + UN Comtrade · Random forest | 1.158 | 0.708 | 1.685 | $12,027 | -0.037 | -0.082 | +0.003 | 0.114 |
-| Transactions only · Random forest | 1.195 | 0.723 | 1.725 | $12,333 | +0.000 | +0.000 | +0.000 | — |
-| Combined · Random forest | 1.212 | 0.736 | 1.739 | $12,605 | +0.018 | -0.041 | +0.074 | 0.629 |
-| + World Bank · Random forest | 1.212 | 0.726 | 1.755 | $12,462 | +0.018 | -0.041 | +0.086 | 0.711 |
-| Transactions only · GAM (splines) | 1.264 | 0.800 | 1.822 | $21,096 | +0.000 | +0.000 | +0.000 | — |
-| + World Bank · GAM (splines) | 1.282 | 0.833 | 1.850 | $25,034 | +0.017 | -0.050 | +0.087 | 0.673 |
-| Transactions only · Ridge | 1.305 | 0.836 | 1.843 | $26,804 | +0.000 | +0.000 | +0.000 | — |
-| Combined · GAM (splines) | 1.307 | 0.825 | 1.902 | $18,071 | +0.045 | -0.077 | +0.161 | 0.923 |
-| + UN Comtrade · GAM (splines) | 1.326 | 0.879 | 1.892 | $25,563 | +0.062 | +0.011 | +0.121 | 0.045 |
-| Combined · Lasso | 1.327 | 0.866 | 1.926 | $18,045 | -0.187 | -0.516 | +0.067 | 0.291 |
-| + World Bank · Lasso | 1.333 | 0.876 | 1.934 | $17,813 | -0.181 | -0.511 | +0.069 | 0.277 |
-| + World Bank · Ridge | 1.336 | 0.893 | 1.898 | $25,089 | +0.034 | -0.072 | +0.135 | 0.310 |
-| Combined · Ridge | 1.343 | 0.877 | 1.916 | $27,715 | +0.039 | -0.088 | +0.164 | 0.572 |
-| + UN Comtrade · Lasso | 1.369 | 0.922 | 1.886 | $32,771 | -0.151 | -0.534 | +0.104 | 0.988 |
-| + UN Comtrade · Ridge | 1.375 | 0.937 | 1.898 | $33,539 | +0.071 | -0.004 | +0.153 | 0.142 |
-| Historical baseline (seasonal naive) | 1.508 | 0.876 | 2.286 | $8,457 | — | — | — | — |
-| Transactions only · Lasso | 1.517 | 1.002 | 2.211 | $7,600,022 | +0.000 | +0.000 | +0.000 | — |
-| Transactions only · Multiple regression | 1.523 | 1.003 | 2.229 | $9,983,182 | +0.000 | +0.000 | +0.000 | — |
-| + World Bank · Multiple regression | 1.613 | 1.011 | 2.434 | $170,235,510 | +0.089 | -0.045 | +0.228 | 0.277 |
-| + UN Comtrade · Multiple regression | 1.613 | 1.060 | 2.389 | $86,610,526 | +0.093 | -0.020 | +0.222 | 0.407 |
-| Combined · Multiple regression | 1.659 | 1.095 | 2.455 | $143,459,074 | +0.138 | -0.042 | +0.308 | 0.137 |
+| + UN Comtrade · Random forest | 1.103 | 0.687 | 1.626 | $10,393 | -0.048 | -0.119 | +0.009 | 0.600 |
+| Transactions only · Random forest | 1.151 | 0.710 | 1.700 | $10,734 | +0.000 | +0.000 | +0.000 | — |
+| + World Bank · Random forest | 1.176 | 0.702 | 1.755 | $10,849 | +0.028 | -0.048 | +0.119 | 0.883 |
+| Combined · Random forest | 1.177 | 0.713 | 1.741 | $10,863 | +0.028 | -0.053 | +0.114 | 0.572 |
+| Combined · Ridge | 1.287 | 0.765 | 1.901 | $16,782 | -0.216 | -0.552 | +0.021 | 0.277 |
+| Combined · Lasso | 1.327 | 0.807 | 1.942 | $18,038 | -0.181 | -0.537 | +0.059 | 0.320 |
+| + World Bank · Lasso | 1.333 | 0.809 | 1.948 | $17,819 | -0.174 | -0.526 | +0.064 | 0.301 |
+| + World Bank · Ridge | 1.334 | 0.851 | 1.902 | $27,759 | -0.169 | -0.548 | +0.079 | 0.980 |
+| + UN Comtrade · Ridge | 1.359 | 0.858 | 1.923 | $29,148 | -0.144 | -0.536 | +0.101 | 0.915 |
+| + UN Comtrade · Lasso | 1.362 | 0.901 | 1.895 | $32,633 | -0.150 | -0.569 | +0.099 | 0.996 |
+| Transactions only · GAM (splines) | 1.491 | 0.991 | 2.116 | $2,031,366 | +0.000 | +0.000 | +0.000 | — |
+| Transactions only · Ridge | 1.493 | 0.992 | 2.122 | $2,747,510 | +0.000 | +0.000 | +0.000 | — |
+| Transactions only · Lasso | 1.500 | 0.992 | 2.142 | $3,737,536 | +0.000 | +0.000 | +0.000 | — |
+| Historical baseline (seasonal naive) | 1.508 | 0.856 | 2.294 | $8,457 | — | — | — | — |
+| Transactions only · Multiple regression | 1.523 | 0.995 | 2.194 | $9,983,182 | +0.000 | +0.000 | +0.000 | — |
+| + World Bank · GAM (splines) | 1.568 | 1.012 | 2.264 | $17,932,914 | +0.080 | -0.039 | +0.225 | 0.260 |
+| + UN Comtrade · GAM (splines) | 1.569 | 1.054 | 2.242 | $7,345,245 | +0.080 | -0.029 | +0.206 | 0.412 |
+| Combined · GAM (splines) | 1.582 | 1.056 | 2.240 | $2,533,922 | +0.093 | -0.078 | +0.252 | 0.234 |
+| + World Bank · Multiple regression | 1.613 | 1.027 | 2.352 | $170,235,510 | +0.093 | -0.034 | +0.258 | 0.277 |
+| + UN Comtrade · Multiple regression | 1.613 | 1.071 | 2.380 | $86,610,526 | +0.093 | -0.028 | +0.237 | 0.407 |
+| Combined · Multiple regression | 1.659 | 1.115 | 2.432 | $143,459,074 | +0.140 | -0.044 | +0.331 | 0.137 |
 
 ![External-data ablation for country demand forecasts](../outputs/figures/geo_external_ablation.png)
 
-*Figure: External-data ablation for country demand forecasts.* The best configuration is + UN Comtrade · Random forest (MAE 1.16 log units). Adding World Bank indicators significantly reduces error for 0 of 5 model families (bootstrap CI of the difference below zero); intervals overlap heavily because only 24 export countries are observed. **Business relevance:** External context is reported honestly: where it does not improve forecasts, the engine uses it only as descriptive market context, not as a ranking signal.
+*Figure: External-data ablation for country demand forecasts.* The best configuration is + UN Comtrade · Random forest (MAE 1.10 log units). Adding World Bank indicators significantly reduces error for 0 of 5 model families (bootstrap CI of the difference below zero); intervals overlap heavily because only 24 export countries are observed. **Business relevance:** External context is reported honestly: where it does not improve forecasts, the engine uses it only as descriptive market context, not as a ranking signal.
 
 ![Demand trends in the largest export markets](../outputs/figures/geo_demand_trends.png)
 
@@ -71,38 +71,38 @@ Adding UK-sourced imports in mapped chapters (adjusted R² 0.447):
 ## Results: market clusters and forecasts
 | cluster | countries | logRevenue | repeatRate | revenueGrowth | logGdpPerCapita | logDistanceKm | members | label |
 |---|---|---|---|---|---|---|---|---|
-| 0 | 3 | 12.61 | 0.74 | +0.36 | 10.66 | 6.56 | Belgium, France, Germany | Established nearby markets (0) |
-| 1 | 3 | 9.24 | 0.47 | -0.60 | 10.76 | 8.71 | Canada, United Arab Emirates, United States | Developing distant markets (1) |
-| 2 | 6 | 10.71 | 0.66 | +0.22 | 10.14 | 7.52 | Cyprus, Greece, Italy, Poland, Portugal, Spain | Developing distant markets (2) |
-| 3 | 4 | 12.01 | 0.57 | +0.07 | 11.02 | 6.81 | Denmark, Netherlands, Norway, Sweden | Developing nearby markets (3) |
-| 4 | 5 | 11.55 | 0.87 | +0.17 | 10.90 | 6.74 | Austria, Channel Islands, Finland, Ireland, Switzerland | Developing nearby markets (4) |
-| 5 | 3 | 11.14 | 0.62 | +1.47 | 10.65 | 9.01 | Australia, Israel, Japan | Developing distant markets (5) |
+| 0 | 3 | 12.27 | 0.93 | -0.01 | 11.00 | 6.31 | Channel Islands, Ireland, Switzerland | Established nearby markets (0) |
+| 1 | 4 | 9.38 | 0.47 | -0.20 | 10.66 | 8.59 | Canada, Israel, United Arab Emirates, United States | Developing distant markets (1) |
+| 2 | 2 | 11.81 | 0.68 | +1.71 | 10.79 | 9.39 | Australia, Japan | Developing distant markets (2) |
+| 3 | 6 | 11.77 | 0.74 | +0.44 | 10.63 | 6.95 | Austria, Belgium, Finland, France, Germany, Spain | Developing nearby markets (3) |
+| 4 | 4 | 12.01 | 0.57 | +0.07 | 11.02 | 6.81 | Denmark, Netherlands, Norway, Sweden | Developing nearby markets (4) |
+| 5 | 5 | 10.49 | 0.66 | +0.12 | 10.10 | 7.58 | Cyprus, Greece, Italy, Poland, Portugal | Developing distant markets (5) |
 
 ![Market clustering (PCA biplot)](../outputs/figures/geo_market_clusters.png)
 
-*Figure: Market clustering (PCA biplot).* K-Means on nine standardized market measures picks k = 6 by silhouette (0.22). Arrows show how each measure loads on the two components; established European markets separate from small, distant ones. **Business relevance:** Market clusters suggest different playbooks: deepen accounts in established markets, test demand cautiously in distant ones.
+*Figure: Market clustering (PCA biplot).* K-Means on nine standardized market measures picks k = 6 by silhouette (0.23). Arrows show how each measure loads on the two components; established European markets separate from small, distant ones. **Business relevance:** Market clusters suggest different playbooks: deepen accounts in established markets, test demand cautiously in distant ones.
 
 
 Next-quarter (Dec 2011 - Feb 2012) forecasts, model: + UN Comtrade · Random forest:
 
 | iso3 | forecastRevenue | forecastLow80 | forecastHigh80 | sameSeasonLastYearRevenue | forecastModel |
 |---|---|---|---|---|---|
-| NLD | $102,177 | $43,518 | $377,505 | $92,926 | + UN Comtrade · Random forest |
-| DEU | $84,204 | $35,863 | $311,101 | $58,671 | + UN Comtrade · Random forest |
-| FRA | $73,854 | $31,455 | $272,864 | $51,299 | + UN Comtrade · Random forest |
-| IRL | $64,836 | $27,614 | $239,544 | $67,567 | + UN Comtrade · Random forest |
-| AUS | $59,998 | $25,553 | $221,669 | $39,123 | + UN Comtrade · Random forest |
-| CHE | $27,706 | $11,800 | $102,364 | $12,173 | + UN Comtrade · Random forest |
-| ESP | $21,385 | $9,108 | $79,012 | $20,674 | + UN Comtrade · Random forest |
-| BEL | $18,640 | $7,939 | $68,871 | $7,269 | + UN Comtrade · Random forest |
-| NOR | $17,002 | $7,241 | $62,818 | $6,897 | + UN Comtrade · Random forest |
-| SWE | $15,080 | $6,422 | $55,716 | $11,926 | + UN Comtrade · Random forest |
-| PRT | $13,610 | $5,796 | $50,286 | $10,228 | + UN Comtrade · Random forest |
-| DNK | $9,198 | $3,917 | $33,986 | $2,373 | + UN Comtrade · Random forest |
+| NLD | $97,564 | $36,344 | $432,012 | $92,926 | + UN Comtrade · Random forest |
+| DEU | $82,951 | $30,900 | $367,306 | $58,671 | + UN Comtrade · Random forest |
+| FRA | $76,190 | $28,382 | $337,371 | $51,299 | + UN Comtrade · Random forest |
+| AUS | $59,509 | $22,168 | $263,507 | $39,123 | + UN Comtrade · Random forest |
+| IRL | $46,828 | $17,444 | $207,355 | $67,567 | + UN Comtrade · Random forest |
+| CHE | $29,331 | $10,926 | $129,878 | $12,173 | + UN Comtrade · Random forest |
+| ESP | $20,963 | $7,808 | $92,826 | $20,674 | + UN Comtrade · Random forest |
+| BEL | $18,009 | $6,708 | $79,747 | $7,269 | + UN Comtrade · Random forest |
+| SWE | $14,082 | $5,245 | $62,360 | $11,926 | + UN Comtrade · Random forest |
+| PRT | $14,040 | $5,230 | $62,174 | $10,228 | + UN Comtrade · Random forest |
+| NOR | $12,720 | $4,738 | $56,326 | $6,897 | + UN Comtrade · Random forest |
+| DNK | $8,040 | $2,994 | $35,603 | $2,373 | + UN Comtrade · Random forest |
 
 ![Next-quarter country demand forecast](../outputs/figures/geo_forecast_next_quarter.png)
 
-*Figure: Next-quarter country demand forecast.* Forecasts use + UN Comtrade · Random forest; 80% intervals come from test-period residuals and span roughly a factor of 3.7 above to 2.3 below the point forecast. **Business relevance:** Forecast ranges, not point values, should drive market prioritization; narrow-interval markets are safer bets.
+*Figure: Next-quarter country demand forecast.* Forecasts use + UN Comtrade · Random forest; 80% intervals come from test-period residuals and span roughly a factor of 4.4 above to 2.7 below the point forecast. **Business relevance:** Forecast ranges, not point values, should drive market prioritization; narrow-interval markets are safer bets.
 
 
 ## Country-category opportunities
@@ -118,7 +118,7 @@ Next-quarter (Dec 2011 - Feb 2012) forecasts, model: + UN Comtrade · Random for
 
 
 ## Interpretation
-Quarterly country revenue is volatile (test MAE about 1.2 log units, roughly a factor of 3.2), because a few importers drive each market. Learned models beat the seasonal-naive baseline, but **adding World Bank or Comtrade context does not reliably improve forecasts**: most differences have bootstrap intervals spanning zero. Across countries, macro indicators explain part of which markets buy (adjusted R² 0.44). The engine therefore uses external data as clearly labelled context (10% of the market score) and keeps demonstrated demand separate from speculative potential.
+Quarterly country revenue is volatile (test MAE about 1.1 log units, roughly a factor of 3.0), because a few importers drive each market. Learned models beat the seasonal-naive baseline, but **adding World Bank or Comtrade context does not reliably improve forecasts**: most differences have bootstrap intervals spanning zero. Across countries, macro indicators explain part of which markets buy (adjusted R² 0.44). The engine therefore uses external data as clearly labelled context (10% of the market score) and keeps demonstrated demand separate from speculative potential.
 
 | Aspect | Description |
 |---|---|
@@ -128,7 +128,7 @@ Quarterly country revenue is volatile (test MAE about 1.2 log units, roughly a f
 | Methodology | Nested feature sets on one task; expanding-window CV; country-clustered bootstrap and Wilcoxon tests. |
 | Training | 96 country-quarters. |
 | Evaluation | MAE on log revenue and in US dollars versus a seasonal-naive baseline. |
-| Results | Best: + UN Comtrade · Random forest (MAE 1.158). |
+| Results | Best: + UN Comtrade · Random forest (MAE 1.103). |
 | Interpretation | Own transaction history dominates; national context adds little predictive value. |
 | Business implications | Prioritize markets by observed demand and repeat behaviour; treat macro context as background. |
 | Limitations | Few countries, few quarters, a handful of customers per market; retrospective 2010-2011 data. |
